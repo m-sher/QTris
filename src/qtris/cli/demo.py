@@ -9,32 +9,33 @@ def main() -> None:
         "--checkpoint",
         type=Path,
         default=None,
-        help="Path to a tf.train.CheckpointManager directory.",
+        help="Checkpoint directory or prefix (for example, ckpt-20 or pool/gen_20).",
     )
     parser.add_argument(
         "--opponent",
         type=Path,
         default=None,
-        help="Required for `--mode 1v1`. Opponent's checkpoint directory.",
+        help="Required for --mode 1v1. Opponent's checkpoint directory or prefix.",
     )
     parser.add_argument(
         "--num-simulations",
         type=int,
-        default=0,
-        help="play with PUCT MCTS (net policy priors + value leaves) "
-        "at this simulation budget, greedy by visit count - the AlphaZero way to play "
-        "an AZ checkpoint. 0 = off (greedy top-1).",
+        default=None,
+        help="MCTS simulations per move (default: checkpoint profile, otherwise 256). "
+        "Single mode: 0 selects raw greedy policy without search or survival gating.",
     )
     parser.add_argument(
-        "--c-puct", type=float, default=1.5, help="PUCT exploration constant."
+        "--c-puct",
+        type=float,
+        default=None,
+        help="PUCT exploration constant (default: checkpoint profile, otherwise 1.5).",
     )
     parser.add_argument(
         "--leaves-per-round",
         type=int,
-        default=4,
-        help="intra-tree leaf batching: leaves collected per tree per net call (virtual "
-        "loss). Higher = fewer net calls (~L x faster) but more search distortion; 1 = "
-        "sequential. Default 4.",
+        default=None,
+        help="Leaves collected per tree per net call "
+        "(default: checkpoint profile, otherwise 8).",
     )
     parser.add_argument(
         "--four-wide",
@@ -67,21 +68,31 @@ def main() -> None:
     parser.add_argument(
         "--max-game-steps",
         type=int,
-        default=500,
-        help="--mode 1v1: max moves before the duel is called a draw.",
+        default=512,
+        help="Moves to display; in 1v1, the duel is then called a draw (default: 512).",
     )
     parser.add_argument(
         "--seed",
         type=int,
         default=0,
-        help="--mode 1v1: RNG seed (piece sequence + garbage columns).",
+        help="RNG seed for the piece sequence and garbage (default: 0).",
     )
     args = parser.parse_args()
 
+    if args.num_simulations is not None and args.num_simulations < 0:
+        parser.error("--num-simulations must be nonnegative.")
+    if args.leaves_per_round is not None and not 1 <= args.leaves_per_round <= 16:
+        parser.error("--leaves-per-round must be between 1 and 16.")
+    if args.max_game_steps < 1:
+        parser.error("--max-game-steps must be positive.")
     if args.four_wide and args.mode != "single":
         parser.error("--four-wide is only implemented for `demo --mode single`.")
 
     if args.mode == "1v1":
+        if args.num_simulations == 0:
+            parser.error(
+                "--mode 1v1 requires MCTS; --num-simulations must be positive."
+            )
         if args.checkpoint is None or args.opponent is None:
             parser.error("`demo --mode 1v1` requires --checkpoint and --opponent.")
         from qtris.demo.placement_1v1 import main as run

@@ -1,7 +1,7 @@
 import tensorflow as tf
-from qtris.models.placement.model import PlacementPolicyValueNet
+from qtris.config import EnvConfig, ModelConfig
 from qtris.data.placement_features import build_placement_inference
-from qtris.search.placement_mcts import MCTSConfig, PlacementMCTS
+from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 from TetrisEnv.CB2BSearch import CB2BSearch
@@ -12,6 +12,7 @@ import numpy as np
 import time
 
 from qtris.demo.constants import PIECE_COLORS, PIECE_DISPLAY, READABLE_KEYS
+from qtris.demo.loading import load_placement_checkpoint
 from qtris.demo.panels import (
     MaxStatTracker,
     confirm_save,
@@ -28,64 +29,27 @@ from qtris.demo.rendering import (
     compute_bcg_heatmaps,
     draw_garbage_bar,
 )
-from qtris.demo.utils import load_checkpoint, save_frames_as_video
+from qtris.demo.utils import save_frames_as_video
 from qtris.training.placement_az import _load_trace_pools
-
-num_envs = 1
-piece_dim = 8
-depth = 64
-num_heads = 4
-num_layers = 4
-dropout_rate = 0.0
-max_len = 15
-num_row_tiers = 2
 
 # Candidate enumeration: a wide, shallow search returns every legal root
 # placement (with landing rows + key sequences); the model does the ranking.
 search_depth = 2
 beam_width = 512
 
-num_steps = 500
-queue_size = 5
-max_holes = 100
-
 
 def main(args):
-    p_model = PlacementPolicyValueNet(
-        batch_size=num_envs,
-        piece_dim=piece_dim,
-        depth=depth,
-        num_heads=num_heads,
-        num_layers=num_layers,
-        dropout_rate=dropout_rate,
-        value_activation="tanh",
+    model_config, env_config = ModelConfig(), EnvConfig()
+    max_len = model_config.max_len
+    num_steps = args.max_game_steps
+    p_model, search_config, mcts_return_scale = load_placement_checkpoint(
+        args.checkpoint,
+        sims=args.num_simulations,
+        cpuct=args.c_puct,
+        leaves=args.leaves_per_round,
+        four_wide=args.four_wide,
+        model_config=model_config,
     )
-
-    p_model(
-        (
-            tf.keras.Input(shape=(24, 10, 1), dtype=tf.float32),
-            tf.keras.Input(shape=(queue_size + 2,), dtype=tf.int64),
-            tf.keras.Input(shape=(3,), dtype=tf.float32),
-            tf.keras.Input(shape=(None, 18), dtype=tf.float32),
-            tf.keras.Input(shape=(None,), dtype=tf.bool),
-        )
-    )
-
-    load_checkpoint(p_model, args.checkpoint)
-
-    # return_scale normalizes the per-edge attack, b2b and death terms against the value
-    # head. Read from the AZ checkpoint; BC checkpoints have none and use 1.0.
-    mcts_return_scale = 1.0
-    try:
-        _ck = tf.train.latest_checkpoint(args.checkpoint)
-        _reader = tf.train.load_checkpoint(_ck)
-        mcts_return_scale = float(
-            _reader.get_tensor("return_scale/.ATTRIBUTES/VARIABLE_VALUE")
-        )
-        print(f"MCTS using trained return_scale={mcts_return_scale:.3f}", flush=True)
-    except Exception:
-        print("No return_scale in checkpoint; MCTS using return_scale=1.0", flush=True)
-
     p_model.summary()
 
     garbage_traces = None
@@ -100,42 +64,28 @@ def main(args):
         garbage_traces = pools[tier]
         print(f"Trace garbage: tier {tier} ({len(garbage_traces)} traces)", flush=True)
 
-    four_wide = getattr(args, "four_wide", False)
+    four_wide = search_config.four_wide
     py_env = PyTetrisEnv(
-        queue_size=queue_size,
-        max_holes=max_holes,
+        queue_size=model_config.queue_size,
+        max_holes=env_config.max_holes,
         max_steps=num_steps,
         max_len=max_len,
         pathfinding=True,
         garbage_chance=getattr(args, "garbage_chance", 0.15),
-        garbage_min=1,
-        garbage_max=4,
-        seed=0,
+        garbage_min=env_config.garbage_min,
+        garbage_max=env_config.garbage_max,
+        garbage_push_delay=env_config.garbage_push_delay,
+        seed=args.seed,
         idx=0,
-        num_row_tiers=num_row_tiers,
+        num_row_tiers=model_config.num_row_tiers,
         garbage_traces=garbage_traces,
         four_wide=four_wide,
     )
     env = TFPyEnvironment(py_env)
     searcher = CB2BSearch()
-    # --num-simulations plays the AlphaZero way: PUCT MCTS over the net's policy+value
-    # picks the move (greedy by visit count). No Dirichlet noise (eval, not self-play).
     mcts = (
-        PlacementMCTS(
-            p_model,
-            MCTSConfig(
-                num_simulations=args.num_simulations,
-                c_puct=args.c_puct,
-                dirichlet_eps=0.0,
-                leaves_per_round=getattr(args, "leaves_per_round", 4),
-                gamma=1.0,
-                w_death=1.0,
-                q_norm=True,
-                four_wide=four_wide,
-                w_residual=0.15 if four_wide else 0.0,
-            ),
-        )
-        if getattr(args, "num_simulations", 0) > 0
+        PlacementMCTS(p_model, search_config)
+        if search_config.num_simulations > 0
         else None
     )
 

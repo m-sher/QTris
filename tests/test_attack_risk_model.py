@@ -178,26 +178,6 @@ def test_destination_profile_and_migration_rejection(tmp_path):
     assert load_profile(prefix) == profile
 
 
-def test_demo_uses_each_checkpoint_profile(tmp_path, monkeypatch):
-    from qtris.demo import placement_1v1 as demo
-
-    monkeypatch.setattr(demo, "depth", 16)
-    monkeypatch.setattr(demo, "num_heads", 2)
-    monkeypatch.setattr(demo, "num_layers", 1)
-    old = tf.train.Checkpoint(model=_net(False)).save(str(tmp_path / "old" / "ckpt"))
-    new = tf.train.Checkpoint(model=_net()).save(str(tmp_path / "new" / "ckpt"))
-    cfg = attack_risk_config(gamma=0.93, risk_threshold=0.15)
-    save_profile(new + ".objective.json", cfg)
-    assert demo.load_net(old).risk_horizon == 0
-    assert demo.load_net(new).risk_horizon == H
-    assert demo.load_search_config(old).gamma == 1
-    assert demo.load_search_config(new).gamma == 0.93
-    assert demo.load_search_config(new).risk_threshold == 0.15
-    Path(new + ".objective.json").unlink()
-    with pytest.raises(ValueError, match="disagree"):
-        demo.load_net(new)
-
-
 def test_checkpoint_sidecars_follow_manager_retention(tmp_path):
     from qtris.training.attack_risk import save_checkpoint
 

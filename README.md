@@ -49,12 +49,20 @@ uv run datagen --num-steps 200000
 uv run datagen --dagger --checkpoint checkpoints/placement_pretrained_policy
 
 # Watch a checkpoint play (pygame)
-uv run demo --checkpoint checkpoints/placement_az --num-simulations 256
-uv run demo --mode 1v1 --checkpoint checkpoints/placement_az --opponent checkpoints/placement_pretrained_policy
+uv run demo --checkpoint checkpoints/1v1_attack_risk
+uv run demo --mode 1v1 --checkpoint checkpoints/1v1_attack_risk --opponent checkpoints/placement_pretrained_policy
 ```
 
 Run any command with `--help` for the full flag surface (MCTS knobs, garbage schedule,
 garbage traces, etc.).
+
+Both demos load the checkpoint's critic heads and saved search profile, disable Dirichlet
+noise, and choose moves greedily. Copy the checkpoint's `.objective.json` sidecar (or its
+directory's `objective.json`) with its weights. Search defaults come from that profile;
+without one, the budget is 256 simulations and 8 leaves per round. Explicit CLI flags
+override the budget. Solo `--num-simulations 0` selects raw greedy policy without the risk
+gate. Solo garbage uses the chance model or supplied traces; 1v1 garbage comes from the
+opponent.
 
 The 1v1 trainer uses productive-attack targets and a 24-placement own-death risk gate.
 See [the training guide](ATTACK_RISK_TRAINING.md) for the C rebuild, initializing from

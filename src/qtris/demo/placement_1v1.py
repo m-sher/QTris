@@ -19,74 +19,30 @@ from tf_agents.environments.tf_py_environment import TFPyEnvironment
 
 from TetrisEnv.Moves import Keys
 from TetrisEnv.PyTetris1v1Env import PyTetris1v1Env
+from qtris.config import EnvConfig, ModelConfig
+from qtris.demo.loading import load_placement_checkpoint
 from qtris.demo.constants import PIECE_COLORS, PIECE_DISPLAY
 from qtris.demo.panels import confirm_save, draw_death_envelope
 from qtris.demo.rendering import colorize_piece_sidebar, draw_garbage_bar
 from qtris.demo.utils import save_frames_as_video
-from qtris.search.placement_mcts import MCTSConfig, PlacementMCTS
+from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
-from qtris.training._1v1_placement_az import _build_net
-from qtris.training.attack_risk import load_profile, resolve_checkpoint
-
-# Model params (match the 1v1 AZ trainer)
-piece_dim = 8
-depth = 64
-num_heads = 4
-num_layers = 4
-queue_size = 5
-max_len = 15
-num_row_tiers = 2
-
-
-def load_net(checkpoint_dir):
-    prefix = resolve_checkpoint(checkpoint_dir)
-    profile = load_profile(prefix)
-    net = _build_net(
-        1,
-        piece_dim,
-        depth,
-        num_heads,
-        num_layers,
-        queue_size,
-        attack_risk=profile is not None,
-    )
-    names = [name for name, _ in tf.train.list_variables(prefix)]
-    has_risk = any("risk_top/" in name for name in names)
-    if has_risk != (profile is not None):
-        raise ValueError(
-            f"Checkpoint critic heads and objective profile disagree: {prefix}"
-        )
-    if any(name.startswith("model/") for name in names):
-        tf.train.Checkpoint(model=net).restore(prefix).expect_partial()
-    else:
-        net.load_weights(prefix).expect_partial()
-    return net
-
-
-def load_search_config(path, sims=256, cpuct=1.5, leaves=4):
-    profile = load_profile(resolve_checkpoint(path))
-    settings = profile["search"] if profile else {"gamma": 1.0, "w_death": 1.0}
-    return MCTSConfig(
-        **{
-            **settings,
-            "num_simulations": sims,
-            "c_puct": cpuct,
-            "dirichlet_eps": 0.0,
-            "leaves_per_round": leaves,
-        }
-    )
 
 
 def main(cli_args):
+    model_config, env_config = ModelConfig(), EnvConfig()
+    queue_size = model_config.queue_size
+    max_len = model_config.max_len
     p1_ckpt = str(cli_args.checkpoint)
     p2_ckpt = str(cli_args.opponent)
-    sims = (
-        getattr(cli_args, "num_simulations", 0) or 256
-    )  # 1v1 is MCTS-only; 0 -> default budget
-    cpuct = getattr(cli_args, "c_puct", 1.5)
-    leaves = getattr(cli_args, "leaves_per_round", 4)
-    num_steps = getattr(cli_args, "max_game_steps", 500)
-    seed = getattr(cli_args, "seed", 0)
+    overrides = dict(
+        sims=cli_args.num_simulations,
+        cpuct=cli_args.c_puct,
+        leaves=cli_args.leaves_per_round,
+        model_config=model_config,
+    )
+    num_steps = cli_args.max_game_steps
+    seed = cli_args.seed
 
     if (
         getattr(cli_args, "garbage_traces", None)
@@ -97,22 +53,22 @@ def main(cli_args):
             flush=True,
         )
 
-    p1_net = load_net(p1_ckpt)
-    p2_net = load_net(p2_ckpt)
+    p1_net, p1_config, p1_scale = load_placement_checkpoint(p1_ckpt, **overrides)
+    p2_net, p2_config, p2_scale = load_placement_checkpoint(p2_ckpt, **overrides)
     p1_net.summary()
 
-    mcts1 = PlacementMCTS(p1_net, load_search_config(p1_ckpt, sims, cpuct, leaves))
-    mcts2 = PlacementMCTS(p2_net, load_search_config(p2_ckpt, sims, cpuct, leaves))
+    mcts1 = PlacementMCTS(p1_net, p1_config)
+    mcts2 = PlacementMCTS(p2_net, p2_config)
 
     py_env = PyTetris1v1Env(
         queue_size=queue_size,
-        max_holes=50,
+        max_holes=env_config.max_holes,
         max_steps=num_steps,
         max_len=max_len,
         pathfinding=True,
         seed=seed,
         idx=0,
-        num_row_tiers=num_row_tiers,
+        num_row_tiers=model_config.num_row_tiers,
     )
     env = TFPyEnvironment(py_env)
     piece_display = PIECE_DISPLAY
@@ -143,9 +99,9 @@ def main(cli_args):
     p1_atk = p2_atk = 0.0
     winner = None
 
-    def mcts_keys(sub_env, mcts, side):
+    def mcts_keys(sub_env, mcts, return_scale, side):
         """MCTS-chosen placement -> key sequence (full descriptor, multi-landing-safe)."""
-        res = mcts.search([sub_env], 1.0, 0.0)[0]
+        res = mcts.search([sub_env], return_scale, 0.0)[0]
         if res["dead"]:
             forced = np.full(max_len, Keys.PAD, dtype=np.int64)
             forced[0], forced[1] = Keys.START, Keys.HARD_DROP
@@ -224,8 +180,8 @@ def main(cli_args):
                 pygame.quit()
                 return
 
-        p1_keys = mcts_keys(py_env._env1, mcts1, p1)
-        p2_keys = mcts_keys(py_env._env2, mcts2, p2)
+        p1_keys = mcts_keys(py_env._env1, mcts1, p1_scale, p1)
+        p2_keys = mcts_keys(py_env._env2, mcts2, p2_scale, p2)
         time_step = env.step(tf.concat([p1_keys, p2_keys], axis=-1))
 
         p1_atk += time_step.reward["attack"].numpy()[0]
