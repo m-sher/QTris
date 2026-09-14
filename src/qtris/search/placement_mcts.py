@@ -1,4 +1,4 @@
-"""Batched C PUCT search with scalar or productive-attack/death-risk critics."""
+"""Batched C PUCT search with scalar or credited-attack/death-risk critics."""
 
 from dataclasses import dataclass
 import time
@@ -38,7 +38,6 @@ class MCTSConfig:
     )
     risk_gate: bool = False
     risk_threshold: float = 0.10
-    risk_margin: float = 0.05
     vloss: float = 1.0  # virtual-loss magnitude (scaled-Q units)
 
 
@@ -95,6 +94,7 @@ class PlacementMCTS:
         """Search one move per game and return observations, visits, and gated actions.
 
         Counts retain all committed visits; pi and gate_mask describe final eligibility.
+        risk_curve reports the admission forecast with known terminal overrides.
         Commit descriptor=(hold, rotation, column, landing_row, spin) with placement_step.
         """
         started = time.monotonic()
@@ -152,7 +152,6 @@ class PlacementMCTS:
             w_residual=self.cfg.w_residual,
             risk_gate=self.cfg.risk_gate,
             risk_threshold=self.cfg.risk_threshold,
-            risk_margin=self.cfg.risk_margin,
         )
         try:
             for i, env in enumerate(real_envs):
@@ -281,7 +280,6 @@ class PlacementMCTS:
             w_residual=self.cfg.w_residual,
             risk_gate=self.cfg.risk_gate,
             risk_threshold=self.cfg.risk_threshold,
-            risk_margin=self.cfg.risk_margin,
         )
         out = np.zeros(n, dtype=np.float32)
         try:

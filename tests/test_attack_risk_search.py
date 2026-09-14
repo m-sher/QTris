@@ -7,12 +7,12 @@ import tensorflow as tf
 
 from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
 from qtris.search.placement_mcts import PlacementMCTS
-from qtris.training.attack_risk import attack_risk_config
+from qtris.training.attack_risk import attack_credit, attack_risk_config
 from test_mcts_break_credit import _position_with_break_and_maintain
 from test_mcts_rounds import _played_env
 
 
-def test_c_committed_statistics_gate_and_risk_backup(tmp_path):
+def test_c_committed_statistics_gate_and_risk_independence(tmp_path):
     root = Path(__file__).resolve().parents[1]
     executable = tmp_path / "mcts_invariants"
     subprocess.run(
@@ -126,7 +126,87 @@ def test_delayed_risk_can_authorize_a_break(position):
     ).search([env], 1, 0)[0]
     assert result["slot"] == brk
     assert result["risk_curve"][0] == 0
-    assert result["risk_best_keep"] - result["risk_chosen"] >= 0.05
+    assert result["risk_best_keep"] > result["risk_chosen"]
+
+
+@pytest.mark.parametrize("keep_risk,break_risk", [(0.30, 0.299), (1.0, 0.999)])
+def test_rescue_needs_no_absolute_risk_margin(position, keep_risk, break_risk):
+    env, brk, _, _ = position
+
+    class ThreatNet(ConstantNet):
+        def policy_attack_risk(self, inputs):
+            logits, value, _ = super().policy_attack_risk(inputs)
+            curves = np.zeros((inputs[0].shape[0], CAP, H), np.float32)
+            curves[:, :, 11:] = keep_risk
+            curves[:, brk, 11:] = break_risk
+            return logits, value, tf.constant(curves)
+
+    row = PlacementMCTS(ThreatNet(brk), attack_risk_config(num_simulations=0)).search(
+        [env], 1, 0
+    )[0]
+    assert row["slot"] == brk
+    assert row["risk_chosen"] == pytest.approx(break_risk)
+    assert row["risk_curve"][0] == 0
+
+
+@pytest.mark.parametrize("budget", [1, 256])
+def test_search_visits_do_not_reduce_action_risk(position, budget):
+    env, _, keep, _ = position
+    row = PlacementMCTS(
+        ConstantNet(keep),
+        attack_risk_config(num_simulations=budget, leaves_per_round=8, dirichlet_eps=0),
+    ).search([env], 1, 0)[0]
+    assert row["visits"] == budget
+    np.testing.assert_array_equal(
+        row["risk_curve"], row["risk_prediction"][row["slot"]]
+    )
+
+
+@pytest.mark.parametrize("combo", [-1, 0, 2, 6])
+def test_recovery_credit_matches_real_search_and_scorer(position, combo):
+    from TetrisEnv.CB2BSearch import CB2BSearch
+
+    env, brk, _, _ = position
+    previous = env._scorer._b2b, env._scorer._combo
+    env._scorer._b2b, env._scorer._combo = -1, combo
+    engine = CMCTS(1, num_simulations=1, leaves_per_round=1, risk_gate=True)
+    try:
+        engine.set_root(0, env)
+        n, _ = engine.collect_roots()
+        logits = np.full((n, CAP), -80, np.float32)
+        logits[:, brk] = 80
+        engine.apply_roots(
+            logits,
+            np.zeros(n, np.float32),
+            np.zeros_like(logits),
+            0,
+            np.zeros((n, CAP, H), np.float32),
+        )
+        n, _ = engine.collect_leaves()
+        engine.apply_leaves(
+            np.zeros((n, CAP), np.float32),
+            np.zeros(n, np.float32),
+            np.zeros((n, CAP, H), np.float32),
+        )
+        _, counts, descriptors, _, values = engine.result()
+        assert counts[0, brk] == 1
+        hold, rot, col, landing, spin = map(int, descriptors[0, brk])
+        piece = (
+            (env._hold_piece if env._hold_piece.value else env._queue[0])
+            if hold
+            else env._active_piece.piece_type
+        )
+        _, clears, attack, bank, post_combo = CB2BSearch().lock_score(
+            env._board, piece.value, rot, col, landing, spin, -1, combo
+        )
+        assert clears > 0 and bank == -1
+        expected = attack_credit(attack, -1, combo, bank, post_combo)
+        assert values[0] == pytest.approx(expected)
+        if combo >= 2:
+            assert expected > 0
+    finally:
+        engine.destroy()
+        env._scorer._b2b, env._scorer._combo = previous
 
 
 def test_known_immediate_death_overrides_fresh_risk_prior(position):
@@ -145,7 +225,7 @@ def test_known_immediate_death_overrides_fresh_risk_prior(position):
         env._garbage_queue = previous
 
 
-def test_plain_clears_remain_unproductive_without_an_active_bank(position):
+def test_plain_clears_do_not_break_an_inactive_bank(position):
     env, brk, _, _ = position
     previous = env._scorer._b2b
     try:
@@ -153,8 +233,9 @@ def test_plain_clears_remain_unproductive_without_an_active_bank(position):
         result = PlacementMCTS(
             ConstantNet(brk), attack_risk_config(num_simulations=0)
         ).search([env], 1, 0)[0]
-        assert result["break_mask"][brk]
-        assert not result["gate_mask"][brk]
+        assert not result["break_mask"][brk]
+        assert result["gate_mask"][brk]
+        assert result["slot"] == brk
     finally:
         env._scorer._b2b = previous
 
@@ -193,4 +274,5 @@ def test_preserving_alternatives_fill_batches_above_risk_threshold(risk24):
         assert not row["break_mask"][row["slot"]]
         assert row["gate_mask"][row["slot"]]
         assert not row["pi"][~row["gate_mask"]].any()
-        assert row["counts"][row["break_mask"]].sum() == 0
+        if risk24 <= 0.10:
+            assert row["counts"][row["break_mask"]].sum() == 0

@@ -64,7 +64,7 @@ def main() -> None:
         "--n-step",
         type=int,
         default=14,
-        help="1v1 only: productive-attack target horizon before learner bootstrap.",
+        help="1v1 only: credited-attack target horizon before learner bootstrap.",
     )
     parser.add_argument(
         "--num-simulations", type=int, default=64, help="MCTS simulations per move."
@@ -248,19 +248,16 @@ def main() -> None:
     parser.add_argument(
         "--init-checkpoint",
         default=None,
-        help="1v1: initialize encoder/policy from a checkpoint into an empty destination.",
+        help=(
+            "1v1: initialize weights in an empty destination; attack/risk checkpoints "
+            "retain both critics, scalar checkpoints initialize encoder/policy only."
+        ),
     )
     parser.add_argument(
         "--risk-threshold",
         type=float,
         default=0.10,
         help="1v1: maximum safe 24-placement own-death probability.",
-    )
-    parser.add_argument(
-        "--risk-margin",
-        type=float,
-        default=0.05,
-        help="1v1: minimum absolute risk reduction required to break B2B.",
     )
     parser.add_argument(
         "--risk-coef",

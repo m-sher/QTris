@@ -64,13 +64,12 @@ class AlphaZeroTrainConfig(BaseModel):
 
 
 class OneVsOnePlacementAZConfig(BaseModel):
-    """Productive-attack and own-death-risk 1v1 trainer configuration."""
+    """Credited-attack and own-death-risk 1v1 trainer configuration."""
 
-    objective: str = "productive_attack_risk_v1"
+    objective: str = "productive_attack_recovery_v2"
     gamma: float = 0.97
     risk_horizon: int = 24
     risk_threshold: float = 0.10
-    risk_margin: float = 0.05
     risk_coef: float = 1.0
     w_death: float = 0.0
     q_norm: bool = True
@@ -105,7 +104,7 @@ class OneVsOnePlacementAZConfig(BaseModel):
     eval_games: int = 32
     n_step: int = 14
     resumed: bool = False
-    checkpoint_dir: str = "checkpoints/1v1_attack_risk"
+    checkpoint_dir: str = "checkpoints/1v1_survival_recovery"
     run_name: Optional[str] = None
     seed: Optional[int] = None
     save_states: Optional[str] = None

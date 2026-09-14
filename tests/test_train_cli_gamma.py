@@ -30,5 +30,5 @@ def test_1v1_defaults_and_migration_flags(monkeypatch, dispatch):
     main()
     args = dispatch[0]
     assert args.gamma is None
-    assert args.risk_threshold == 0.1 and args.risk_margin == 0.05
+    assert args.risk_threshold == 0.1
     assert args.init_checkpoint == "old/ckpt-5"

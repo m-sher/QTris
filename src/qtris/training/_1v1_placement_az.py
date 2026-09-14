@@ -1,4 +1,4 @@
-"""1v1 productive-attack learning with a B2B own-death risk gate."""
+"""1v1 credited-attack learning with a B2B own-death risk gate."""
 
 import glob
 import os
@@ -29,12 +29,14 @@ from qtris.observability.models import (
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import placement_step
 from qtris.training.whr import WHRBook
-from qtris.training.placement_az import _gen_log_probs, warm_start_policy_only
+from qtris.training.placement_az import _gen_log_probs
 from qtris.training.attack_risk import (
     OBJECTIVE,
     PROFILE_NAME,
+    attack_credit,
     attack_risk_config,
     death_targets,
+    initialize_weights,
     learner_values,
     n_step_attack,
     prepare_destination,
@@ -42,6 +44,7 @@ from qtris.training.attack_risk import (
     save_checkpoint,
     save_profile,
     state_observation,
+    training_destination,
     train_step,
 )
 from qtris.search.cmcts import RISK_HORIZON
@@ -174,7 +177,7 @@ def _collection_metrics(
 
 
 def _episode(pend, p1_died, p2_died, n_step, gamma=0.97, tails=(0.0, 0.0)):
-    """Stamp productive-attack and censored own-death targets on both players' rows."""
+    """Stamp credited-attack and censored own-death targets on both players' rows."""
     glen = max(len(pend["p1"]), len(pend["p2"]))
     if not glen:
         return None
@@ -367,9 +370,10 @@ def main(args):
     eval_interval = getattr(args, "eval_interval", 20)
     eval_games = getattr(args, "eval_games", 32)
     n_step = max(1, int(getattr(args, "n_step", 14)))
-    checkpoint_dir = getattr(args, "checkpoint_dir", "checkpoints/placement_az")
-    if checkpoint_dir == "checkpoints/placement_az":
-        checkpoint_dir = "checkpoints/1v1_attack_risk"
+    checkpoint_dir, init_checkpoint = training_destination(
+        getattr(args, "checkpoint_dir", "checkpoints/placement_az"),
+        getattr(args, "init_checkpoint", None),
+    )
     pool_dir = os.path.join(checkpoint_dir, "pool")
     run_name = getattr(args, "run_name", None)
     seed = getattr(args, "seed", None)
@@ -394,21 +398,14 @@ def main(args):
         gamma=0.97 if getattr(args, "gamma", None) is None else args.gamma,
         temp_moves=getattr(args, "temp_moves", 12),
         risk_threshold=getattr(args, "risk_threshold", 0.10),
-        risk_margin=getattr(args, "risk_margin", 0.05),
         q_norm=bool(getattr(args, "q_norm", True)),
         leaves_per_round=getattr(args, "leaves_per_round", 4),
         vloss=getattr(args, "vloss", 1.0),
     )
 
-    if (
-        not 0 < cfg.gamma <= 1
-        or not 0 <= cfg.risk_threshold <= 1
-        or not 0 <= cfg.risk_margin <= 1
-    ):
+    if not 0 < cfg.gamma <= 1 or not 0 <= cfg.risk_threshold <= 1:
         raise ValueError("invalid discount or risk gate probabilities")
-    init_source = prepare_destination(
-        checkpoint_dir, getattr(args, "init_checkpoint", None), cfg, n_step
-    )
+    init_source = prepare_destination(checkpoint_dir, init_checkpoint, cfg, n_step)
     save_profile(Path(pool_dir) / PROFILE_NAME, cfg, n_step)
 
     # Learner (player 1, trained); opponent + reference are frozen snapshots.
@@ -445,9 +442,10 @@ def main(args):
             "checkpoints/placement_pretrained_policy"
         )
         if warm is not None:
-            warm_start_policy_only(net, warm)
+            retained_critics = initialize_weights(net, warm)
+            copied = "all model weights" if retained_critics else "encoder/policy"
             print(
-                f"Initialized encoder/policy from {warm}; critics and optimizer fresh.",
+                f"Initialized {copied} from {warm}; optimizer, pool, and replay fresh.",
                 flush=True,
             )
 
@@ -523,7 +521,6 @@ def main(args):
         gamma=cfg.gamma,
         risk_horizon=RISK_HORIZON,
         risk_threshold=cfg.risk_threshold,
-        risk_margin=cfg.risk_margin,
         risk_coef=risk_coef,
         leaves_per_round=cfg.leaves_per_round,
         vloss=cfg.vloss,
@@ -619,13 +616,21 @@ def main(args):
                         state_recs.append(_state_record(e2))
                     pre_b2b = e1._scorer._b2b
                     pre_b2b2 = e2._scorer._b2b
+                    pre_combo = e1._scorer._combo
+                    pre_combo2 = e2._scorer._combo
                     p1_died, p2_died, atk1, atk2 = _commit_and_exchange(
                         e1, e2, searcher, a["descriptor"], b["descriptor"], rng
                     )
                     prod1 = atk1 if e1._scorer._b2b == pre_b2b + 1 else 0.0
                     prod2 = atk2 if e2._scorer._b2b == pre_b2b2 + 1 else 0.0
-                    for player, prod in (("p1", prod1), ("p2", prod2)):
-                        pending[g][player][-1]["reward"] = cfg.w_attack * prod
+                    for player, env, attack, bank, combo, prod in (
+                        ("p1", e1, atk1, pre_b2b, pre_combo, prod1),
+                        ("p2", e2, atk2, pre_b2b2, pre_combo2, prod2),
+                    ):
+                        credit = attack_credit(
+                            attack, bank, combo, env._scorer._b2b, env._scorer._combo
+                        )
+                        pending[g][player][-1]["reward"] = cfg.w_attack * credit
                         pending[g][player][-1]["productive_attack"] = prod
                     productive_attack += prod1
                     surge_attack += (
@@ -842,11 +847,6 @@ def main(args):
         death_target = np.stack([p["death_target"] for p in learner_rows])
         death_observed = np.stack([p["death_observed"] for p in learner_rows])
         risk_stats = risk_calibration(
-            np.stack([p["risk_prediction"] for p in learner_rows]),
-            death_target,
-            death_observed,
-        )
-        risk_search_stats = risk_calibration(
             np.stack([p["risk_curve"] for p in learner_rows]),
             death_target,
             death_observed,
@@ -855,10 +855,6 @@ def main(args):
             **search_stats,
             "progress/optimization_seconds": optimization_seconds,
             **{f"risk/{k}": v for k, v in risk_stats.items()},
-            **{
-                f"risk_search/{k}": risk_search_stats[k]
-                for k in ("predicted_h24", "brier_h24")
-            },
             "risk/loss": opt["risk_loss"],
             **_collection_metrics(
                 search_metrics,

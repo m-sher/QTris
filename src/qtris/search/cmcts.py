@@ -108,7 +108,7 @@ def _load_lib():
     try:
         lib.mcts_protocol_version.restype = ctypes.c_int
         lib.mcts_risk_horizon.restype = ctypes.c_int
-        if lib.mcts_protocol_version() != 2 or lib.mcts_risk_horizon() != RISK_HORIZON:
+        if lib.mcts_protocol_version() != 3 or lib.mcts_risk_horizon() != RISK_HORIZON:
             raise RuntimeError("MCTS protocol mismatch; rebuild tetrisenv")
     except AttributeError:
         raise RuntimeError("stale MCTS protocol; rebuild tetrisenv") from None
@@ -116,7 +116,6 @@ def _load_lib():
         ctypes.c_void_p,
         ctypes.c_int,
         ctypes.c_int,
-        ctypes.c_float,
         ctypes.c_float,
     ]
     lib.mcts_configure.restype = ctypes.c_int
@@ -188,7 +187,6 @@ class CMCTS:
         w_residual=0.0,
         risk_gate=False,
         risk_threshold=0.10,
-        risk_margin=0.05,
     ):
         global _LIB
         if _LIB is None:
@@ -210,8 +208,8 @@ class CMCTS:
         self.risk_gate = bool(risk_gate)
         if num_trees < 1 or num_simulations < 0:
             raise ValueError("MCTS needs positive tree count and nonnegative budget")
-        if not 0 <= risk_threshold <= 1 or not 0 <= risk_margin <= 1:
-            raise ValueError("risk threshold and margin must be probabilities")
+        if not 0 <= risk_threshold <= 1:
+            raise ValueError("risk threshold must be a probability")
         if risk_gate and any(
             (w_death, w_b2b, w_height, w_bumpiness, w_holes, w_plain, w_residual)
         ):
@@ -248,7 +246,7 @@ class CMCTS:
             float(w_residual),
         )
         if not self.lib.mcts_configure(
-            self.h, num_simulations, int(risk_gate), risk_threshold, risk_margin
+            self.h, num_simulations, int(risk_gate), risk_threshold
         ):
             self.destroy()
             raise MemoryError("cannot allocate MCTS risk arena")

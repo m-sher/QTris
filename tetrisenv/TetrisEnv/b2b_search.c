@@ -2589,7 +2589,7 @@ typedef struct {
     float vloss;                 // virtual-loss magnitude (scaled-Q units)
     float fpu;                   // unvisited q = node value - fpu; <0 scores 0
     int simulation_budget, risk_gate;
-    float risk_threshold, risk_margin;
+    float risk_threshold;
 } MConfig;
 
 typedef struct {
@@ -2747,10 +2747,11 @@ static float mcts_apply_step(MState* s, const MConfig* cfg, const int* d, bool* 
     bool pc = true;
     for (int r = 0; r < cfg->board_height; r++) if (s->board[r] != 0) { pc = false; break; }
     AttackResult ar = compute_attack(clears, spin, s->b2b, s->combo, pc);
+    bool recovery = clears > 0 && s->b2b == -1 && s->combo >= 0;
     s->b2b = ar.new_b2b; s->combo = ar.new_combo;
     float attack = ar.attack;
     int pending = garb_total(s->gq, s->gcnt);
-    *out_credit = ar.b2b_maintaining ? attack
+    *out_credit = (ar.b2b_maintaining || (cfg->risk_gate && recovery)) ? attack
         : (cfg->risk_gate ? 0.0f : fminf(attack, (float)pending));
     *out_plain = clears > 0 && !ar.b2b_maintaining && pending == 0;
     s->active = mstate_pop(s);
@@ -2824,8 +2825,7 @@ static bool mcts_enumerate(MNode* node, const MConfig* cfg) {
             bool terminal = false, plain = false;
             float credit = 0.0f;
             mcts_apply_step(&post, cfg, node->desc[slot], &terminal, &credit, &plain);
-            node->risk->breaks[slot] = post.combo >= 0
-                && post.b2b != node->st.b2b + 1;
+            node->risk->breaks[slot] = node->st.b2b >= 0 && post.b2b == -1;
             node->risk->immediate_death[slot] = terminal;
         }
     }
@@ -2868,37 +2868,42 @@ static void mcts_fill_request(const MNode* node, const MConfig* cfg, float* boar
 }
 
 // Risk curves describe death within h+1 placements, including the selected action.
+static float mcts_model_risk(const MNode* node, int slot, int h) {
+    if (node->risk->immediate_death[slot]) return 1.0f;
+    return node->risk->prediction[slot][h];
+}
+
+// Conditional tree risk ranks explored continuations.
 static float mcts_action_risk(const MNode* node, int slot, int h) {
     if (node->risk->immediate_death[slot]) return 1.0f;
     return node->N[slot] > 0.0f
         ? node->risk->sum[slot][h] / node->N[slot]
-        : node->risk->prediction[slot][h];
+        : mcts_model_risk(node, slot, h);
 }
 
-// Search admission enforces the B2B-break rule at every node.
+// Surviving actions compete freely when no preserving action is safe.
 static void mcts_admit(const MNode* node, const MConfig* cfg, uint8_t* eligible) {
     memset(eligible, 0, MCAP);
-    float best_keep = 2.0f;
+    bool has_survivor = false, safe_keep = false;
     if (cfg->risk_gate) {
         for (int k = 0; k < node->n_legal; k++) {
             int slot = node->legal[k];
-            if (!node->risk->breaks[slot])
-                best_keep = fminf(best_keep,
-                    mcts_action_risk(node, slot, RISK_HORIZON - 1));
+            if (node->risk->immediate_death[slot]) continue;
+            has_survivor = true;
+            if (!node->risk->breaks[slot]
+                && mcts_model_risk(node, slot, RISK_HORIZON - 1)
+                    <= cfg->risk_threshold) safe_keep = true;
         }
     }
     for (int k = 0; k < node->n_legal; k++) {
         int slot = node->legal[k];
         if (!cfg->risk_gate) { eligible[slot] = 1; continue; }
-        float risk = mcts_action_risk(node, slot, RISK_HORIZON - 1);
-        bool admit = !node->risk->breaks[slot] || best_keep > 1.0f
-            || (best_keep > cfg->risk_threshold
-                && risk <= best_keep - cfg->risk_margin);
-        eligible[slot] = admit;
+        eligible[slot] = (!has_survivor || !node->risk->immediate_death[slot])
+            && (!safe_keep || !node->risk->breaks[slot]);
     }
 }
 
-// Final choices and leaf continuation use the survival filter within admitted moves.
+// Final choices prefer B2B preservation among safe or minimum-risk actions.
 static void mcts_gate(const MNode* node, const MConfig* cfg, uint8_t* eligible) {
     mcts_admit(node, cfg, eligible);
     if (cfg->risk_gate) {
@@ -2914,6 +2919,17 @@ static void mcts_gate(const MNode* node, const MConfig* cfg, uint8_t* eligible) 
             int slot = node->legal[k];
             if (mcts_action_risk(node, slot, RISK_HORIZON - 1) > limit)
                 eligible[slot] = 0;
+        }
+        bool has_keep = false;
+        for (int k = 0; k < node->n_legal; k++) {
+            int slot = node->legal[k];
+            if (eligible[slot] && !node->risk->breaks[slot]) has_keep = true;
+        }
+        if (has_keep) {
+            for (int k = 0; k < node->n_legal; k++) {
+                int slot = node->legal[k];
+                if (node->risk->breaks[slot]) eligible[slot] = 0;
+            }
         }
     }
 }
@@ -2960,20 +2976,6 @@ static int mcts_select(const MNode* node, const MConfig* cfg, float qmin, float 
     int eligible_count = 0;
     uint8_t eligible[MCAP];
     mcts_admit(node, cfg, eligible);
-    if (cfg->risk_gate) {
-        bool has_surviving = false;
-        for (int k = 0; k < node->n_legal; k++) {
-            int slot = node->legal[k];
-            if (eligible[slot] && !node->risk->immediate_death[slot])
-                has_surviving = true;
-        }
-        if (has_surviving) {
-            for (int k = 0; k < node->n_legal; k++) {
-                int slot = node->legal[k];
-                if (node->risk->immediate_death[slot]) eligible[slot] = 0;
-            }
-        }
-    }
     for (int k = 0; k < node->n_legal; k++) {
         int slot = node->legal[k];
         if (eligible[slot]) {
@@ -3424,15 +3426,14 @@ void mcts_result(void* h, float* pi, float* counts, int* root_desc, int* dead,
 }
 
 // Optional attack/risk protocol; scalar clients use the same search engine.
-int mcts_protocol_version(void) { return 2; }
+int mcts_protocol_version(void) { return 3; }
 int mcts_risk_horizon(void) { return RISK_HORIZON; }
 
-int mcts_configure(void* h, int budget, int risk_gate, float threshold, float margin) {
+int mcts_configure(void* h, int budget, int risk_gate, float threshold) {
     MEngine* e = (MEngine*)h;
     e->cfg.simulation_budget = budget;
     e->cfg.risk_gate = risk_gate;
     e->cfg.risk_threshold = threshold;
-    e->cfg.risk_margin = margin;
     if (risk_gate) {
         for (int i = 0; i < e->num_trees; i++) {
             e->trees[i].risk_pool = calloc(e->max_nodes, sizeof(MRisk));
@@ -3489,7 +3490,7 @@ void mcts_root_risks(void* h, float* curves, uint8_t* eligible, uint8_t* breaks)
             breaks[(size_t)i * MCAP + slot] = root->risk->breaks[slot];
             for (int h = 0; h < RISK_HORIZON; h++)
                 curves[((size_t)i * MCAP + slot) * RISK_HORIZON + h]
-                    = mcts_action_risk(root, slot, h);
+                    = mcts_model_risk(root, slot, h);
         }
     }
 }

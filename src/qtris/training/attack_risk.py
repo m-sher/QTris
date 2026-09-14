@@ -1,4 +1,4 @@
-"""Productive-attack targets, censored death hazards, and checkpoint profiles."""
+"""Credited-attack targets, censored death hazards, and checkpoint profiles."""
 
 import json
 from dataclasses import asdict
@@ -10,8 +10,10 @@ import tensorflow as tf
 from qtris.search.cmcts import RISK_HORIZON
 from qtris.search.placement_mcts import MCTSConfig
 
-OBJECTIVE = "productive_attack_risk_v1"
+OBJECTIVE = "productive_attack_recovery_v2"
+IMPORT_OBJECTIVES = {"productive_attack_risk_v1", OBJECTIVE}
 PROFILE_NAME = "objective.json"
+DEFAULT_DIRECTORY = "checkpoints/1v1_survival_recovery"
 
 
 def attack_risk_config(**kwargs):
@@ -30,6 +32,56 @@ def attack_risk_config(**kwargs):
             **kwargs,
         }
     )
+
+
+def attack_credit(attack, pre_b2b, pre_combo, post_b2b, post_combo):
+    """Credit B2B-building attack and ordinary continuations of an inactive-B2B combo."""
+    building = post_b2b == pre_b2b + 1
+    recovery = pre_b2b == -1 and pre_combo >= 0 and post_combo >= 0
+    return attack if building or recovery else 0.0
+
+
+def initialize_weights(net, source):
+    """Import checkpoint model weights while retaining the destination optimizer."""
+    from qtris.training.placement_az import warm_start_policy_only
+
+    profile = load_profile(source)
+    names = [name for name, _ in tf.train.list_variables(source)]
+    if any("risk_top/" in name for name in names) != (profile is not None):
+        raise ValueError("Checkpoint critic heads and objective profile disagree")
+    if profile is None:
+        warm_start_policy_only(net, source)
+        return False
+    weights = tf.train.Checkpoint(
+        **{
+            name: child
+            for name, child in net._trackable_children().items()
+            if name != "optimizer"
+        }
+    )
+    if any(name.startswith("model/") for name in names):
+        status = tf.train.Checkpoint(model=weights).read(source)
+    else:
+        status = weights.read(source)
+    status.expect_partial().assert_existing_objects_matched()
+    return True
+
+
+def training_destination(directory, init_checkpoint):
+    """Resolve the default destination and automatic source for a fresh 1v1 run."""
+    if directory == "checkpoints/placement_az":
+        directory = DEFAULT_DIRECTORY
+    if directory == DEFAULT_DIRECTORY and init_checkpoint is None:
+        if not Path(directory).exists() or not any(Path(directory).iterdir()):
+            for candidate in (
+                "checkpoints/1v1_attack_risk",
+                "checkpoints/placement_pretrained_policy",
+            ):
+                source = tf.train.latest_checkpoint(candidate)
+                if source is not None:
+                    init_checkpoint = source
+                    break
+    return directory, init_checkpoint
 
 
 def n_step_attack(rewards, values, n, gamma, tail_value):
@@ -165,12 +217,20 @@ def load_profile(path):
         if candidate.is_file():
             data = json.loads(candidate.read_text())
             if (
-                data.get("objective") != OBJECTIVE
+                data.get("objective") not in IMPORT_OBJECTIVES
                 or data.get("risk_horizon") != RISK_HORIZON
             ):
                 raise ValueError(f"Unsupported objective profile: {candidate}")
             return data
     return None
+
+
+def profile_search(profile):
+    """Return current search settings for an importable checkpoint profile."""
+    settings = dict(profile["search"])
+    if profile["objective"] == "productive_attack_risk_v1":
+        settings.pop("risk_margin", None)
+    return settings
 
 
 def save_profile(path, cfg, n_step=14):
@@ -202,11 +262,21 @@ def prepare_destination(directory, init_checkpoint, cfg, n_step):
     if init_checkpoint and populated:
         raise ValueError("--init-checkpoint requires an empty destination directory")
     source = resolve_checkpoint(init_checkpoint) if init_checkpoint else None
+    if source is not None:
+        source_profile = load_profile(source)
+        names = [name for name, _ in tf.train.list_variables(source)]
+        if any("risk_top/" in name for name in names) != (source_profile is not None):
+            raise ValueError("Checkpoint critic heads and objective profile disagree")
     if populated:
         profile = load_profile(destination)
         if profile is None:
             raise ValueError(
                 "Legacy checkpoint: use --init-checkpoint with a fresh destination"
+            )
+        if profile["objective"] != OBJECTIVE:
+            raise ValueError(
+                "Checkpoint objective changed: use --init-checkpoint with a fresh "
+                "--checkpoint-dir to retain weights and start new optimizer/pool/replay"
             )
         if profile["search"] != asdict(cfg) or profile["n_step"] != n_step:
             raise ValueError(

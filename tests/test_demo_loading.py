@@ -1,4 +1,5 @@
 import sys
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -57,7 +58,6 @@ def test_checkpoint_restores_heads_profile_and_scale(
         c_puct=2.2,
         gamma=0.93,
         risk_threshold=0.15,
-        risk_margin=0.03,
         fpu=0.2,
         q_norm=False,
         vloss=0.75,
@@ -126,6 +126,24 @@ def test_demo_overrides_keep_the_checkpoint_objective(tmp_path, model_config, ri
                 "w_plain",
             )
         )
+
+
+def test_v1_demo_weights_use_current_survival_rules(tmp_path, model_config, capsys):
+    _, prefix = _save(tmp_path / "model", model_config, True)
+    path = Path(prefix + ".objective.json")
+    profile = save_profile(
+        path, attack_risk_config(num_simulations=256, leaves_per_round=8)
+    )
+    profile["objective"] = "productive_attack_risk_v1"
+    profile["search"]["risk_margin"] = 0.05
+    original = json.dumps(profile)
+    path.write_text(original)
+    _, cfg, _ = load_placement_checkpoint(prefix, model_config=model_config)
+    assert cfg == attack_risk_config(
+        num_simulations=256, leaves_per_round=8, dirichlet_eps=0, temp_moves=0
+    )
+    assert "productive_attack_recovery_v2 search rules" in capsys.readouterr().out
+    assert path.read_text() == original
 
 
 @pytest.mark.parametrize("mode", ["single", "1v1"])

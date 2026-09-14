@@ -64,9 +64,10 @@ override the budget. Solo `--num-simulations 0` selects raw greedy policy withou
 gate. Solo garbage uses the chance model or supplied traces; 1v1 garbage comes from the
 opponent.
 
-The 1v1 trainer uses productive-attack targets and a 24-placement own-death risk gate.
+The 1v1 trainer credits B2B-building attack and recovery combos, with a 24-placement
+own-death risk gate.
 See [the training guide](ATTACK_RISK_TRAINING.md) for the C rebuild, initializing from
-a selected checkpoint with fresh critics and opponent pool, and evaluating the run.
+a selected checkpoint with a fresh optimizer and opponent pool, and evaluating the run.
 
 ## Environment
 

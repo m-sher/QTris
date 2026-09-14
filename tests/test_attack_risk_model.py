@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -9,9 +10,12 @@ from qtris.search.cmcts import CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
 from qtris.training._1v1_placement_az import _build_net
 from qtris.training.attack_risk import (
     attack_risk_config,
+    DEFAULT_DIRECTORY,
+    initialize_weights,
     load_profile,
     prepare_destination,
     save_profile,
+    training_destination,
     train_step,
 )
 from qtris.training.placement_az import warm_start_policy_only
@@ -187,3 +191,75 @@ def test_checkpoint_sidecars_follow_manager_retention(tmp_path):
     second = save_checkpoint(manager, attack_risk_config(), 14)
     assert not Path(first + ".objective.json").exists()
     assert Path(second + ".objective.json").exists()
+
+
+@pytest.mark.parametrize("weights_only", [False, True])
+def test_v1_initialization_retains_critics_with_fresh_optimizer(tmp_path, weights_only):
+    source = _net()
+    source.compile(optimizer=tf.keras.optimizers.Adam(3e-4))
+    source.optimizer.build(source.trainable_variables)
+    for weight in source.weights:
+        weight.assign(weight + 0.125)
+    for variable in source.optimizer.variables():
+        variable.assign(tf.ones_like(variable))
+    prefix = str(tmp_path / "source/ckpt")
+    if weights_only:
+        Path(prefix).parent.mkdir()
+        source.save_weights(prefix)
+    else:
+        prefix = tf.train.Checkpoint(model=source, optimizer=source.optimizer).save(
+            prefix
+        )
+    sidecar = Path(prefix + ".objective.json")
+    data = save_profile(sidecar, attack_risk_config())
+    data["objective"] = "productive_attack_risk_v1"
+    data["search"]["risk_margin"] = 0.05
+    sidecar.write_text(json.dumps(data))
+    hashes = {
+        p: hashlib.sha256(p.read_bytes()).hexdigest() for p in sidecar.parent.iterdir()
+    }
+    target = _net()
+    target.compile(optimizer=tf.keras.optimizers.Adam(1e-4))
+    target.optimizer.build(target.trainable_variables)
+    optimizer_before = [v.numpy().copy() for v in target.optimizer.variables()]
+    assert initialize_weights(target, prefix)
+    for expected, actual in zip(source.weights, target.weights):
+        np.testing.assert_array_equal(expected, actual)
+    for expected, actual in zip(optimizer_before, target.optimizer.variables()):
+        np.testing.assert_array_equal(expected, actual)
+    for path, digest in hashes.items():
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+
+
+def test_v1_requires_a_fresh_training_destination(tmp_path):
+    old = tmp_path / "old"
+    profile = save_profile(old / "objective.json", attack_risk_config())
+    profile["objective"] = "productive_attack_risk_v1"
+    profile["search"]["risk_margin"] = 0.05
+    (old / "objective.json").write_text(json.dumps(profile))
+    with pytest.raises(ValueError, match="objective changed"):
+        prepare_destination(old, None, attack_risk_config(), 14)
+    assert json.loads((old / "objective.json").read_text()) == profile
+
+
+def test_default_destination_imports_latest_risk_checkpoint_then_resumes(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    prefix = tf.train.Checkpoint(value=tf.Variable(1.0)).save(
+        "checkpoints/1v1_attack_risk/ckpt"
+    )
+    assert training_destination("checkpoints/placement_az", None) == (
+        DEFAULT_DIRECTORY,
+        prefix,
+    )
+    save_profile(Path(DEFAULT_DIRECTORY) / "objective.json", attack_risk_config())
+    assert training_destination("checkpoints/placement_az", None) == (
+        DEFAULT_DIRECTORY,
+        None,
+    )
+    assert training_destination("custom", None) == ("custom", None)
+    assert training_destination(DEFAULT_DIRECTORY, "chosen") == (
+        DEFAULT_DIRECTORY,
+        "chosen",
+    )
