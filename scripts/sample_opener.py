@@ -16,31 +16,22 @@ Run from the repo root:
 import argparse
 import itertools
 import math
-import sys
 from collections import Counter
 
 import numpy as np
-import tensorflow as tf
 from tqdm import tqdm
 
-from qtris.demo.utils import load_checkpoint
-from qtris.models.placement.model import PlacementPolicyValueNet
-from qtris.search.placement_mcts import MCTSConfig, PlacementMCTS
+from qtris.config import ModelConfig
+from qtris.demo.loading import load_placement_checkpoint
+from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import placement_step
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 
-# Model + search params mirror tetrio/triangle_integration_placement.py (the deployed bot).
-PIECE_DIM = 8
-DEPTH = 64
-NUM_HEADS = 4
-NUM_LAYERS = 4
-QUEUE_SIZE = 5
-MAX_LEN = 15
-NUM_ROW_TIERS = 2
-C_PUCT = 1.5
-DEFAULT_CHECKPOINT = "checkpoints/1v1_placement_az"
+# Search settings come from the checkpoint's objective profile.
+MODEL = ModelConfig()
+DEFAULT_CHECKPOINT = "checkpoints/1v1_survival_recovery"
 
 BAG = [
     PieceType.I,
@@ -59,43 +50,12 @@ TETRIO_T_FIXED = (
 )
 
 
-def build_net(checkpoint):
-    net = PlacementPolicyValueNet(
-        batch_size=1,
-        piece_dim=PIECE_DIM,
-        depth=DEPTH,
-        num_heads=NUM_HEADS,
-        num_layers=NUM_LAYERS,
-        dropout_rate=0.0,
-    )
-    net(
-        (
-            tf.keras.Input(shape=(24, 10, 1), dtype=tf.float32),
-            tf.keras.Input(shape=(QUEUE_SIZE + 2,), dtype=tf.int64),
-            tf.keras.Input(shape=(3,), dtype=tf.float32),
-            tf.keras.Input(shape=(None, 18), dtype=tf.float32),
-            tf.keras.Input(shape=(None,), dtype=tf.bool),
-        )
-    )
-    load_checkpoint(net, checkpoint)
-    return_scale = 1.0
-    try:
-        reader = tf.train.load_checkpoint(tf.train.latest_checkpoint(checkpoint))
-        return_scale = float(
-            reader.get_tensor("return_scale/.ATTRIBUTES/VARIABLE_VALUE")
-        )
-        print(f"Using trained return_scale={return_scale:.3f}", file=sys.stderr)
-    except Exception:
-        print("No return_scale in checkpoint; using 1.0", file=sys.stderr)
-    return net, return_scale
-
-
 def make_env():
     return PyTetrisEnv(
-        queue_size=QUEUE_SIZE,
+        queue_size=MODEL.queue_size,
         max_holes=999,
         max_steps=None,
-        max_len=MAX_LEN,
+        max_len=MODEL.max_len,
         pathfinding=False,
         seed=None,
         idx=0,
@@ -104,7 +64,7 @@ def make_env():
         garbage_max=0,
         auto_push_garbage=False,
         auto_fill_queue=False,
-        num_row_tiers=NUM_ROW_TIERS,
+        num_row_tiers=MODEL.num_row_tiers,
     )
 
 
@@ -192,8 +152,18 @@ def print_gallery(entries, total, per_row, max_rows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
-    ap.add_argument("--sims", type=int, default=256, help="MCTS simulations per move")
-    ap.add_argument("--leaves", type=int, default=8, help="leaves per net call")
+    ap.add_argument(
+        "--sims",
+        type=int,
+        default=None,
+        help="MCTS simulations per move (default: checkpoint profile)",
+    )
+    ap.add_argument(
+        "--leaves",
+        type=int,
+        default=None,
+        help="leaves per net call (default: checkpoint profile)",
+    )
     ap.add_argument(
         "--chunk",
         type=int,
@@ -212,14 +182,8 @@ def main():
     )
     args = ap.parse_args()
 
-    net, return_scale = build_net(args.checkpoint)
-    cfg = MCTSConfig(
-        num_simulations=args.sims,
-        c_puct=C_PUCT,
-        dirichlet_eps=0.0,
-        leaves_per_round=args.leaves,
-        gamma=1.0,
-        w_death=1.0,
+    net, cfg, return_scale = load_placement_checkpoint(
+        args.checkpoint, sims=args.sims, leaves=args.leaves, model_config=MODEL
     )
     mcts = PlacementMCTS(net, cfg)
     searcher = CB2BSearch()
