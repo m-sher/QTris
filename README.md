@@ -25,7 +25,7 @@ by behavioral cloning against a C beam-search oracle (`CB2BSearch`), then improv
   `uv run pretrain`.
 - **AlphaZero-style MCTS:** PUCT self-play with a multi-generation replay buffer; the policy
   imitates the search visit counts and the value regresses the search-bootstrapped return.
-  `uv run train`, or `--mode 1v1` to rotate an opponent pool of past checkpoints.
+  `uv run train --mode 1v1` to rotate an opponent pool of past checkpoints.
 - **Data generation:** collect expert datasets with the C beam search, or **DAgger**
   (roll a trained policy forward and relabel its states with the oracle).
   `uv run datagen [--dagger]`.
@@ -41,16 +41,15 @@ uv sync                                                    # install (requires P
 uv run pretrain
 
 # AlphaZero-style MCTS self-play
-uv run train --num-simulations 128                         # single-player
-uv run train --mode 1v1                                    # self-play w/ opponent pool
+scripts/run_1v1_az.sh                                      # self-play with opponent pool
 
 # Generate / relabel training data
 uv run datagen --num-steps 200000
 uv run datagen --dagger --checkpoint checkpoints/placement_pretrained_policy
 
 # Watch a checkpoint play (pygame)
-uv run demo --checkpoint checkpoints/1v1_attack_risk
-uv run demo --mode 1v1 --checkpoint checkpoints/1v1_attack_risk --opponent checkpoints/placement_pretrained_policy
+uv run demo
+uv run demo --mode 1v1 --opponent checkpoints/placement_pretrained_policy
 ```
 
 Run any command with `--help` for the full flag surface (MCTS knobs, garbage schedule,

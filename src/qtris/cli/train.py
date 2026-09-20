@@ -1,9 +1,16 @@
 import argparse
 
+from qtris.config import TRAINING_CHECKPOINT_DIR
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="train")
-    parser.add_argument("--mode", choices=["single", "1v1"], default="single")
+    parser.add_argument(
+        "--mode",
+        choices=["single", "1v1"],
+        default="1v1",
+        help="Training mode (default: 1v1).",
+    )
     parser.add_argument("--num-generations", type=int, default=1_000_000)
     parser.add_argument(
         "--wandb",
@@ -20,7 +27,7 @@ def main() -> None:
     parser.add_argument(
         "--horizon",
         type=int,
-        default=32,
+        default=64,
         help="moves collected per game per generation.",
     )
     parser.add_argument(
@@ -67,7 +74,7 @@ def main() -> None:
         help="1v1 only: credited-attack target horizon before learner bootstrap.",
     )
     parser.add_argument(
-        "--num-simulations", type=int, default=64, help="MCTS simulations per move."
+        "--num-simulations", type=int, default=256, help="MCTS simulations per move."
     )
     parser.add_argument(
         "--c-puct", type=float, default=1.5, help="PUCT exploration constant."
@@ -75,10 +82,10 @@ def main() -> None:
     parser.add_argument(
         "--leaves-per-round",
         type=int,
-        default=4,
+        default=8,
         help="intra-tree leaf batching: leaves collected per tree per net call (virtual "
         "loss). Higher = fewer net calls (~L x faster) but more search distortion; 1 = "
-        "sequential. Default 4.",
+        "sequential. Default 8.",
     )
     parser.add_argument(
         "--vloss",
@@ -111,12 +118,12 @@ def main() -> None:
         help="opening moves sampled at temperature 1 before greedy.",
     )
     parser.add_argument(
-        "--batch-size", type=int, default=256, help="training minibatch size."
+        "--batch-size", type=int, default=512, help="training minibatch size."
     )
     parser.add_argument(
         "--num-epochs",
         type=int,
-        default=2,
+        default=4,
         help="optimization epochs over each self-play buffer.",
     )
     parser.add_argument(
@@ -181,9 +188,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--checkpoint-dir",
-        default="checkpoints/placement_az",
-        help="AZ checkpoint directory; 1v1 defaults to checkpoints/1v1_attack_risk. "
-        "Existing compatible checkpoints resume.",
+        default=None,
+        help=f"1v1 defaults to {TRAINING_CHECKPOINT_DIR}; single-player training "
+        "requires an explicit directory. Existing current-format checkpoints resume.",
     )
     parser.add_argument(
         "--run-name",
@@ -250,7 +257,7 @@ def main() -> None:
         default=None,
         help=(
             "1v1: initialize weights in an empty destination; attack/risk checkpoints "
-            "retain both critics, scalar checkpoints initialize encoder/policy only."
+            "retain both critics, pretrained checkpoints initialize encoder/policy only."
         ),
     )
     parser.add_argument(
@@ -268,8 +275,11 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.mode == "1v1":
+        args.checkpoint_dir = args.checkpoint_dir or TRAINING_CHECKPOINT_DIR
         from qtris.training._1v1_placement_az import main as run
     else:
+        if args.checkpoint_dir is None:
+            parser.error("--mode single requires --checkpoint-dir.")
         from qtris.training.placement_az import main as run
 
     import sys

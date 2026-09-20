@@ -6,6 +6,9 @@ Overrides go in at construction:
 
 from pydantic import BaseModel
 
+TRAINING_CHECKPOINT_DIR = "checkpoints/1v1_placement_az"
+PRETRAINED_CHECKPOINT_DIR = "checkpoints/placement_pretrained_policy"
+
 
 class ModelConfig(BaseModel):
     piece_dim: int = 8

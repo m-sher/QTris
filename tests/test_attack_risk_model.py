@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 import tensorflow as tf
 
+from qtris.config import PRETRAINED_CHECKPOINT_DIR, TRAINING_CHECKPOINT_DIR
 from qtris.search.cmcts import CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
 from qtris.training._1v1_placement_az import _build_net
 from qtris.training.attack_risk import (
     attack_risk_config,
-    DEFAULT_DIRECTORY,
     initialize_weights,
     load_profile,
     prepare_destination,
@@ -52,20 +52,22 @@ def _batch():
     )
 
 
-def test_initial_heads_and_legacy_two_output_contract():
+def test_initial_heads_and_policy_value_outputs():
     net = _net()
     logits, values, risks = net.policy_attack_risk(_inputs())
     assert logits.shape == (2, CAP) and risks.shape == (2, CAP, H)
     assert np.all(values.numpy() == 0)
     np.testing.assert_allclose(risks.numpy()[..., -1], 0.05, atol=1e-6)
     assert np.all(np.diff(risks.numpy(), axis=-1) >= 0)
-    old_logits, old_values = net.policy_value(_inputs())
-    np.testing.assert_allclose(old_logits, logits, atol=1e-5)
-    np.testing.assert_allclose(old_values, values, atol=1e-6)
+    policy_logits, policy_values = net.policy_value(_inputs())
+    np.testing.assert_allclose(policy_logits, logits, atol=1e-5)
+    np.testing.assert_allclose(policy_values, values, atol=1e-6)
 
 
 @pytest.mark.parametrize("weights_only", [False, True])
-def test_migration_retains_exact_policy_and_fresh_critics(tmp_path, weights_only):
+def test_pretrained_initialization_retains_exact_policy_and_fresh_critics(
+    tmp_path, weights_only
+):
     source = _net(False)
     source.compile(optimizer=tf.keras.optimizers.Adam(3e-4))
     source.optimizer.build(source.trainable_variables)
@@ -73,7 +75,7 @@ def test_migration_retains_exact_policy_and_fresh_critics(tmp_path, weights_only
         weight.assign(tf.ones_like(weight))
     for weight in source.weights:
         weight.assign(weight + 0.02)
-    prefix = str(tmp_path / "old")
+    prefix = str(tmp_path / "source")
     if weights_only:
         source.save_weights(prefix)
     else:
@@ -160,7 +162,7 @@ def test_single_gated_target_trains_against_all_legal_candidates():
     assert np.any(net.score_top.kernel.numpy() != 0)
 
 
-def test_destination_profile_and_migration_rejection(tmp_path):
+def test_destination_profile_and_initialization_rejection(tmp_path):
     cfg = attack_risk_config()
     source = tf.train.Checkpoint(model=_net(False)).save(
         str(tmp_path / "source" / "ckpt")
@@ -172,10 +174,13 @@ def test_destination_profile_and_migration_rejection(tmp_path):
     assert profile["search"]["gamma"] == 0.97
     with pytest.raises(ValueError, match="empty destination"):
         prepare_destination(destination, source, cfg, 14)
+    with pytest.raises(ValueError, match="no training checkpoint"):
+        prepare_destination(destination, None, cfg, 14)
+    tf.train.Checkpoint(model=_net()).save(str(destination / "ckpt"))
     assert prepare_destination(destination, None, cfg, 14) is None
     with pytest.raises(ValueError, match="differ"):
         prepare_destination(destination, None, attack_risk_config(gamma=0.99), 14)
-    with pytest.raises(ValueError, match="Legacy"):
+    with pytest.raises(ValueError, match="current objective profile"):
         prepare_destination(Path(source).parent, None, cfg, 14)
     prefix = destination / "pool/gen_0"
     save_profile(str(prefix) + ".objective.json", cfg)
@@ -194,7 +199,9 @@ def test_checkpoint_sidecars_follow_manager_retention(tmp_path):
 
 
 @pytest.mark.parametrize("weights_only", [False, True])
-def test_v1_initialization_retains_critics_with_fresh_optimizer(tmp_path, weights_only):
+def test_current_initialization_retains_critics_with_fresh_optimizer(
+    tmp_path, weights_only
+):
     source = _net()
     source.compile(optimizer=tf.keras.optimizers.Adam(3e-4))
     source.optimizer.build(source.trainable_variables)
@@ -211,10 +218,7 @@ def test_v1_initialization_retains_critics_with_fresh_optimizer(tmp_path, weight
             prefix
         )
     sidecar = Path(prefix + ".objective.json")
-    data = save_profile(sidecar, attack_risk_config())
-    data["objective"] = "productive_attack_risk_v1"
-    data["search"]["risk_margin"] = 0.05
-    sidecar.write_text(json.dumps(data))
+    save_profile(sidecar, attack_risk_config())
     hashes = {
         p: hashlib.sha256(p.read_bytes()).hexdigest() for p in sidecar.parent.iterdir()
     }
@@ -231,35 +235,38 @@ def test_v1_initialization_retains_critics_with_fresh_optimizer(tmp_path, weight
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
 
-def test_v1_requires_a_fresh_training_destination(tmp_path):
-    old = tmp_path / "old"
-    profile = save_profile(old / "objective.json", attack_risk_config())
-    profile["objective"] = "productive_attack_risk_v1"
-    profile["search"]["risk_margin"] = 0.05
-    (old / "objective.json").write_text(json.dumps(profile))
-    with pytest.raises(ValueError, match="objective changed"):
-        prepare_destination(old, None, attack_risk_config(), 14)
-    assert json.loads((old / "objective.json").read_text()) == profile
+@pytest.mark.parametrize(
+    "field,value", [("objective", "unsupported"), ("risk_horizon", 1)]
+)
+def test_unsupported_profile_is_rejected_without_migration(tmp_path, field, value):
+    destination = tmp_path / "run"
+    path = destination / "objective.json"
+    profile = save_profile(path, attack_risk_config())
+    profile[field] = value
+    path.write_text(json.dumps(profile))
+    with pytest.raises(ValueError, match="Unsupported objective profile"):
+        prepare_destination(destination, None, attack_risk_config(), 14)
+    assert json.loads(path.read_text()) == profile
 
 
-def test_default_destination_imports_latest_risk_checkpoint_then_resumes(
+def test_default_destination_selects_pretraining_only_for_empty_destination(
     tmp_path, monkeypatch
 ):
     monkeypatch.chdir(tmp_path)
+    tf.train.Checkpoint(value=tf.Variable(2.0)).save("checkpoints/unrelated/ckpt")
+    assert training_destination(None, None) == (TRAINING_CHECKPOINT_DIR, None)
     prefix = tf.train.Checkpoint(value=tf.Variable(1.0)).save(
-        "checkpoints/1v1_attack_risk/ckpt"
+        str(Path(PRETRAINED_CHECKPOINT_DIR) / "ckpt")
     )
-    assert training_destination("checkpoints/placement_az", None) == (
-        DEFAULT_DIRECTORY,
+    assert training_destination(None, None) == (TRAINING_CHECKPOINT_DIR, prefix)
+    assert training_destination(TRAINING_CHECKPOINT_DIR, None) == (
+        TRAINING_CHECKPOINT_DIR,
         prefix,
     )
-    save_profile(Path(DEFAULT_DIRECTORY) / "objective.json", attack_risk_config())
-    assert training_destination("checkpoints/placement_az", None) == (
-        DEFAULT_DIRECTORY,
-        None,
+    save_profile(Path(TRAINING_CHECKPOINT_DIR) / "objective.json", attack_risk_config())
+    tf.train.Checkpoint(value=tf.Variable(3.0)).save(
+        str(Path(TRAINING_CHECKPOINT_DIR) / "ckpt")
     )
-    assert training_destination("custom", None) == ("custom", None)
-    assert training_destination(DEFAULT_DIRECTORY, "chosen") == (
-        DEFAULT_DIRECTORY,
-        "chosen",
-    )
+    assert training_destination(None, None) == (TRAINING_CHECKPOINT_DIR, None)
+    assert training_destination("custom", None) == ("custom", prefix)
+    assert training_destination(None, "chosen") == (TRAINING_CHECKPOINT_DIR, "chosen")

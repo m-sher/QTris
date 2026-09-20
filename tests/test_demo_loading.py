@@ -8,7 +8,7 @@ import pytest
 import tensorflow as tf
 
 from qtris.cli.demo import main as demo_main
-from qtris.config import ModelConfig
+from qtris.config import TRAINING_CHECKPOINT_DIR, ModelConfig
 from qtris.demo.loading import load_placement_checkpoint
 from qtris.search.cmcts import RISK_HORIZON
 from qtris.search.placement_mcts import PlacementMCTS
@@ -128,22 +128,24 @@ def test_demo_overrides_keep_the_checkpoint_objective(tmp_path, model_config, ri
         )
 
 
-def test_v1_demo_weights_use_current_survival_rules(tmp_path, model_config, capsys):
+def test_demo_rejects_unsupported_objective(tmp_path, model_config):
     _, prefix = _save(tmp_path / "model", model_config, True)
     path = Path(prefix + ".objective.json")
-    profile = save_profile(
-        path, attack_risk_config(num_simulations=256, leaves_per_round=8)
-    )
-    profile["objective"] = "productive_attack_risk_v1"
-    profile["search"]["risk_margin"] = 0.05
+    profile = save_profile(path, attack_risk_config())
+    profile["objective"] = "unsupported"
     original = json.dumps(profile)
     path.write_text(original)
-    _, cfg, _ = load_placement_checkpoint(prefix, model_config=model_config)
-    assert cfg == attack_risk_config(
-        num_simulations=256, leaves_per_round=8, dirichlet_eps=0, temp_moves=0
-    )
-    assert "productive_attack_recovery_v2 search rules" in capsys.readouterr().out
+    with pytest.raises(ValueError, match="Unsupported objective profile"):
+        load_placement_checkpoint(prefix, model_config=model_config)
     assert path.read_text() == original
+
+
+def test_demo_defaults_to_training_checkpoint(monkeypatch):
+    captured = []
+    monkeypatch.setattr("qtris.demo.placement.main", captured.append)
+    monkeypatch.setattr(sys, "argv", ["demo"])
+    demo_main()
+    assert captured[0].checkpoint == Path(TRAINING_CHECKPOINT_DIR)
 
 
 @pytest.mark.parametrize("mode", ["single", "1v1"])

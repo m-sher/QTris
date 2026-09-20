@@ -3,6 +3,7 @@ import sys
 import pytest
 
 from qtris.cli.train import main
+from qtris.config import PRETRAINED_CHECKPOINT_DIR, TRAINING_CHECKPOINT_DIR
 
 
 @pytest.fixture
@@ -23,12 +24,31 @@ def test_1v1_accepts_gamma(monkeypatch, dispatch, gamma):
     assert dispatch[0].gamma == float(gamma)
 
 
-def test_1v1_defaults_and_migration_flags(monkeypatch, dispatch):
+def test_1v1_defaults_and_initialization(monkeypatch, dispatch):
     monkeypatch.setattr(
-        sys, "argv", ["train", "--mode", "1v1", "--init-checkpoint", "old/ckpt-5"]
+        sys,
+        "argv",
+        ["train", "--mode", "1v1", "--init-checkpoint", PRETRAINED_CHECKPOINT_DIR],
     )
     main()
     args = dispatch[0]
     assert args.gamma is None
     assert args.risk_threshold == 0.1
-    assert args.init_checkpoint == "old/ckpt-5"
+    assert args.init_checkpoint == PRETRAINED_CHECKPOINT_DIR
+    assert args.checkpoint_dir == TRAINING_CHECKPOINT_DIR
+    assert args.num_simulations == 256 and args.leaves_per_round == 8
+    assert args.horizon == 64 and args.batch_size == 512 and args.num_epochs == 4
+
+
+def test_solo_training_requires_explicit_destination(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["train", "--mode", "single"])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+
+
+def test_train_defaults_to_1v1(monkeypatch, dispatch):
+    monkeypatch.setattr(sys, "argv", ["train"])
+    main()
+    assert dispatch[0].mode == "1v1"
+    assert dispatch[0].checkpoint_dir == TRAINING_CHECKPOINT_DIR

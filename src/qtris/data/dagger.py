@@ -24,6 +24,8 @@ from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 from TetrisEnv.CB2BSearch import CB2BSearch
 from qtris.models.placement.model import PlacementPolicyValueNet
 from qtris.data.placement_features import (
+    require_oracle_contract,
+    write_oracle_contract,
     CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
     build_placement_inference,
@@ -388,6 +390,7 @@ def _load_existing(dataset_path):
     path is absent or its schema doesn't match."""
     if not os.path.exists(dataset_path):
         return None, 0
+    require_oracle_contract(dataset_path)
     try:
         existing_ds = tf.data.Dataset.load(dataset_path)
         existing = {
@@ -446,6 +449,7 @@ def _merge_and_save(new_transitions, existing, dataset_path):
     if os.path.exists(tmp):
         shutil.rmtree(tmp)
     dataset.save(tmp)
+    write_oracle_contract(tmp)
     if os.path.exists(dataset_path):
         shutil.rmtree(dataset_path)
     os.rename(tmp, dataset_path)

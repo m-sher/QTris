@@ -2,6 +2,8 @@ from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 from TetrisEnv.CB2BSearch import CB2BSearch
 from qtris.config import DataGenConfig
 from qtris.data.placement_features import (
+    require_oracle_contract,
+    write_oracle_contract,
     CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
     build_placement_target,
@@ -150,6 +152,7 @@ def main(args):
     existing_count = 0
     existing = None
     if os.path.exists(dataset_path):
+        require_oracle_contract(dataset_path)
         try:
             existing_ds = tf.data.Dataset.load(dataset_path)
             existing = {
@@ -236,4 +239,5 @@ def main(args):
         }
     )
     dataset.save(dataset_path)
+    write_oracle_contract(dataset_path)
     print(f"Saved {len(cand_scores)} transitions to {dataset_path}", flush=True)

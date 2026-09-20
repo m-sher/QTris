@@ -8,53 +8,24 @@ Trace library: uv run python scripts/measure_attack_dist.py \
 """
 
 import argparse
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
-import keras
 import numpy as np
-import tensorflow as tf
 
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Moves import Keys
-from qtris.data.placement_features import CANDIDATE_CAPACITY, PLACEMENT_FEATURE_DIM
-from qtris.models.placement.model import PlacementPolicyValueNet
-from qtris.search.placement_mcts import MCTSConfig, PlacementMCTS
+from qtris.config import TRAINING_CHECKPOINT_DIR
+from qtris.demo.loading import load_placement_checkpoint
+from qtris.search.placement_mcts import PlacementMCTS
 from qtris.training.placement_az import _build_envs, placement_step
 
 CHUNK_BINS = [(1, 1), (2, 2), (3, 3), (4, 4), (5, 6), (7, 9), (10, 99)]
 
 
-def _load_net(checkpoint, num_envs):
-    net = PlacementPolicyValueNet(
-        batch_size=num_envs,
-        piece_dim=8,
-        depth=64,
-        num_heads=4,
-        num_layers=4,
-        dropout_rate=0.0,
-    )
-    net(
-        (
-            keras.Input(shape=(24, 10, 1), dtype=tf.float32),
-            keras.Input(shape=(7,), dtype=tf.int64),
-            keras.Input(shape=(3,), dtype=tf.float32),
-            keras.Input(
-                shape=(CANDIDATE_CAPACITY, PLACEMENT_FEATURE_DIM), dtype=tf.float32
-            ),
-            keras.Input(shape=(CANDIDATE_CAPACITY,), dtype=tf.bool),
-        )
-    )
-    scale = tf.Variable(1.0, trainable=False)
-    ck = tf.train.latest_checkpoint(checkpoint)
-    tf.train.Checkpoint(model=net, return_scale=scale).restore(ck).expect_partial()
-    print(f"ckpt: {ck}  return_scale={float(scale):.2f}")
-    return net, float(scale)
-
-
-def _rollout(net, scale, sims, level, num_envs, pieces, seed=7):
-    """Greedy MCTS self-play at one garbage level; returns the per-placement
-    attack streams (pieces, num_envs), deaths, and mean b2b."""
+def _rollout(net, cfg, scale, sims, level, num_envs, pieces, seed=7):
+    """Return solo MCTS attack streams, death count, and mean B2B."""
     np.random.seed(seed)
     args = SimpleNamespace(
         garbage_chance_min=level,
@@ -69,9 +40,7 @@ def _rollout(net, scale, sims, level, num_envs, pieces, seed=7):
         e._reset()
     mcts = PlacementMCTS(
         net,
-        MCTSConfig(
-            num_simulations=sims, c_puct=1.5, dirichlet_eps=0.0, leaves_per_round=8
-        ),
+        replace(cfg, num_simulations=sims),
     )
     searcher = CB2BSearch()
     forced = np.full(15, Keys.PAD, dtype=np.int64)
@@ -125,10 +94,10 @@ def _report(level, atk, deaths, b2b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--checkpoint", default="checkpoints/placement_az")
+    ap.add_argument("--checkpoint", default=TRAINING_CHECKPOINT_DIR)
     ap.add_argument("--envs", type=int, default=16)
     ap.add_argument("--pieces", type=int, default=256)
-    ap.add_argument("--sims", type=int, default=128, help="measurement-mode sims.")
+    ap.add_argument("--sims", type=int, default=256, help="measurement-mode sims.")
     ap.add_argument(
         "--levels",
         default="0,0.05,0.1,0.15,0.2",
@@ -152,7 +121,7 @@ def main():
     )
     args = ap.parse_args()
 
-    net, scale = _load_net(args.checkpoint, args.envs)
+    net, cfg, scale = load_placement_checkpoint(args.checkpoint)
 
     if args.save_traces:
         out = Path(args.save_traces)
@@ -160,7 +129,14 @@ def main():
             tier = out / f"{idx:02d}_sims{sims}"
             tier.mkdir(parents=True, exist_ok=True)
             atk, deaths, b2b = _rollout(
-                net, scale, sims, args.gen_level, args.envs, args.pieces, seed=11 + idx
+                net,
+                cfg,
+                scale,
+                sims,
+                args.gen_level,
+                args.envs,
+                args.pieces,
+                seed=11 + idx,
             )
             for i in range(args.envs):
                 if atk[:, i].any():
@@ -180,7 +156,7 @@ def main():
     )
     for level in (float(x) for x in args.levels.split(",")):
         atk, deaths, b2b = _rollout(
-            net, scale, args.sims, level, args.envs, args.pieces
+            net, cfg, scale, args.sims, level, args.envs, args.pieces
         )
         _report(level, atk, deaths, b2b)
 

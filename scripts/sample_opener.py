@@ -21,7 +21,7 @@ from collections import Counter
 import numpy as np
 from tqdm import tqdm
 
-from qtris.config import ModelConfig
+from qtris.config import TRAINING_CHECKPOINT_DIR, ModelConfig
 from qtris.demo.loading import load_placement_checkpoint
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import placement_step
@@ -31,7 +31,6 @@ from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 
 # Search settings come from the checkpoint's objective profile.
 MODEL = ModelConfig()
-DEFAULT_CHECKPOINT = "checkpoints/1v1_survival_recovery"
 
 BAG = [
     PieceType.I,
@@ -151,7 +150,7 @@ def print_gallery(entries, total, per_row, max_rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
+    ap.add_argument("--checkpoint", default=TRAINING_CHECKPOINT_DIR)
     ap.add_argument(
         "--sims",
         type=int,

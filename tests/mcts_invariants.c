@@ -194,7 +194,88 @@ static void attack_credit_and_cancellation(void) {
     }
 }
 
+static void current_continuation_values(void) {
+    MTree* trees = calloc(2, sizeof(MTree));
+    MNode* nodes = calloc(7, sizeof(MNode));
+    MRisk* risks = calloc(7, sizeof(MRisk));
+    MConfig cfg = {.risk_gate = 1, .risk_threshold = .1f, .gamma = .5f};
+    for (int i = 0; i < 7; i++) {
+        nodes[i].risk = &risks[i];
+        nodes[i].expanded = true;
+    }
+    trees[0].pool = nodes; trees[0].pool_used = 5;
+    trees[1].pool = nodes + 5; trees[1].pool_used = 2;
+    MNode* root = &nodes[0];
+    root->value = 9;
+    root->n_legal = 2; root->legal[1] = 1;
+    root->child[0] = &nodes[1]; root->child[1] = &nodes[2];
+    root->N[0] = 4; root->N[1] = 2;
+    root->W[0] = 400; root->Q[0] = 100;
+    root->Wv[0] = 17; risks[0].sum[0][23] = .8f;
+    root->edge_reward[0] = .2f;
+    root->virtual_visits[1] = 100;
+    nodes[1].value = 100;
+    nodes[1].n_legal = 2; nodes[1].legal[1] = 1;
+    nodes[1].child[0] = &nodes[3]; nodes[1].child[1] = &nodes[4];
+    nodes[1].N[0] = 3; nodes[1].N[1] = 1;
+    nodes[2].value = .2f; nodes[3].value = 1; nodes[4].value = 3;
+    mtree_refresh_values(&trees[0], &cfg);
+    assert(fabsf(nodes[1].continuation_value - .75f) < 1e-6f);
+    assert(fabsf(mcts_continuation_q(root, &cfg, 0) - .575f) < 1e-6f);
+    assert(fabsf(root->continuation_value - 2.5f / 6) < 1e-6f);
+    assert(root->N[0] == 4 && root->N[1] == 2 && root->virtual_visits[1] == 100);
+    assert(root->Q[0] == 100 && root->W[0] == 400 && root->Wv[0] == 17);
+    assert(risks[0].sum[0][23] == .8f);
+
+    nodes[4].value = 5;
+    mtree_refresh_values(&trees[0], &cfg);
+    assert(fabsf(root->continuation_value - .5f) < 1e-6f);
+    risks[0].breaks[1] = true;
+    mtree_refresh_values(&trees[0], &cfg);
+    assert(fabsf(root->continuation_value - .7f) < 1e-6f);
+
+    MNode* other = &nodes[5];
+    other->value = 8; other->n_legal = 1;
+    other->child[0] = &nodes[6]; other->N[0] = 2;
+    other->edge_reward[0] = .3f;
+    nodes[6].terminal = true; nodes[6].expanded = false;
+    risks[5].immediate_death[0] = true;
+    mtree_refresh_values(&trees[1], &cfg);
+    assert(fabsf(other->continuation_value - .3f) < 1e-6f);
+    assert(nodes[6].continuation_value == 0);
+    assert(fabsf(root->continuation_value - .7f) < 1e-6f);
+
+    other->N[0] = 0; nodes[6].terminal = false; nodes[6].awaiting_eval = true;
+    risks[5].immediate_death[0] = false;
+    other->virtual_visits[0] = 8;
+    mtree_refresh_values(&trees[1], &cfg);
+    assert(other->continuation_value == other->value);
+    cfg.risk_gate = 0;
+    other->value = 99;
+    mtree_refresh_values(&trees[1], &cfg);
+    assert(other->continuation_value == 8);
+    free(risks); free(nodes); free(trees);
+}
+
+static void continuation_selection_preserves_empirical_statistics(void) {
+    MNode root = {.n_legal = 2, .legal = {0, 1}};
+    MRisk risk = {0};
+    root.risk = &risk;
+    MNode children[2] = {{.continuation_value = 1}, {.continuation_value = 4}};
+    root.child[0] = &children[0]; root.child[1] = &children[1];
+    root.N[0] = root.N[1] = 1;
+    root.Q[0] = 9; root.Q[1] = 2;
+    MConfig cfg = {.risk_gate = 1, .risk_threshold = .1f, .gamma = 1,
+                   .q_norm = 1};
+    assert(mcts_select(&root, &cfg, 0, 1) == 1);
+    assert(root.Q[0] == 9 && root.Q[1] == 2);
+    cfg.risk_gate = 0;
+    assert(mcts_select(&root, &cfg, 0, 1) == 0);
+}
+
 int main(void) {
+    current_continuation_values();
+    continuation_selection_preserves_empirical_statistics();
     real_statistics();
     gate_boundaries();
     search_admission_and_final_choice();

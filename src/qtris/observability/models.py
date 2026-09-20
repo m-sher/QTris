@@ -15,6 +15,8 @@ from typing import Any, Optional
 import numpy as np
 from pydantic import BaseModel
 
+from qtris.config import TRAINING_CHECKPOINT_DIR
+
 
 class LogPayloadModel(BaseModel):
     """Base for any per-step log payload model. The backend writes the fields
@@ -54,7 +56,7 @@ class AlphaZeroTrainConfig(BaseModel):
     trace_free_envs: int = 0
     return_scale: float = 0.0
     resumed: bool = False
-    checkpoint_dir: str = "checkpoints/placement_az"
+    checkpoint_dir: str
     run_name: Optional[str] = None
     harvest: bool = True
     trace_tiers: Optional[str] = None
@@ -73,7 +75,7 @@ class OneVsOnePlacementAZConfig(BaseModel):
     risk_coef: float = 1.0
     w_death: float = 0.0
     q_norm: bool = True
-    leaves_per_round: int = 4
+    leaves_per_round: int = 8
     vloss: float = 1.0
     init_checkpoint: Optional[str] = None
 
@@ -85,11 +87,11 @@ class OneVsOnePlacementAZConfig(BaseModel):
     dirichlet_alpha: float
     dirichlet_eps: float
     temp_moves: int
-    w_attack: float = 0.0
+    w_attack: float = 0.006
     w_b2b: float = 0.0
     w_height: float = 0.0
     w_bumpiness: float = 0.0
-    fpu: float = 0.0
+    fpu: float = 0.4
     w_holes: float = 0.0
     w_plain: float = 0.0
     mini_batch_size: int
@@ -104,7 +106,7 @@ class OneVsOnePlacementAZConfig(BaseModel):
     eval_games: int = 32
     n_step: int = 14
     resumed: bool = False
-    checkpoint_dir: str = "checkpoints/1v1_survival_recovery"
+    checkpoint_dir: str = TRAINING_CHECKPOINT_DIR
     run_name: Optional[str] = None
     seed: Optional[int] = None
     save_states: Optional[str] = None

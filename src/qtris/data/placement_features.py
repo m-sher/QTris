@@ -8,6 +8,9 @@ are SENTINEL-scored (masked at train time). This module is the single source of
 truth shared by datagen and the runtime/demo candidate builder.
 """
 
+import json
+from pathlib import Path
+
 import numpy as np
 
 PLACEMENT_FEATURE_DIM = 18
@@ -24,6 +27,33 @@ PAD = 11  # key-sequence padding token
 
 # 18-dim layout: piece onehot[0:7] | rot onehot[7:11] | col[11] | row[12]
 #                | spin onehot[13:17] | hold[17]
+
+
+SCORE_CONTRACT = "final_frontier_v1"
+MANIFEST = "oracle_scores.json"
+
+
+def require_oracle_contract(dataset_path):
+    """Require labels scored at the teacher's final search frontier."""
+    path = Path(dataset_path) / MANIFEST
+    try:
+        data = json.loads(path.read_text())
+        contract = data.get("score_contract") if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        contract = None
+    if contract != SCORE_CONTRACT:
+        raise ValueError(
+            f"{dataset_path} has unversioned or incompatible oracle scores. "
+            "Regenerate or relabel into a new dataset before pretraining or appending; "
+            "mixed-depth scores can contradict the teacher's chosen setup moves."
+        )
+
+
+def write_oracle_contract(dataset_path):
+    """Record the oracle score contract alongside a saved dataset."""
+    (Path(dataset_path) / MANIFEST).write_text(
+        json.dumps({"score_contract": SCORE_CONTRACT}, indent=2) + "\n"
+    )
 
 
 def encode_placement_features(

@@ -24,6 +24,7 @@ from tensorflow import keras
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Moves import Keys
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+from qtris.config import PRETRAINED_CHECKPOINT_DIR
 from qtris.data.placement_features import (
     MCTS_CANDIDATE_CAPACITY as CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
@@ -274,7 +275,11 @@ def main(args):
     trace_free_envs = getattr(args, "trace_free_envs", 2)
     trace_harvest_cap = getattr(args, "trace_harvest_cap", 256)
     return_scale_override = getattr(args, "return_scale", None)
-    checkpoint_dir = getattr(args, "checkpoint_dir", "checkpoints/placement_az")
+    checkpoint_dir = getattr(args, "checkpoint_dir", None)
+    if checkpoint_dir is None:
+        raise ValueError(
+            "Single-player training requires an explicit checkpoint directory"
+        )
     run_name = getattr(args, "run_name", None)
     no_harvest = getattr(args, "no_harvest", False)
     trace_tiers = getattr(args, "trace_tiers", None)
@@ -342,7 +347,7 @@ def main(args):
         checkpoint.restore(manager.latest_checkpoint).expect_partial()
         print(f"Resumed AZ checkpoint {manager.latest_checkpoint}.", flush=True)
     else:
-        warm = tf.train.latest_checkpoint("checkpoints/placement_pretrained_policy")
+        warm = tf.train.latest_checkpoint(PRETRAINED_CHECKPOINT_DIR)
         if warm is not None:
             warm_start_policy_only(net, warm)
             print(

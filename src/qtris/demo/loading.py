@@ -6,9 +6,7 @@ from qtris.config import ModelConfig
 from qtris.search.placement_mcts import MCTSConfig
 from qtris.training._1v1_placement_az import _build_net
 from qtris.training.attack_risk import (
-    OBJECTIVE,
     load_profile,
-    profile_search,
     resolve_checkpoint,
 )
 
@@ -33,12 +31,7 @@ def load_placement_checkpoint(
         "w_death": 1.0,
     }
     if profile is not None:
-        settings.update(profile_search(profile))
-        if profile["objective"] != OBJECTIVE:
-            print(
-                f"Using {profile['objective']} weights with {OBJECTIVE} search rules.",
-                flush=True,
-            )
+        settings.update(profile["search"])
     for key, value in (
         ("num_simulations", sims),
         ("c_puct", cpuct),

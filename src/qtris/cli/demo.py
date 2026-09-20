@@ -1,6 +1,8 @@
 import argparse
 from pathlib import Path
 
+from qtris.config import TRAINING_CHECKPOINT_DIR
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="demo")
@@ -8,8 +10,8 @@ def main() -> None:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=None,
-        help="Checkpoint directory or prefix (for example, ckpt-20 or pool/gen_20).",
+        default=Path(TRAINING_CHECKPOINT_DIR),
+        help=f"Checkpoint directory or prefix (default: {TRAINING_CHECKPOINT_DIR}).",
     )
     parser.add_argument(
         "--opponent",
@@ -93,12 +95,10 @@ def main() -> None:
             parser.error(
                 "--mode 1v1 requires MCTS; --num-simulations must be positive."
             )
-        if args.checkpoint is None or args.opponent is None:
-            parser.error("`demo --mode 1v1` requires --checkpoint and --opponent.")
+        if args.opponent is None:
+            parser.error("`demo --mode 1v1` requires --opponent.")
         from qtris.demo.placement_1v1 import main as run
     else:
-        if args.checkpoint is None:
-            parser.error("`demo` requires --checkpoint.")
         from qtris.demo.placement import main as run
     run(args)
 

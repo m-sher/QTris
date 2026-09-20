@@ -7,18 +7,19 @@ from pathlib import Path
 import numpy as np
 import tensorflow as tf
 
+from qtris.config import PRETRAINED_CHECKPOINT_DIR, TRAINING_CHECKPOINT_DIR
 from qtris.search.cmcts import RISK_HORIZON
 from qtris.search.placement_mcts import MCTSConfig
 
 OBJECTIVE = "productive_attack_recovery_v2"
-IMPORT_OBJECTIVES = {"productive_attack_risk_v1", OBJECTIVE}
 PROFILE_NAME = "objective.json"
-DEFAULT_DIRECTORY = "checkpoints/1v1_survival_recovery"
 
 
 def attack_risk_config(**kwargs):
     return MCTSConfig(
         **{
+            "num_simulations": 256,
+            "leaves_per_round": 8,
             "gamma": 0.97,
             "w_attack": 0.006,
             "w_death": 0.0,
@@ -69,18 +70,11 @@ def initialize_weights(net, source):
 
 def training_destination(directory, init_checkpoint):
     """Resolve the default destination and automatic source for a fresh 1v1 run."""
-    if directory == "checkpoints/placement_az":
-        directory = DEFAULT_DIRECTORY
-    if directory == DEFAULT_DIRECTORY and init_checkpoint is None:
-        if not Path(directory).exists() or not any(Path(directory).iterdir()):
-            for candidate in (
-                "checkpoints/1v1_attack_risk",
-                "checkpoints/placement_pretrained_policy",
-            ):
-                source = tf.train.latest_checkpoint(candidate)
-                if source is not None:
-                    init_checkpoint = source
-                    break
+    directory = directory or TRAINING_CHECKPOINT_DIR
+    if init_checkpoint is None and (
+        not Path(directory).exists() or not any(Path(directory).iterdir())
+    ):
+        init_checkpoint = tf.train.latest_checkpoint(PRETRAINED_CHECKPOINT_DIR)
     return directory, init_checkpoint
 
 
@@ -217,20 +211,12 @@ def load_profile(path):
         if candidate.is_file():
             data = json.loads(candidate.read_text())
             if (
-                data.get("objective") not in IMPORT_OBJECTIVES
+                data.get("objective") != OBJECTIVE
                 or data.get("risk_horizon") != RISK_HORIZON
             ):
                 raise ValueError(f"Unsupported objective profile: {candidate}")
             return data
     return None
-
-
-def profile_search(profile):
-    """Return current search settings for an importable checkpoint profile."""
-    settings = dict(profile["search"])
-    if profile["objective"] == "productive_attack_risk_v1":
-        settings.pop("risk_margin", None)
-    return settings
 
 
 def save_profile(path, cfg, n_step=14):
@@ -271,16 +257,16 @@ def prepare_destination(directory, init_checkpoint, cfg, n_step):
         profile = load_profile(destination)
         if profile is None:
             raise ValueError(
-                "Legacy checkpoint: use --init-checkpoint with a fresh destination"
-            )
-        if profile["objective"] != OBJECTIVE:
-            raise ValueError(
-                "Checkpoint objective changed: use --init-checkpoint with a fresh "
-                "--checkpoint-dir to retain weights and start new optimizer/pool/replay"
+                "Training checkpoint requires the current objective profile"
             )
         if profile["search"] != asdict(cfg) or profile["n_step"] != n_step:
             raise ValueError(
                 "Resume settings differ from the saved objective/search profile"
+            )
+        if tf.train.latest_checkpoint(str(destination)) is None:
+            raise ValueError(
+                "Destination contains files but no training checkpoint; "
+                "restore a complete checkpoint or use an empty destination"
             )
     else:
         save_profile(destination / PROFILE_NAME, cfg, n_step)

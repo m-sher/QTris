@@ -354,11 +354,11 @@ def main(args):
     piece_dim, depth, num_heads, num_layers = 8, 64, 4, 4
     queue_size, max_len = 5, 15
     num_games = getattr(args, "num_games", 16)
-    horizon = getattr(args, "horizon", 32)
+    horizon = getattr(args, "horizon", 64)
     max_game_steps = getattr(args, "max_game_steps", 512)
     num_generations = getattr(args, "num_generations", 1_000_000)
-    mini_batch_size = getattr(args, "batch_size", 256)
-    num_epochs = getattr(args, "num_epochs", 2)
+    mini_batch_size = getattr(args, "batch_size", 512)
+    num_epochs = getattr(args, "num_epochs", 4)
     value_coef = getattr(args, "value_coef", 1.0)
     risk_coef = getattr(args, "risk_coef", 1.0)
     learning_rate = getattr(args, "learning_rate", 3e-4)
@@ -371,7 +371,7 @@ def main(args):
     eval_games = getattr(args, "eval_games", 32)
     n_step = max(1, int(getattr(args, "n_step", 14)))
     checkpoint_dir, init_checkpoint = training_destination(
-        getattr(args, "checkpoint_dir", "checkpoints/placement_az"),
+        getattr(args, "checkpoint_dir", None),
         getattr(args, "init_checkpoint", None),
     )
     pool_dir = os.path.join(checkpoint_dir, "pool")
@@ -399,7 +399,7 @@ def main(args):
         temp_moves=getattr(args, "temp_moves", 12),
         risk_threshold=getattr(args, "risk_threshold", 0.10),
         q_norm=bool(getattr(args, "q_norm", True)),
-        leaves_per_round=getattr(args, "leaves_per_round", 4),
+        leaves_per_round=getattr(args, "leaves_per_round", 8),
         vloss=getattr(args, "vloss", 1.0),
     )
 
@@ -438,14 +438,11 @@ def main(args):
         checkpoint.restore(manager.latest_checkpoint).assert_consumed()
         print(f"Resumed 1v1 AZ checkpoint {manager.latest_checkpoint}.", flush=True)
     else:
-        warm = init_source or tf.train.latest_checkpoint(
-            "checkpoints/placement_pretrained_policy"
-        )
-        if warm is not None:
-            retained_critics = initialize_weights(net, warm)
+        if init_source is not None:
+            retained_critics = initialize_weights(net, init_source)
             copied = "all model weights" if retained_critics else "encoder/policy"
             print(
-                f"Initialized {copied} from {warm}; optimizer, pool, and replay fresh.",
+                f"Initialized {copied} from {init_source}; optimizer, pool, and replay fresh.",
                 flush=True,
             )
 
@@ -460,10 +457,6 @@ def main(args):
     # Opponent-pool WHR book (batch refit over pool/games.jsonl, anchored at gen_0).
     games_path = os.path.join(pool_dir, "games.jsonl")
     ratings_path = os.path.join(pool_dir, "ratings.json")
-    legacy_elo = os.path.join(pool_dir, "elo.json")
-    if os.path.exists(legacy_elo) and not os.path.exists(games_path):
-        os.remove(legacy_elo)
-        print("Migrated to WHR ratings: removed legacy elo.json.", flush=True)
     whr = None
     if elo_enabled:
         whr = WHRBook(

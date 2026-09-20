@@ -1622,6 +1622,20 @@ static int finalize_beam(SearchState* beam, int n, int K) {
     return kept;
 }
 
+#define ROOT_UNEXPLORED_SCORE (-1e20f)
+
+static void record_root_frontier(float* scores, int roots,
+                                 const SearchState* frontier, int count) {
+    for (int i = 0; i < roots; i++) scores[i] = ROOT_UNEXPLORED_SCORE;
+    for (int i = 0; i < count; i++) {
+        int root = frontier[i].depth0_placement_idx;
+        if (root >= 0 && root < roots && frontier[i].score > scores[root])
+            scores[root] = frontier[i].score;
+    }
+}
+
+int b2b_root_score_version(void) { return 2; }
+
 static float evaluate_state(const SearchState* state, int board_height,
                             const int* queue, int queue_len) {
     uint64_t _tt_h = tt_hash(state, board_height);
@@ -1872,11 +1886,9 @@ void b2b_search_c(
     int* out_action_index,          // Output: action index
     int64_t* out_best_sequence,     // Output: key sequence (length max_len)
     // --- Optional per-root candidate output (for policy/value distillation) ---
-    // Pass max_roots<=0 or out_num_roots==NULL to skip.  For every root placement
-    // that survives to the final beam, writes its action index, best-leaf score
-    // (the value of the best continuation through that root), and reconstructed
-    // key sequence.  The overall value target is max(out_root_scores).  Scores are
-    // RAW search scores (no softmax - the caller decides any normalization).
+    // Legal roots are emitted up to max_roots. Scores are last-frontier maxima;
+    // roots absent from that frontier receive ROOT_UNEXPLORED_SCORE.
+    // A nonempty, untruncated export has the chosen final-depth state's maximum.
     int max_roots,
     int* out_num_roots,
     int* out_root_action_indices,   // [max_roots]
@@ -1924,14 +1936,9 @@ void b2b_search_c(
     static __thread int depth0_is_hold[MAX_PLACEMENTS * 2];
     int depth0_count = 0;
 
-    // Per-root best descendant score, tracked across ALL depths (pre-prune) so
-    // every root placement keeps a score even after the beam prunes its subtree -
-    // gives a full candidate distribution despite the beam converging to one root.
+    // Root labels share the final search frontier's horizon.
     const bool want_roots = (out_num_roots != NULL && max_roots > 0);
     static __thread float root_best[MAX_PLACEMENTS * 2];
-    if (want_roots) {
-        for (int i = 0; i < MAX_PLACEMENTS * 2; i++) root_best[i] = -1e30f;
-    }
 
     // Treat any pending garbage as imminent at depth 0 (timer = 0).  In the
     // env, the front-of-queue garbage has already ticked once between the last
@@ -2035,7 +2042,6 @@ void b2b_search_c(
                               mean_col_heights(root_col_heights), ar.attack);
                 s->score = evaluate_state(s, board_height, queue, queue_len);
                 s->sort_hash = state_hash(s, board_height);
-                root_best[depth0_count] = s->score;  // seed own eval: every legal root emitted
 
         depth0_placements[depth0_count] = *pl;
         depth0_is_hold[depth0_count] = 0;
@@ -2124,7 +2130,6 @@ void b2b_search_c(
                                   mean_col_heights(root_col_heights), ar.attack);
                 s->score = evaluate_state(s, board_height, queue, queue_len);
                 s->sort_hash = state_hash(s, board_height);
-                root_best[depth0_count] = s->score;  // seed own eval: every legal root emitted
 
             depth0_placements[depth0_count] = *pl;
             depth0_is_hold[depth0_count] = 1;
@@ -2211,7 +2216,6 @@ void b2b_search_c(
                                   mean_col_heights(root_col_heights), ar.attack);
                 s->score = evaluate_state(s, board_height, queue, queue_len);
                 s->sort_hash = state_hash(s, board_height);
-                root_best[depth0_count] = s->score;  // seed own eval: every legal root emitted
 
             depth0_placements[depth0_count] = *pl;
             depth0_is_hold[depth0_count] = 1;
@@ -2222,15 +2226,8 @@ void b2b_search_c(
         }
     }
 
-    // Record every root's depth-0 score before pruning (so roots pruned here
-    // still get a candidate score).
-    if (want_roots) {
-        for (int i = 0; i < next_beam_size; i++) {
-            int ri = next_beam[i].depth0_placement_idx;
-            if (ri >= 0 && ri < depth0_count && next_beam[i].score > root_best[ri])
-                root_best[ri] = next_beam[i].score;
-        }
-    }
+    if (want_roots)
+        record_root_frontier(root_best, depth0_count, next_beam, next_beam_size);
 
     // Deterministic dedupe + top-K select.  (Dedupe at depth 0 is safe because two
     // placements that collapse to the same post-state have identical futures -
@@ -2329,14 +2326,8 @@ void b2b_search_c(
 
         next_beam_size = (next_count < max_next) ? next_count : max_next;
 
-        // Record each root's best descendant score at this depth before pruning.
-        if (want_roots) {
-            for (int i = 0; i < next_beam_size; i++) {
-                int ri = next_beam[i].depth0_placement_idx;
-                if (ri >= 0 && ri < depth0_count && next_beam[i].score > root_best[ri])
-                    root_best[ri] = next_beam[i].score;
-            }
-        }
+        if (want_roots)
+            record_root_frontier(root_best, depth0_count, next_beam, next_beam_size);
 
         next_beam_size = finalize_beam(next_beam, next_beam_size, beam_width);
 
@@ -2397,9 +2388,7 @@ void b2b_search_c(
     BFSStateMeta* meta_src = is_hold ? depth0_meta_hold : depth0_meta_active;
     b2b_write_sequence(meta_src, best_pl->bfs_state, is_hold, max_len, out_best_sequence);
 
-    // --- Per-root candidate output: every legal root placement is emitted (score =
-    //     its own eval, raised to its best surviving descendant; near-death roots stay
-    //     as very-low-scored candidates rather than being dropped).
+    // Legal roots retain their descriptors even without a final-frontier descendant.
     if (want_roots) {
         int n = 0;
         for (int ri = 0; ri < depth0_count && n < max_roots; ri++) {
@@ -2602,7 +2591,7 @@ typedef struct MNode {
     MState st;
     bool terminal, expanded;
     bool awaiting_eval;          // expanded this round, priors/value not set yet (collision marker)
-    float value;
+    float value, continuation_value;
     int legal[MCAP]; int n_legal;
     int desc[MCAP][5];            // (is_hold, rot, norm_col, landing_row, spin) per legal slot
     float prior[MCAP], N[MCAP], W[MCAP], Q[MCAP], edge_reward[MCAP];
@@ -2967,10 +2956,40 @@ static void mcts_leaf_risk(const MNode* node, const MConfig* cfg, float* curve) 
     }
 }
 
+static float mcts_continuation_q(const MNode* node, const MConfig* cfg, int slot) {
+    const MNode* child = node->child[slot];
+    if (!child) return node->Q[slot];
+    float value = child->terminal ? 0.0f : child->continuation_value;
+    return node->edge_reward[slot] + cfg->gamma * value;
+}
+
+// Current continuation values use admitted children weighted by committed visits.
+static void mtree_refresh_values(MTree* t, const MConfig* cfg) {
+    if (!cfg->risk_gate) return;
+    for (int i = t->pool_used - 1; i >= 0; i--) {
+        MNode* node = &t->pool[i];
+        node->continuation_value = node->terminal ? 0.0f : node->value;
+        if (node->terminal || !node->expanded) continue;
+        uint8_t eligible[MCAP];
+        mcts_admit(node, cfg, eligible);
+        float total = 0.0f, sum = 0.0f;
+        for (int k = 0; k < node->n_legal; k++) {
+            int slot = node->legal[k];
+            const MNode* child = node->child[slot];
+            if (!eligible[slot] || node->N[slot] <= 0.0f || !child ||
+                (!child->expanded && !child->terminal)) continue;
+            total += node->N[slot];
+            sum += node->N[slot] * mcts_continuation_q(node, cfg, slot);
+        }
+        if (total > 0.0f) node->continuation_value = sum / total;
+    }
+}
+
 // --- PUCT ---
-// Q is min-max normalised over the tree when q_norm is set, raw return_scale units
-// otherwise. An unvisited child scores the node's own net value minus cfg->fpu, floored
-// at the tree minimum under q_norm; with fpu < 0 it scores 0.
+// Exploitation is normalised by empirical tree Q bounds when q_norm is set,
+// with continuation Q for attack/risk search and empirical Q for scalar search.
+// Unvisited children use learned parent value minus fpu, floored at the tree minimum
+// under normalisation; with fpu < 0 they score 0.
 static int mcts_select(const MNode* node, const MConfig* cfg, float qmin, float qmax) {
     float total = 0.0f, prior_mass = 0.0f;
     int eligible_count = 0;
@@ -3000,7 +3019,10 @@ static int mcts_select(const MNode* node, const MConfig* cfg, float qmin, float 
         float n = node->N[slot];
         float virtual = node->virtual_visits[slot];
         float q = q_new;
-        if (n > 0) { q = node->Q[slot]; if (norm) q = (q - qmin) / (qmax - qmin); }
+        if (n > 0) {
+            q = cfg->risk_gate ? mcts_continuation_q(node, cfg, slot) : node->Q[slot];
+            if (norm) q = (q - qmin) / (qmax - qmin);
+        }
         q -= cfg->vloss * virtual / fmaxf(1.0f, n + virtual);
         float prior = node->prior[slot];
         if (cfg->risk_gate)
@@ -3097,6 +3119,7 @@ static float mcts_scale_reward(const MConfig* cfg, float reward) {
 
 // Collect up to L leaves and their paths; terminal descents back up immediately.
 static void mcts_collect_round(MTree* t, const MConfig* cfg) {
+    mtree_refresh_values(t, cfg);
     t->n_pending = 0;
     t->n_collided = 0;
     int L = cfg->leaves_per_round;
@@ -3426,7 +3449,7 @@ void mcts_result(void* h, float* pi, float* counts, int* root_desc, int* dead,
 }
 
 // Optional attack/risk protocol; scalar clients use the same search engine.
-int mcts_protocol_version(void) { return 3; }
+int mcts_protocol_version(void) { return 7; }
 int mcts_risk_horizon(void) { return RISK_HORIZON; }
 
 int mcts_configure(void* h, int budget, int risk_gate, float threshold) {

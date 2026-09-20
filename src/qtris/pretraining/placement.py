@@ -4,8 +4,12 @@ import os
 import tensorflow as tf
 from tensorflow import keras
 
-from qtris.config import PretrainConfig
-from qtris.data.placement_features import CANDIDATE_CAPACITY, PLACEMENT_FEATURE_DIM
+from qtris.config import PRETRAINED_CHECKPOINT_DIR, PretrainConfig
+from qtris.data.placement_features import (
+    CANDIDATE_CAPACITY,
+    PLACEMENT_FEATURE_DIM,
+    require_oracle_contract,
+)
 from qtris.models.placement.model import PlacementPolicyValueNet
 
 _pretrain_cfg = PretrainConfig()
@@ -78,6 +82,7 @@ class Pretrainer:
                 f"No dataset at {self._dataset_path}. Run `uv run datagen` to collect one."
             )
 
+        require_oracle_contract(self._dataset_path)
         dataset = tf.data.Dataset.load(self._dataset_path)
         spec = dataset.element_spec
         if "cand_placements" not in spec or "cand_scores" not in spec:
@@ -110,6 +115,7 @@ class Pretrainer:
         never merge it into the training dataset)."""
         if not os.path.exists(val_path):
             raise FileNotFoundError(f"No val dataset at {val_path}.")
+        require_oracle_contract(val_path)
         ds = tf.data.Dataset.load(val_path)
         spec = ds.element_spec
         if "cand_placements" not in spec or "cand_scores" not in spec:
@@ -351,7 +357,7 @@ def main(args):
         value_var=pretrainer._value_var,
     )
     checkpoint_manager = tf.train.CheckpointManager(
-        checkpoint, "checkpoints/placement_pretrained_policy", max_to_keep=3
+        checkpoint, PRETRAINED_CHECKPOINT_DIR, max_to_keep=3
     )
     resume = resolve_resume_checkpoint(
         getattr(args, "resume_from", None), checkpoint_manager
