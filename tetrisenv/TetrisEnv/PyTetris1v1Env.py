@@ -2,7 +2,7 @@ from tf_agents.environments import py_environment
 from tf_agents.specs import array_spec
 from tf_agents.trajectories import time_step as ts
 from .PyTetrisEnv import PyTetrisEnv
-from .Pieces import PieceType
+from .Moves import Keys
 import numpy as np
 import random
 from typing import Dict, Optional
@@ -186,13 +186,14 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
         return ts.restart(observation=observation, reward_spec=self._reward_spec)
 
     def _step(self, combined_action: np.ndarray) -> ts.TimeStep:
-        self._step_num += 1
-
         if self._episode_ended:
             return self.reset()
 
         action1 = combined_action[:15]
         action2 = combined_action[15:]
+        if Keys.HARD_DROP not in action1 or Keys.HARD_DROP not in action2:
+            raise ValueError("Both actions must contain a hard drop")
+        self._step_num += 1
 
         # --- Execute both players' actions ---
         top_out1, clear1, attack1, net1, _, surge1 = self._step_one_player(
