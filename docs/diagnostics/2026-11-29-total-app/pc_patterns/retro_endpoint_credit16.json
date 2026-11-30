@@ -1,0 +1,335 @@
+{
+  "library_sha256": "735481c7b56d4508b1c0fb4e07a8100de741a43ba2e60ad61530c790cb46bb74",
+  "traces": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7"
+  },
+  "depth": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "ms": 8,
+  "nodes": 200000,
+  "games": [
+    {
+      "seed": 1975973,
+      "counts": {
+        "queries": 537,
+        "exact": 430,
+        "found": 503,
+        "deadline": 107
+      },
+      "generated": 149,
+      "bank": 50,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 915569661,
+      "counts": {
+        "queries": 477,
+        "exact": 361,
+        "found": 430,
+        "deadline": 116
+      },
+      "generated": 181,
+      "bank": 49,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1961993348,
+      "counts": {
+        "queries": 582,
+        "exact": 469,
+        "found": 548,
+        "deadline": 113
+      },
+      "generated": 154,
+      "bank": 50,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 465936900,
+      "counts": {
+        "queries": 499,
+        "exact": 388,
+        "found": 452,
+        "deadline": 111
+      },
+      "generated": 158,
+      "bank": 51,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1193463149,
+      "counts": {
+        "queries": 513,
+        "exact": 407,
+        "found": 477,
+        "deadline": 106
+      },
+      "generated": 159,
+      "bank": 47,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1928213415,
+      "counts": {
+        "queries": 497,
+        "exact": 379,
+        "found": 440,
+        "deadline": 118
+      },
+      "generated": 173,
+      "bank": 53,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1956974593,
+      "counts": {
+        "queries": 510,
+        "deadline": 102,
+        "found": 470,
+        "exact": 408
+      },
+      "generated": 170,
+      "bank": 48,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 404752516,
+      "counts": {
+        "queries": 500,
+        "exact": 386,
+        "found": 448,
+        "deadline": 114,
+        "improved": 1
+      },
+      "generated": 153,
+      "bank": 48,
+      "extra": 1,
+      "verified": 192,
+      "windows": [
+        {
+          "start": 160,
+          "end": 166,
+          "gain": 1,
+          "keys": [
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              1,
+              3,
+              7,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              2,
+              10
+            ],
+            [
+              6,
+              4,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              1,
+              7,
+              5,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 949150041,
+      "counts": {
+        "queries": 558,
+        "exact": 463,
+        "found": 528,
+        "deadline": 95
+      },
+      "generated": 147,
+      "bank": 50,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 710661980,
+      "counts": {
+        "queries": 542,
+        "exact": 433,
+        "found": 497,
+        "deadline": 109
+      },
+      "generated": 158,
+      "bank": 51,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1988729525,
+      "counts": {
+        "queries": 570,
+        "deadline": 116,
+        "found": 513,
+        "exact": 454
+      },
+      "generated": 149,
+      "bank": 48,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1145745874,
+      "counts": {
+        "queries": 520,
+        "exact": 412,
+        "found": 482,
+        "deadline": 108
+      },
+      "generated": 152,
+      "bank": 48,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 283525261,
+      "counts": {
+        "queries": 498,
+        "exact": 370,
+        "found": 431,
+        "deadline": 128
+      },
+      "generated": 160,
+      "bank": 51,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 1502492344,
+      "counts": {
+        "queries": 516,
+        "exact": 404,
+        "found": 471,
+        "deadline": 112,
+        "improved": 1
+      },
+      "generated": 168,
+      "bank": 52,
+      "extra": 1,
+      "verified": 192,
+      "windows": [
+        {
+          "start": 68,
+          "end": 74,
+          "gain": 1,
+          "keys": [
+            [
+              1,
+              2,
+              2,
+              10
+            ],
+            [
+              5,
+              2,
+              8,
+              10
+            ],
+            [
+              1,
+              6,
+              9,
+              2,
+              9,
+              8,
+              10
+            ],
+            [
+              1,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 487023596,
+      "counts": {
+        "queries": 551,
+        "exact": 454,
+        "found": 506,
+        "deadline": 97
+      },
+      "generated": 149,
+      "bank": 50,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    },
+    {
+      "seed": 262819406,
+      "counts": {
+        "queries": 567,
+        "exact": 467,
+        "found": 525,
+        "deadline": 100
+      },
+      "generated": 159,
+      "bank": 54,
+      "extra": 0,
+      "verified": 192,
+      "windows": []
+    }
+  ]
+}
