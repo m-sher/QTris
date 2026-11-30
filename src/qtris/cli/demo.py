@@ -1,4 +1,5 @@
 import argparse
+from math import isfinite
 import os
 from pathlib import Path
 
@@ -12,15 +13,34 @@ def main() -> None:
     )
     parser.add_argument(
         "--controller",
-        choices=["mcts", "survival-first", "legacy-attention"],
+        choices=["mcts", "survival-first", "legacy-attention", "public-mcts"],
         default="mcts",
+        help="public-mcts uses the standard solo board.",
     )
     parser.add_argument("--mode", choices=["single", "1v1"], default="single")
+    parser.add_argument(
+        "--search-budget-ms",
+        type=float,
+        help="Public MCTS search budget (default 72 ms).",
+    )
+    parser.add_argument(
+        "--pc-prior-bonus",
+        type=float,
+        help="Public MCTS prior bonus per surplus credit on an immediate perfect clear (default 0).",
+    )
+    parser.add_argument(
+        "--pc10-planner",
+        nargs="?",
+        const="reference",
+        choices=("reference", "closed2649"),
+        help="Use the reference PC10 planner or the evaluated closed2649 profile.",
+    )
     parser.add_argument(
         "--checkpoint",
         type=Path,
         default=None,
-        help=f"Checkpoint directory or prefix (default: {TRAINING_CHECKPOINT_DIR}).",
+        help=f"Checkpoint directory or prefix. Required for legacy-attention and "
+        f"public-mcts. The mcts default is {TRAINING_CHECKPOINT_DIR}.",
     )
     parser.add_argument(
         "--geometry-residual",
@@ -37,8 +57,9 @@ def main() -> None:
         "--num-simulations",
         type=int,
         default=None,
-        help="MCTS simulations per move (default: checkpoint profile, otherwise 256). "
-        "Single mode: 0 selects raw greedy policy without search or survival gating.",
+        help="MCTS simulations per move (128 for public-mcts by default, otherwise "
+        "the checkpoint profile or 256). With mcts in single mode, 0 selects the raw "
+        "greedy policy without search or survival gating.",
     )
     parser.add_argument(
         "--c-puct",
@@ -50,8 +71,8 @@ def main() -> None:
         "--leaves-per-round",
         type=int,
         default=None,
-        help="Leaves collected per tree per net call "
-        "(default: checkpoint profile, otherwise 8).",
+        help="Leaves per tree per net call (8 for public-mcts by default, otherwise "
+        "the checkpoint profile or 8).",
     )
     parser.add_argument(
         "--four-wide",
@@ -63,9 +84,9 @@ def main() -> None:
     parser.add_argument(
         "--garbage-chance",
         type=float,
-        default=0.15,
-        help="per-step garbage chance for the chance model "
-        "(0 = no garbage at all; ignored when --garbage-traces is set).",
+        default=None,
+        help="Per-step garbage chance. Defaults to 0.15, or 0 for public-mcts. "
+        "Ignored when --garbage-traces is set.",
     )
     parser.add_argument(
         "--garbage-traces",
@@ -84,8 +105,7 @@ def main() -> None:
     parser.add_argument(
         "--max-game-steps",
         type=int,
-        default=512,
-        help="Moves to display; in 1v1, the duel is then called a draw (default: 512).",
+        help="Maximum displayed locks (default 512, open-ended with --pc10-planner).",
     )
     parser.add_argument(
         "--seed",
@@ -96,6 +116,8 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.replays:
+        if args.pc10_planner:
+            parser.error("--pc10-planner requires live --controller public-mcts play")
         from qtris.demo.replays import main as show_replays
 
         show_replays()
@@ -105,12 +127,55 @@ def main() -> None:
         parser.error("--num-simulations must be nonnegative.")
     if args.leaves_per_round is not None and not 1 <= args.leaves_per_round <= 16:
         parser.error("--leaves-per-round must be between 1 and 16.")
-    if args.max_game_steps < 1:
+    if args.pc10_planner and args.controller != "public-mcts":
+        parser.error("--pc10-planner requires --controller public-mcts")
+    if args.max_game_steps is None and not args.pc10_planner:
+        args.max_game_steps = 512
+    if args.max_game_steps is not None and args.max_game_steps < 1:
         parser.error("--max-game-steps must be positive.")
     if args.four_wide and args.mode != "single":
         parser.error("--four-wide is only implemented for `demo --mode single`.")
     if args.geometry_residual and args.controller != "legacy-attention":
         parser.error("--geometry-residual requires --controller legacy-attention")
+    if args.garbage_chance is None:
+        args.garbage_chance = 0.0 if args.controller == "public-mcts" else 0.15
+    if args.controller != "public-mcts" and (
+        args.search_budget_ms is not None or args.pc_prior_bonus is not None
+    ):
+        parser.error(
+            "--search-budget-ms and --pc-prior-bonus require --controller public-mcts"
+        )
+    if args.search_budget_ms is not None and not 0 < args.search_budget_ms <= 100:
+        parser.error("--search-budget-ms must be in (0, 100]")
+    if args.pc_prior_bonus is not None and (
+        not isfinite(args.pc_prior_bonus) or args.pc_prior_bonus < 0
+    ):
+        parser.error("--pc-prior-bonus must be finite and nonnegative")
+
+    if args.controller == "public-mcts":
+        if args.mode != "single" or args.four_wide or args.garbage_traces is not None:
+            parser.error(
+                "--controller public-mcts requires standard solo play with chance-based garbage"
+            )
+        if not 0 <= args.garbage_chance <= 1:
+            parser.error("--garbage-chance must be between 0 and 1")
+        if args.checkpoint is None:
+            parser.error("--controller public-mcts requires --checkpoint")
+        if args.pc10_planner:
+            from qtris.survival.live_pc10 import require_checkout
+
+            try:
+                require_checkout()
+            except (OSError, RuntimeError) as exc:
+                parser.error(str(exc))
+        os.environ.setdefault("OMP_NUM_THREADS", "1")
+        os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+        os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "2")
+        os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
+        from qtris.demo.survival_first import main as run
+
+        run(args)
+        return
 
     if args.controller in {"survival-first", "legacy-attention"}:
         if args.four_wide or any(

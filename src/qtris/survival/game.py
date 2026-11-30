@@ -34,6 +34,10 @@ class PressureLaw:
             digest.update(sha256(path.read_bytes()).digest())
         return digest.hexdigest()
 
+    def chance_event(self, rng):
+        rows = rng.randint(1, 4) if rng.random() < self.chance else 0
+        return ((rows,) if rows else ()), rng.randrange(10)
+
     def events(self, seed, length):
         rng = Random(f"qtris-pressure-v1/{seed}")
         trace = None
@@ -48,12 +52,11 @@ class PressureLaw:
             offset = rng.randrange(len(trace))
         events = []
         for step in range(length):
-            if trace is not None:
-                rows = int(np.clip(trace[(offset + step) % len(trace)], 0, 10))
-                waves = _surge_segments(rows) if rows else ()
-            else:
-                rows = rng.randint(1, 4) if rng.random() < self.chance else 0
-                waves = (rows,) if rows else ()
+            if trace is None:
+                events.append(self.chance_event(rng))
+                continue
+            rows = int(np.clip(trace[(offset + step) % len(trace)], 0, 10))
+            waves = _surge_segments(rows) if rows else ()
             events.append((tuple(waves), rng.randrange(10)))
         return tuple(events), source
 
@@ -62,7 +65,17 @@ class MatchedEnv(PyTetrisEnv):
     """Apply the same pre-drawn arrival on a given lock in every alternative."""
 
     def __init__(self, seed, law, length):
-        self.arrivals, self.trace_source = law.events(seed, length)
+        self._pressure_law = law
+        self._pressure_seed = f"qtris-pressure-v1/{seed}"
+        self._pressure_rng = None
+        if length is None:
+            if law.traces:
+                raise ValueError("Trace playback requires a finite horizon")
+            if law.chance:
+                self._pressure_rng = Random(self._pressure_seed)
+            self.arrivals = self.trace_source = None
+        else:
+            self.arrivals, self.trace_source = law.events(seed, length)
         super().__init__(
             queue_size=5,
             max_holes=50,
@@ -76,8 +89,18 @@ class MatchedEnv(PyTetrisEnv):
         )
         self.reset()
 
+    def _reset(self):
+        if self._pressure_rng is not None:
+            self._pressure_rng.seed(self._pressure_seed)
+        return super()._reset()
+
     def _add_to_garbage_queue(self):
-        segments, hole = self.arrivals[self._step_num - 1]
+        if self.arrivals is not None:
+            segments, hole = self.arrivals[self._step_num - 1]
+        elif self._pressure_rng is not None:
+            segments, hole = self._pressure_law.chance_event(self._pressure_rng)
+        else:
+            return
         for rows in segments:
             self._garbage_queue.append((rows, hole, self._garbage_push_delay))
 
@@ -93,6 +116,7 @@ class MatchedEnv(PyTetrisEnv):
             "_random",
             "_tetrio_rng",
             "_garbage_queue",
+            "_pressure_rng",
         ):
             setattr(branch, attr, deepcopy(getattr(self, attr)))
         return branch
