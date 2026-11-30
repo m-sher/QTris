@@ -1,0 +1,1119 @@
+{
+  "library_sha256": "8bf4faf886e9e6bdabe81230eb052abf18c2b3d45870a7eb8c8a589500273de7",
+  "traces": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "public_finish_retile_closed2649_long512_08.json": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2"
+  },
+  "cases": [
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1975973,
+      "lock": 51,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 196,
+        "target_suffixes": 162,
+        "attempted_locks": 2577,
+        "attempted_credit": 2368,
+        "successful_credit": 2356
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 205,
+        "target_suffixes": 173,
+        "attempted_locks": 2613,
+        "attempted_credit": 2576,
+        "successful_credit": 2576
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1975973,
+      "lock": 71,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 469,
+        "target_suffixes": 390,
+        "attempted_locks": 6078,
+        "attempted_credit": 5808,
+        "successful_credit": 5808
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 469,
+        "target_suffixes": 390,
+        "attempted_locks": 6078,
+        "attempted_credit": 5808,
+        "successful_credit": 5808
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 915569661,
+      "lock": 106,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 432,
+        "target_suffixes": 344,
+        "attempted_locks": 5812,
+        "attempted_credit": 5497,
+        "successful_credit": 5497
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 506,
+        "target_suffixes": 384,
+        "attempted_locks": 6356,
+        "attempted_credit": 6183,
+        "successful_credit": 6183
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 465936900,
+      "lock": 71,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 487,
+        "target_suffixes": 434,
+        "attempted_locks": 6174,
+        "attempted_credit": 6288,
+        "successful_credit": 6288
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 487,
+        "target_suffixes": 434,
+        "attempted_locks": 6174,
+        "attempted_credit": 6288,
+        "successful_credit": 6288
+      },
+      "old_keys": [
+        6,
+        4,
+        10
+      ],
+      "new_keys": [
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1193463149,
+      "lock": 71,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 524,
+        "target_suffixes": 441,
+        "attempted_locks": 6464,
+        "attempted_credit": 6626,
+        "successful_credit": 6626
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 524,
+        "target_suffixes": 441,
+        "attempted_locks": 6464,
+        "attempted_credit": 6626,
+        "successful_credit": 6626
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1928213415,
+      "lock": 51,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 276,
+        "target_suffixes": 227,
+        "attempted_locks": 3087,
+        "attempted_credit": 3423,
+        "successful_credit": 3423
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 276,
+        "target_suffixes": 227,
+        "attempted_locks": 3087,
+        "attempted_credit": 3423,
+        "successful_credit": 3423
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1928213415,
+      "lock": 71,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 499,
+        "target_suffixes": 415,
+        "attempted_locks": 6298,
+        "attempted_credit": 6346,
+        "successful_credit": 6346
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 500,
+        "target_suffixes": 455,
+        "attempted_locks": 6312,
+        "attempted_credit": 6734,
+        "successful_credit": 6734
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1928213415,
+      "lock": 156,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 208,
+        "target_suffixes": 133,
+        "attempted_locks": 2637,
+        "attempted_credit": 2374,
+        "successful_credit": 2374
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 208,
+        "target_suffixes": 133,
+        "attempted_locks": 2637,
+        "attempted_credit": 2374,
+        "successful_credit": 2374
+      },
+      "old_keys": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1928213415,
+      "lock": 176,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 417,
+        "target_suffixes": 310,
+        "attempted_locks": 5718,
+        "attempted_credit": 5164,
+        "successful_credit": 5156
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 509,
+        "target_suffixes": 336,
+        "attempted_locks": 6350,
+        "attempted_credit": 6205,
+        "successful_credit": 6205
+      },
+      "old_keys": [
+        2,
+        10
+      ],
+      "new_keys": [
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 1956974593,
+      "lock": 71,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 391,
+        "target_suffixes": 294,
+        "attempted_locks": 5522,
+        "attempted_credit": 4855,
+        "successful_credit": 4847
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 458,
+        "target_suffixes": 388,
+        "attempted_locks": 6012,
+        "attempted_credit": 5776,
+        "successful_credit": 5776
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 404752516,
+      "lock": 156,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 308,
+        "target_suffixes": 218,
+        "attempted_locks": 3282,
+        "attempted_credit": 3623,
+        "successful_credit": 3623
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 308,
+        "target_suffixes": 218,
+        "attempted_locks": 3282,
+        "attempted_credit": 3623,
+        "successful_credit": 3623
+      },
+      "old_keys": [
+        1,
+        3,
+        3,
+        10
+      ],
+      "new_keys": [
+        1,
+        3,
+        3,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_dev08.json",
+      "seed": 404752516,
+      "lock": 176,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 501,
+        "target_suffixes": 441,
+        "attempted_locks": 6286,
+        "attempted_credit": 6539,
+        "successful_credit": 6539
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 499,
+        "target_suffixes": 453,
+        "attempted_locks": 6278,
+        "attempted_credit": 6502,
+        "successful_credit": 6502
+      },
+      "old_keys": [
+        1,
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        7,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 710661980,
+      "lock": 141,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 334,
+        "target_suffixes": 300,
+        "attempted_locks": 5184,
+        "attempted_credit": 4340,
+        "successful_credit": 4340
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 400,
+        "target_suffixes": 309,
+        "attempted_locks": 5648,
+        "attempted_credit": 4947,
+        "successful_credit": 4947
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 1502492344,
+      "lock": 51,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 171,
+        "target_suffixes": 141,
+        "attempted_locks": 2376,
+        "attempted_credit": 2080,
+        "successful_credit": 2080
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 191,
+        "target_suffixes": 159,
+        "attempted_locks": 2532,
+        "attempted_credit": 2347,
+        "successful_credit": 2347
+      },
+      "old_keys": [
+        1,
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        7,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 1502492344,
+      "lock": 176,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 496,
+        "target_suffixes": 447,
+        "attempted_locks": 6240,
+        "attempted_credit": 6309,
+        "successful_credit": 6309
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 496,
+        "target_suffixes": 447,
+        "attempted_locks": 6240,
+        "attempted_credit": 6309,
+        "successful_credit": 6309
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 487023596,
+      "lock": 51,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 233,
+        "target_suffixes": 206,
+        "attempted_locks": 2802,
+        "attempted_credit": 3032,
+        "successful_credit": 3032
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 232,
+        "target_suffixes": 214,
+        "attempted_locks": 2805,
+        "attempted_credit": 2971,
+        "successful_credit": 2971
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        7,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 487023596,
+      "lock": 71,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 459,
+        "target_suffixes": 340,
+        "attempted_locks": 6058,
+        "attempted_credit": 5522,
+        "successful_credit": 5522
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 452,
+        "target_suffixes": 381,
+        "attempted_locks": 5976,
+        "attempted_credit": 5689,
+        "successful_credit": 5689
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_rep08.json",
+      "seed": 487023596,
+      "lock": 121,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 236,
+        "target_suffixes": 202,
+        "attempted_locks": 2799,
+        "attempted_credit": 3119,
+        "successful_credit": 3119
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 236,
+        "target_suffixes": 202,
+        "attempted_locks": 2799,
+        "attempted_credit": 3119,
+        "successful_credit": 3119
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 937950368,
+      "lock": 211,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 492,
+        "target_suffixes": 425,
+        "attempted_locks": 6260,
+        "attempted_credit": 6354,
+        "successful_credit": 6354
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 492,
+        "target_suffixes": 425,
+        "attempted_locks": 6260,
+        "attempted_credit": 6354,
+        "successful_credit": 6354
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 937950368,
+      "lock": 246,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 248,
+        "target_suffixes": 173,
+        "attempted_locks": 4572,
+        "attempted_credit": 2928,
+        "successful_credit": 2928
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 455,
+        "target_suffixes": 384,
+        "attempted_locks": 6050,
+        "attempted_credit": 5820,
+        "successful_credit": 5820
+      },
+      "old_keys": [
+        1,
+        3,
+        10
+      ],
+      "new_keys": [
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 937950368,
+      "lock": 351,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 515,
+        "target_suffixes": 453,
+        "attempted_locks": 6394,
+        "attempted_credit": 6693,
+        "successful_credit": 6693
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 515,
+        "target_suffixes": 453,
+        "attempted_locks": 6394,
+        "attempted_credit": 6693,
+        "successful_credit": 6693
+      },
+      "old_keys": [
+        1,
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 937950368,
+      "lock": 456,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 390,
+        "target_suffixes": 282,
+        "attempted_locks": 5548,
+        "attempted_credit": 4891,
+        "successful_credit": 4807
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 390,
+        "target_suffixes": 282,
+        "attempted_locks": 5548,
+        "attempted_credit": 4891,
+        "successful_credit": 4807
+      },
+      "old_keys": [
+        1,
+        2,
+        10
+      ],
+      "new_keys": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1608695232,
+      "lock": 71,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 568,
+        "target_suffixes": 386,
+        "attempted_locks": 6732,
+        "attempted_credit": 6772,
+        "successful_credit": 6772
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 577,
+        "target_suffixes": 485,
+        "attempted_locks": 6806,
+        "attempted_credit": 7085,
+        "successful_credit": 7085
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1608695232,
+      "lock": 141,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 438,
+        "target_suffixes": 268,
+        "attempted_locks": 5928,
+        "attempted_credit": 4917,
+        "successful_credit": 4917
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 451,
+        "target_suffixes": 392,
+        "attempted_locks": 5986,
+        "attempted_credit": 5590,
+        "successful_credit": 5590
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1438986870,
+      "lock": 176,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 477,
+        "target_suffixes": 411,
+        "attempted_locks": 6122,
+        "attempted_credit": 6217,
+        "successful_credit": 6217
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 614,
+        "target_suffixes": 492,
+        "attempted_locks": 7044,
+        "attempted_credit": 7959,
+        "successful_credit": 7959
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1438986870,
+      "lock": 261,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 244,
+        "target_suffixes": 212,
+        "attempted_locks": 2868,
+        "attempted_credit": 3097,
+        "successful_credit": 3097
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 297,
+        "target_suffixes": 250,
+        "attempted_locks": 3219,
+        "attempted_credit": 3742,
+        "successful_credit": 3742
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1438986870,
+      "lock": 281,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 516,
+        "target_suffixes": 429,
+        "attempted_locks": 6384,
+        "attempted_credit": 6517,
+        "successful_credit": 6517
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 512,
+        "target_suffixes": 449,
+        "attempted_locks": 6396,
+        "attempted_credit": 6518,
+        "successful_credit": 6518
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        6,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1992980595,
+      "lock": 36,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 411,
+        "target_suffixes": 344,
+        "attempted_locks": 5674,
+        "attempted_credit": 5264,
+        "successful_credit": 5264
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 472,
+        "target_suffixes": 345,
+        "attempted_locks": 6120,
+        "attempted_credit": 5553,
+        "successful_credit": 5553
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1992980595,
+      "lock": 191,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 286,
+        "target_suffixes": 248,
+        "attempted_locks": 3156,
+        "attempted_credit": 3514,
+        "successful_credit": 3514
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 286,
+        "target_suffixes": 248,
+        "attempted_locks": 3156,
+        "attempted_credit": 3514,
+        "successful_credit": 3514
+      },
+      "old_keys": [
+        1,
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 1992980595,
+      "lock": 456,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 542,
+        "target_suffixes": 398,
+        "attempted_locks": 6584,
+        "attempted_credit": 6536,
+        "successful_credit": 6536
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 537,
+        "target_suffixes": 508,
+        "attempted_locks": 6542,
+        "attempted_credit": 7105,
+        "successful_credit": 7105
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        7,
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 470066858,
+      "lock": 316,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 468,
+        "target_suffixes": 405,
+        "attempted_locks": 6080,
+        "attempted_credit": 6003,
+        "successful_credit": 6003
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 475,
+        "target_suffixes": 429,
+        "attempted_locks": 6150,
+        "attempted_credit": 6053,
+        "successful_credit": 6053
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 701979977,
+      "lock": 36,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 528,
+        "target_suffixes": 406,
+        "attempted_locks": 6476,
+        "attempted_credit": 6697,
+        "successful_credit": 6697
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 528,
+        "target_suffixes": 406,
+        "attempted_locks": 6476,
+        "attempted_credit": 6697,
+        "successful_credit": 6697
+      },
+      "old_keys": [
+        5,
+        10
+      ],
+      "new_keys": [
+        5,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 701979977,
+      "lock": 121,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 268,
+        "target_suffixes": 245,
+        "attempted_locks": 3030,
+        "attempted_credit": 3534,
+        "successful_credit": 3534
+      },
+      "full": {
+        "total_future_suffixes": 360,
+        "completed_suffixes": 268,
+        "target_suffixes": 245,
+        "attempted_locks": 3030,
+        "attempted_credit": 3534,
+        "successful_credit": 3534
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 701979977,
+      "lock": 141,
+      "changed": false,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 542,
+        "target_suffixes": 499,
+        "attempted_locks": 6576,
+        "attempted_credit": 7164,
+        "successful_credit": 7164
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 542,
+        "target_suffixes": 499,
+        "attempted_locks": 6576,
+        "attempted_credit": 7164,
+        "successful_credit": 7164
+      },
+      "old_keys": [
+        1,
+        6,
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        6,
+        4,
+        10
+      ]
+    },
+    {
+      "source": "public_finish_retile_closed2649_long512_08.json",
+      "seed": 500198114,
+      "lock": 36,
+      "changed": true,
+      "selected": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 452,
+        "target_suffixes": 328,
+        "attempted_locks": 6012,
+        "attempted_credit": 5323,
+        "successful_credit": 5323
+      },
+      "full": {
+        "total_future_suffixes": 840,
+        "completed_suffixes": 507,
+        "target_suffixes": 415,
+        "attempted_locks": 6358,
+        "attempted_credit": 6504,
+        "successful_credit": 6504
+      },
+      "old_keys": [
+        4,
+        10
+      ],
+      "new_keys": [
+        1,
+        5,
+        10
+      ]
+    }
+  ]
+}
