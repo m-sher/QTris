@@ -48,3 +48,24 @@ def test_large_surge_preserves_board_dimensions_and_tops_out_on_arrival():
     assert game._board.sum() == 360
     game.reset()
     assert game._board.shape == (40, 10) and not game._board.any()
+
+
+def test_open_ended_and_capped_pressure_match_across_forks_and_reset():
+    seed = 915569661
+    law = PressureLaw(0.15)
+    live = MatchedEnv(seed, law, None)
+    capped = MatchedEnv(seed, law, 6)
+    games = [live, capped]
+    pending = [[], [(4, 9)], [], [(4, 3)], [(1, 1)], [(4, 7)]]
+    for index, expected in enumerate(pending):
+        if index == 3:
+            games.append(live.fork())
+        for game in games:
+            game.play((Keys.HARD_DROP,))
+            assert [(rows, hole) for rows, hole, _ in game._garbage_queue] == expected
+            np.testing.assert_array_equal(game._board, live._board)
+    for game in games:
+        game.reset()
+        game.play((Keys.HARD_DROP,))
+        game.play((Keys.HARD_DROP,))
+        assert [(n, col) for n, col, _ in game._garbage_queue] == [(4, 9)]
