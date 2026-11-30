@@ -719,8 +719,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         hold_piece: PieceType,
         queue: List[PieceType],
     ) -> Tuple[bool, Piece, PieceType, List[PieceType]]:
-        # Valid action sequences never press hold twice, so `can_hold` is always True here.
-        if can_hold:
+        if can_hold and hold_piece != active_piece.piece_type:
             if hold_piece == PieceType.N:
                 # No piece held, so this is the first time holding
                 hold_piece = active_piece.piece_type
