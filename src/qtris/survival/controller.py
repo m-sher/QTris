@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from functools import cached_property
 from operator import index
@@ -89,6 +90,7 @@ class Position:
     coverage_complete: bool
     fallback: Candidate | None
     timed_out: bool
+    pending_packets: tuple[int, ...] | None = None
 
     @property
     def scored_candidates(self) -> tuple[Candidate, ...]:
@@ -242,6 +244,40 @@ def _action_order(candidate: Candidate) -> tuple[int, tuple[int, ...]]:
     return len(candidate.keys), candidate.keys
 
 
+def _public_packets(
+    current: PublicObservation,
+    previous: tuple[Position, Candidate] | None,
+    single_packet_limit: int | None,
+) -> tuple[int, ...] | None:
+    if single_packet_limit is None:
+        return None
+    if not current.pending:
+        return ()
+    if previous is None:
+        return None
+    position, candidate = previous
+    prior = position.pending_packets if position.observation.pending else ()
+    if prior is None:
+        return None
+    packets = deque(prior)
+    if packets:
+        low, high = map(int, candidate.attack_bounds)
+        if low != high:
+            return None
+        while packets and low >= packets[0]:
+            low -= packets.popleft()
+        if packets:
+            packets[0] -= low
+            if candidate.push_bounds[0]:
+                packets.popleft()
+    incoming = current.pending - sum(packets)
+    if not 0 <= incoming <= single_packet_limit:
+        return None
+    if incoming:
+        packets.append(incoming)
+    return tuple(packets)
+
+
 def _fallback_order(candidate: Candidate) -> tuple:
     return (
         candidate.possibly_dies,
@@ -276,6 +312,7 @@ class Controller:
         *,
         max_holes: int | None = 50,
         from_reset: bool = True,
+        single_packet_limit: int | None = None,
     ):
         profile = {} if profile is None else profile
         self._groups = frozenset(profile.get("forecast_groups", ()))
@@ -291,6 +328,11 @@ class Controller:
         self._holes = CHoleFinder()
         self._rotations = RotationSystem()
         self.max_holes = max_holes
+        self._single_packet_limit = (
+            None if single_packet_limit is None else index(single_packet_limit)
+        )
+        if self._single_packet_limit is not None and self._single_packet_limit < 1:
+            raise ValueError("Single-packet arrival limit must be positive")
         self._from_reset = from_reset
         self._locks_seen = 0
         self._previous: tuple[Position, Candidate] | None = None
@@ -376,6 +418,7 @@ class Controller:
         use_hold: bool,
         lock: tuple,
         deadline: float | None,
+        known_push: int | None,
     ) -> Candidate:
         rot, col, row, spin, keys = lock
         scores = [
@@ -422,11 +465,13 @@ class Controller:
         pending_after = (
             max(0, observation.pending - int(attack)) if len(scores) == 1 else -1
         )
-        push = (
-            (1, min(observation.pending, _BOARD_ROWS))
-            if not clears and observation.pending
-            else (0, 0)
-        )
+        push = (0, 0)
+        if not clears and observation.pending:
+            push = (
+                (known_push, known_push)
+                if known_push is not None
+                else (1, min(observation.pending, _BOARD_ROWS))
+            )
         holes = self._holes.count_holes(new_board)
         possibly_dies, certainly_dies = self._after_push_death(
             new_board, new_known, push, holes, deadline
@@ -487,6 +532,8 @@ class Controller:
 
     def collect(self, observation, *, deadline: float | None = None) -> Position:
         current = PublicObservation.read(observation)
+        packets = _public_packets(current, self._previous, self._single_packet_limit)
+        known_push = min(packets[0], _BOARD_ROWS) if packets else None
         last_position, last_candidate = self._previous or (None, None)
         try:
             board, known, pushed = _recover(
@@ -547,7 +594,14 @@ class Controller:
                         ):
                             continue
                         candidate = self._candidate(
-                            current, board, known, piece, use_hold, lock, deadline
+                            current,
+                            board,
+                            known,
+                            piece,
+                            use_hold,
+                            lock,
+                            deadline,
+                            known_push,
                         )
                         candidates[identity] = candidate
                         if (
@@ -572,6 +626,7 @@ class Controller:
             complete,
             cached,
             timed_out,
+            packets,
         )
 
     def _select(self, position: Position, forecast) -> tuple[Candidate | None, str]:
