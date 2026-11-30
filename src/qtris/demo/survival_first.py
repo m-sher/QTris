@@ -1,6 +1,7 @@
 """Display a survival-first controller playing solo or in a two-player duel."""
 
 from contextlib import ExitStack
+from itertools import count
 
 import numpy as np
 import pygame
@@ -31,7 +32,30 @@ def main(args):
             raise ValueError(f"no traces in {path}")
     law = None if duel else PressureLaw(args.garbage_chance, traces)
     with ExitStack() as stack:
-        if args.controller == "legacy-attention":
+        if args.controller == "public-mcts":
+            profile = dict(
+                sims=args.num_simulations,
+                leaves=args.leaves_per_round,
+                cpuct=args.c_puct,
+                search_budget_ms=args.search_budget_ms,
+                pc_prior_bonus=args.pc_prior_bonus,
+                single_packet_limit=4 if law.chance and not law.traces else None,
+            )
+            if args.pc10_planner:
+                from qtris.survival.live_pc10 import open_live_pc10
+
+                controller = open_live_pc10(
+                    args.checkpoint,
+                    cap=args.max_game_steps,
+                    planner=args.pc10_planner,
+                    **profile,
+                )
+            else:
+                from qtris.survival.public_mcts import open_public_mcts
+
+                controller = open_public_mcts(args.checkpoint, **profile)
+            players = [stack.enter_context(controller)]
+        elif args.controller == "legacy-attention":
             from qtris.survival.legacy_attention import open_legacy_controllers
 
             paths = [args.checkpoint]
@@ -59,11 +83,15 @@ def main(args):
         pygame.init()
         stack.callback(pygame.quit)
         cell, width = 20, 244
-        screen = pygame.display.set_mode((width * len(players), 530))
+        show_pending = not duel and (law.chance > 0 or bool(law.traces))
+        screen = pygame.display.set_mode(
+            (width * len(players), 553 if show_pending else 530)
+        )
         pygame.display.set_caption(f"QTris · {args.controller.capitalize()}")
         font = pygame.font.Font(None, 23)
         clock = pygame.time.Clock()
-        for step in range(args.max_game_steps):
+        steps = count() if args.max_game_steps is None else range(args.max_game_steps)
+        for step in steps:
             if any(event.type == pygame.QUIT for event in pygame.event.get()):
                 return
             outcomes = [timed_choice(p, obs) for p, obs in zip(players, observations)]
@@ -92,7 +120,7 @@ def main(args):
                         PIECE_COLORS[8].tolist(),
                         (x + col * cell, 6 + row * cell, cell - 1, cell - 1),
                     )
-                bank, combo, _ = obs["b2b_combo_garbage"].astype(int)
+                bank, combo, pending = obs["b2b_combo_garbage"].astype(int)
                 screen.blit(
                     font.render(
                         f"Lock {step + 1}   B2B {bank}   Combo {combo}", True, "white"
@@ -100,6 +128,11 @@ def main(args):
                     (x, 487),
                 )
                 screen.blit(font.render(choice.reason, True, "white"), (x, 510))
+                if show_pending:
+                    screen.blit(
+                        font.render(f"Pending garbage {pending}", True, "white"),
+                        (x, 533),
+                    )
             pygame.display.flip()
             if ended:
                 print(f"Game ended at lock {step + 1}")
