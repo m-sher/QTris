@@ -259,6 +259,7 @@ def run_episode(controller, env, locks, *, record_review_details=False):
     banks, decisions, past_attack = [], [], []
     reasons = Counter()
     died = False
+    stop_reason = "cap"
     neural_decisions = inference_attempts = incomplete_decisions = 0
     for lock in range(locks):
         decision, action, elapsed = timed_choice(controller, observation)
@@ -270,6 +271,7 @@ def run_episode(controller, env, locks, *, record_review_details=False):
         reasons[decision.reason] += 1
         if action is None:
             failures += int(not decision.keys)
+            stop_reason = "deadline" if elapsed > 100 else "no_keys"
             break
         result = env.play(action)
         if Keys.HOLD in action:
@@ -311,13 +313,18 @@ def run_episode(controller, env, locks, *, record_review_details=False):
         observation = result.observation
         died = result.died
         if died:
+            stop_reason = "death"
             break
     n = len(banks)
     terminal_bank = banks[-1] if n else int(observation["b2b_combo_garbage"][0])
     terminal_potential = surge_potential(terminal_bank)
     cashable_potential = 0 if died else terminal_potential
+    if stop_reason in ("deadline", "no_keys"):
+        cashable_potential = None
     report = dict(
         locks=n,
+        stop_reason=stop_reason,
+        completed_cap=stop_reason == "cap",
         hold_uses=hold_uses,
         hold_swaps=hold_swaps,
         first_hold_lock=first_hold_lock,
@@ -336,7 +343,9 @@ def run_episode(controller, env, locks, *, record_review_details=False):
         ordinary_attack=realized - productive - surge,
         terminal_surge_potential=terminal_potential,
         cashable_terminal_surge_potential=cashable_potential,
-        realized_plus_cashable_app=(realized + cashable_potential) / n if n else None,
+        realized_plus_cashable_app=(realized + cashable_potential) / n
+        if n and cashable_potential is not None
+        else None,
         last_half_app=float(np.mean(past_attack[n // 2 :])) if n else None,
         paid_setup_combos=setups,
         combo_uplift=combo_uplift,

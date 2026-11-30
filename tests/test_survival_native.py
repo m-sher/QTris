@@ -207,3 +207,74 @@ def test_direct_locks_keep_above_visible_landings_and_skip_blocked_spawns():
     board[18, 3] = 1
     assert direct_locks(board, piece, False) == []
     assert enumerate_locks(board, piece, False) == []
+
+
+def test_legacy_finders_fit_hold_and_hard_drop_in_the_key_budget():
+    env = _env()
+    finder = env._key_sequence_finder
+    board = np.zeros((40, 10), np.uint8)
+    piece = env._spawn_piece(PieceType.I)
+
+    sequences = finder.find_all(board, piece, 2, False)
+    assert (Keys.START, Keys.HARD_DROP) in map(tuple, sequences)
+
+    # The I is grounded at spawn on this platform, even after a tap left.
+    board[19, 3:7] = 1
+    for hold, expected_tap in ((False, True), (True, False)):
+        expected = (Keys.START, Keys.TAP_LEFT, Keys.HARD_DROP)
+        dense, landings = finder.find_placement_candidates(board, piece, 3, hold)
+        _, cols, _, _, unique = finder.find_unique_placements(
+            board, piece, 3, hold, with_sequences=True
+        )
+
+        assert (landings[2 * 4] == 17) == expected_tap
+        assert (2 in cols) == expected_tap
+        for sequences in (dense[landings >= 0], unique):
+            assert len(sequences) > 0
+            assert (expected in map(tuple, sequences)) == expected_tap
+            for keys in sequences:
+                assert keys[keys != Keys.PAD][-1] == Keys.HARD_DROP
+                _, clears, _, _, after, *_ = _execute(
+                    env,
+                    board,
+                    PieceType.J if hold else PieceType.I,
+                    PieceType.I,
+                    [PieceType.L],
+                    keys,
+                )
+                assert clears == 0
+                assert np.count_nonzero(after) == 8
+
+
+def test_short_legacy_beam_roots_replay_the_advertised_descriptors():
+    env = _env()
+    scorer = CB2BSearch()
+    board = np.zeros((40, 10), np.uint8)
+    active, held = PieceType.I, PieceType.O
+    queue = [PieceType.T, PieceType.L]
+    _, _, actions, _, sequences, rows = scorer.search_with_scores(
+        board,
+        active.value,
+        held.value,
+        np.array([piece.value for piece in queue], np.int32),
+        4,
+        -1,
+        0,
+        search_depth=1,
+        beam_width=16,
+        max_len=3,
+    )
+
+    # The only held lock that fits is O straight down from normalized column four.
+    assert actions[actions >= 160].tolist() == [176]
+    assert 2 * 4 in actions  # Unheld I still has a slot for the tap left.
+    for action, keys, row in zip(actions, sequences, rows, strict=True):
+        hold, local_action = divmod(int(action), 160)
+        rot, column_and_spin = divmod(local_action, 40)
+        col, spin = divmod(column_and_spin, 4)
+        piece = held if hold else active
+        expected, *_ = scorer.lock_score(
+            board, piece.value, rot, col, int(row), spin, 4, -1
+        )
+        _, _, _, _, played, *_ = _execute(env, board, active, held, queue, keys)
+        np.testing.assert_array_equal(played != 0, expected != 0)

@@ -26,12 +26,14 @@ def _split_into_waves(num_rows: int) -> list:
     """Even 3-wave split with earlier waves carrying the remainder (7 -> 3,2,2), so the larger
     wave lands first."""
     base, rem = divmod(num_rows, 3)
-    return [base + (1 if i < rem else 0) for i in range(3)]
+    return [base + (i < rem) for i in range(min(3, num_rows))]
 
 
 def _surge_segments(num_rows: int) -> list:
     """Trace garbage: 3 waves when the row count alone marks a surge (>6), else one slab."""
-    return _split_into_waves(num_rows) if num_rows > TRACE_SURGE_THRESHOLD else [num_rows]
+    return (
+        _split_into_waves(num_rows) if num_rows > TRACE_SURGE_THRESHOLD else [num_rows]
+    )
 
 
 # 40-row board = 20 visible + 20 buffer; row 0 = top. Pieces spawn just above the visible field
@@ -865,6 +867,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         num_garbage_rows, empty_column, _ = self._garbage_queue.pop(0)
         self._garbage_pushed_rows += num_garbage_rows
 
+        num_garbage_rows = min(num_garbage_rows, board.shape[0])
         garbage_rows = np.ones((num_garbage_rows, 10), dtype=np.float32)
         garbage_rows[:, empty_column] = 0.0
 

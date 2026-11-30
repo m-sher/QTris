@@ -99,17 +99,16 @@ def _legal_desc(env):
 
 
 def _position_with_break_and_maintain():
-    for seed in (7, 11, 13, 17, 19, 23):
-        env = _played_env(seed)
-        desc, slots = _legal_desc(env)
-        cands = _candidates(env, desc, slots)
-        breaks = [s for s, (c, a, b) in cands.items() if c > 0 and b == -1 and a > 0]
-        keeps = [s for s, (c, a, b) in cands.items() if c > 0 and b == BANK + 1]
-        if breaks and keeps:
-            return env, breaks[0], keeps[0], cands
-    raise AssertionError(
-        "no seed offered both a chain-breaking and a maintaining clear"
-    )
+    env = _played_env(seed=7, moves=0)
+    env._board[-4:, 1:] = 1
+    env._board[-5, 4:] = 1
+    env._vis_board[:] = env._board
+    env._active_piece = env._spawn_piece(PieceType.I)
+    desc, slots = _legal_desc(env)
+    cands = _candidates(env, desc, slots)
+    single = next(s for s in slots if cands[s] == (1, BANK + 1, -1))
+    quad = next(s for s in slots if cands[s] == (4, 5, BANK + 1))
+    return env, single, quad, cands
 
 
 def test_break_credit_follows_the_pending_queue():
