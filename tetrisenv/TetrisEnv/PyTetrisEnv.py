@@ -325,10 +325,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         return ts.restart(observation=observation, reward_spec=self._reward_spec)
 
     def _step(self, key_sequence: np.ndarray) -> ts.TimeStep:
-        """Execute one key sequence and return the resulting TimeStep. Sequences must end
-        in a hard drop: `_lock_piece` locks only at the piece's current location."""
-        self._step_num += 1
-
+        """Execute one placement through the first hard drop."""
         if self._episode_ended:
             return self.reset()
 
@@ -352,6 +349,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
             self._queue,
             key_sequence,
         )
+        self._step_num += 1
 
         if attack > 0:
             self._remove_attack_from_garbage_queue(attack)
@@ -475,10 +473,6 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         hold_piece = copy.deepcopy(hold_piece)
         queue = copy.deepcopy(queue)
 
-        clear = 0
-        top_out = False
-        next_piece = None
-        attack = 0
         can_hold = True
         for key in key_sequence:
             if key == Keys.HOLD:
@@ -499,18 +493,19 @@ class PyTetrisEnv(py_environment.PyEnvironment):
                     attack, is_spin = self._scorer.judge(
                         active_piece, board, next_board, clear
                     )
+                    return (
+                        top_out,
+                        clear,
+                        attack,
+                        is_spin,
+                        next_board,
+                        next_vis_board,
+                        next_piece,
+                        hold_piece,
+                        queue,
+                    )
 
-        return (
-            top_out,
-            clear,
-            attack,
-            is_spin,
-            next_board,
-            next_vis_board,
-            next_piece,
-            hold_piece,
-            queue,
-        )
+        raise ValueError("Action must contain a hard drop")
 
     def _spawn_piece(self, piece_type: PieceType) -> Piece:
         # All pieces spawn 3 cells from the left, just above the visible field (SPAWN_ROW).
