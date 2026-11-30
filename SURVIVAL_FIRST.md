@@ -180,6 +180,15 @@ on those placements (34.2% of generated attack). The same-move scoring
 premium attributable to the PC rule was 615 attack (24.2%), holding the
 incoming combo and bank fixed and excluding any hypothetical surge.
 
+Across eight separate 512-lock zero-garbage games, closed2649 generated 3,355
+attack and finished with 1,064 payable B2B (1.07886 total APP). Every game
+survived, preserved B2B and returned its keys within 100 ms. The 96 ten-lock
+intervals between successive perfect clears earned 1.25833 total APP across
+960 locks. The other 3,136 locks earned 1.02392. The strongest game on this
+panel was seed 1438986870 at 1.10547. In `uv run demo --replays`, select
+`Closed2649 PC10 + attention MCTS (512 locks)`. The paired results and replay
+checks are in `docs/diagnostics/2026-11-29-total-app/closed2649-long-and-coupled-bags.md`.
+
 On the eight development seeds the closed planner earned 1.10221 total APP
 without garbage. With the public packet-aware rescue and a 15% chance per
 lock of one to four rows, two games survived. The eight games generated 663
