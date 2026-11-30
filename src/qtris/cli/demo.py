@@ -8,6 +8,9 @@ from qtris.config import TRAINING_CHECKPOINT_DIR
 def main() -> None:
     parser = argparse.ArgumentParser(prog="demo")
     parser.add_argument(
+        "--replays", action="store_true", help="Open the archived replay gallery."
+    )
+    parser.add_argument(
         "--controller",
         choices=["mcts", "survival-first", "legacy-attention"],
         default="mcts",
@@ -91,6 +94,12 @@ def main() -> None:
         help="RNG seed for the piece sequence and garbage (default: 0).",
     )
     args = parser.parse_args()
+
+    if args.replays:
+        from qtris.demo.replays import main as show_replays
+
+        show_replays()
+        return
 
     if args.num_simulations is not None and args.num_simulations < 0:
         parser.error("--num-simulations must be nonnegative.")
