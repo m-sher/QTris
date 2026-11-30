@@ -1,0 +1,186 @@
+"""Matched exogenous-pressure games using the environment's real key playback."""
+
+from copy import copy, deepcopy
+from dataclasses import dataclass
+from hashlib import sha256
+from pathlib import Path
+from random import Random
+from time import perf_counter
+
+import numpy as np
+from TetrisEnv.PyTetrisEnv import PyTetrisEnv, _surge_segments
+
+
+@dataclass(frozen=True)
+class PressureLaw:
+    chance: float = 0.0
+    traces: tuple[Path, ...] = ()
+
+    def __post_init__(self):
+        if not 0 <= self.chance <= 1:
+            raise ValueError("garbage chance must be in [0, 1]")
+
+    @property
+    def name(self):
+        if self.traces:
+            return "trace-cap10-wave-gt6-v1"
+        chance = float(self.chance) or 0.0
+        return f"chance-{chance}-uniform1to4-v1"
+
+    @property
+    def reference_id(self):
+        digest = sha256(self.name.encode())
+        for path in self.traces:
+            digest.update(sha256(path.read_bytes()).digest())
+        return digest.hexdigest()
+
+    def events(self, seed, length):
+        rng = Random(f"qtris-pressure-v1/{seed}")
+        trace = None
+        source = None
+        offset = 0
+        if self.traces:
+            path = rng.choice(self.traces)
+            trace = np.load(path, allow_pickle=False)
+            if trace.ndim != 1 or not len(trace) or not np.isfinite(trace).all():
+                raise ValueError(f"invalid attack trace {path}")
+            source = sha256(path.read_bytes()).hexdigest()
+            offset = rng.randrange(len(trace))
+        events = []
+        for step in range(length):
+            if trace is not None:
+                rows = int(np.clip(trace[(offset + step) % len(trace)], 0, 10))
+                waves = _surge_segments(rows) if rows else ()
+            else:
+                rows = rng.randint(1, 4) if rng.random() < self.chance else 0
+                waves = (rows,) if rows else ()
+            events.append((tuple(waves), rng.randrange(10)))
+        return tuple(events), source
+
+
+class MatchedEnv(PyTetrisEnv):
+    """Apply the same pre-drawn arrival on a given lock in every alternative."""
+
+    def __init__(self, seed, law, length):
+        self.arrivals, self.trace_source = law.events(seed, length)
+        super().__init__(
+            queue_size=5,
+            max_holes=50,
+            max_steps=None,
+            max_len=15,
+            pathfinding=False,
+            seed=seed - 1,
+            idx=0,
+            use_shaping=False,
+            garbage_push_delay=1,
+        )
+        self.reset()
+
+    def _add_to_garbage_queue(self):
+        segments, hole = self.arrivals[self._step_num - 1]
+        for rows in segments:
+            self._garbage_queue.append((rows, hole, self._garbage_push_delay))
+
+    def fork(self):
+        branch = copy(self)
+        for attr in (
+            "_board",
+            "_vis_board",
+            "_active_piece",
+            "_next_bag",
+            "_queue",
+            "_scorer",
+            "_random",
+            "_tetrio_rng",
+            "_garbage_queue",
+        ):
+            setattr(branch, attr, deepcopy(getattr(self, attr)))
+        return branch
+
+    def public(self):
+        return public_view(self._create_observation())
+
+    def play(self, keys):
+        if self._episode_ended:
+            raise RuntimeError("cannot play after own death")
+        before = self._scorer._b2b
+        old_combo = self._scorer._combo
+        before_pending = self._get_total_garbage()
+        ts = self.step(keys if isinstance(keys, np.ndarray) else serialize(keys))
+        bank = self._scorer._b2b
+        attack = int(ts.reward["attack"])
+        lines = int(ts.reward["clear"])
+        productive = attack if bank > before else 0
+        # Each positive pre-combo base in Scorer.judge maps strictly increasingly
+        # to its multiplied score at fixed combo, including integer rounding.
+        base = (
+            (4 * productive + 3 + old_combo) // (4 + old_combo)
+            if old_combo > 0
+            else productive
+        )
+        if (
+            before < 0
+            and bank >= 0
+            and lines == 1
+            and old_combo > 0
+            and attack == int(np.log1p(1.25 * old_combo))
+        ):
+            base = 0
+        broke = before >= 0 and bank == -1
+        surge = surge_potential(before) if broke else 0
+        return Lock(
+            observation=public_view(ts.observation),
+            died=bool(ts.is_last()),
+            bank=bank,
+            lines=lines,
+            attack=attack,
+            productive=productive,
+            combo_uplift=productive - base,
+            broke=broke,
+            surge=surge,
+            outgoing_on_surge=max(0, attack - before_pending) if surge else 0,
+        )
+
+
+def surge_potential(bank):
+    """Return the surge bonus payable by breaking this B2B bank."""
+    return bank if bank >= 4 else 0
+
+
+def public_view(raw, prefix=""):
+    return {
+        name: raw[prefix + name] for name in ("board", "pieces", "b2b_combo_garbage")
+    }
+
+
+def timed_choice(policy, observation):
+    """Measure the deployed interface through serialization of the actual key buffer."""
+    start = perf_counter()
+    decision = policy.decide(observation)
+    action = serialize(decision.keys) if decision.keys else None
+    elapsed_ms = (perf_counter() - start) * 1000
+    if elapsed_ms > 100:
+        action = None
+    return decision, action, elapsed_ms
+
+
+def serialize(keys):
+    if not keys or len(keys) > 15 or keys[-1] != 10 or keys.count(10) != 1:
+        raise ValueError("expected one executable lock ending in HARD_DROP")
+    out = np.full(15, 11, dtype=np.int64)
+    out[: len(keys)] = keys
+    return out
+
+
+@dataclass(frozen=True)
+class Lock:
+    observation: dict
+    died: bool
+    bank: int
+    lines: int
+    attack: int
+    productive: int
+    combo_uplift: int
+    broke: bool
+    surge: int
+    outgoing_on_surge: int

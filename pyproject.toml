@@ -22,6 +22,7 @@ pretrain = "qtris.cli.pretrain:main"
 train    = "qtris.cli.train:main"
 demo     = "qtris.cli.demo:main"
 datagen  = "qtris.cli.datagen:main"
+survival-first = "qtris.cli.survival_first:main"
 
 [build-system]
 requires = ["hatchling"]

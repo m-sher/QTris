@@ -7,6 +7,7 @@
 #include <math.h>
 #include <omp.h>
 
+#include "lock_paths.h"
 #include "residuals.h"
 
 
@@ -111,6 +112,17 @@ typedef struct {
     int8_t delta_col;
 } BFSStateMeta;
 
+typedef union {
+    BFSStateMeta legacy[BFS_STATE_SPACE];
+    LockPath exact[MAX_PLACEMENTS];
+} BeamRootPaths;
+
+typedef struct {
+    bool exact_locks;
+    bool keep_bank;
+    int max_holes;
+} BeamOptions;
+
 // A single placement result from the internal BFS
 typedef struct {
     int rot;
@@ -132,6 +144,7 @@ typedef struct {
     int pieces_placed;         // Pieces placed along this search path (for APP denom)
     int rows_cleared;          // Lines cleared along this search path
     int chain_ramp;            // sum of combo index over b2b-maintaining clears that continued a combo along this path
+    int preview_combo_uplift, preview_perfect_clears, preview_t_clears, preview_t_waste;
     int hold_piece;
     int next_queue_idx;
     int depth0_placement_idx;  // Which placement was chosen at depth 0 (for output)
@@ -574,6 +587,10 @@ static void b2b_init_pieces(void) {
 // Collision / Movement Helpers (adapted from pathfinder.c)
 // ============================================================
 
+static inline uint16_t b2b_shift_row(uint16_t mask, int col) {
+    return (uint16_t)(col < 0 ? mask >> -col : mask << col);
+}
+
 static int b2b_check_collision(const uint16_t* board_rows, int board_height,
                                int piece_type, int rot, int r, int c) {
     PieceOrientation* ori = &B2B_PIECES[piece_type].orientations[rot];
@@ -586,7 +603,7 @@ static int b2b_check_collision(const uint16_t* board_rows, int board_height,
         int board_row = r + i;
         if (board_row < 0 || board_row >= board_height) continue;
         uint16_t mask = ori->row_masks[i];
-        uint16_t shifted = (c >= 0) ? (mask << c) : (mask >> (-c));
+        uint16_t shifted = b2b_shift_row(mask, c);
         if (board_rows[board_row] & shifted) return 1;
     }
     return 0;
@@ -739,7 +756,7 @@ static void lock_piece_on_board(uint16_t* board, int board_height,
         if (board_row < 0 || board_row >= board_height) continue;
         uint16_t mask = ori->row_masks[i];
         if (mask == 0) continue;
-        uint16_t shifted = (c >= 0) ? (mask << c) : (mask >> (-c));
+        uint16_t shifted = b2b_shift_row(mask, c);
         board[board_row] |= shifted;
     }
 }
@@ -962,8 +979,7 @@ static int find_placements(const uint16_t* board_rows, int board_height,
             }
         }
 
-        // BFS depth limit - keep paths short enough for max_len=15 sequences
-        // START + (opt HOLD) + path + HARD_DROP <= 15, so path <= 12
+        // START + optional HOLD + path + HARD_DROP fit within 15 keys.
         if (depth >= 12) continue;
 
         // Try all 8 moves
@@ -1110,6 +1126,16 @@ static void compute_reachability(const uint16_t* board, int board_height,
     }
 }
 
+static int count_board_enclosed_cells(const uint16_t* board, int board_height, int top) {
+    uint16_t reachable[BOARD_ROWS];
+    const uint16_t full_row = (1u << BOARD_COLS) - 1;
+    compute_reachability(board, board_height, top, reachable);
+    int holes = 0;
+    for (int r = top; r < board_height; r++)
+        holes += __builtin_popcount(full_row & ~(board[r] | reachable[r]));
+    return holes;
+}
+
 // Count enclosed hole SECTIONS (connected components) using precomputed
 // reachability.  A "section" is a maximal 4-connected group of enclosed
 // empty cells.
@@ -1238,7 +1264,7 @@ static bool b2b_clear_sky(const uint16_t* board, int piece_type, int rot, int r,
     const PieceOrientation* ori = &B2B_PIECES[piece_type].orientations[rot];
     for (int i = 0; i < 4; i++) {
         if (ori->row_masks[i] == 0) continue;
-        uint16_t cells = (uint16_t)(ori->row_masks[i]) << c;
+        uint16_t cells = b2b_shift_row(ori->row_masks[i], c);
         for (int row = 0; row < r + i; row++) {
             if (board[row] & cells) return false;
         }
@@ -1321,6 +1347,15 @@ static ImmobilePlacementResult count_immobile_placements(
     if (scan_start < 0) scan_start = 0;
     int scan_end = top_filled + 5;
     if (scan_end > board_height) scan_end = board_height;
+    int last_row = scan_end + 3 < board_height ? scan_end + 3 : board_height;
+    bool clearable = false;
+    for (int r = scan_start; r < last_row; r++) {
+        if (__builtin_popcount(board[r] & full_mask) >= 6) {
+            clearable = true;
+            break;
+        }
+    }
+    if (!clearable) return res;
 
     // Build per-piece-type best weight from queue position.
     // If a piece appears multiple times in the queue, use the best (earliest)
@@ -1356,22 +1391,24 @@ static ImmobilePlacementResult count_immobile_placements(
                 if (r + ori->max_row >= board_height) break;
 
                 for (int c = -ori->min_col; c < BOARD_COLS - ori->max_col; c++) {
-                    // 1. FITS: all piece cells are empty
+                    // The footprint fits and completes at least one row.
                     bool fits = true;
+                    int lines = 0;
                     for (int i = 0; i < 4; i++) {
                         if (ori->row_masks[i] == 0) continue;
                         int br = r + i;
-                        uint16_t shifted = (uint16_t)(ori->row_masks[i]) << c;
+                        uint16_t shifted = b2b_shift_row(ori->row_masks[i], c);
                         if (board[br] & shifted) { fits = false; break; }
+                        if (((board[br] | shifted) & full_mask) == full_mask) lines++;
                     }
-                    if (!fits) continue;
+                    if (!fits || !lines) continue;
 
                     // 2. REACHABLE: at least one piece cell is reachable
                     bool any_reachable = false;
                     for (int i = 0; i < 4 && !any_reachable; i++) {
                         if (ori->row_masks[i] == 0) continue;
                         int br = r + i;
-                        uint16_t shifted = (uint16_t)(ori->row_masks[i]) << c;
+                        uint16_t shifted = b2b_shift_row(ori->row_masks[i], c);
                         if (reachable[br] & shifted) any_reachable = true;
                     }
                     if (!any_reachable) continue;
@@ -1388,23 +1425,11 @@ static ImmobilePlacementResult count_immobile_placements(
                     }
                     if (!b2b_kick_reachable(board, board_height, pt, rot, r, c)) continue;
 
-                    // Valid immobile placement! Count clearable lines first.
-                    int lines = 0;
-                    for (int i = 0; i < 4; i++) {
-                        if (ori->row_masks[i] == 0) continue;
-                        int br = r + i;
-                        uint16_t shifted = (uint16_t)(ori->row_masks[i]) << c;
-                        uint16_t combined = board[br] | shifted;
-                        if ((combined & full_mask) == full_mask) lines++;
-                    }
-
-                    if (lines > 0) {
-                        clearing_placements_this_piece++;
-                        lines_this_piece += lines;
-                        if (lines > res.best_lines || (lines == res.best_lines && w > best_w)) {
-                            res.best_pt = pt; res.best_rot = rot; res.best_r = r; res.best_c = c;
-                            res.best_lines = lines; best_w = w;
-                        }
+                    clearing_placements_this_piece++;
+                    lines_this_piece += lines;
+                    if (lines > res.best_lines || (lines == res.best_lines && w > best_w)) {
+                        res.best_pt = pt; res.best_rot = rot; res.best_r = r; res.best_c = c;
+                        res.best_lines = lines; best_w = w;
                     }
                 }
             }
@@ -1770,6 +1795,50 @@ static void b2b_write_sequence(const BFSStateMeta* meta, int bfs_state,
     while (p < max_len) out_row[p++] = KEY_PAD;
 }
 
+static int beam_find_placements(const uint16_t* board, int height, int piece,
+                                Placement* out, BeamRootPaths* root,
+                                int max_len, bool hold, bool exact_locks) {
+    if (!exact_locks)
+        return find_placements(board, height, piece, out, MAX_PLACEMENTS,
+                               root ? root->legacy : NULL);
+
+    static __thread LockPath paths[BFS_STATE_SPACE * 4];
+    int count = enumerate_bounded_lock_paths_c(board, height, piece, SPAWN_ROW, 3,
+                                               hold, false, max_len - 1,
+                                               BFS_STATE_SPACE * 4, paths);
+    if (count < 0) return 0;
+    if (count > MAX_PLACEMENTS) count = MAX_PLACEMENTS;
+    for (int i = 0; i < count; i++) {
+        const LockPath* path = &paths[i];
+        int origin = B2B_PIECES[piece].orientations[path->rotation].min_col;
+        out[i] = (Placement){.rot = path->rotation, .col = path->norm_col - origin,
+                             .landing_row = path->landing_row, .spin_type = path->spin,
+                             .bfs_state = i};
+    }
+    if (root) memcpy(root->exact, paths, (size_t)count * sizeof(LockPath));
+    return count;
+}
+
+static void beam_write_sequence(const BeamRootPaths* root, int index, int hold,
+                                int max_len, bool exact_locks, int64_t* out) {
+    if (!exact_locks) {
+        b2b_write_sequence(root->legacy, index, hold, max_len, out);
+        return;
+    }
+    const LockPath* path = &root->exact[index];
+    out[0] = KEY_START;
+    for (int i = 0; i < path->length; i++) out[i + 1] = path->keys[i];
+    for (int i = path->length + 1; i < max_len; i++) out[i] = KEY_PAD;
+}
+
+static bool beam_within_limits(const SearchState* state, int height, int previous_bank,
+                                const BeamOptions* options) {
+    if (options->keep_bank && state->b2b < previous_bank) return false;
+    if (options->max_holes < 0) return true;
+    int top = height - max_stack_height_c(state->board, height);
+    return count_board_enclosed_cells(state->board, height, top) <= options->max_holes;
+}
+
 // ============================================================
 // Parallel beam child expansion helper (depths 1+)
 // ============================================================
@@ -1784,7 +1853,8 @@ static inline void expand_and_insert(
     int new_hold_piece,
     int new_queue_idx,
     uint8_t new_bag_seen,
-    const int* queue, int queue_len
+    const int* queue, int queue_len,
+    const BeamOptions* options
 ) {
     SearchState child;
     memcpy(child.board, parent->board, sizeof(uint16_t) * board_height);
@@ -1849,7 +1919,8 @@ static inline void expand_and_insert(
         compute_col_heights_full(child.board, board_height, child.col_heights);
     }
 
-    if (placement_is_dead(&child, board_height)) return;
+    if (placement_is_dead(&child, board_height) ||
+        !beam_within_limits(&child, board_height, parent->b2b, options)) return;
 
     latch_unlicensed_cash(&child, clears, pl->spin_type, perfect_clear, parent->combo,
                           mean_col_heights(parent->col_heights), ar.attack);
@@ -1868,7 +1939,8 @@ static inline void expand_and_insert(
 // Beam Search Entry Point
 // ============================================================
 
-void b2b_search_c(
+static void b2b_search_impl(
+    BeamOptions options,
     const uint16_t* board_rows,     // Board bitmasks (board_height rows)
     int board_height,               // Typically 24
     int active_piece,               // Current active piece type (1-7)
@@ -1897,6 +1969,7 @@ void b2b_search_c(
     int* out_root_landing_rows      // [max_roots] BFS lock row (0..board_height-1)
 ) {
     if (out_num_roots) *out_num_roots = 0;
+    bool exact_locks = options.exact_locks;
     if (!b2b_initialized) b2b_init_pieces();
     if (!zobrist_initialized) zobrist_init();
     tt_new_generation();
@@ -1930,8 +2003,7 @@ void b2b_search_c(
     }
 
     // Store depth-0 BFS meta and placement info for sequence reconstruction
-    static __thread BFSStateMeta depth0_meta_active[BFS_STATE_SPACE];
-    static __thread BFSStateMeta depth0_meta_hold[BFS_STATE_SPACE];
+    static __thread BeamRootPaths depth0_paths[2];
     static __thread Placement depth0_placements[MAX_PLACEMENTS * 2];
     static __thread int depth0_is_hold[MAX_PLACEMENTS * 2];
     int depth0_count = 0;
@@ -1960,18 +2032,17 @@ void b2b_search_c(
     Placement fallback_pl = {0};
     int fallback_is_hold = 0;
     int fallback_piece = active_piece;
-    BFSStateMeta* fallback_meta = depth0_meta_active;
     bool have_fallback = false;
 
     Placement placements[MAX_PLACEMENTS];
     int np;
 
     // Active piece placements
-    np = find_placements(board_rows, board_height, active_piece, placements, MAX_PLACEMENTS,
-                         depth0_meta_active);
+    np = beam_find_placements(board_rows, board_height, active_piece, placements,
+                              &depth0_paths[0], max_len, false, exact_locks);
     if (np > 0 && !have_fallback) {
         fallback_pl = placements[0]; fallback_is_hold = 0;
-        fallback_piece = active_piece; fallback_meta = depth0_meta_active;
+        fallback_piece = active_piece;
         have_fallback = true;
     }
 
@@ -2048,18 +2119,19 @@ void b2b_search_c(
         depth0_count++;
         // Near-death roots are emitted as (very-low-scored) candidates but NOT expanded:
         // skipping next_beam_size++ reuses this slot for the next root.
-        if (placement_is_dead(s, board_height)) { continue; }
+        if (placement_is_dead(s, board_height) ||
+            !beam_within_limits(s, board_height, b2b, &options)) continue;
         next_beam_size++;
     }
 
     // Hold piece placements
     if (hold_piece != PIECE_N) {
         // Swap: play hold piece, hold becomes active
-        np = find_placements(board_rows, board_height, hold_piece, placements, MAX_PLACEMENTS,
-                             depth0_meta_hold);
+        np = beam_find_placements(board_rows, board_height, hold_piece, placements,
+                                  &depth0_paths[1], max_len, true, exact_locks);
         if (np > 0 && !have_fallback) {
             fallback_pl = placements[0]; fallback_is_hold = 1;
-            fallback_piece = hold_piece; fallback_meta = depth0_meta_hold;
+            fallback_piece = hold_piece;
             have_fallback = true;
         }
 
@@ -2135,17 +2207,18 @@ void b2b_search_c(
             depth0_is_hold[depth0_count] = 1;
             depth0_count++;
             // Emit near-death roots as candidates but don't expand (see no-hold branch).
-            if (placement_is_dead(s, board_height)) { continue; }
+            if (placement_is_dead(s, board_height) ||
+                !beam_within_limits(s, board_height, b2b, &options)) continue;
             next_beam_size++;
         }
     } else if (queue_len > 0) {
         // No hold piece yet - hold swaps active with first queue piece
         int swap_piece = queue[0];
-        np = find_placements(board_rows, board_height, swap_piece, placements, MAX_PLACEMENTS,
-                             depth0_meta_hold);
+        np = beam_find_placements(board_rows, board_height, swap_piece, placements,
+                                  &depth0_paths[1], max_len, true, exact_locks);
         if (np > 0 && !have_fallback) {
             fallback_pl = placements[0]; fallback_is_hold = 1;
-            fallback_piece = swap_piece; fallback_meta = depth0_meta_hold;
+            fallback_piece = swap_piece;
             have_fallback = true;
         }
 
@@ -2221,7 +2294,8 @@ void b2b_search_c(
             depth0_is_hold[depth0_count] = 1;
             depth0_count++;
             // Emit near-death roots as candidates but don't expand (see no-hold branch).
-            if (placement_is_dead(s, board_height)) { continue; }
+            if (placement_is_dead(s, board_height) ||
+                !beam_within_limits(s, board_height, b2b, &options)) continue;
             next_beam_size++;
         }
     }
@@ -2273,21 +2347,24 @@ void b2b_search_c(
                         int spec_piece = remaining[pi];
                         uint8_t new_bag = bag_consume_piece(parent->bag_seen, spec_piece);
 
-                        np_local = find_placements(parent->board, board_height, spec_piece,
-                                                   local_pl, MAX_PLACEMENTS, NULL);
+                        np_local = beam_find_placements(
+                            parent->board, board_height, spec_piece, local_pl, NULL,
+                            max_len, false, exact_locks);
                         for (int i = 0; i < np_local; i++)
                             expand_and_insert(next_beam, &next_count, max_next,
                                 parent, board_height, spec_piece, &local_pl[i],
-                                parent->hold_piece, qi + 1, new_bag, queue, queue_len);
+                                parent->hold_piece, qi + 1, new_bag, queue, queue_len,
+                                &options);
 
                         if (parent->hold_piece != PIECE_N) {
                             int held = parent->hold_piece;
-                            np_local = find_placements(parent->board, board_height, held,
-                                                       local_pl, MAX_PLACEMENTS, NULL);
+                            np_local = beam_find_placements(
+                                parent->board, board_height, held, local_pl, NULL,
+                                max_len, true, exact_locks);
                             for (int i = 0; i < np_local; i++)
                                 expand_and_insert(next_beam, &next_count, max_next,
                                     parent, board_height, held, &local_pl[i],
-                                    spec_piece, qi + 1, new_bag, queue, queue_len);
+                                    spec_piece, qi + 1, new_bag, queue, queue_len, &options);
                         }
                     }
                     continue;
@@ -2296,30 +2373,34 @@ void b2b_search_c(
                 int piece = queue[qi];
 
                 // Place current piece (no hold)
-                np_local = find_placements(parent->board, board_height, piece,
-                                           local_pl, MAX_PLACEMENTS, NULL);
+                np_local = beam_find_placements(
+                    parent->board, board_height, piece, local_pl, NULL,
+                    max_len, false, exact_locks);
                 for (int i = 0; i < np_local; i++)
                     expand_and_insert(next_beam, &next_count, max_next,
                         parent, board_height, piece, &local_pl[i],
-                        parent->hold_piece, qi + 1, parent->bag_seen, queue, queue_len);
+                        parent->hold_piece, qi + 1, parent->bag_seen, queue, queue_len,
+                        &options);
 
                 // Hold swap
                 if (parent->hold_piece != PIECE_N) {
                     int held = parent->hold_piece;
-                    np_local = find_placements(parent->board, board_height, held,
-                                               local_pl, MAX_PLACEMENTS, NULL);
+                    np_local = beam_find_placements(
+                        parent->board, board_height, held, local_pl, NULL,
+                        max_len, true, exact_locks);
                     for (int i = 0; i < np_local; i++)
                         expand_and_insert(next_beam, &next_count, max_next,
                             parent, board_height, held, &local_pl[i],
-                            piece, qi + 1, parent->bag_seen, queue, queue_len);
+                            piece, qi + 1, parent->bag_seen, queue, queue_len, &options);
                 } else if (qi + 1 < queue_len) {
                     int play_piece = queue[qi + 1];
-                    np_local = find_placements(parent->board, board_height, play_piece,
-                                               local_pl, MAX_PLACEMENTS, NULL);
+                    np_local = beam_find_placements(
+                        parent->board, board_height, play_piece, local_pl, NULL,
+                        max_len, true, exact_locks);
                     for (int i = 0; i < np_local; i++)
                         expand_and_insert(next_beam, &next_count, max_next,
                             parent, board_height, play_piece, &local_pl[i],
-                            piece, qi + 2, parent->bag_seen, queue, queue_len);
+                            piece, qi + 2, parent->bag_seen, queue, queue_len, &options);
                 }
             }
         }
@@ -2343,17 +2424,16 @@ void b2b_search_c(
 
     // ---- Extract best result ----
     if (curr_beam_size == 0) {
-        if (have_fallback) {
+        if (have_fallback && !options.keep_bank && options.max_holes < 0) {
             // All placements were pruned as dead - emit the first available placement so
             // the caller always gets a valid action.
             int fp = fallback_piece;
             int norm_col = fallback_pl.col + B2B_PIECES[fp].orientations[fallback_pl.rot].min_col;
             *out_action_index = fallback_is_hold * 160 + fallback_pl.rot * 40
                               + norm_col * 4 + fallback_pl.spin_type;
-            b2b_write_sequence(fallback_meta, fallback_pl.bfs_state,
-                               fallback_is_hold, max_len, out_best_sequence);
+            beam_write_sequence(&depth0_paths[fallback_is_hold], fallback_pl.bfs_state,
+                                fallback_is_hold, max_len, exact_locks, out_best_sequence);
         } else {
-            // Spawn completely blocked - no placement exists at all.
             *out_action_index = -1;
             for (int i = 0; i < max_len; i++) out_best_sequence[i] = KEY_PAD;
         }
@@ -2385,8 +2465,8 @@ void b2b_search_c(
     *out_action_index = is_hold * 160 + best_pl->rot * 40 + norm_col * 4 + best_pl->spin_type;
 
     // Reconstruct key sequence
-    BFSStateMeta* meta_src = is_hold ? depth0_meta_hold : depth0_meta_active;
-    b2b_write_sequence(meta_src, best_pl->bfs_state, is_hold, max_len, out_best_sequence);
+    beam_write_sequence(&depth0_paths[is_hold], best_pl->bfs_state, is_hold,
+                        max_len, exact_locks, out_best_sequence);
 
     // Legal roots retain their descriptors even without a final-frontier descendant.
     if (want_roots) {
@@ -2400,9 +2480,8 @@ void b2b_search_c(
             out_root_action_indices[n] = rih * 160 + rpl->rot * 40 + rcol * 4 + rpl->spin_type;
             out_root_scores[n] = root_best[ri];
             if (out_root_landing_rows) out_root_landing_rows[n] = rpl->landing_row;
-            BFSStateMeta* rmeta = rih ? depth0_meta_hold : depth0_meta_active;
-            b2b_write_sequence(rmeta, rpl->bfs_state, rih, max_len,
-                               &out_root_sequences[(size_t)n * max_len]);
+            beam_write_sequence(&depth0_paths[rih], rpl->bfs_state, rih, max_len,
+                                exact_locks, &out_root_sequences[(size_t)n * max_len]);
             n++;
         }
         *out_num_roots = n;
@@ -2410,6 +2489,32 @@ void b2b_search_c(
 
     free(curr_beam);
     free(next_beam);
+}
+
+void b2b_search_c(
+    const uint16_t* board, int height, int active, int hold,
+    const int* queue, int queue_len, int b2b, int combo, int garbage, int push_delay,
+    int bag_seen, int depth, int width, int max_len, int* action, int64_t* sequence,
+    int max_roots, int* num_roots, int* root_actions, float* root_scores,
+    int64_t* root_sequences, int* root_rows
+) {
+    BeamOptions options = {.max_holes = -1};
+    b2b_search_impl(options, board, height, active, hold, queue, queue_len, b2b, combo,
+                    garbage, push_delay, bag_seen, depth, width, max_len, action, sequence,
+                    max_roots, num_roots, root_actions, root_scores, root_sequences, root_rows);
+}
+
+void b2b_search_with_options_c(
+    const uint16_t* board, int height, int active, int hold,
+    const int* queue, int queue_len, int b2b, int combo, int garbage, int push_delay,
+    int bag_seen, int depth, int width, int max_len, int* action, int64_t* sequence,
+    int max_roots, int* num_roots, int* root_actions, float* root_scores,
+    int64_t* root_sequences, int* root_rows, int exact_locks, int keep_bank, int max_holes
+) {
+    BeamOptions options = {exact_locks != 0, keep_bank != 0, max_holes};
+    b2b_search_impl(options, board, height, active, hold, queue, queue_len, b2b, combo,
+                    garbage, push_delay, bag_seen, depth, width, max_len, action, sequence,
+                    max_roots, num_roots, root_actions, root_scores, root_sequences, root_rows);
 }
 
 // ============================================================
@@ -2523,6 +2628,544 @@ void b2b_lock_score_c(uint16_t* board, int board_height,
     *out_new_combo = ar.new_combo;
 }
 
+
+static int count_enclosed_cells(const uint16_t* board, int height) {
+    return count_board_enclosed_cells(board, BOARD_ROWS, BOARD_ROWS - height);
+}
+
+// Zero-garbage rollout batches
+
+#define SURVIVAL_LOCK_CAPACITY (BFS_STATE_SPACE * 4)
+
+static int survival_lock_paths(const uint16_t* board, int piece, bool swap,
+                               LockPath* locks) {
+    int count = enumerate_lock_paths_c(board, piece, SPAWN_ROW, 3, swap, false,
+                                       SURVIVAL_LOCK_CAPACITY, locks);
+    if (count < 0) return count;
+
+    LockPath direct[BOARD_COLS];
+    int direct_count = enumerate_lock_paths_c(board, piece, SPAWN_ROW, 3, swap,
+                                              true, BOARD_COLS, direct);
+    if (direct_count < 0) return direct_count;
+    for (int i = 0; i < direct_count; i++) {
+        const LockPath* path = &direct[i];
+        int seen = 0;
+        while (seen < count) {
+            const LockPath* other = &locks[seen];
+            if (other->rotation == path->rotation && other->norm_col == path->norm_col &&
+                other->landing_row == path->landing_row && other->spin == path->spin)
+                break;
+            seen++;
+        }
+        if (seen < count) continue;
+
+        int insert = count;
+        while (insert > 0) {
+            const LockPath* other = &locks[insert - 1];
+            int cmp = path->length - other->length;
+            if (cmp == 0) cmp = memcmp(path->keys, other->keys, (size_t)path->length);
+            if (cmp >= 0) break;
+            locks[insert--] = *other;
+        }
+        locks[insert] = *path;
+        count++;
+    }
+    return count;
+}
+
+int64_t survival_rollout_c(const uint16_t* boards, const int32_t* pieces,
+                           const int32_t* banks, const int32_t* combos, int states,
+                           int max_holes, int64_t capacity, int64_t* offsets,
+                           int8_t* moves, int8_t* keys, uint16_t* afterboards,
+                           int32_t* effects, int8_t* next_pieces, float* board_cost) {
+    if (!b2b_initialized) b2b_init_pieces();
+    LockPath locks[2][SURVIVAL_LOCK_CAPACITY + BOARD_COLS];
+    int64_t total = 0;
+    offsets[0] = 0;
+    for (int s = 0; s < states; s++) {
+        const uint16_t* board = boards + (size_t)s * BOARD_ROWS;
+        const int32_t* queue = pieces + (size_t)s * 7;
+        int played[2] = {queue[0], queue[1] ? queue[1] : queue[2]};
+        int counts[2] = {0, 0}, index[2] = {0, 0};
+        for (int swap = 0; swap < 2; swap++) {
+            if (swap && queue[0] == queue[1]) continue;
+            counts[swap] = survival_lock_paths(board, played[swap], swap, locks[swap]);
+            if (counts[swap] < 0) return -1;
+        }
+
+        int64_t first = total;
+        total += counts[0] + counts[1];
+        offsets[s + 1] = total;
+        if (total > capacity) continue;
+
+        for (int64_t i = first; i < total; i++) {
+            bool swap = index[0] == counts[0] ||
+                (index[1] < counts[1] &&
+                 locks[1][index[1]].length <= locks[0][index[0]].length);
+            const LockPath* lock = &locks[swap][index[swap]++];
+            int8_t* move = moves + i * 5;
+            move[0] = swap;
+            move[1] = lock->rotation;
+            move[2] = lock->norm_col;
+            move[3] = lock->landing_row;
+            move[4] = lock->spin;
+            int8_t* path = keys + i * LOCK_MAX_KEYS;
+            memcpy(path, lock->keys, (size_t)lock->length);
+            memset(path + lock->length, KEY_PAD, LOCK_MAX_KEYS - lock->length);
+
+            uint16_t* after = afterboards + i * BOARD_ROWS;
+            memcpy(after, board, BOARD_ROWS * sizeof(*after));
+            int32_t* result = effects + i * 5;
+            float attack;
+            b2b_lock_score_c(after, BOARD_ROWS, played[swap], lock->rotation,
+                             lock->norm_col, lock->landing_row, lock->spin,
+                             banks[s], combos[s], &result[2], &attack, &result[0],
+                             &result[1]);
+            if (!(attack < (float)INT32_MAX)) return -1;
+            int height = max_stack_height_c(after, BOARD_ROWS);
+            int holes = count_enclosed_cells(after, height);
+            result[3] = (int32_t)attack;
+            result[4] = board_topped_out(after, BOARD_ROWS) ||
+                        (max_holes >= 0 && holes > max_holes);
+
+            int8_t heights[BOARD_COLS];
+            compute_col_heights_full(after, BOARD_ROWS, heights);
+            int cost = 8 * holes + heights[0];
+            for (int c = 1; c < BOARD_COLS; c++)
+                cost += heights[c] + 2 * abs(heights[c] - heights[c - 1]);
+            board_cost[i] = (float)cost;
+
+            int draw = 2 + (swap && queue[1] == PIECE_N);
+            int8_t* next = next_pieces + i * 7;
+            next[0] = queue[draw];
+            next[1] = swap ? queue[0] : queue[1];
+            for (int j = 2; j < 7; j++) {
+                int revealed = draw + j - 1;
+                next[j] = revealed < 7 ? queue[revealed] : -1;
+            }
+        }
+    }
+    return total;
+}
+
+// Bounded public perfect-clear search
+
+#define PC_MAX_LOCKS 5
+#define PC_CACHE_SIZE (1u << 14)
+
+typedef struct {
+    int8_t move[5];
+    int8_t keys[LOCK_MAX_KEYS];
+    int32_t effects[5];
+} PCStep;
+
+typedef struct {
+    uint16_t board[BOARD_ROWS];
+    int active, hold, draw, bank, combo, remaining;
+    int64_t attack;
+} PCCacheEntry;
+
+typedef struct {
+    const int32_t* pieces;
+    LockPath* locks;
+    PCCacheEntry* cache;
+    int depth, max_holes, limit;
+    int64_t nodes, max_nodes, best_value;
+    double stop;
+    PCStep path[PC_MAX_LOCKS], best[PC_MAX_LOCKS];
+} PCSearch;
+
+static bool pc_limit_reached(PCSearch* search) {
+    if (search->nodes >= search->max_nodes) search->limit = 1;
+    else if (search->stop < INFINITY && omp_get_wtime() >= search->stop)
+        search->limit = 2;
+    return search->limit != 0;
+}
+
+static bool pc_board_bound(const uint16_t* board, int cells, int remaining) {
+    int total = cells + 4 * remaining;
+    if (total % BOARD_COLS || total > 4 * remaining * BOARD_COLS) return false;
+    int rows = 0;
+    for (int r = 0; r < BOARD_ROWS; r++) rows += board[r] != 0;
+    return rows <= total / BOARD_COLS;
+}
+
+static bool pc_cached(PCSearch* search, const uint16_t* board, int active, int hold,
+                      int draw, int bank, int combo, int remaining, int64_t attack) {
+    if (!search->cache) return false;
+    uint64_t hash = state_hash_rows(board, BOARD_ROWS, bank, combo,
+                                    hold, draw, 0, 0, 0);
+    PCCacheEntry* found = &search->cache[hash & (PC_CACHE_SIZE - 1)];
+    if (found->remaining == remaining && found->active == active &&
+        found->hold == hold && found->draw == draw &&
+        found->bank == bank && found->combo == combo && found->attack >= attack &&
+        memcmp(found->board, board, sizeof(found->board)) == 0)
+        return true;
+    memcpy(found->board, board, sizeof(found->board));
+    found->active = active;
+    found->hold = hold;
+    found->draw = draw;
+    found->bank = bank;
+    found->combo = combo;
+    found->remaining = remaining;
+    found->attack = attack;
+    return false;
+}
+
+static void pc_search(PCSearch* search, const uint16_t* board, int active, int hold,
+                      int draw, int bank, int combo, int cells, int64_t attack,
+                      int ply) {
+    int remaining = search->depth - ply;
+    if (pc_cached(search, board, active, hold, draw, bank, combo, remaining, attack) ||
+        pc_limit_reached(search)) return;
+
+    LockPath* locks[2] = {
+        search->locks + (2 * ply) * SURVIVAL_LOCK_CAPACITY,
+        search->locks + (2 * ply + 1) * SURVIVAL_LOCK_CAPACITY,
+    };
+    int played[2] = {active, hold ? hold : search->pieces[draw]};
+    int count[2] = {0, 0}, index[2] = {0, 0};
+    for (int swap = 0; swap < 2; swap++) {
+        if (swap && active == hold) continue;
+        count[swap] = enumerate_lock_paths_c(board, played[swap], SPAWN_ROW, 3,
+                                             swap, false, SURVIVAL_LOCK_CAPACITY,
+                                             locks[swap]);
+        if (count[swap] < 0) {
+            search->limit = -1;
+            return;
+        }
+    }
+
+    while (index[0] < count[0] || index[1] < count[1]) {
+        if (pc_limit_reached(search)) return;
+        search->nodes++;
+        bool swap = index[0] == count[0] ||
+            (index[1] < count[1] &&
+             locks[1][index[1]].length <= locks[0][index[0]].length);
+        const LockPath* lock = &locks[swap][index[swap]++];
+        uint16_t after[BOARD_ROWS];
+        memcpy(after, board, sizeof(after));
+        int lines, next_bank, next_combo;
+        float earned;
+        b2b_lock_score_c(after, BOARD_ROWS, played[swap], lock->rotation,
+                         lock->norm_col, lock->landing_row, lock->spin, bank, combo,
+                         &lines, &earned, &next_bank, &next_combo);
+        if (!(earned < (float)INT32_MAX)) {
+            search->limit = -1;
+            return;
+        }
+        int after_cells = cells + 4 - BOARD_COLS * lines;
+        if (next_bank < bank || !pc_board_bound(after, after_cells, remaining - 1) ||
+            board_topped_out(after, BOARD_ROWS)) continue;
+
+        int height = max_stack_height_c(after, BOARD_ROWS);
+        if (search->max_holes >= 0 &&
+            height * BOARD_COLS - after_cells > search->max_holes &&
+            count_enclosed_cells(after, height) > search->max_holes) continue;
+
+        int64_t total_attack = attack + (int32_t)earned;
+        PCStep* step = &search->path[ply];
+        *step = (PCStep){
+            .move = {swap, lock->rotation, lock->norm_col,
+                     lock->landing_row, lock->spin},
+            .effects = {next_bank, next_combo, lines, (int32_t)earned, 0},
+        };
+        memcpy(step->keys, lock->keys, (size_t)lock->length);
+        memset(step->keys + lock->length, KEY_PAD, LOCK_MAX_KEYS - lock->length);
+
+        if (remaining == 1) {
+            int64_t value = total_attack + (next_bank >= 4 ? next_bank : 0);
+            if (height == 0 && value > search->best_value) {
+                search->best_value = value;
+                memcpy(search->best, search->path,
+                       (size_t)search->depth * sizeof(PCStep));
+            }
+        } else {
+            int next_active = draw + (swap && hold == PIECE_N);
+            pc_search(search, after, search->pieces[next_active], swap ? active : hold,
+                      next_active + 1, next_bank, next_combo, after_cells, total_attack,
+                      ply + 1);
+            if (search->limit) return;
+        }
+    }
+}
+
+int public_pc_solve_c(const uint16_t* board, const int32_t* pieces, int bank, int combo,
+                      int max_locks, int max_holes, int64_t max_nodes, double seconds,
+                      int64_t* nodes, int* limit, int8_t* moves, int8_t* keys,
+                      int32_t* effects) {
+    *nodes = 0;
+    *limit = 0;
+    if (max_locks < 1 || max_locks > PC_MAX_LOCKS) return -1;
+
+    int cells = 0;
+    for (int r = 0; r < BOARD_ROWS; r++) cells += __builtin_popcount(board[r]);
+    int depth = 1;
+    while (depth <= max_locks && (cells + 4 * depth) % BOARD_COLS) depth++;
+    if (depth > max_locks || !pc_board_bound(board, cells, depth) ||
+        board_topped_out(board, BOARD_ROWS)) return 0;
+    int height = max_stack_height_c(board, BOARD_ROWS);
+    if (max_holes >= 0 && height * BOARD_COLS - cells > max_holes &&
+        count_enclosed_cells(board, height) > max_holes) return 0;
+
+    if (!b2b_initialized) b2b_init_pieces();
+    if (!zobrist_initialized) zobrist_init();
+    PCSearch search = {
+        .pieces = pieces,
+        .depth = depth,
+        .max_holes = max_holes,
+        .max_nodes = max_nodes,
+        .best_value = -1,
+        .stop = seconds < 0.0 ? INFINITY : omp_get_wtime() + seconds,
+    };
+    size_t lock_capacity = (size_t)depth * 2 * SURVIVAL_LOCK_CAPACITY;
+    search.locks = malloc(lock_capacity * sizeof(LockPath));
+    if (!search.locks) return -1;
+    search.cache = calloc(PC_CACHE_SIZE, sizeof(PCCacheEntry));
+    pc_search(&search, board, pieces[0], pieces[1], 2, bank, combo, cells, 0, 0);
+    free(search.locks);
+    free(search.cache);
+    *nodes = search.nodes;
+    *limit = search.limit;
+    if (search.limit < 0) return -1;
+    if (search.best_value < 0) return 0;
+    for (int i = 0; i < depth; i++) {
+        memcpy(moves + i * 5, search.best[i].move, sizeof(search.best[i].move));
+        memcpy(keys + i * LOCK_MAX_KEYS, search.best[i].keys,
+               sizeof(search.best[i].keys));
+        memcpy(effects + i * 5, search.best[i].effects, sizeof(search.best[i].effects));
+    }
+    return depth;
+}
+
+// Public-preview beam
+
+#define PREVIEW_PIECES 5
+#define PREVIEW_MAX_WIDTH 128
+
+typedef struct {
+    float attack, surplus, combo, pc, geometry, risk, spin, chain;
+    const uint64_t* pc_keys;
+    const uint32_t* pc_values;
+    size_t pc_count;
+    int pc_height;
+    float pc_scale, t_clear, t_waste;
+} PreviewWeights;
+
+static const PreviewWeights PREVIEW_DEFAULT = {
+    .attack = 24.0f, .geometry = 1.0f, .risk = 1.0f, .spin = 1.0f, .chain = 1.0f,
+};
+
+// Geometric completion potential in the low-board reverse table.
+static float preview_pc_potential(const PreviewWeights* weights, const uint16_t* board,
+                                  int height, int hold, int draw, const int* queue) {
+    if (!weights->pc_scale || !height || height > weights->pc_height) return 0.0f;
+    uint64_t key = 0;
+    for (int r = BOARD_ROWS - height; r < BOARD_ROWS; r++)
+        key = (key << BOARD_COLS) | board[r];
+    size_t lo = 0, hi = weights->pc_count;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (weights->pc_keys[mid] < key) lo = mid + 1;
+        else hi = mid;
+    }
+    if (lo == weights->pc_count || weights->pc_keys[lo] != key) return 0.0f;
+    uint32_t value = weights->pc_values[lo];
+    int locks = value & 255, credit = (value >> 8) & 255;
+    int first = (value >> 16) & 127, recipes = value >> 24;
+    int playable = hold ? (1 << (hold - 1)) : 0;
+    if (draw < PREVIEW_PIECES) playable |= 1 << (queue[draw] - 1);
+    if (!hold && draw + 1 < PREVIEW_PIECES) playable |= 1 << (queue[draw + 1] - 1);
+    float supply = (playable & first) ? 1.0f : 0.0f;
+    if (!supply && (draw >= PREVIEW_PIECES || (!hold && draw + 1 >= PREVIEW_PIECES)))
+        supply = (float)__builtin_popcount((unsigned int)first) / 7.0f;
+    int rows = (__builtin_popcountll(key) + 4 * locks) / BOARD_COLS;
+    float extra = fmaxf(0.0f, credit - 2.0f * rows + 1.0f);
+    float breadth = fminf(1.0f, (float)recipes / (1 << (locks - 1)));
+    return weights->pc_scale * supply * breadth * extra;
+}
+
+static bool preview_place(SearchState* child, const SearchState* parent,
+                          int piece, const LockPath* lock, int new_hold,
+                          int next_queue_index, int initial_bank, int max_holes,
+                          const int* queue, const PreviewWeights* weights) {
+    *child = *parent;
+    const PieceOrientation* ori = &B2B_PIECES[piece].orientations[lock->rotation];
+    lock_piece_on_board(child->board, BOARD_ROWS, piece, lock->rotation,
+                       lock->landing_row, lock->norm_col - ori->min_col);
+    int clears = clear_lines(child->board, BOARD_ROWS);
+    int height = max_stack_height_c(child->board, BOARD_ROWS);
+    AttackResult attack = compute_attack(clears, lock->spin, parent->b2b,
+                                         parent->combo, height == 0);
+    if (attack.new_b2b < parent->b2b || board_topped_out(child->board, BOARD_ROWS))
+        return false;
+
+    int upcoming[PREVIEW_PIECES + 1], num_upcoming = 0;
+    if (weights->spin || weights->chain) {
+        if (new_hold != PIECE_N) upcoming[num_upcoming++] = new_hold;
+        for (int i = next_queue_index; i < PREVIEW_PIECES; i++)
+            upcoming[num_upcoming++] = queue[i];
+    }
+
+    compute_col_heights_full(child->board, BOARD_ROWS, child->col_heights);
+    BoardStats stats = compute_board_stats(child->board, BOARD_ROWS, upcoming,
+                                           num_upcoming, child->col_heights);
+    if (max_holes >= 0 && stats.holes &&
+        count_enclosed_cells(child->board, height) > max_holes)
+        return false;
+
+    child->b2b = attack.new_b2b;
+    child->combo = attack.new_combo;
+    child->total_attack += attack.attack;
+    child->pieces_placed++;
+    child->rows_cleared += clears;
+    if (weights->combo && attack.b2b_maintaining && parent->combo > 0) {
+        AttackResult base = compute_attack(clears, lock->spin, parent->b2b,
+                                           -1, height == 0);
+        child->preview_combo_uplift += (int)(attack.attack - base.attack);
+    }
+    child->preview_perfect_clears += clears > 0 && height == 0;
+    if (piece == PIECE_T) {
+        bool full = clears > 0 && lock->spin == SPIN_T_FULL;
+        child->preview_t_clears += full;
+        child->preview_t_waste += !full && height != 0;
+    }
+    child->hold_piece = new_hold;
+    child->next_queue_idx = next_queue_index;
+    child->sort_hash = state_hash(child, BOARD_ROWS);
+
+    int banked = (child->b2b >= 4 ? child->b2b : 0) - initial_bank;
+    float height_ratio = (float)height / HEIGHT_REF;
+    float credit = child->total_attack + banked;
+    child->score = weights->attack * credit
+        + 5.0f * (child->b2b >= 0)
+        - weights->geometry * W_AVG_HEIGHT * stats.avg_height
+        - weights->geometry * W_BUMPINESS * stats.bumpiness_exempted
+        - weights->geometry * W_HOLES * stats.holes
+        - weights->geometry * W_HOLE_CEILING * stats.hole_ceiling_weight
+        - weights->risk * W_HEIGHT_QUARTIC
+            * height_ratio * height_ratio * height_ratio * height_ratio
+        + weights->spin * W_IMMOBILE_CLEAR * stats.immobile_clearing_placements
+        + weights->spin * W_IMMOBILE_LINES * stats.immobile_clearable_lines
+        + weights->chain * W_CHAIN[stats.chain_len]
+        + weights->surplus * (credit - 2.0f * child->rows_cleared)
+        + weights->combo * child->preview_combo_uplift
+        + weights->t_clear * child->preview_t_clears
+        - weights->t_waste * child->preview_t_waste
+        + weights->pc * child->preview_perfect_clears
+        + preview_pc_potential(weights, child->board, height, new_hold,
+                               next_queue_index, queue);
+    if (height >= HEIGHT_REF - NEAR_DEATH_ZONE)
+        child->score -= W_NEAR_DEATH * (height - HEIGHT_REF + NEAR_DEATH_ZONE + 1);
+    return true;
+}
+
+static int preview_scores(const uint16_t* board, int active, int hold,
+                         const int* queue, int b2b, int combo, int max_holes,
+                         const int* roots, int num_roots, int depth, int width,
+                         double seconds, float* scores, const PreviewWeights* weights) {
+    if (depth < 1 || depth > PREVIEW_PIECES || width < 1 || width > PREVIEW_MAX_WIDTH)
+        return 0;
+    if (!b2b_initialized) b2b_init_pieces();
+    if (!zobrist_initialized) zobrist_init();
+
+    double stop = seconds < 0.0 ? INFINITY : omp_get_wtime() + seconds;
+    int capacity = width * SURVIVAL_LOCK_CAPACITY * 2;
+    if (capacity < num_roots) capacity = num_roots;
+    SearchState* current = malloc((size_t)capacity * sizeof(SearchState));
+    SearchState* next = malloc((size_t)capacity * sizeof(SearchState));
+    int completed_depth = 0;
+    if (!current || !next) goto done;
+
+    SearchState start = {.b2b = b2b, .combo = combo};
+    memcpy(start.board, board, sizeof(start.board));
+    int initial_bank = b2b >= 4 ? b2b : 0;
+    int count = 0;
+    for (int i = 0; i < num_roots; i++) {
+        if (omp_get_wtime() >= stop) goto done;
+        const int* root = roots + i * 5;
+        bool swap = root[0];
+        LockPath lock = {root[1], root[2], root[3], root[4], 0, {0}};
+        int piece = swap ? (hold != PIECE_N ? hold : queue[0]) : active;
+        if (preview_place(&current[count], &start, piece, &lock,
+                          swap ? active : hold, swap && hold == PIECE_N,
+                          initial_bank, max_holes, queue, weights)) {
+            current[count++].depth0_placement_idx = i;
+        }
+    }
+
+    LockPath locks[SURVIVAL_LOCK_CAPACITY];
+    for (int ply = 1; ply <= depth && count > 0; ply++) {
+        record_root_frontier(scores, num_roots, current, count);
+        completed_depth = ply;
+        if (ply == depth || omp_get_wtime() >= stop) break;
+        int retained = finalize_beam(current, count, width);
+        count = 0;
+        for (int i = 0; i < retained; i++) {
+            const SearchState* parent = &current[i];
+            int draw = parent->next_queue_idx;
+            int active_now = queue[draw];
+            for (int swap = 0; swap <= 1; swap++) {
+                if (swap && active_now == parent->hold_piece) continue;
+                bool empty_swap = swap && parent->hold_piece == PIECE_N;
+                int piece = swap ? (empty_swap ? queue[draw + 1] : parent->hold_piece)
+                                 : active_now;
+                int num_locks = enumerate_lock_paths_c(parent->board, piece, SPAWN_ROW,
+                                                       3, swap, false,
+                                                       SURVIVAL_LOCK_CAPACITY, locks);
+                for (int j = 0; j < num_locks; j++) {
+                    if (omp_get_wtime() >= stop) goto done;
+                    if (preview_place(&next[count], parent, piece, &locks[j],
+                                      swap ? active_now : parent->hold_piece,
+                                      draw + 1 + empty_swap, initial_bank,
+                                      max_holes, queue, weights))
+                        count++;
+                }
+            }
+        }
+        SearchState* scratch = current;
+        current = next;
+        next = scratch;
+    }
+
+done:
+    free(current);
+    free(next);
+    return completed_depth;
+}
+
+int b2b_preview_scores_c(const uint16_t* board, int active, int hold,
+                         const int* queue, int b2b, int combo, int max_holes,
+                         const int* roots, int num_roots, int depth, int width,
+                         double seconds, float* scores) {
+    return preview_scores(board, active, hold, queue, b2b, combo, max_holes,
+                          roots, num_roots, depth, width, seconds, scores,
+                          &PREVIEW_DEFAULT);
+}
+
+int b2b_preview_scores_weighted_c(const uint16_t* board, int active, int hold,
+                                  const int* queue, int b2b, int combo, int max_holes,
+                                  const int* roots, int num_roots, int depth, int width,
+                                  double seconds, float* scores, const float* profile) {
+    PreviewWeights weights = {profile[0], profile[1], profile[2], profile[3],
+                              profile[4], profile[5], profile[6], profile[7]};
+    return preview_scores(board, active, hold, queue, b2b, combo, max_holes,
+                          roots, num_roots, depth, width, seconds, scores, &weights);
+}
+
+int b2b_preview_scores_guided_c(const uint16_t* board, int active, int hold,
+                             const int* queue, int b2b, int combo, int max_holes,
+                             const int* roots, int num_roots, int depth, int width,
+                             double seconds, float* scores, const float* profile,
+                             const uint64_t* keys, const uint32_t* values,
+                             size_t records, int max_height, float scale) {
+    if (max_height < 1 || max_height > 6 || !keys || !values) return 0;
+    PreviewWeights weights = {profile[0], profile[1], profile[2], profile[3],
+                              profile[4], profile[5], profile[6], profile[7],
+                              keys, values, records, max_height, scale, profile[8], profile[9]};
+    return preview_scores(board, active, hold, queue, b2b, combo, max_holes,
+                          roots, num_roots, depth, width, seconds, scores, &weights);
+}
 
 // Fully-C MCTS simulation engine, OpenMP-threaded across games.
 // Scalar search combines configured attack credit, potentials, and death penalties.
