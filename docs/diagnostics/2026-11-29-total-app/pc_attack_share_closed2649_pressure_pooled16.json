@@ -1,0 +1,329 @@
+{
+  "public_finish_retile_closed2649_pressure15_packets_dev08.json": {
+    "sha256": "b2d591c917754df9e3037737c7419ff4a1c34d6c96810b5683dd03703786fd95",
+    "totals": {
+      "locks": 1322,
+      "attack": 1315,
+      "productive": 1184,
+      "pcs": 2,
+      "on_pc": 13,
+      "pc_scoring_premium": 8,
+      "payable": 163,
+      "pc_only_difficult": 1
+    },
+    "seeds": {
+      "915569661": {
+        "locks": 35,
+        "attack": 23,
+        "productive": 23,
+        "payable": 0,
+        "censored": 0
+      },
+      "1975973": {
+        "locks": 192,
+        "attack": 174,
+        "productive": 174,
+        "pcs": 1,
+        "on_pc": 7,
+        "pc_only_difficult": 0,
+        "pc_scoring_premium": 5,
+        "payable": 51,
+        "censored": 0
+      },
+      "1961993348": {
+        "locks": 176,
+        "attack": 194,
+        "productive": 153,
+        "payable": 0,
+        "censored": 0
+      },
+      "465936900": {
+        "locks": 192,
+        "attack": 226,
+        "productive": 172,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 1,
+        "pc_scoring_premium": 3,
+        "payable": 0,
+        "censored": 0
+      },
+      "1193463149": {
+        "locks": 192,
+        "attack": 188,
+        "productive": 188,
+        "payable": 57,
+        "censored": 0
+      },
+      "1928213415": {
+        "locks": 192,
+        "attack": 184,
+        "productive": 184,
+        "payable": 55,
+        "censored": 0
+      },
+      "1956974593": {
+        "locks": 154,
+        "attack": 162,
+        "productive": 126,
+        "payable": 0,
+        "censored": 0
+      },
+      "404752516": {
+        "locks": 189,
+        "attack": 164,
+        "productive": 164,
+        "payable": 0,
+        "censored": 0
+      }
+    }
+  },
+  "public_finish_retile_closed2649_pressure15_packets_rep08.json": {
+    "sha256": "7a8128fb025010bffddc9dc16adf301eec0979625824d8e5ae79604445516f13",
+    "totals": {
+      "locks": 1495,
+      "attack": 1402,
+      "productive": 1306,
+      "payable": 328,
+      "pcs": 5,
+      "on_pc": 30,
+      "pc_only_difficult": 4,
+      "pc_scoring_premium": 19
+    },
+    "seeds": {
+      "949150041": {
+        "locks": 192,
+        "attack": 201,
+        "productive": 201,
+        "payable": 56,
+        "censored": 0
+      },
+      "710661980": {
+        "locks": 192,
+        "attack": 171,
+        "productive": 171,
+        "pcs": 2,
+        "on_pc": 12,
+        "pc_only_difficult": 2,
+        "pc_scoring_premium": 7,
+        "payable": 58,
+        "censored": 0
+      },
+      "1988729525": {
+        "locks": 151,
+        "attack": 156,
+        "productive": 120,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 0,
+        "pc_scoring_premium": 4,
+        "payable": 0,
+        "censored": 0
+      },
+      "1145745874": {
+        "locks": 192,
+        "attack": 166,
+        "productive": 155,
+        "payable": 37,
+        "censored": 0
+      },
+      "283525261": {
+        "locks": 192,
+        "attack": 169,
+        "productive": 169,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 1,
+        "pc_scoring_premium": 4,
+        "payable": 54,
+        "censored": 0
+      },
+      "1502492344": {
+        "locks": 192,
+        "attack": 171,
+        "productive": 171,
+        "payable": 55,
+        "censored": 0
+      },
+      "487023596": {
+        "locks": 192,
+        "attack": 182,
+        "productive": 181,
+        "payable": 51,
+        "censored": 0
+      },
+      "262819406": {
+        "locks": 192,
+        "attack": 186,
+        "productive": 138,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 1,
+        "pc_scoring_premium": 4,
+        "payable": 17,
+        "censored": 0
+      }
+    }
+  },
+  "public_finish_retile_closed2649_pressure15_certain_dev08.json": {
+    "sha256": "7ed5d537dcaedcafa98a634bbc4fb86dae815e2b4558d2cf6f3cd7b2ea143f70",
+    "totals": {
+      "locks": 915,
+      "attack": 663,
+      "productive": 588,
+      "pcs": 1,
+      "on_pc": 7,
+      "pc_scoring_premium": 5,
+      "payable": 104
+    },
+    "seeds": {
+      "915569661": {
+        "locks": 44,
+        "attack": 18,
+        "productive": 18,
+        "payable": 0,
+        "censored": 0
+      },
+      "1975973": {
+        "locks": 192,
+        "attack": 149,
+        "productive": 149,
+        "pcs": 1,
+        "on_pc": 7,
+        "pc_only_difficult": 0,
+        "pc_scoring_premium": 5,
+        "payable": 49,
+        "censored": 0
+      },
+      "1961993348": {
+        "locks": 120,
+        "attack": 106,
+        "productive": 77,
+        "payable": 0,
+        "censored": 0
+      },
+      "465936900": {
+        "locks": 192,
+        "attack": 150,
+        "productive": 150,
+        "payable": 55,
+        "censored": 0
+      },
+      "1193463149": {
+        "locks": 99,
+        "attack": 78,
+        "productive": 55,
+        "payable": 0,
+        "censored": 0
+      },
+      "1928213415": {
+        "locks": 63,
+        "attack": 30,
+        "productive": 22,
+        "payable": 0,
+        "censored": 0
+      },
+      "1956974593": {
+        "locks": 140,
+        "attack": 104,
+        "productive": 89,
+        "payable": 0,
+        "censored": 0
+      },
+      "404752516": {
+        "locks": 65,
+        "attack": 28,
+        "productive": 28,
+        "payable": 0,
+        "censored": 0
+      }
+    }
+  },
+  "public_finish_retile_closed2649_pressure15_certain_rep08.json": {
+    "sha256": "b40213fb2b1a767c17657655cfb7109efadc8dfd4f7595c35c9682721a460d50",
+    "totals": {
+      "locks": 846,
+      "attack": 643,
+      "productive": 519,
+      "pcs": 6,
+      "on_pc": 37,
+      "pc_only_difficult": 5,
+      "pc_scoring_premium": 26,
+      "payable": 53
+    },
+    "seeds": {
+      "949150041": {
+        "locks": 28,
+        "attack": 3,
+        "productive": 2,
+        "payable": 0,
+        "censored": 0
+      },
+      "710661980": {
+        "locks": 154,
+        "attack": 133,
+        "productive": 95,
+        "pcs": 2,
+        "on_pc": 12,
+        "pc_only_difficult": 2,
+        "pc_scoring_premium": 8,
+        "payable": 0,
+        "censored": 0
+      },
+      "1988729525": {
+        "locks": 81,
+        "attack": 62,
+        "productive": 46,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 0,
+        "pc_scoring_premium": 4,
+        "payable": 0,
+        "censored": 0
+      },
+      "1145745874": {
+        "locks": 163,
+        "attack": 146,
+        "productive": 109,
+        "payable": 0,
+        "censored": 0
+      },
+      "283525261": {
+        "locks": 192,
+        "attack": 155,
+        "productive": 155,
+        "pcs": 2,
+        "on_pc": 13,
+        "pc_only_difficult": 2,
+        "pc_scoring_premium": 10,
+        "payable": 53,
+        "censored": 0
+      },
+      "1502492344": {
+        "locks": 55,
+        "attack": 22,
+        "productive": 21,
+        "payable": 0,
+        "censored": 0
+      },
+      "487023596": {
+        "locks": 43,
+        "attack": 17,
+        "productive": 17,
+        "payable": 0,
+        "censored": 0
+      },
+      "262819406": {
+        "locks": 130,
+        "attack": 105,
+        "productive": 74,
+        "pcs": 1,
+        "on_pc": 6,
+        "pc_only_difficult": 1,
+        "pc_scoring_premium": 4,
+        "payable": 0,
+        "censored": 0
+      }
+    }
+  }
+}

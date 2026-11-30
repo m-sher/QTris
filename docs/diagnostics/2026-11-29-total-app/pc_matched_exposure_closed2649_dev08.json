@@ -1,0 +1,410 @@
+{
+  "totals": {
+    "pressure": {
+      "through_first_pressure_rise": {
+        "locks": 38,
+        "pcs": 1,
+        "attack_on_pcs": 7,
+        "attack": 8
+      },
+      "after_first_pressure_rise": {
+        "locks": 877,
+        "pcs": 0,
+        "attack_on_pcs": 0,
+        "attack": 655
+      },
+      "all_played": {
+        "locks": 915,
+        "pcs": 1,
+        "attack_on_pcs": 7,
+        "attack": 663
+      }
+    },
+    "matched_zero": {
+      "through_first_pressure_rise": {
+        "locks": 38,
+        "pcs": 1,
+        "attack_on_pcs": 7,
+        "attack": 8
+      },
+      "after_first_pressure_rise": {
+        "locks": 877,
+        "pcs": 51,
+        "attack_on_pcs": 333,
+        "attack": 738
+      },
+      "all_played": {
+        "locks": 915,
+        "pcs": 52,
+        "attack_on_pcs": 340,
+        "attack": 746
+      }
+    }
+  },
+  "seeds": {
+    "915569661": {
+      "first_pressure_rise": 3,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 3,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 41,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 18
+          },
+          "all_played": {
+            "locks": 44,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 18
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 3,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 41,
+            "pcs": 4,
+            "attack_on_pcs": 25,
+            "attack": 31
+          },
+          "all_played": {
+            "locks": 44,
+            "pcs": 4,
+            "attack_on_pcs": 25,
+            "attack": 31
+          }
+        }
+      }
+    },
+    "1975973": {
+      "first_pressure_rise": 11,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 11,
+            "pcs": 1,
+            "attack_on_pcs": 7,
+            "attack": 8
+          },
+          "after_first_pressure_rise": {
+            "locks": 181,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 141
+          },
+          "all_played": {
+            "locks": 192,
+            "pcs": 1,
+            "attack_on_pcs": 7,
+            "attack": 149
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 11,
+            "pcs": 1,
+            "attack_on_pcs": 7,
+            "attack": 8
+          },
+          "after_first_pressure_rise": {
+            "locks": 181,
+            "pcs": 6,
+            "attack_on_pcs": 38,
+            "attack": 141
+          },
+          "all_played": {
+            "locks": 192,
+            "pcs": 7,
+            "attack_on_pcs": 45,
+            "attack": 149
+          }
+        }
+      }
+    },
+    "1961993348": {
+      "first_pressure_rise": 2,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 2,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 118,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 106
+          },
+          "all_played": {
+            "locks": 120,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 106
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 2,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 118,
+            "pcs": 4,
+            "attack_on_pcs": 26,
+            "attack": 95
+          },
+          "all_played": {
+            "locks": 120,
+            "pcs": 4,
+            "attack_on_pcs": 26,
+            "attack": 95
+          }
+        }
+      }
+    },
+    "465936900": {
+      "first_pressure_rise": 5,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 5,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 187,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 150
+          },
+          "all_played": {
+            "locks": 192,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 150
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 5,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 187,
+            "pcs": 13,
+            "attack_on_pcs": 87,
+            "attack": 158
+          },
+          "all_played": {
+            "locks": 192,
+            "pcs": 13,
+            "attack_on_pcs": 87,
+            "attack": 158
+          }
+        }
+      }
+    },
+    "1193463149": {
+      "first_pressure_rise": 4,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 4,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 95,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 78
+          },
+          "all_played": {
+            "locks": 99,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 78
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 4,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 95,
+            "pcs": 7,
+            "attack_on_pcs": 46,
+            "attack": 83
+          },
+          "all_played": {
+            "locks": 99,
+            "pcs": 7,
+            "attack_on_pcs": 46,
+            "attack": 83
+          }
+        }
+      }
+    },
+    "1928213415": {
+      "first_pressure_rise": 2,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 2,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 61,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 30
+          },
+          "all_played": {
+            "locks": 63,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 30
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 2,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 61,
+            "pcs": 6,
+            "attack_on_pcs": 40,
+            "attack": 55
+          },
+          "all_played": {
+            "locks": 63,
+            "pcs": 6,
+            "attack_on_pcs": 40,
+            "attack": 55
+          }
+        }
+      }
+    },
+    "1956974593": {
+      "first_pressure_rise": 8,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 8,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 132,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 104
+          },
+          "all_played": {
+            "locks": 140,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 104
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 8,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 132,
+            "pcs": 9,
+            "attack_on_pcs": 60,
+            "attack": 133
+          },
+          "all_played": {
+            "locks": 140,
+            "pcs": 9,
+            "attack_on_pcs": 60,
+            "attack": 133
+          }
+        }
+      }
+    },
+    "404752516": {
+      "first_pressure_rise": 3,
+      "stages": {
+        "pressure": {
+          "through_first_pressure_rise": {
+            "locks": 3,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 62,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 28
+          },
+          "all_played": {
+            "locks": 65,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 28
+          }
+        },
+        "matched_zero": {
+          "through_first_pressure_rise": {
+            "locks": 3,
+            "pcs": 0,
+            "attack_on_pcs": 0,
+            "attack": 0
+          },
+          "after_first_pressure_rise": {
+            "locks": 62,
+            "pcs": 2,
+            "attack_on_pcs": 11,
+            "attack": 42
+          },
+          "all_played": {
+            "locks": 65,
+            "pcs": 2,
+            "attack_on_pcs": 11,
+            "attack": 42
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_pressure15_certain_dev08.json": "7ed5d537dcaedcafa98a634bbc4fb86dae815e2b4558d2cf6f3cd7b2ea143f70"
+  }
+}

@@ -1,0 +1,5395 @@
+{
+  "inputs": {
+    "baseline": "7ed5d537dcaedcafa98a634bbc4fb86dae815e2b4558d2cf6f3cd7b2ea143f70",
+    "packets": "b2d591c917754df9e3037737c7419ff4a1c34d6c96810b5683dd03703786fd95"
+  },
+  "baseline": {
+    "summary": {
+      "locks": 915,
+      "generated": 663,
+      "incoming": 342,
+      "arrivals": 139,
+      "cancelled": 86,
+      "pushed": 255,
+      "pushes": 107,
+      "pending_locks": 158,
+      "terminal_pending": 1,
+      "uncancelled": 577,
+      "breaks": 6,
+      "surge": 66,
+      "perfect_clears": 1,
+      "pc10_attempts": 8,
+      "pc10_completed": 1,
+      "misses": 0,
+      "scheduled_locks": 1536,
+      "deaths": 6,
+      "censored": 0,
+      "completed": 2,
+      "cashable": 104,
+      "forfeited_bank": 34,
+      "played_lock_app": 0.8382513661202186,
+      "credit_per_scheduled_lock": 0.4993489583333333,
+      "latency_ms": [
+        79.45635299984133,
+        82.5979027997164,
+        83.10108495959867,
+        83.711602999756
+      ]
+    },
+    "pc_profile": {
+      "locks": 915,
+      "generated": 663,
+      "perfect_clears": 1,
+      "pc_event_attack": 7,
+      "pc_nominal_flat_attack": 5,
+      "medians": {
+        "locks": 109.5,
+        "generated": 91.0,
+        "perfect_clears": 0.0,
+        "pc_event_attack": 0.0,
+        "pc_nominal_flat_attack": 0.0,
+        "generated_app": 0.7594494047619047,
+        "played_lock_app": 0.7653679653679654
+      },
+      "cashable": 104,
+      "pc_event_attack_share_of_generated": 0.010558069381598794,
+      "pc_nominal_flat_attack_share_of_generated": 0.007541478129713424
+    },
+    "pending_reasons": {
+      "inactive": 17,
+      "keep": 133,
+      "immediate_rescue": 6,
+      "forced_loss": 2
+    },
+    "zero_pending_key_ms": [
+      79.99557299990556,
+      82.66042139912315,
+      83.1272130405705,
+      83.711602999756
+    ],
+    "matched_zero_pending_prefix_locks": 30,
+    "matched_zero_pending_prefix_key_ms": [
+      3.2871759995032335,
+      11.72635950069889,
+      58.805733319659396,
+      78.03003399931185
+    ]
+  },
+  "packets": {
+    "summary": {
+      "locks": 1322,
+      "generated": 1315,
+      "incoming": 523,
+      "arrivals": 219,
+      "cancelled": 113,
+      "pushed": 408,
+      "pushes": 175,
+      "pending_locks": 230,
+      "terminal_pending": 2,
+      "uncancelled": 1202,
+      "breaks": 4,
+      "surge": 125,
+      "perfect_clears": 2,
+      "pc10_attempts": 9,
+      "pc10_completed": 1,
+      "misses": 0,
+      "scheduled_locks": 1536,
+      "deaths": 4,
+      "censored": 0,
+      "completed": 4,
+      "cashable": 163,
+      "forfeited_bank": 54,
+      "played_lock_app": 1.1180030257186082,
+      "credit_per_scheduled_lock": 0.9622395833333334,
+      "latency_ms": [
+        80.2909104995706,
+        82.77314500028297,
+        83.38739415026794,
+        83.94383099948755
+      ]
+    },
+    "pc_profile": {
+      "locks": 1322,
+      "generated": 1315,
+      "perfect_clears": 2,
+      "pc_event_attack": 13,
+      "pc_nominal_flat_attack": 10,
+      "medians": {
+        "locks": 190.5,
+        "generated": 179.0,
+        "perfect_clears": 0.0,
+        "pc_event_attack": 0.0,
+        "pc_nominal_flat_attack": 0.0,
+        "generated_app": 0.96875,
+        "played_lock_app": 1.1370738636363638
+      },
+      "cashable": 163,
+      "pc_event_attack_share_of_generated": 0.00988593155893536,
+      "pc_nominal_flat_attack_share_of_generated": 0.0076045627376425855
+    },
+    "pending_reasons": {
+      "anytime_mcts": 219,
+      "anytime_prior": 3,
+      "forced_loss": 4,
+      "immediate_rescue": 4
+    },
+    "zero_pending_key_ms": [
+      80.25016900046467,
+      82.77217500053666,
+      83.29876330994011,
+      83.94383099948755
+    ],
+    "matched_zero_pending_prefix_locks": 30,
+    "matched_zero_pending_prefix_key_ms": [
+      3.2815859995025676,
+      12.308194799516057,
+      61.95236580022544,
+      82.14990300075442
+    ]
+  },
+  "panels": [
+    {
+      "baseline": {
+        "locks": 915,
+        "generated": 663,
+        "incoming": 342,
+        "arrivals": 139,
+        "cancelled": 86,
+        "pushed": 255,
+        "pushes": 107,
+        "pending_locks": 158,
+        "terminal_pending": 1,
+        "uncancelled": 577,
+        "breaks": 6,
+        "surge": 66,
+        "perfect_clears": 1,
+        "pc10_attempts": 8,
+        "pc10_completed": 1,
+        "misses": 0,
+        "scheduled_locks": 1536,
+        "deaths": 6,
+        "censored": 0,
+        "completed": 2,
+        "cashable": 104,
+        "forfeited_bank": 34,
+        "played_lock_app": 0.8382513661202186,
+        "credit_per_scheduled_lock": 0.4993489583333333,
+        "latency_ms": [
+          79.45635299984133,
+          82.5979027997164,
+          83.10108495959867,
+          83.711602999756
+        ]
+      },
+      "packets": {
+        "locks": 1322,
+        "generated": 1315,
+        "incoming": 523,
+        "arrivals": 219,
+        "cancelled": 113,
+        "pushed": 408,
+        "pushes": 175,
+        "pending_locks": 230,
+        "terminal_pending": 2,
+        "uncancelled": 1202,
+        "breaks": 4,
+        "surge": 125,
+        "perfect_clears": 2,
+        "pc10_attempts": 9,
+        "pc10_completed": 1,
+        "misses": 0,
+        "scheduled_locks": 1536,
+        "deaths": 4,
+        "censored": 0,
+        "completed": 4,
+        "cashable": 163,
+        "forfeited_bank": 54,
+        "played_lock_app": 1.1180030257186082,
+        "credit_per_scheduled_lock": 0.9622395833333334,
+        "latency_ms": [
+          80.2909104995706,
+          82.77314500028297,
+          83.38739415026794,
+          83.94383099948755
+        ]
+      },
+      "paired_seed_scheduled_app_95": [
+        0.22135416666666666,
+        0.7220052083333334
+      ]
+    }
+  ],
+  "paired_seed_scheduled_app_95": [
+    0.22135416666666666,
+    0.7220052083333334
+  ],
+  "pairs": [
+    {
+      "seed": 915569661,
+      "first_divergence": {
+        "lock": 5,
+        "packets": [
+          4
+        ],
+        "before": [
+          7,
+          5,
+          1,
+          6,
+          3,
+          2,
+          5
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            1,
+            3,
+            6,
+            10
+          ],
+          [
+            1,
+            5,
+            7,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          224
+        ],
+        "key_ms": [
+          2.0565270006045466,
+          81.27290000084031
+        ]
+      },
+      "gain": 5,
+      "baseline": {
+        "seed": 915569661,
+        "locks": 44,
+        "death": {
+          "lock": 44,
+          "holes": 25,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 0,
+          "alternatives": {
+            "legal": 3,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": false,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 18,
+        "terminal_pending": 0,
+        "terminal_bank": 6,
+        "cashable": 0,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 2,
+        "arrivals": 10,
+        "incoming": 29,
+        "cancelled": 7,
+        "pushed": 22,
+        "pushes": 8,
+        "uncancelled": 11,
+        "pending_locks": 12,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.25159550086391,
+          "p95": 82.23937885013584,
+          "p99": 82.40789082006813,
+          "max": 82.46900499943877
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 915569661,
+        "locks": 35,
+        "death": {
+          "lock": 35,
+          "holes": 22,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 1,
+          "alternatives": {
+            "legal": 24,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 23,
+        "terminal_pending": 0,
+        "terminal_bank": 5,
+        "cashable": 0,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 2,
+        "arrivals": 10,
+        "incoming": 29,
+        "cancelled": 5,
+        "pushed": 24,
+        "pushes": 8,
+        "uncancelled": 18,
+        "pending_locks": 10,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.07424199968227,
+          "p95": 82.44765500057838,
+          "p99": 82.99689522067638,
+          "max": 83.16764900155249
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 3,
+          "packets": [
+            4
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 79.39929100029985,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 5,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.27290000084031,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 6,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.66543199897569,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 7,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.89685900045151,
+          "keys": [
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 4,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 8,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.80197700110148,
+          "keys": [
+            1,
+            6,
+            5,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 9,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.41864299937151,
+          "keys": [
+            4,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 19,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 79.11464700009674,
+          "keys": [
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 24,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.88643499852333,
+          "keys": [
+            1,
+            3,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 27,
+          "packets": [
+            4
+          ],
+          "simulations": 236,
+          "reason": "anytime_prior",
+          "key_ms": 80.68631199967058,
+          "keys": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 1975973,
+      "first_divergence": {
+        "lock": 11,
+        "packets": [
+          4
+        ],
+        "before": [
+          3,
+          2,
+          4,
+          6,
+          1,
+          4,
+          6
+        ],
+        "reasons": [
+          "keep",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            5,
+            10
+          ],
+          [
+            1,
+            7,
+            5,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          224
+        ],
+        "key_ms": [
+          3.21465999877546,
+          82.15631299935922
+        ]
+      },
+      "gain": 27,
+      "baseline": {
+        "seed": 1975973,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 149,
+        "terminal_pending": 0,
+        "terminal_bank": 49,
+        "cashable": 49,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 10,
+        "arrivals": 23,
+        "incoming": 57,
+        "cancelled": 21,
+        "pushed": 36,
+        "pushes": 16,
+        "uncancelled": 128,
+        "pending_locks": 26,
+        "perfect_clears": 1,
+        "pc10_attempts": 1,
+        "pc10_completed": 1,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.3627449993437,
+          "p95": 82.6620668992291,
+          "p99": 83.04388004948123,
+          "max": 83.10936400084756
+        },
+        "pc_event_attack": 7,
+        "pc_nominal_flat_attack": 5
+      },
+      "packets": {
+        "seed": 1975973,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 174,
+        "terminal_pending": 0,
+        "terminal_bank": 51,
+        "cashable": 51,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 10,
+        "arrivals": 23,
+        "incoming": 57,
+        "cancelled": 18,
+        "pushed": 39,
+        "pushes": 16,
+        "uncancelled": 156,
+        "pending_locks": 24,
+        "perfect_clears": 1,
+        "pc10_attempts": 1,
+        "pc10_completed": 1,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.3712059996542,
+          "p95": 82.77484940063005,
+          "p99": 83.30432467102582,
+          "max": 83.94383099948755
+        },
+        "pc_event_attack": 7,
+        "pc_nominal_flat_attack": 5
+      },
+      "pending_search": [
+        {
+          "lock": 11,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.15631299935922,
+          "keys": [
+            1,
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 14,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.23817899973074,
+          "keys": [
+            2,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 24,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.15399800044543,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 38,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.85419299964269,
+          "keys": [
+            3,
+            3,
+            9,
+            3,
+            8,
+            10
+          ],
+          "generated": 3,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 42,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.76726599897665,
+          "keys": [
+            1,
+            9,
+            3,
+            9,
+            6,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 43,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.45285200003127,
+          "keys": [
+            1,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 44,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.31236500028172,
+          "keys": [
+            1,
+            2,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 59,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.26760299960733,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 60,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.14397599961376,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 70,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.07363199997053,
+          "keys": [
+            1,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 6,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 81,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.46830699843122,
+          "keys": [
+            2,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 94,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.07264599998598,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 103,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 83.74500399986573,
+          "keys": [
+            1,
+            4,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 105,
+          "packets": [
+            1
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 78.75271599914413,
+          "keys": [
+            1,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 126,
+          "packets": [
+            2
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 79.55380299972603,
+          "keys": [
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 127,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 81.9925810010318,
+          "keys": [
+            1,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 130,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.2461209991161,
+          "keys": [
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 131,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.61926299847255,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 150,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.78234300066833,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 155,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.32085600138817,
+          "keys": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 159,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.57726900026319,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 160,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.377506001445,
+          "keys": [
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 169,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.19080200008466,
+          "keys": [
+            1,
+            6,
+            5,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 175,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.09227100067073,
+          "keys": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 1961993348,
+      "first_divergence": {
+        "lock": 2,
+        "packets": [
+          2
+        ],
+        "before": [
+          7,
+          0,
+          2,
+          5,
+          1,
+          4,
+          3
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            2,
+            10
+          ],
+          [
+            1,
+            7,
+            5,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          208
+        ],
+        "key_ms": [
+          2.8025329993397463,
+          82.15607800048019
+        ]
+      },
+      "gain": 88,
+      "baseline": {
+        "seed": 1961993348,
+        "locks": 120,
+        "death": {
+          "lock": 120,
+          "holes": 31,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 0,
+          "alternatives": {
+            "legal": 4,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 106,
+        "terminal_pending": 1,
+        "terminal_bank": -1,
+        "cashable": 0,
+        "breaks": 1,
+        "surge": 27,
+        "first_arrival": 1,
+        "arrivals": 21,
+        "incoming": 51,
+        "cancelled": 12,
+        "pushed": 38,
+        "pushes": 16,
+        "uncancelled": 94,
+        "pending_locks": 25,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 78.97512549970997,
+          "p95": 82.54715970006146,
+          "p99": 83.12360720994548,
+          "max": 83.6352979986259
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 1961993348,
+        "locks": 176,
+        "death": {
+          "lock": 176,
+          "holes": 19,
+          "top_out_before_push": false,
+          "top_out_after_push": true,
+          "final_push": 4,
+          "alternatives": {
+            "legal": 25,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": false,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 194,
+        "terminal_pending": 0,
+        "terminal_bank": 1,
+        "cashable": 0,
+        "breaks": 2,
+        "surge": 39,
+        "first_arrival": 1,
+        "arrivals": 35,
+        "incoming": 82,
+        "cancelled": 17,
+        "pushed": 65,
+        "pushes": 28,
+        "uncancelled": 177,
+        "pending_locks": 37,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.52096700066613,
+          "p95": 82.81149774984442,
+          "p99": 83.37713324954166,
+          "max": 83.70067099895095
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 2,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 82.15607800048019,
+          "keys": [
+            1,
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 3,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.74536999952397,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 12,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.5578049999458,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 27,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.43342200107872,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 30,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.61059600044973,
+          "keys": [
+            2,
+            6,
+            9,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 36,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.21326900052372,
+          "keys": [
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 37,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.6621299998369,
+          "keys": [
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 40,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.351847000813,
+          "keys": [
+            1,
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 44,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.31094000014127,
+          "keys": [
+            1,
+            4,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 54,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.1274819989194,
+          "keys": [
+            1,
+            3,
+            3,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 57,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.95500900121988,
+          "keys": [
+            3,
+            7,
+            9,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 78,
+          "packets": [
+            1
+          ],
+          "simulations": 217,
+          "reason": "anytime_mcts",
+          "key_ms": 78.17737999903329,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 86,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.06615399951988,
+          "keys": [
+            1,
+            2,
+            2,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 92,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.974247999824,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 94,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.32379399851197,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 100,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.40450599926407,
+          "keys": [
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 103,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.3770849997818,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 106,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.26207299958332,
+          "keys": [
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 108,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.68115999917791,
+          "keys": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 111,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.47530499930144,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 121,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.90679200015438,
+          "keys": [
+            1,
+            2,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 123,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.17276200048218,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 125,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.76272500006598,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 134,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.13348599949677,
+          "keys": [
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 136,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.59645300070406,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 140,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.76137300101982,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 142,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.48507500057167,
+          "keys": [
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 144,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.18152599834139,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 147,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.97946299999603,
+          "keys": [
+            1,
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 158,
+          "packets": [
+            1
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 79.70636499885586,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 159,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_prior",
+          "key_ms": 81.9578509999701,
+          "keys": [
+            1,
+            2,
+            9,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 166,
+          "packets": [
+            2
+          ],
+          "simulations": 256,
+          "reason": "anytime_mcts",
+          "key_ms": 82.13635699939914,
+          "keys": [
+            7,
+            5,
+            9,
+            7,
+            8,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 167,
+          "packets": [
+            2
+          ],
+          "simulations": 251,
+          "reason": "anytime_mcts",
+          "key_ms": 78.7436289992911,
+          "keys": [
+            1,
+            4,
+            6,
+            6,
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 170,
+          "packets": [
+            2
+          ],
+          "simulations": 205,
+          "reason": "anytime_mcts",
+          "key_ms": 78.49358900057268,
+          "keys": [
+            7,
+            3,
+            9,
+            8,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 465936900,
+      "first_divergence": {
+        "lock": 5,
+        "packets": [
+          4
+        ],
+        "before": [
+          3,
+          7,
+          1,
+          5,
+          2,
+          7,
+          3
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            7,
+            5,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          224
+        ],
+        "key_ms": [
+          5.1927900003647665,
+          82.17284300008032
+        ]
+      },
+      "gain": 21,
+      "baseline": {
+        "seed": 465936900,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 150,
+        "terminal_pending": 0,
+        "terminal_bank": 55,
+        "cashable": 55,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 4,
+        "arrivals": 26,
+        "incoming": 65,
+        "cancelled": 13,
+        "pushed": 52,
+        "pushes": 21,
+        "uncancelled": 137,
+        "pending_locks": 29,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.77926249986922,
+          "p95": 82.57649110028069,
+          "p99": 83.06862288029151,
+          "max": 83.57864800018433
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 465936900,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 226,
+        "terminal_pending": 0,
+        "terminal_bank": 0,
+        "cashable": 0,
+        "breaks": 1,
+        "surge": 51,
+        "first_arrival": 4,
+        "arrivals": 26,
+        "incoming": 65,
+        "cancelled": 12,
+        "pushed": 53,
+        "pushes": 21,
+        "uncancelled": 214,
+        "pending_locks": 28,
+        "perfect_clears": 1,
+        "pc10_attempts": 2,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.01168700047856,
+          "p95": 82.69577199998821,
+          "p99": 83.09206670099229,
+          "max": 83.64038100080506
+        },
+        "pc_event_attack": 6,
+        "pc_nominal_flat_attack": 5
+      },
+      "pending_search": [
+        {
+          "lock": 5,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.17284300008032,
+          "keys": [
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 14,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.23530200100504,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 39,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.3054949996731,
+          "keys": [
+            1,
+            3,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 46,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.06371500030218,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 48,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.43211999979394,
+          "keys": [
+            1,
+            2,
+            2,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 60,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.4554059998045,
+          "keys": [
+            1,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 61,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.29437799996231,
+          "keys": [
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 67,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.00470300046436,
+          "keys": [
+            2,
+            2,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 74,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.2999339998205,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 78,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.36462000018219,
+          "keys": [
+            4,
+            6,
+            9,
+            7,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 84,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 80.9531529994274,
+          "keys": [
+            4,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 107,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.78275599998597,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 121,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 81.79728700088162,
+          "keys": [
+            6,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 127,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.84136300021783,
+          "keys": [
+            2,
+            2,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 3,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 128,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 82.83663400106889,
+          "keys": [
+            1,
+            2,
+            9,
+            3,
+            8,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 130,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 77.72183399902133,
+          "keys": [
+            1,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 131,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.51021600113017,
+          "keys": [
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 138,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.88232099928427,
+          "keys": [
+            2,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 143,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.21132900123484,
+          "keys": [
+            1,
+            5,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 152,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.52928399997472,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 157,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.13276500019128,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 160,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.20724300008442,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 161,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 79.34730000124546,
+          "keys": [
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 172,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.5980650006386,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 176,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.69729400044889,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 182,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 80.68221500070649,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 183,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.14655600122933,
+          "keys": [
+            1,
+            5,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 1193463149,
+      "first_divergence": {
+        "lock": 4,
+        "packets": [
+          3
+        ],
+        "before": [
+          3,
+          6,
+          2,
+          5,
+          3,
+          4,
+          7
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            3,
+            3,
+            8,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          208
+        ],
+        "key_ms": [
+          3.8469890005217167,
+          81.40409999941767
+        ]
+      },
+      "gain": 167,
+      "baseline": {
+        "seed": 1193463149,
+        "locks": 99,
+        "death": {
+          "lock": 99,
+          "holes": 23,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 4,
+          "alternatives": {
+            "legal": 23,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": false,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 78,
+        "terminal_pending": 0,
+        "terminal_bank": -1,
+        "cashable": 0,
+        "breaks": 2,
+        "surge": 19,
+        "first_arrival": 3,
+        "arrivals": 15,
+        "incoming": 34,
+        "cancelled": 5,
+        "pushed": 29,
+        "pushes": 14,
+        "uncancelled": 73,
+        "pending_locks": 18,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.54405899909034,
+          "p95": 82.48959410029784,
+          "p99": 82.75028219937667,
+          "max": 82.92326199989475
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 1193463149,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 188,
+        "terminal_pending": 0,
+        "terminal_bank": 57,
+        "cashable": 57,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 3,
+        "arrivals": 34,
+        "incoming": 75,
+        "cancelled": 13,
+        "pushed": 62,
+        "pushes": 28,
+        "uncancelled": 175,
+        "pending_locks": 36,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.68380449913093,
+          "p95": 82.7768109005774,
+          "p99": 83.12338905936485,
+          "max": 83.51891999882355
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 4,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 81.40409999941767,
+          "keys": [
+            3,
+            3,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 6,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.31356900028186,
+          "keys": [
+            2,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 18,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.19132099959825,
+          "keys": [
+            1,
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 22,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.91696200042497,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 28,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.27344200086372,
+          "keys": [
+            1,
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 32,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.4715710002929,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 34,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.04220399884798,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 41,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.41845999994257,
+          "keys": [
+            1,
+            2,
+            2,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 64,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.07876500030397,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 70,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.19242599928111,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 74,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.32733400048164,
+          "keys": [
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 79,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.39060900025652,
+          "keys": [
+            1,
+            3,
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 3,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 84,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.0009649994754,
+          "keys": [
+            2,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 97,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.7077150002442,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 99,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.47990599879995,
+          "keys": [
+            3,
+            3,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 107,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.18853100090928,
+          "keys": [
+            1,
+            5,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 124,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.81944899843074,
+          "keys": [
+            1,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 125,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.05430100133526,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 135,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.10525800111645,
+          "keys": [
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 143,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.20107400120469,
+          "keys": [
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 150,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.86516299974755,
+          "keys": [
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 151,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.51891999882355,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 153,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.61461500094447,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 157,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.9271150012355,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 160,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.65672700144933,
+          "keys": [
+            3,
+            6,
+            9,
+            6,
+            8,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 163,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.24430400089477,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 169,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.15075800035265,
+          "keys": [
+            1,
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 170,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.57850500012864,
+          "keys": [
+            1,
+            6,
+            9,
+            7,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 171,
+          "packets": [
+            1,
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.33834499999648,
+          "keys": [
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 172,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.27326499925402,
+          "keys": [
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 176,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 79.94683200013242,
+          "keys": [
+            1,
+            4,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 180,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.99268199859944,
+          "keys": [
+            1,
+            2,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 184,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.78221799971652,
+          "keys": [
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 189,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.86399299968616,
+          "keys": [
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 190,
+          "packets": [
+            1,
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.32457000101567,
+          "keys": [
+            1,
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 191,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.81877300012275,
+          "keys": [
+            5,
+            9,
+            7,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 1928213415,
+      "first_divergence": {
+        "lock": 2,
+        "packets": [
+          2
+        ],
+        "before": [
+          2,
+          3,
+          7,
+          5,
+          1,
+          6,
+          2
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            5,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          224
+        ],
+        "key_ms": [
+          3.3835419999377336,
+          82.16347899906395
+        ]
+      },
+      "gain": 209,
+      "baseline": {
+        "seed": 1928213415,
+        "locks": 63,
+        "death": {
+          "lock": 63,
+          "holes": 20,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 0,
+          "alternatives": {
+            "legal": 8,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 30,
+        "terminal_pending": 0,
+        "terminal_bank": -1,
+        "cashable": 0,
+        "breaks": 2,
+        "surge": 6,
+        "first_arrival": 1,
+        "arrivals": 10,
+        "incoming": 25,
+        "cancelled": 6,
+        "pushed": 19,
+        "pushes": 8,
+        "uncancelled": 24,
+        "pending_locks": 11,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.1858689992514,
+          "p95": 82.99830940104584,
+          "p99": 83.46211561947712,
+          "max": 83.711602999756
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 1928213415,
+        "locks": 192,
+        "death": null,
+        "censored": false,
+        "stop_reason": "cap",
+        "generated": 184,
+        "terminal_pending": 2,
+        "terminal_bank": 55,
+        "cashable": 55,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 1,
+        "arrivals": 32,
+        "incoming": 80,
+        "cancelled": 22,
+        "pushed": 56,
+        "pushes": 24,
+        "uncancelled": 162,
+        "pending_locks": 34,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.62266300021292,
+          "p95": 82.8766107487354,
+          "p99": 83.46486291920883,
+          "max": 83.9289909999934
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 2,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.16347899906395,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 8,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.76849300050526,
+          "keys": [
+            1,
+            3,
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 9,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.25255900045158,
+          "keys": [
+            2,
+            2,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 11,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.347776000257,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 13,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.22336299877497,
+          "keys": [
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 16,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 77.91144800103211,
+          "keys": [
+            1,
+            2,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 21,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 80.87380399956601,
+          "keys": [
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 36,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.64072099982877,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 41,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.63140599936014,
+          "keys": [
+            1,
+            6,
+            4,
+            9,
+            6,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 42,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.95099900088098,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 44,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.88036999874748,
+          "keys": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 61,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.9844510006078,
+          "keys": [
+            3,
+            3,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 66,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 80.51249999880383,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 82,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.27884899982018,
+          "keys": [
+            1,
+            3,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 89,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.75529599975562,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 94,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.00337500036403,
+          "keys": [
+            2,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 98,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.05880699986301,
+          "keys": [
+            1,
+            6,
+            5,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 100,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.56011799979024,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 103,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.68310300041048,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 109,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.84524799940118,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 111,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.73096999901463,
+          "keys": [
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 112,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.45701800115057,
+          "keys": [
+            4,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 115,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.13229800094268,
+          "keys": [
+            1,
+            7,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 116,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.11520799866412,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 134,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.38300700031687,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 139,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.30386800014821,
+          "keys": [
+            5,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 143,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.29799600121623,
+          "keys": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 146,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.97565900020709,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 147,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.22060199941916,
+          "keys": [
+            1,
+            6,
+            5,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 158,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.11645300070813,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 159,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 77.02563399834617,
+          "keys": [
+            3,
+            3,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 160,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.05765499890549,
+          "keys": [
+            1,
+            5,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 3,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 161,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 80.89441399897623,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 169,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.80879800056573,
+          "keys": [
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 1956974593,
+      "first_divergence": {
+        "lock": 7,
+        "packets": [
+          4
+        ],
+        "before": [
+          6,
+          7,
+          5,
+          7,
+          4,
+          3,
+          2
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            6,
+            9,
+            2,
+            6,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          192
+        ],
+        "key_ms": [
+          3.2094299986056285,
+          77.35257099921
+        ]
+      },
+      "gain": 58,
+      "baseline": {
+        "seed": 1956974593,
+        "locks": 140,
+        "death": {
+          "lock": 140,
+          "holes": 23,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 4,
+          "alternatives": {
+            "legal": 6,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 104,
+        "terminal_pending": 0,
+        "terminal_bank": 17,
+        "cashable": 0,
+        "breaks": 1,
+        "surge": 14,
+        "first_arrival": 6,
+        "arrivals": 24,
+        "incoming": 61,
+        "cancelled": 19,
+        "pushed": 42,
+        "pushes": 16,
+        "uncancelled": 85,
+        "pending_locks": 27,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.33602499997505,
+          "p95": 82.57722380085397,
+          "p99": 82.98368939957072,
+          "max": 83.19425500121724
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 1956974593,
+        "locks": 154,
+        "death": {
+          "lock": 154,
+          "holes": 17,
+          "top_out_before_push": false,
+          "top_out_after_push": true,
+          "final_push": 1,
+          "alternatives": {
+            "legal": 57,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 162,
+        "terminal_pending": 0,
+        "terminal_bank": 1,
+        "cashable": 0,
+        "breaks": 1,
+        "surge": 35,
+        "first_arrival": 6,
+        "arrivals": 28,
+        "incoming": 70,
+        "cancelled": 18,
+        "pushed": 52,
+        "pushes": 23,
+        "uncancelled": 144,
+        "pending_locks": 30,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.99509749970457,
+          "p95": 82.6797739999165,
+          "p99": 83.32210859063707,
+          "max": 83.66743800070253
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 7,
+          "packets": [
+            4
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 77.35257099921,
+          "keys": [
+            1,
+            6,
+            9,
+            2,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 13,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.16682400032005,
+          "keys": [
+            5,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 23,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.9937109988823,
+          "keys": [
+            1,
+            5,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 35,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.70798599894624,
+          "keys": [
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 38,
+          "packets": [
+            3
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 81.45571299974108,
+          "keys": [
+            4,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 43,
+          "packets": [
+            1
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.40293200126325,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 44,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.08525800021016,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 48,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.44239799932984,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 60,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.28793399898859,
+          "keys": [
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 4,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 62,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 81.56938400134095,
+          "keys": [
+            1,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 63,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 77.75820599999861,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 67,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.83713800058467,
+          "keys": [
+            1,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 69,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.20051799919747,
+          "keys": [
+            1,
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 80,
+          "packets": [
+            1
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 79.68753599925549,
+          "keys": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 92,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 76.97390300018014,
+          "keys": [
+            1,
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 2,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 93,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.57894700100587,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 97,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.63841499986302,
+          "keys": [
+            4,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 103,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.94024100177921,
+          "keys": [
+            3,
+            9,
+            7,
+            3,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 109,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.33155699922645,
+          "keys": [
+            1,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 123,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.36501599942858,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 124,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.31226000114111,
+          "keys": [
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 125,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.9039390005637,
+          "keys": [
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 126,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.03741399968567,
+          "keys": [
+            1,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 133,
+          "packets": [
+            2
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 82.74950600025477,
+          "keys": [
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ],
+          "generated": 3,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 134,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.48044599995774,
+          "keys": [
+            1,
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 147,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.44116100043175,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 148,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.06017300087842,
+          "keys": [
+            5,
+            9,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 149,
+          "packets": [
+            2
+          ],
+          "simulations": 223,
+          "reason": "anytime_prior",
+          "key_ms": 78.5214570005337,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    },
+    {
+      "seed": 404752516,
+      "first_divergence": {
+        "lock": 3,
+        "packets": [
+          1
+        ],
+        "before": [
+          5,
+          4,
+          3,
+          1,
+          2,
+          5,
+          7
+        ],
+        "reasons": [
+          "inactive",
+          "anytime_mcts"
+        ],
+        "keys": [
+          [
+            9,
+            5,
+            10
+          ],
+          [
+            1,
+            2,
+            10
+          ]
+        ],
+        "simulations": [
+          0,
+          208
+        ],
+        "key_ms": [
+          1.9922810006391956,
+          78.48699100031808
+        ]
+      },
+      "gain": 136,
+      "baseline": {
+        "seed": 404752516,
+        "locks": 65,
+        "death": {
+          "lock": 65,
+          "holes": 24,
+          "top_out_before_push": true,
+          "top_out_after_push": true,
+          "final_push": 0,
+          "alternatives": {
+            "legal": 3,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": true,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 28,
+        "terminal_pending": 0,
+        "terminal_bank": 11,
+        "cashable": 0,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 2,
+        "arrivals": 10,
+        "incoming": 20,
+        "cancelled": 3,
+        "pushed": 17,
+        "pushes": 8,
+        "uncancelled": 25,
+        "pending_locks": 10,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 79.10088099924906,
+          "p95": 82.2433347992046,
+          "p99": 82.72244972038607,
+          "max": 83.17654700113053
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "packets": {
+        "seed": 404752516,
+        "locks": 189,
+        "death": {
+          "lock": 189,
+          "holes": 16,
+          "top_out_before_push": false,
+          "top_out_after_push": true,
+          "final_push": 4,
+          "alternatives": {
+            "legal": 26,
+            "surviving": 0,
+            "preserving": 0,
+            "robust": 0,
+            "robust_preserving": 0,
+            "occupied_above_visible": false,
+            "witnesses": []
+          }
+        },
+        "censored": false,
+        "stop_reason": "death",
+        "generated": 164,
+        "terminal_pending": 0,
+        "terminal_bank": 49,
+        "cashable": 0,
+        "breaks": 0,
+        "surge": 0,
+        "first_arrival": 2,
+        "arrivals": 31,
+        "incoming": 65,
+        "cancelled": 8,
+        "pushed": 57,
+        "pushes": 27,
+        "uncancelled": 156,
+        "pending_locks": 31,
+        "perfect_clears": 0,
+        "pc10_attempts": 1,
+        "pc10_completed": 0,
+        "misses": 0,
+        "latency_ms": {
+          "median": 80.14981299857027,
+          "p95": 82.69447820021014,
+          "p99": 83.41449840037967,
+          "max": 83.59227399887459
+        },
+        "pc_event_attack": 0,
+        "pc_nominal_flat_attack": 0
+      },
+      "pending_search": [
+        {
+          "lock": 3,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.48699100031808,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 9,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.78446100039582,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 10,
+          "packets": [
+            4
+          ],
+          "simulations": 240,
+          "reason": "anytime_mcts",
+          "key_ms": 83.15419300015492,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 17,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.66102099858108,
+          "keys": [
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 35,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.6481459987699,
+          "keys": [
+            5,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 37,
+          "packets": [
+            2
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 81.25728699997126,
+          "keys": [
+            1,
+            4,
+            7,
+            9,
+            7,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 39,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.25051599886501,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 42,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 78.39600700026494,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 45,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.6619939996599,
+          "keys": [
+            3,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 48,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.56840300014301,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 78,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 83.21433200035244,
+          "keys": [
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 79,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.25067099899752,
+          "keys": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 81,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.89241999873775,
+          "keys": [
+            1,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 83,
+          "packets": [
+            4
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.48821999909705,
+          "keys": [
+            3,
+            3,
+            6,
+            9,
+            6,
+            10
+          ],
+          "generated": 5,
+          "lines": 2,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 85,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.54055499956303,
+          "keys": [
+            1,
+            3,
+            3,
+            7,
+            9,
+            8,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 101,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.32575799936603,
+          "keys": [
+            1,
+            4,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 103,
+          "packets": [
+            3
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 80.96478699917498,
+          "keys": [
+            3,
+            7,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 104,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.52047500111803,
+          "keys": [
+            1,
+            6,
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 111,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.7587870003772,
+          "keys": [
+            4,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 115,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 78.91506099986145,
+          "keys": [
+            1,
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 123,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 80.59243400020932,
+          "keys": [
+            2,
+            2,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 137,
+          "packets": [
+            1
+          ],
+          "simulations": 160,
+          "reason": "anytime_mcts",
+          "key_ms": 78.71554700068373,
+          "keys": [
+            3,
+            3,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 147,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.04085899888014,
+          "keys": [
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 150,
+          "packets": [
+            1
+          ],
+          "simulations": 208,
+          "reason": "anytime_mcts",
+          "key_ms": 79.99359399946115,
+          "keys": [
+            1,
+            5,
+            6,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 152,
+          "packets": [
+            1
+          ],
+          "simulations": 192,
+          "reason": "anytime_mcts",
+          "key_ms": 77.56955600052606,
+          "keys": [
+            6,
+            9,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 155,
+          "packets": [
+            4
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.02225399872987,
+          "keys": [
+            9,
+            4,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 156,
+          "packets": [
+            1
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 83.39272500052175,
+          "keys": [
+            1,
+            5,
+            2,
+            7,
+            9,
+            6,
+            10
+          ],
+          "generated": 1,
+          "lines": 1,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 163,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 81.09010199950717,
+          "keys": [
+            5,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 176,
+          "packets": [
+            2
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 79.01426900025399,
+          "keys": [
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        },
+        {
+          "lock": 181,
+          "packets": [
+            3
+          ],
+          "simulations": 224,
+          "reason": "anytime_mcts",
+          "key_ms": 82.08639099939319,
+          "keys": [
+            1,
+            5,
+            8,
+            10
+          ],
+          "generated": 0,
+          "lines": 0,
+          "broke": false,
+          "died": false
+        }
+      ]
+    }
+  ]
+}
