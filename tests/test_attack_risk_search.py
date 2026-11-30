@@ -4,11 +4,13 @@ import subprocess
 import numpy as np
 import pytest
 import tensorflow as tf
+from TetrisEnv.Pieces import PieceType
 
 from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
 from qtris.search.placement_mcts import PlacementMCTS
+from qtris.search.placement_search import descriptor_key_sequence
 from qtris.training.attack_risk import attack_credit, attack_risk_config
-from test_mcts_break_credit import _position_with_break_and_maintain
+from test_mcts_break_credit import _legal_desc, _position_with_break_and_maintain
 from test_mcts_rounds import _played_env
 
 
@@ -23,6 +25,7 @@ def test_c_committed_statistics_gate_and_risk_independence(tmp_path):
             "-fopenmp",
             str(root / "tests/mcts_invariants.c"),
             str(root / "tetrisenv/TetrisEnv/pathfinder.c"),
+            str(root / "tetrisenv/TetrisEnv/hole_finder.c"),
             "-lm",
             "-o",
             str(executable),
@@ -49,6 +52,88 @@ class ConstantNet:
             np.linspace(0.05 / H, 0.05, H, dtype=np.float32), (n, CAP, H)
         )
         return tf.constant(logits), tf.zeros((n, 1)), tf.constant(risks)
+
+
+@pytest.mark.parametrize(
+    "bank,total,row_cost,clears,expected",
+    [
+        (3, False, 0, 4, 5),
+        (3, True, 0, 4, 9),
+        (54, True, 0, 4, 6),
+        (3, True, 0.75, 4, 6),
+        (3, True, 0.75, 0, 0),
+    ],
+)
+def test_total_attack_backup_and_row_cost(bank, total, row_cost, clears, expected):
+    env, _, quad, candidates = _position_with_break_and_maintain()
+    slot = (
+        quad
+        if clears
+        else next(s for s, (rows, _, _) in candidates.items() if not rows)
+    )
+    env._scorer._b2b = bank
+    cfg = attack_risk_config(
+        num_simulations=1,
+        leaves_per_round=1,
+        dirichlet_eps=0,
+        total_attack_credit=total,
+        row_cost=row_cost,
+    )
+    row = PlacementMCTS(ConstantNet(slot), cfg).search([env], 2.0, [0.0])[0]
+    assert row["slot"] == slot
+    assert row["v_search"] == pytest.approx(cfg.w_attack * expected / 2.0)
+    played = env.step(descriptor_key_sequence(env, row["descriptor"]))
+    assert not played.is_last()
+    assert played.reward["clear"] == clears
+    assert played.reward["attack"] == (5 if clears else 0)
+    assert env._scorer._b2b == bank + bool(clears)
+
+
+@pytest.mark.parametrize("row_cost", [-1, float("nan"), float("inf")])
+def test_row_cost_rejects_invalid_values(row_cost):
+    with pytest.raises(ValueError, match="finite and nonnegative"):
+        CMCTS(1, risk_gate=True, total_attack_credit=True, row_cost=row_cost)
+
+
+def test_row_cost_requires_total_attack_credit():
+    with pytest.raises(ValueError, match="requires total attack credit"):
+        CMCTS(1, risk_gate=True, row_cost=1)
+
+
+def test_pc_prior_can_select_the_real_clear_without_changing_its_return():
+    env = _played_env(7, moves=0)
+    env._board[-1, 4:] = 1
+    env._vis_board[:] = env._board
+    env._active_piece = env._spawn_piece(PieceType.I)
+    env._hold_piece = PieceType.O
+    descriptors, legal = _legal_desc(env)
+    pc = next(s for s in legal if tuple(descriptors[s]) == (0, 0, 0, 38, 0))
+    setup = next(s for s in legal if tuple(descriptors[s][:3]) == (0, 0, 3))
+    env._scorer._b2b = 3
+
+    class ClosePrior:
+        def policy_attack_risk(self, inputs):
+            n = int(inputs[0].shape[0])
+            logits = np.full((n, CAP), -80, np.float32)
+            logits[:, setup] = 1
+            logits[:, pc] = 0
+            return tf.constant(logits), tf.zeros((n, 1)), tf.zeros((n, CAP, H))
+
+    cfg = attack_risk_config(
+        num_simulations=1, leaves_per_round=1, dirichlet_eps=0, total_attack_credit=True
+    )
+    original = PlacementMCTS(ClosePrior(), cfg).search([env], 1, 0)[0]
+    assert original["slot"] == setup
+    forced = PlacementMCTS(ConstantNet(pc), cfg).search([env], 1, 0)[0]
+    cfg.pc_prior_bonus = 0.25
+    biased = PlacementMCTS(ClosePrior(), cfg).search([env], 1, 0)[0]
+    assert biased["slot"] == forced["slot"] == pc
+    assert biased["v_search"] == forced["v_search"] == pytest.approx(10 * cfg.w_attack)
+    played = env.step(descriptor_key_sequence(env, biased["descriptor"]))
+    assert not played.is_last() and not env._board.any()
+    assert played.reward["clear"] == 1
+    assert played.reward["attack"] == 6
+    assert env._scorer._b2b == 4
 
 
 def test_gate_excludes_large_surge_under_noise_temperature_and_fallback(position):

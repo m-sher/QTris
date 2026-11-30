@@ -2,11 +2,11 @@
 
 import ctypes
 import glob
+import math
 import os
+from operator import index
 
 import numpy as np
-
-import TetrisEnv
 
 from qtris.data.placement_features import MCTS_CANDIDATE_CAPACITY
 
@@ -15,7 +15,7 @@ FEATURE_DIM = 18
 RISK_HORIZON = 24
 _NET_ROWS = 24  # model-visible slice the C engine emits (bottom 24 of the 40-row board)
 _COL_BITS = (np.uint16(1) << np.arange(10, dtype=np.uint16)).astype(np.uint16)
-_MAX_GARB_ENTRIES = 32  # mirrors MAX_GARB_ENTRIES in b2b_search.c (fixed root gq array)
+MAX_GARB_ENTRIES = 32  # Capacity of the fixed native root queue.
 
 _F32 = np.ctypeslib.ndpointer(dtype=np.float32, ndim=1, flags="C_CONTIGUOUS")
 _I32 = np.ctypeslib.ndpointer(dtype=np.int32, ndim=1, flags="C_CONTIGUOUS")
@@ -25,6 +25,8 @@ _U8 = np.ctypeslib.ndpointer(dtype=np.uint8, ndim=1, flags="C_CONTIGUOUS")
 
 
 def _load_lib():
+    import TetrisEnv
+
     pkg = os.path.dirname(os.path.abspath(TetrisEnv.__file__))
     cands = glob.glob(os.path.join(pkg, "b2b_search*.so"))
     if not cands:
@@ -106,6 +108,12 @@ def _load_lib():
     lib.mcts_result.argtypes = [ctypes.c_void_p, _F32, _F32, _I32, _I32, _F32]
     lib.mcts_result.restype = None
     try:
+        lib.mcts_set_total_attack_credit.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        lib.mcts_set_total_attack_credit.restype = None
+        lib.mcts_set_row_cost.argtypes = [ctypes.c_void_p, ctypes.c_float]
+        lib.mcts_set_row_cost.restype = ctypes.c_int
+        lib.mcts_set_pc_prior_bonus.argtypes = [ctypes.c_void_p, ctypes.c_float]
+        lib.mcts_set_pc_prior_bonus.restype = ctypes.c_int
         lib.mcts_protocol_version.restype = ctypes.c_int
         lib.mcts_risk_horizon.restype = ctypes.c_int
         if lib.mcts_protocol_version() != 7 or lib.mcts_risk_horizon() != RISK_HORIZON:
@@ -187,7 +195,31 @@ class CMCTS:
         w_residual=0.0,
         risk_gate=False,
         risk_threshold=0.10,
+        total_attack_credit=False,
+        row_cost=0.0,
+        pc_prior_bonus=0.0,
+        root_halving_candidates=0,
     ):
+        root_halving_candidates = index(root_halving_candidates)
+        if root_halving_candidates and (
+            num_simulations < 2
+            or not 2 <= root_halving_candidates <= CANDIDATE_CAPACITY
+        ):
+            raise ValueError(
+                "Root halving requires at least two candidates and simulations"
+            )
+        row_cost = float(row_cost)
+        if row_cost < 0 or not math.isfinite(ctypes.c_float(row_cost).value):
+            raise ValueError("row cost must be finite and nonnegative")
+        if row_cost and not total_attack_credit:
+            raise ValueError("row cost requires total attack credit")
+        pc_prior_bonus = float(pc_prior_bonus)
+        if pc_prior_bonus < 0 or not math.isfinite(
+            ctypes.c_float(pc_prior_bonus).value
+        ):
+            raise ValueError("PC prior bonus must be finite and nonnegative")
+        if pc_prior_bonus and not risk_gate:
+            raise ValueError("PC prior bonus requires risk-gated search")
         global _LIB
         if _LIB is None:
             _LIB = _load_lib()
@@ -210,6 +242,8 @@ class CMCTS:
             raise ValueError("MCTS needs positive tree count and nonnegative budget")
         if not 0 <= risk_threshold <= 1:
             raise ValueError("risk threshold must be a probability")
+        if total_attack_credit and not risk_gate:
+            raise ValueError("Total attack credit requires risk-gated search")
         if risk_gate and any(
             (w_death, w_b2b, w_height, w_bumpiness, w_holes, w_plain, w_residual)
         ):
@@ -250,6 +284,32 @@ class CMCTS:
         ):
             self.destroy()
             raise MemoryError("cannot allocate MCTS risk arena")
+        if total_attack_credit:
+            self.lib.mcts_set_total_attack_credit(self.h, 1)
+        if row_cost and not self.lib.mcts_set_row_cost(self.h, row_cost):
+            self.destroy()
+            raise ValueError("invalid native row cost")
+        if pc_prior_bonus and not self.lib.mcts_set_pc_prior_bonus(
+            self.h, pc_prior_bonus
+        ):
+            self.destroy()
+            raise ValueError("invalid native PC prior bonus")
+        if root_halving_candidates:
+            try:
+                configure = self.lib.mcts_set_root_halving
+                configure.argtypes = [ctypes.c_void_p, ctypes.c_int]
+                configure.restype = ctypes.c_int
+                self._root_admission = self.lib.mcts_set_root_admission
+                self._root_admission.argtypes = [ctypes.c_void_p, ctypes.c_int, _U8]
+                self._root_admission.restype = None
+            except AttributeError:
+                self.destroy()
+                raise RuntimeError(
+                    "Root halving requires rebuilding tetrisenv"
+                ) from None
+            if not configure(self.h, root_halving_candidates):
+                self.destroy()
+                raise ValueError("invalid native root halving configuration")
         # request buffers: a round emits up to num_trees * lpr leaves; sliced to nv per round
         rows = num_trees * self.lpr
         self._boards = np.zeros(rows * _NET_ROWS * 10, np.float32)
@@ -272,7 +332,7 @@ class CMCTS:
         pending = np.array([p.value for p in env._next_bag], np.int32)
         # Clamp to the C root's fixed capacity; the front entries are the imminent ones a
         # search can reach (surge segmentation can lengthen the queue past the cap).
-        gq = env._garbage_queue[:_MAX_GARB_ENTRIES]
+        gq = env._garbage_queue[:MAX_GARB_ENTRIES]
         gr = np.array([g[0] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
         gc = np.array([g[1] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
         gt = np.array([g[2] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
@@ -321,6 +381,14 @@ class CMCTS:
 
     def collect_roots(self):
         return self._collect(self.lib.mcts_collect_roots)
+
+    def set_root_admission(self, tree_ids, admitted):
+        """Restrict focused search to admitted native root slots."""
+        admitted = np.asarray(admitted, dtype=np.uint8)
+        if admitted.shape != (len(tree_ids), self.cap):
+            raise ValueError("Expected one native-slot admission mask per live root")
+        for tree, mask in zip(tree_ids, admitted, strict=True):
+            self._root_admission(self.h, int(tree), np.ascontiguousarray(mask))
 
     def collect_leaves(self):
         return self._collect(self.lib.mcts_collect_leaves)
