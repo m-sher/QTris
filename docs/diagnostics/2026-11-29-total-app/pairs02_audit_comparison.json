@@ -1,0 +1,9 @@
+{
+  "original": 774,
+  "replay": 772,
+  "common": 759,
+  "identical_labels": 759,
+  "original_only": 15,
+  "replay_only": 13,
+  "audit": "pairs02b.json describes pairs02b.npz only. The native preview candidate has a wall-clock deadline and can vary on replay."
+}

@@ -1,0 +1,568 @@
+{
+  "source": {
+    "author": "Yuu",
+    "url": "https://four.lol/openers/tt-pc/#bag-3-pc",
+    "source_id": "bb2319a7-0fbd-5a3c-87ac-9c4fca777861",
+    "selection": "Opening demonstration, eight key frames",
+    "animation": "v115@8gwhGeRpwhglQ4BewwBeRpwhglR4xwg0AeBtwhhlQ4?Aewwi0BtJeAgHcgRpg0whFeRpg0whEeBth0whQ4EeBtAewh?R4ilFeQ4gljeAAADhwwHexwIewwWeAAAvhAAAAzgzhGeQ4I?eR4AeBtFeQ4BeBtWeAAAKhwwIexwHewwPeAAAvhAAAAVhgl?RpEeilRpMeAAA"
+  },
+  "start": {
+    "rows": [],
+    "hold": 0,
+    "bank": -1,
+    "combo": -1,
+    "raw_offset": 0
+  },
+  "expected_unused_piece": "J",
+  "stages": [
+    {
+      "locks": 7,
+      "targets": [
+        {
+          "rows": [
+            1015,
+            959,
+            915,
+            896,
+            512
+          ],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [],
+      "tiles": [
+        {
+          "piece": "L",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "S",
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "T",
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "J",
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "Z",
+          "cells": [
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "I",
+          "cells": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "O",
+          "cells": [
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "locks": 6,
+      "targets": [
+        {
+          "rows": [
+            1015,
+            959,
+            927,
+            959,
+            899,
+            961,
+            897,
+            896
+          ],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [],
+      "tiles": [
+        {
+          "piece": "S",
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "L",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "piece": "I",
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "piece": "Z",
+          "cells": [
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "piece": "J",
+          "cells": [
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ]
+          ]
+        },
+        {
+          "piece": "O",
+          "cells": [
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "locks": 1,
+      "targets": [
+        {
+          "rows": [
+            1015,
+            899,
+            961,
+            897,
+            896
+          ],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [
+        {
+          "lines": 3,
+          "spin": "full_t"
+        }
+      ],
+      "tiles": [
+        {
+          "piece": "T",
+          "cells": [
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "moves": [
+        {
+          "lock": 1,
+          "piece": 6
+        }
+      ]
+    },
+    {
+      "locks": 3,
+      "targets": [
+        {
+          "rows": [
+            1015,
+            999,
+            1015,
+            899,
+            911
+          ],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [],
+      "tiles": [
+        {
+          "piece": "S",
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "piece": "Z",
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "I",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "locks": 1,
+      "targets": [
+        {
+          "rows": [
+            899,
+            911
+          ],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [
+        {
+          "lines": 3,
+          "spin": "full_t"
+        }
+      ],
+      "tiles": [
+        {
+          "piece": "T",
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "moves": [
+        {
+          "lock": 1,
+          "piece": 6
+        }
+      ]
+    },
+    {
+      "locks": 2,
+      "targets": [
+        {
+          "rows": [],
+          "match": "exact"
+        }
+      ],
+      "required_clears": [
+        {
+          "lines": 2,
+          "perfect": true
+        }
+      ],
+      "tiles": [
+        {
+          "piece": "L",
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "O",
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "5,True": {
+    "prefix_states": 2154,
+    "search_counts": {
+      "covers": 54,
+      "reachable_t": 16
+    },
+    "move_witness_found": false
+  },
+  "5,False": {
+    "prefix_states": 380,
+    "search_counts": {
+      "covers": 45,
+      "reachable_t": 5,
+      "reachable_pc": 1,
+      "reachable_setup_and_pc": 1
+    },
+    "raw_draws": "LIZSJTTZIJ",
+    "initial_hold": "Z",
+    "played_pieces": "LIZSZTTZIJ",
+    "possible_bag_phases": [
+      1
+    ],
+    "first_bag_orders": 15,
+    "second_bag_prefixes": 2,
+    "success_probability_for_this_fixed_no_hold_geometry": null,
+    "moves": [
+      {
+        "piece": "L",
+        "move": [
+          0,
+          1,
+          0,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          6,
+          2,
+          2,
+          2,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "I",
+        "move": [
+          0,
+          0,
+          3,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          10
+        ]
+      },
+      {
+        "piece": "Z",
+        "move": [
+          0,
+          0,
+          6,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          3,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "S",
+        "move": [
+          0,
+          1,
+          8,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          6,
+          3,
+          3,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "Z",
+        "move": [
+          1,
+          0,
+          3,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          1,
+          10
+        ]
+      },
+      {
+        "piece": "T",
+        "move": [
+          0,
+          2,
+          1,
+          37,
+          2
+        ],
+        "keys": [
+          0,
+          6,
+          2,
+          2,
+          2,
+          9,
+          6,
+          10
+        ]
+      },
+      {
+        "piece": "T",
+        "move": [
+          0,
+          0,
+          5,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "Z",
+        "move": [
+          0,
+          0,
+          0,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          2,
+          2,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "I",
+        "move": [
+          0,
+          0,
+          2,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "J",
+        "move": [
+          0,
+          2,
+          7,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          8,
+          3,
+          3,
+          3,
+          3,
+          10
+        ]
+      }
+    ]
+  },
+  "6,True": {
+    "prefix_states": 3259,
+    "search_counts": {
+      "covers": 1088,
+      "reachable_t": 304
+    },
+    "move_witness_found": false
+  },
+  "6,False": {
+    "prefix_states": 13796,
+    "search_counts": {
+      "covers": 12454,
+      "reachable_t": 1337,
+      "reachable_pc": 2,
+      "reachable_setup_and_pc": 2,
+      "static_tiling_only": 5
+    },
+    "raw_draws": "SLJSIOTZIT",
+    "initial_hold": "I",
+    "played_pieces": "ILJSSITZIT",
+    "possible_bag_phases": [
+      6
+    ],
+    "first_bag_orders": 30,
+    "second_bag_prefixes": 1,
+    "success_probability_for_this_fixed_no_hold_geometry": null,
+    "moves": [
+      {
+        "piece": "I",
+        "move": [
+          1,
+          1,
+          9,
+          36,
+          0
+        ],
+        "keys": [
+          0,
+          1,
+          6,
+          3,
+          3,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "L",
+        "move": [
+          0,
+          1,
+          0,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          6,
+          2,
+          2,
+          2,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "J",
+        "move": [
+          0,
+          3,
+          7,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          7,
+          3,
+          3,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "S",
+        "move": [
+          0,
+          0,
+          5,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          3,
+          3,
+          10
+        ]
+      },
+      {
+        "piece": "S",
+        "move": [
+          1,
+          0,
+          3,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          1,
+          10
+        ]
+      },
+      {
+        "piece": "I",
+        "move": [
+          1,
+          0,
+          3,
+          36,
+          0
+        ],
+        "keys": [
+          0,
+          1,
+          10
+        ]
+      },
+      {
+        "piece": "T",
+        "move": [
+          0,
+          2,
+          1,
+          37,
+          2
+        ],
+        "keys": [
+          0,
+          6,
+          2,
+          2,
+          2,
+          9,
+          6,
+          10
+        ]
+      },
+      {
+        "piece": "Z",
+        "move": [
+          0,
+          0,
+          0,
+          38,
+          0
+        ],
+        "keys": [
+          0,
+          2,
+          2,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "I",
+        "move": [
+          0,
+          0,
+          2,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          2,
+          10
+        ]
+      },
+      {
+        "piece": "T",
+        "move": [
+          0,
+          2,
+          6,
+          37,
+          0
+        ],
+        "keys": [
+          0,
+          8,
+          3,
+          3,
+          3,
+          10
+        ]
+      }
+    ]
+  }
+}

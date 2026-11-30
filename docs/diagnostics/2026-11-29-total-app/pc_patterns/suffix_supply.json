@@ -1,0 +1,22 @@
+{
+  "5,False": {
+    "mid_cycle_hold": "J",
+    "fixed_current_bag_end": "",
+    "conditional_direct_drop_orders": 2,
+    "fresh_ordered_prefixes": 840,
+    "covered_prefixes": 8,
+    "bottom_two_row_static_cover_prefixes": 72,
+    "conditional_after_fixed_tsd": 0.009523809523809525,
+    "conditional_at_matching_public_cycle_start": 0.009523809523809525
+  },
+  "6,False": {
+    "mid_cycle_hold": "O",
+    "fixed_current_bag_end": "Z",
+    "conditional_direct_drop_orders": 1,
+    "fresh_ordered_prefixes": 42,
+    "covered_prefixes": 1,
+    "bottom_two_row_static_cover_prefixes": 1,
+    "conditional_after_fixed_tsd": 0.023809523809523808,
+    "conditional_at_matching_public_cycle_start": 0.011904761904761904
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seeds": {
+    "5,False": 5743535,
+    "6,False": 565976
+  },
+  "seed_range": [
+    1,
+    6000000
+  ],
+  "5,False": {
+    "seed": 5743535,
+    "source": "TetrioRNG",
+    "initialized_context": "Empty board with manually initialized active/hold, bag phase, and payable bank 4. Reachability from reset with this bank/hold is outside this verification.",
+    "static": {
+      "last_bank": 6,
+      "first_active_and_five_previews": "LIZSJT",
+      "final_hold": "J",
+      "lock_count": 10
+    },
+    "native": {
+      "last_bank": 6,
+      "first_active_and_five_previews": "LIZSJT",
+      "final_hold": "J",
+      "lock_count": 10
+    }
+  },
+  "6,False": {
+    "seed": 565976,
+    "source": "TetrioRNG",
+    "initialized_context": "Empty board with manually initialized active/hold, bag phase, and payable bank 4. Reachability from reset with this bank/hold is outside this verification.",
+    "static": {
+      "last_bank": 6,
+      "first_active_and_five_previews": "SLJSIO",
+      "final_hold": "O",
+      "lock_count": 10
+    },
+    "native": {
+      "last_bank": 6,
+      "first_active_and_five_previews": "SLJSIO",
+      "final_hold": "O",
+      "lock_count": 10
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "seed": 588616982,
+    "locks": 35,
+    "hold_uses": 16,
+    "final_hold": 2,
+    "final_bank": 5,
+    "attack": 35,
+    "total_app": 1.1428571428571428,
+    "combo_uplift": 0,
+    "clears": {
+      "14": 3,
+      "18": 3,
+      "20": 2,
+      "28": 2,
+      "32": 2,
+      "35": 2
+    }
+  },
+  {
+    "seed": 1728970345,
+    "locks": 35,
+    "hold_uses": 15,
+    "final_hold": 3,
+    "final_bank": 5,
+    "attack": 35,
+    "total_app": 1.1428571428571428,
+    "combo_uplift": 0,
+    "clears": {
+      "14": 3,
+      "18": 3,
+      "20": 2,
+      "28": 2,
+      "32": 2,
+      "35": 2
+    }
+  },
+  {
+    "seed": 716558548,
+    "locks": 35,
+    "hold_uses": 18,
+    "final_hold": 4,
+    "final_bank": 5,
+    "attack": 35,
+    "total_app": 1.1428571428571428,
+    "combo_uplift": 0,
+    "clears": {
+      "14": 3,
+      "18": 3,
+      "20": 2,
+      "28": 2,
+      "32": 2,
+      "35": 2
+    }
+  },
+  {
+    "seed": 2069429529,
+    "locks": 35,
+    "hold_uses": 10,
+    "final_hold": 6,
+    "final_bank": 5,
+    "attack": 35,
+    "total_app": 1.1428571428571428,
+    "combo_uplift": 0,
+    "clears": {
+      "14": 3,
+      "18": 3,
+      "20": 2,
+      "28": 2,
+      "32": 2,
+      "35": 2
+    }
+  }
+]

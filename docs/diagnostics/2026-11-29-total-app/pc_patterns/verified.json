@@ -1,0 +1,517 @@
+{
+  "5,False": {
+    "attack_plus_grown_bank": 13,
+    "locks": 10,
+    "credited_app": 1.3,
+    "initial_bank": 4,
+    "final_hold": "J",
+    "events": [
+      {
+        "move": [
+          0,
+          1,
+          0,
+          37,
+          0
+        ],
+        "keys": [
+          6,
+          4,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 4,
+        "bottom_four_masks": [
+          0,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          3,
+          38,
+          0
+        ],
+        "keys": [
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 8,
+        "bottom_four_masks": [
+          0,
+          1,
+          1,
+          123
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          6,
+          38,
+          0
+        ],
+        "keys": [
+          5,
+          2,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 12,
+        "bottom_four_masks": [
+          0,
+          1,
+          193,
+          507
+        ]
+      },
+      {
+        "move": [
+          0,
+          1,
+          8,
+          37,
+          0
+        ],
+        "keys": [
+          5,
+          6,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 16,
+        "bottom_four_masks": [
+          0,
+          257,
+          961,
+          1019
+        ]
+      },
+      {
+        "move": [
+          1,
+          0,
+          3,
+          37,
+          0
+        ],
+        "keys": [
+          1,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 20,
+        "bottom_four_masks": [
+          0,
+          281,
+          1009,
+          1019
+        ]
+      },
+      {
+        "move": [
+          0,
+          2,
+          1,
+          37,
+          2
+        ],
+        "keys": [
+          4,
+          6,
+          9,
+          6,
+          10
+        ],
+        "clears": 2,
+        "attack": 5,
+        "bank": 5,
+        "combo": 0,
+        "cells": 4,
+        "bottom_four_masks": [
+          0,
+          0,
+          0,
+          281
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          5,
+          38,
+          0
+        ],
+        "keys": [
+          3,
+          3,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 5,
+        "combo": -1,
+        "cells": 8,
+        "bottom_four_masks": [
+          0,
+          0,
+          64,
+          505
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          0,
+          38,
+          0
+        ],
+        "keys": [
+          4,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 5,
+        "combo": -1,
+        "cells": 12,
+        "bottom_four_masks": [
+          0,
+          0,
+          67,
+          511
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          2,
+          37,
+          0
+        ],
+        "keys": [
+          2,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 5,
+        "combo": -1,
+        "cells": 16,
+        "bottom_four_masks": [
+          0,
+          0,
+          127,
+          511
+        ]
+      },
+      {
+        "move": [
+          0,
+          2,
+          7,
+          37,
+          0
+        ],
+        "keys": [
+          5,
+          8,
+          10
+        ],
+        "clears": 2,
+        "attack": 6,
+        "bank": 6,
+        "combo": 0,
+        "cells": 0,
+        "bottom_four_masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "6,False": {
+    "attack_plus_grown_bank": 13,
+    "locks": 10,
+    "credited_app": 1.3,
+    "initial_bank": 4,
+    "final_hold": "O",
+    "events": [
+      {
+        "move": [
+          1,
+          1,
+          9,
+          36,
+          0
+        ],
+        "keys": [
+          1,
+          6,
+          5,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 4,
+        "bottom_four_masks": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "move": [
+          0,
+          1,
+          0,
+          37,
+          0
+        ],
+        "keys": [
+          6,
+          4,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 8,
+        "bottom_four_masks": [
+          512,
+          513,
+          513,
+          515
+        ]
+      },
+      {
+        "move": [
+          0,
+          3,
+          7,
+          37,
+          0
+        ],
+        "keys": [
+          5,
+          7,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 12,
+        "bottom_four_masks": [
+          512,
+          769,
+          769,
+          899
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          5,
+          38,
+          0
+        ],
+        "keys": [
+          3,
+          3,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 16,
+        "bottom_four_masks": [
+          512,
+          769,
+          961,
+          995
+        ]
+      },
+      {
+        "move": [
+          1,
+          0,
+          3,
+          38,
+          0
+        ],
+        "keys": [
+          1,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 20,
+        "bottom_four_masks": [
+          512,
+          769,
+          1009,
+          1019
+        ]
+      },
+      {
+        "move": [
+          1,
+          0,
+          3,
+          36,
+          0
+        ],
+        "keys": [
+          1,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 4,
+        "combo": -1,
+        "cells": 24,
+        "bottom_four_masks": [
+          512,
+          889,
+          1009,
+          1019
+        ]
+      },
+      {
+        "move": [
+          0,
+          2,
+          1,
+          37,
+          2
+        ],
+        "keys": [
+          4,
+          6,
+          9,
+          6,
+          10
+        ],
+        "clears": 2,
+        "attack": 5,
+        "bank": 5,
+        "combo": 0,
+        "cells": 8,
+        "bottom_four_masks": [
+          0,
+          0,
+          512,
+          889
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          0,
+          38,
+          0
+        ],
+        "keys": [
+          4,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 5,
+        "combo": -1,
+        "cells": 12,
+        "bottom_four_masks": [
+          0,
+          0,
+          515,
+          895
+        ]
+      },
+      {
+        "move": [
+          0,
+          0,
+          2,
+          37,
+          0
+        ],
+        "keys": [
+          2,
+          10
+        ],
+        "clears": 0,
+        "attack": 0,
+        "bank": 5,
+        "combo": -1,
+        "cells": 16,
+        "bottom_four_masks": [
+          0,
+          0,
+          575,
+          895
+        ]
+      },
+      {
+        "move": [
+          0,
+          2,
+          6,
+          37,
+          0
+        ],
+        "keys": [
+          5,
+          2,
+          8,
+          10
+        ],
+        "clears": 2,
+        "attack": 6,
+        "bank": 6,
+        "combo": 0,
+        "cells": 0,
+        "bottom_four_masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

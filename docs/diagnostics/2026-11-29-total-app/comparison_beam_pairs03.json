@@ -1,0 +1,282 @@
+{
+  "checkpoints/survival_beam_pairs_03": {
+    "episodes": [
+      {
+        "seed": 1153847768,
+        "locks": 194,
+        "attack": 88,
+        "bank": 33,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 196
+      },
+      {
+        "seed": 815250934,
+        "locks": 245,
+        "attack": 127,
+        "bank": 50,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 210
+      },
+      {
+        "seed": 779591724,
+        "locks": 372,
+        "attack": 210,
+        "bank": 78,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 218
+      },
+      {
+        "seed": 1960513597,
+        "locks": 204,
+        "attack": 105,
+        "bank": 36,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 226
+      },
+      {
+        "seed": 535217632,
+        "locks": 91,
+        "attack": 29,
+        "bank": 10,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 214
+      },
+      {
+        "seed": 832753033,
+        "locks": 384,
+        "attack": 232,
+        "bank": 83,
+        "breaks": 0,
+        "died": false,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 156
+      },
+      {
+        "seed": 522715672,
+        "locks": 100,
+        "attack": 30,
+        "bank": 11,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 230
+      },
+      {
+        "seed": 753606349,
+        "locks": 315,
+        "attack": 227,
+        "bank": -1,
+        "breaks": 1,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 220
+      },
+      {
+        "seed": 1072424790,
+        "locks": 163,
+        "attack": 69,
+        "bank": 27,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 212
+      },
+      {
+        "seed": 828435561,
+        "locks": 323,
+        "attack": 183,
+        "bank": 63,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 192
+      },
+      {
+        "seed": 829298279,
+        "locks": 59,
+        "attack": 5,
+        "bank": 1,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 206
+      },
+      {
+        "seed": 1478908861,
+        "locks": 140,
+        "attack": 59,
+        "bank": 23,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 210
+      },
+      {
+        "seed": 324652962,
+        "locks": 196,
+        "attack": 83,
+        "bank": 35,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 214
+      },
+      {
+        "seed": 2125530449,
+        "locks": 133,
+        "attack": 50,
+        "bank": 23,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 202
+      },
+      {
+        "seed": 1270051335,
+        "locks": 207,
+        "attack": 137,
+        "bank": -1,
+        "breaks": 1,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 208
+      },
+      {
+        "seed": 386049136,
+        "locks": 194,
+        "attack": 105,
+        "bank": 30,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 216
+      },
+      {
+        "seed": 1146322562,
+        "locks": 153,
+        "attack": 90,
+        "bank": -1,
+        "breaks": 1,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 202
+      },
+      {
+        "seed": 770188332,
+        "locks": 328,
+        "attack": 167,
+        "bank": 68,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 212
+      },
+      {
+        "seed": 519070580,
+        "locks": 265,
+        "attack": 173,
+        "bank": -1,
+        "breaks": 1,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 210
+      },
+      {
+        "seed": 1918525655,
+        "locks": 261,
+        "attack": 134,
+        "bank": 54,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 214
+      },
+      {
+        "seed": 1698772560,
+        "locks": 149,
+        "attack": 72,
+        "bank": 1,
+        "breaks": 1,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 216
+      },
+      {
+        "seed": 826144111,
+        "locks": 176,
+        "attack": 69,
+        "bank": 29,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 214
+      },
+      {
+        "seed": 573566762,
+        "locks": 271,
+        "attack": 139,
+        "bank": 53,
+        "breaks": 0,
+        "died": true,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 214
+      },
+      {
+        "seed": 377427598,
+        "locks": 384,
+        "attack": 236,
+        "bank": 86,
+        "breaks": 0,
+        "died": false,
+        "pcs": 0,
+        "paid_combos": 0,
+        "occupied": 66
+      }
+    ],
+    "geometry": null,
+    "afterstate": null,
+    "blend": null,
+    "completed": 2,
+    "risk_overrides": 0,
+    "locks": 5307,
+    "realized": 2819,
+    "ending_cashable": 169,
+    "rate": 0.5630299604296213,
+    "breaks": 5,
+    "pcs": 0,
+    "paid_combo_clears": 0
+  }
+}

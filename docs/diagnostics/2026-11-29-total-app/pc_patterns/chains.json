@@ -1,0 +1,56 @@
+{
+  "5,False": {
+    "intermediate_hold": "J",
+    "intermediate_bag_remaining": "LOS",
+    "trials": [
+      {
+        "prefix_states": 9920,
+        "search_counts": {
+          "covers": 606,
+          "reachable_t": 60,
+          "reachable_pc": 2,
+          "reachable_setup_and_pc": 2
+        },
+        "move_witness_found": false
+      },
+      {
+        "prefix_states": 30020,
+        "search_counts": {
+          "covers": 25938,
+          "reachable_t": 2776,
+          "reachable_pc": 18,
+          "reachable_setup_and_pc": 18,
+          "static_tiling_only": 10
+        },
+        "move_witness_found": false
+      }
+    ]
+  },
+  "6,False": {
+    "intermediate_hold": "O",
+    "intermediate_bag_remaining": "JLOSZ",
+    "trials": [
+      {
+        "prefix_states": 9920,
+        "search_counts": {
+          "covers": 606,
+          "reachable_t": 60,
+          "reachable_pc": 2,
+          "reachable_setup_and_pc": 2
+        },
+        "move_witness_found": false
+      },
+      {
+        "prefix_states": 30020,
+        "search_counts": {
+          "covers": 25938,
+          "reachable_t": 2776,
+          "reachable_pc": 18,
+          "reachable_setup_and_pc": 18,
+          "static_tiling_only": 10
+        },
+        "move_witness_found": false
+      }
+    ]
+  }
+}

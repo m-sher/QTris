@@ -1,0 +1,653 @@
+{
+  "source": "datasets/new_oracle/13287100063588081700/00000000.shard/00000000.snapshot",
+  "first_archive_row": 29992,
+  "verified_no_pressure_locks": 9999,
+  "whole_segment": {
+    "first": 29992,
+    "last": 39990,
+    "locks": 9999,
+    "attack": 5670,
+    "initial_bank": -1,
+    "ending_bank": 3656,
+    "earned_bank": 3656,
+    "cells_before": 0,
+    "cells_after": 16,
+    "cell_debt": 0,
+    "credited_app": 0.9326932693269326,
+    "credited_app_with_debt": 0.9326932693269326,
+    "perfect_clears": 32
+  },
+  "source_motifs": {
+    "combo": 125,
+    "pc": 23
+  },
+  "exported_rows": {
+    "1": 24,
+    "0": 24,
+    "2": 24
+  },
+  "available_preserving_immediate_clear_rows": 15,
+  "kind": {
+    "control": 0,
+    "pc": 1,
+    "combo": 2
+  },
+  "groups": [
+    {
+      "group": 0,
+      "kind": "pc",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "T2",
+        "PC2"
+      ],
+      "archive_combo_uplift": 4,
+      "archive_burst": {
+        "first": 30425,
+        "last": 30436,
+        "locks": 12,
+        "attack": 17,
+        "initial_bank": 154,
+        "ending_bank": 158,
+        "earned_bank": 4,
+        "cells_before": 12,
+        "cells_after": 0,
+        "cell_debt": 12,
+        "credited_app": 1.75,
+        "credited_app_with_debt": 1.4
+      },
+      "ordinary_control_row": 30315
+    },
+    {
+      "group": 1,
+      "kind": "pc",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "mini1",
+        "PC1"
+      ],
+      "archive_combo_uplift": 3,
+      "archive_burst": {
+        "first": 31325,
+        "last": 31331,
+        "locks": 7,
+        "attack": 12,
+        "initial_bank": 482,
+        "ending_bank": 486,
+        "earned_bank": 4,
+        "cells_before": 12,
+        "cells_after": 0,
+        "cell_debt": 12,
+        "credited_app": 2.2857142857142856,
+        "credited_app_with_debt": 1.6
+      },
+      "ordinary_control_row": 31315
+    },
+    {
+      "group": 2,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "T2",
+        "mini1",
+        "T1"
+      ],
+      "archive_combo_uplift": 3,
+      "archive_burst": {
+        "first": 31586,
+        "last": 31594,
+        "locks": 9,
+        "attack": 14,
+        "initial_bank": 581,
+        "ending_bank": 586,
+        "earned_bank": 5,
+        "cells_before": 36,
+        "cells_after": 12,
+        "cell_debt": 24,
+        "credited_app": 2.111111111111111,
+        "credited_app_with_debt": 1.2666666666666666
+      },
+      "ordinary_control_row": 31706
+    },
+    {
+      "group": 3,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "mini1",
+        "mini1",
+        "T2",
+        "mini1"
+      ],
+      "archive_combo_uplift": 4,
+      "archive_burst": {
+        "first": 31677,
+        "last": 31694,
+        "locks": 18,
+        "attack": 14,
+        "initial_bank": 615,
+        "ending_bank": 621,
+        "earned_bank": 6,
+        "cells_before": 10,
+        "cells_after": 12,
+        "cell_debt": 0,
+        "credited_app": 1.1111111111111112,
+        "credited_app_with_debt": 1.1111111111111112
+      },
+      "ordinary_control_row": 31642
+    },
+    {
+      "group": 4,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "mini1",
+        "T2"
+      ],
+      "archive_combo_uplift": 2,
+      "archive_burst": {
+        "first": 31791,
+        "last": 31802,
+        "locks": 12,
+        "attack": 10,
+        "initial_bank": 655,
+        "ending_bank": 659,
+        "earned_bank": 4,
+        "cells_before": 16,
+        "cells_after": 14,
+        "cell_debt": 2,
+        "credited_app": 1.1666666666666667,
+        "credited_app_with_debt": 1.12
+      },
+      "ordinary_control_row": 31896
+    },
+    {
+      "group": 5,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "mini1",
+        "T2"
+      ],
+      "archive_combo_uplift": 2,
+      "archive_burst": {
+        "first": 32225,
+        "last": 32233,
+        "locks": 9,
+        "attack": 12,
+        "initial_bank": 813,
+        "ending_bank": 817,
+        "earned_bank": 4,
+        "cells_before": 22,
+        "cells_after": 8,
+        "cell_debt": 14,
+        "credited_app": 1.7777777777777777,
+        "credited_app_with_debt": 1.28
+      },
+      "ordinary_control_row": 32290
+    },
+    {
+      "group": 6,
+      "kind": "pc",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "T2",
+        "mini1",
+        "PC2"
+      ],
+      "archive_combo_uplift": 5,
+      "archive_burst": {
+        "first": 33639,
+        "last": 33651,
+        "locks": 13,
+        "attack": 19,
+        "initial_bank": 1330,
+        "ending_bank": 1335,
+        "earned_bank": 5,
+        "cells_before": 18,
+        "cells_after": 0,
+        "cell_debt": 18,
+        "credited_app": 1.8461538461538463,
+        "credited_app_with_debt": 1.3714285714285714
+      },
+      "ordinary_control_row": 33629
+    },
+    {
+      "group": 7,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "mini1",
+        "T2"
+      ],
+      "archive_combo_uplift": 2,
+      "archive_burst": {
+        "first": 33721,
+        "last": 33732,
+        "locks": 12,
+        "attack": 10,
+        "initial_bank": 1360,
+        "ending_bank": 1364,
+        "earned_bank": 4,
+        "cells_before": 6,
+        "cells_after": 4,
+        "cell_debt": 2,
+        "credited_app": 1.1666666666666667,
+        "credited_app_with_debt": 1.12
+      },
+      "ordinary_control_row": 33741
+    },
+    {
+      "group": 8,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "mini1",
+        "T1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 34612,
+        "last": 34622,
+        "locks": 11,
+        "attack": 9,
+        "initial_bank": 1679,
+        "ending_bank": 1683,
+        "earned_bank": 4,
+        "cells_before": 10,
+        "cells_after": 14,
+        "cell_debt": 0,
+        "credited_app": 1.1818181818181819,
+        "credited_app_with_debt": 1.1818181818181819
+      },
+      "ordinary_control_row": 34587
+    },
+    {
+      "group": 9,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "mini1",
+        "T1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 35134,
+        "last": 35143,
+        "locks": 10,
+        "attack": 9,
+        "initial_bank": 1874,
+        "ending_bank": 1878,
+        "earned_bank": 4,
+        "cells_before": 8,
+        "cells_after": 8,
+        "cell_debt": 0,
+        "credited_app": 1.3,
+        "credited_app_with_debt": 1.3
+      },
+      "ordinary_control_row": 35074
+    },
+    {
+      "group": 10,
+      "kind": "pc",
+      "archive_payoff": [
+        "T1",
+        "mini2",
+        "PC1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 35524,
+        "last": 35531,
+        "locks": 8,
+        "attack": 12,
+        "initial_bank": 2018,
+        "ending_bank": 2021,
+        "earned_bank": 3,
+        "cells_before": 8,
+        "cells_after": 0,
+        "cell_debt": 8,
+        "credited_app": 1.875,
+        "credited_app_with_debt": 1.5
+      },
+      "ordinary_control_row": 35534
+    },
+    {
+      "group": 11,
+      "kind": "pc",
+      "archive_payoff": [
+        "T2",
+        "PC1"
+      ],
+      "archive_combo_uplift": 0,
+      "archive_burst": {
+        "first": 35572,
+        "last": 35576,
+        "locks": 5,
+        "attack": 11,
+        "initial_bank": 2036,
+        "ending_bank": 2038,
+        "earned_bank": 2,
+        "cells_before": 10,
+        "cells_after": 0,
+        "cell_debt": 10,
+        "credited_app": 2.6,
+        "credited_app_with_debt": 1.7333333333333334
+      },
+      "ordinary_control_row": 35562
+    },
+    {
+      "group": 12,
+      "kind": "pc",
+      "archive_payoff": [
+        "PC2"
+      ],
+      "archive_combo_uplift": 0,
+      "archive_burst": {
+        "first": 35929,
+        "last": 35931,
+        "locks": 3,
+        "attack": 6,
+        "initial_bank": 2164,
+        "ending_bank": 2165,
+        "earned_bank": 1,
+        "cells_before": 8,
+        "cells_after": 0,
+        "cell_debt": 8,
+        "credited_app": 2.3333333333333335,
+        "credited_app_with_debt": 1.4
+      },
+      "ordinary_control_row": 35939
+    },
+    {
+      "group": 13,
+      "kind": "pc",
+      "archive_payoff": [
+        "T1",
+        "mini2",
+        "PC1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 36061,
+        "last": 36066,
+        "locks": 6,
+        "attack": 12,
+        "initial_bank": 2211,
+        "ending_bank": 2214,
+        "earned_bank": 3,
+        "cells_before": 16,
+        "cells_after": 0,
+        "cell_debt": 16,
+        "credited_app": 2.5,
+        "credited_app_with_debt": 1.5
+      },
+      "ordinary_control_row": 36081
+    },
+    {
+      "group": 14,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "mini2",
+        "T2"
+      ],
+      "archive_combo_uplift": 2,
+      "archive_burst": {
+        "first": 36145,
+        "last": 36155,
+        "locks": 11,
+        "attack": 13,
+        "initial_bank": 2239,
+        "ending_bank": 2243,
+        "earned_bank": 4,
+        "cells_before": 22,
+        "cells_after": 6,
+        "cell_debt": 16,
+        "credited_app": 1.5454545454545454,
+        "credited_app_with_debt": 1.1333333333333333
+      },
+      "ordinary_control_row": 36195
+    },
+    {
+      "group": 15,
+      "kind": "pc",
+      "archive_payoff": [
+        "mini1",
+        "T2",
+        "mini1",
+        "PC1"
+      ],
+      "archive_combo_uplift": 3,
+      "archive_burst": {
+        "first": 36438,
+        "last": 36446,
+        "locks": 9,
+        "attack": 16,
+        "initial_bank": 2347,
+        "ending_bank": 2351,
+        "earned_bank": 4,
+        "cells_before": 14,
+        "cells_after": 0,
+        "cell_debt": 14,
+        "credited_app": 2.2222222222222223,
+        "credited_app_with_debt": 1.6
+      },
+      "ordinary_control_row": 36458
+    },
+    {
+      "group": 16,
+      "kind": "pc",
+      "archive_payoff": [
+        "PC2"
+      ],
+      "archive_combo_uplift": 0,
+      "archive_burst": {
+        "first": 36609,
+        "last": 36611,
+        "locks": 3,
+        "attack": 6,
+        "initial_bank": 2410,
+        "ending_bank": 2411,
+        "earned_bank": 1,
+        "cells_before": 8,
+        "cells_after": 0,
+        "cell_debt": 8,
+        "credited_app": 2.3333333333333335,
+        "credited_app_with_debt": 1.4
+      },
+      "ordinary_control_row": 36769
+    },
+    {
+      "group": 17,
+      "kind": "pc",
+      "archive_payoff": [
+        "PC2"
+      ],
+      "archive_combo_uplift": 0,
+      "archive_burst": {
+        "first": 37067,
+        "last": 37071,
+        "locks": 5,
+        "attack": 6,
+        "initial_bank": 2580,
+        "ending_bank": 2581,
+        "earned_bank": 1,
+        "cells_before": 0,
+        "cells_after": 0,
+        "cell_debt": 0,
+        "credited_app": 1.4,
+        "credited_app_with_debt": 1.4
+      },
+      "ordinary_control_row": 37072
+    },
+    {
+      "group": 18,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "T2",
+        "mini1",
+        "T1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 37849,
+        "last": 37859,
+        "locks": 11,
+        "attack": 11,
+        "initial_bank": 2870,
+        "ending_bank": 2874,
+        "earned_bank": 4,
+        "cells_before": 18,
+        "cells_after": 12,
+        "cell_debt": 6,
+        "credited_app": 1.3636363636363635,
+        "credited_app_with_debt": 1.2
+      },
+      "ordinary_control_row": 37839
+    },
+    {
+      "group": 19,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "mini1",
+        "mini1",
+        "T2"
+      ],
+      "archive_combo_uplift": 3,
+      "archive_burst": {
+        "first": 38119,
+        "last": 38128,
+        "locks": 10,
+        "attack": 14,
+        "initial_bank": 2971,
+        "ending_bank": 2976,
+        "earned_bank": 5,
+        "cells_before": 28,
+        "cells_after": 8,
+        "cell_debt": 20,
+        "credited_app": 1.9,
+        "credited_app_with_debt": 1.2666666666666666
+      },
+      "ordinary_control_row": 38084
+    },
+    {
+      "group": 20,
+      "kind": "pc",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "PC1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 38222,
+        "last": 38226,
+        "locks": 5,
+        "attack": 9,
+        "initial_bank": 3006,
+        "ending_bank": 3009,
+        "earned_bank": 3,
+        "cells_before": 10,
+        "cells_after": 0,
+        "cell_debt": 10,
+        "credited_app": 2.4,
+        "credited_app_with_debt": 1.6
+      },
+      "ordinary_control_row": 38172
+    },
+    {
+      "group": 21,
+      "kind": "combo",
+      "archive_payoff": [
+        "mini1",
+        "mini1",
+        "mini1",
+        "mini1",
+        "T1",
+        "mini1"
+      ],
+      "archive_combo_uplift": 3,
+      "archive_burst": {
+        "first": 38516,
+        "last": 38527,
+        "locks": 12,
+        "attack": 11,
+        "initial_bank": 3113,
+        "ending_bank": 3119,
+        "earned_bank": 6,
+        "cells_before": 26,
+        "cells_after": 14,
+        "cell_debt": 12,
+        "credited_app": 1.4166666666666667,
+        "credited_app_with_debt": 1.1333333333333333
+      },
+      "ordinary_control_row": 38531
+    },
+    {
+      "group": 22,
+      "kind": "pc",
+      "archive_payoff": [
+        "PC2"
+      ],
+      "archive_combo_uplift": 0,
+      "archive_burst": {
+        "first": 39503,
+        "last": 39506,
+        "locks": 4,
+        "attack": 6,
+        "initial_bank": 3480,
+        "ending_bank": 3481,
+        "earned_bank": 1,
+        "cells_before": 4,
+        "cells_after": 0,
+        "cell_debt": 4,
+        "credited_app": 1.75,
+        "credited_app_with_debt": 1.4
+      },
+      "ordinary_control_row": 39913
+    },
+    {
+      "group": 23,
+      "kind": "combo",
+      "archive_payoff": [
+        "T1",
+        "mini1",
+        "T2",
+        "mini1"
+      ],
+      "archive_combo_uplift": 1,
+      "archive_burst": {
+        "first": 39977,
+        "last": 39989,
+        "locks": 13,
+        "attack": 11,
+        "initial_bank": 3652,
+        "ending_bank": 3656,
+        "earned_bank": 4,
+        "cells_before": 10,
+        "cells_after": 12,
+        "cell_debt": 0,
+        "credited_app": 1.1538461538461537,
+        "credited_app_with_debt": 1.1538461538461537
+      },
+      "ordinary_control_row": 39942
+    }
+  ],
+  "selection": "Retrospective ten-preview teacher. Disjoint recorded motifs chosen by observed debt-adjusted attack. Controls lack PCs and positive combo uplift in their next eight archive locks and match geometry/bank approximately. Rows within the same group share one motif. These are stress probes for paired branches, not an unbiased playing-strength estimate or verified policy labels for five previews.",
+  "description": "boards are uint16 occupancy masks, top to bottom over 40 rows, bit 0 left. preview holds next five, active and hold separate, hold 0 means empty. remainder_mask contains the seven-bag remainder after those previews, bit piece_id-1, 0 means next reveal starts a fresh bag. Descriptors use [hold, rotation, left column, absolute landing row, spin]. The executable suggested placement is the shortest current-native alias matching the recorded afterstate, hold, clears, attack and bank. Alternative -1 means no immediate preserving clear passed the conservative survival screen. Key arrays have 15 slots and pad 11. Pending is zero. No actual future pieces are included."
+}
