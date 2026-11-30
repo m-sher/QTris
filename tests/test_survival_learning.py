@@ -100,6 +100,28 @@ def test_matched_forks_keep_hidden_streams_and_do_not_change_the_root():
     assert len(first._queue) == len(second._queue) == 5
 
 
+@pytest.mark.parametrize("stop_reason", ["no_keys", "deadline"])
+def test_unfinished_episode_reports_observed_bank_without_scoring_the_cap(
+    monkeypatch, stop_reason
+):
+    clock = iter([1.0, 1.001, 2.0, 2.101 if stop_reason == "deadline" else 2.001])
+    monkeypatch.setattr("qtris.survival.game.perf_counter", lambda: next(clock))
+    game = MatchedEnv(1, PressureLaw(), 2)
+    game._scorer._b2b = 4
+    player = FixedPlacement(Keys.HARD_DROP)
+    actions = iter([player.keys, () if stop_reason == "no_keys" else player.keys])
+    player.decide = lambda obs: SimpleNamespace(
+        keys=next(actions), used_inference=False, reason="fixed"
+    )
+    result = run_episode(player, game, 2)
+    assert result["stop_reason"] == stop_reason
+    assert not result["completed_cap"] and not result["own_death"]
+    assert result["locks"] == 1
+    assert result["terminal_surge_potential"] == 4
+    assert result["cashable_terminal_surge_potential"] is None
+    assert result["realized_plus_cashable_app"] is None
+
+
 def test_censoring_masks_and_known_first_action_reward():
     game = MatchedEnv(1, PressureLaw(), HORIZON)
     policy = Controller()

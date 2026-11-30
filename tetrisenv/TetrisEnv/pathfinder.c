@@ -513,9 +513,10 @@ static int key_destination(const uint16_t* board, int height, int piece,
 }
 
 static void bfs_expand(const uint16_t* board_rows, int board_height, int piece_type,
-                       int curr_state, int r, int c, int rot, int depth,
+                       int curr_state, int r, int c, int rot, int depth, bool only_drop,
                        StateMeta* meta, bool* visited, int* queue, int* tail) {
-    for (int key = KEY_TAP_LEFT; key <= KEY_SOFT_DROP; key++) {
+    int first_key = only_drop ? KEY_SOFT_DROP : KEY_TAP_LEFT;
+    for (int key = first_key; key <= KEY_SOFT_DROP; key++) {
         int nr = r, nc = c, nrot = rot;
         int dr = key_destination(board_rows, board_height, piece_type, key,
                                  &nr, &nc, &nrot);
@@ -553,7 +554,9 @@ void find_sequences_c(
 ) {
     if (!initialized) init_pieces();
 
-    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    // START, optional HOLD, and HARD_DROP always occupy slots. A final soft drop can be
+    // explored one step past this budget because write_sequence replaces it with HARD_DROP.
+    int max_depth = max_len - 2 - (is_hold != 0);
     if (max_depth < 0) return;
 
     static StateMeta meta[STATE_SPACE];
@@ -613,10 +616,10 @@ void find_sequences_c(
             }
         }
         
-        if (depth >= max_depth) continue;
+        if (depth > max_depth) continue;
 
         bfs_expand(board_rows, board_height, piece_type, curr_state, r, c, rot, depth,
-                   meta, visited, queue, &tail);
+                   depth == max_depth, meta, visited, queue, &tail);
     }
 
     // Post-process: select tier representatives and write sequences
@@ -685,7 +688,7 @@ void find_placement_candidates_c(
     }
     for(int i=0; i<PLACEMENT_SLOTS; i++) out_landing_rows[i] = -1;
 
-    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    int max_depth = max_len - 2 - (is_hold != 0);
     if (max_depth < 0) return;
 
     int start_state = encode_state(start_row, start_col, start_rot, piece_type);
@@ -722,10 +725,10 @@ void find_placement_candidates_c(
             }
         }
 
-        if (depth >= max_depth) continue;
+        if (depth > max_depth) continue;
 
         bfs_expand(board_rows, board_height, piece_type, curr_state, r, c, rot, depth,
-                   meta, visited, queue, &tail);
+                   depth == max_depth, meta, visited, queue, &tail);
     }
 }
 
@@ -755,7 +758,7 @@ int find_unique_placements_c(
     if (max_out <= 0 || !out_rot || !out_norm_col || !out_landing_row || !out_spin)
         return 0;
 
-    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    int max_depth = max_len - 2 - (is_hold != 0);
     if (max_depth < 0) return 0;
 
     StateMeta meta[STATE_SPACE];
@@ -827,10 +830,10 @@ int find_unique_placements_c(
             }
         }
 
-        if (depth >= max_depth) continue;
+        if (depth > max_depth) continue;
 
         bfs_expand(board_rows, board_height, piece_type, curr_state, r, c, rot, depth,
-                   meta, visited, queue, &tail);
+                   depth == max_depth, meta, visited, queue, &tail);
     }
     return n_out;
 }

@@ -793,6 +793,7 @@ static int clear_lines(uint16_t* board, int board_height) {
 // overflow and cause instant death).
 static int push_simulated_garbage(uint16_t* board, int board_height, int rows) {
     if (rows <= 0) return 0;
+    if (rows > board_height) rows = board_height;
 
     uint16_t garb_row = ((1 << BOARD_COLS) - 1) | GARB_ROW_MARKER;
 
@@ -885,7 +886,8 @@ static AttackResult compute_attack(int clears, int spin_type, int b2b, int combo
 
 static int find_placements(const uint16_t* board_rows, int board_height,
                            int piece_type, Placement* out, int max_out,
-                           BFSStateMeta* meta_out) {
+                           int move_budget, BFSStateMeta* meta_out) {
+    if (move_budget < 0) return 0;
     // meta_out may be NULL if we don't need sequence reconstruction (depth > 0)
     static __thread BFSStateMeta meta[BFS_STATE_SPACE];
     static __thread bool visited[BFS_STATE_SPACE];
@@ -979,8 +981,9 @@ static int find_placements(const uint16_t* board_rows, int board_height,
             }
         }
 
-        // START + optional HOLD + path + HARD_DROP fit within 15 keys.
-        if (depth >= 12) continue;
+        // The archived finder has a depth cap of 12. At the key budget a final
+        // soft drop may still establish a landing: HARD_DROP replaces it on export.
+        if (depth >= 12 || depth > move_budget) continue;
 
         // Try all 8 moves
         int moves[] = {KEY_TAP_LEFT, KEY_TAP_RIGHT, KEY_DAS_LEFT, KEY_DAS_RIGHT,
@@ -988,6 +991,7 @@ static int find_placements(const uint16_t* board_rows, int board_height,
 
         for (int m = 0; m < 8; m++) {
             int key = moves[m];
+            if (depth == move_budget && key != KEY_SOFT_DROP) continue;
             int nr = r, nc = c, nrot = rot;
             int dr = 0, drow = 0, dcol = 0;
             bool valid = false;
@@ -1784,9 +1788,9 @@ static void b2b_write_sequence(const BFSStateMeta* meta, int bfs_state,
     out_row[p++] = KEY_START;
     if (is_hold) out_row[p++] = KEY_HOLD;
 
-    // Reserve 1 slot for HARD_DROP - truncate path if needed
+    // Only a terminal soft drop may exceed the movement budget.
     int max_path_keys = max_len - p - 1;
-    int start = (len > max_path_keys) ? (len - max_path_keys) : 0;
+    int start = len > max_path_keys;
     for (int i = len - 1; i >= start; i--) {
         out_row[p++] = path[i];
     }
@@ -1800,7 +1804,7 @@ static int beam_find_placements(const uint16_t* board, int height, int piece,
                                 int max_len, bool hold, bool exact_locks) {
     if (!exact_locks)
         return find_placements(board, height, piece, out, MAX_PLACEMENTS,
-                               root ? root->legacy : NULL);
+                               max_len - 2 - hold, root ? root->legacy : NULL);
 
     static __thread LockPath paths[BFS_STATE_SPACE * 4];
     int count = enumerate_bounded_lock_paths_c(board, height, piece, SPAWN_ROW, 3,
@@ -2580,6 +2584,7 @@ static bool garb_push_one(uint16_t* board, int bh, GarbEntry* gq, int* cnt) {
     if (*cnt <= 0 || gq[0].timer > 0) return false;
     uint16_t full = (1 << BOARD_COLS) - 1;
     int rows = gq[0].rows;
+    if (rows > bh) rows = bh;
     int col = gq[0].col;
     for (int r = 0; r < bh - rows; r++) board[r] = board[r + rows];
     uint16_t garb_row = full & ~(1 << col);
