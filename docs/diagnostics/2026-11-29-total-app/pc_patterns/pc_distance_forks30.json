@@ -1,0 +1,168 @@
+{
+  "horizon": 30,
+  "sources": {
+    "public_finish_24ms_dev08.json": "9905d621d2a169d990da0cb992aae2a2718e3e8d7830dc9169914232b07ad9be",
+    "public_finish_boundary_retile1500_dev08.json": "a9a6a0924e47307c6f4eeeba2b22dfefd145008fbae6b9413a0f3a873833d7e3",
+    "public_finish_boundary_retile1500_long512_08.json": "8d24ff19fb5201cc82a673c0a3bdd7911635964e6a2e3c94b53e341cd2bb28f9",
+    "public_finish_boundary_retile1500_opening_dev08.json": "c3e202ed44e717bb21ed3b0e822308b36492b575b357c5d2d629e8fdfc37150b",
+    "public_finish_boundary_retile1500_rep08.json": "d2d60684390e24356113a24271872a13e385e4db1c76f4ec706194996fdd9b68",
+    "public_finish_full_leaf_two_dev08.json": "a11e2d867b8a180873fb02204ddfe737bd45f0c5c3bd8936889f29436a978f79",
+    "public_finish_full_leaf_two_rep08.json": "30d405e34130f1e6fb23c52e796a9c19b8764524ededba2d0599f422fe1a2589",
+    "public_finish_guarded_policy_dev08.json": "0dc3cf60b8a496d3c5c1089747f07ce6058bcfd9d138d3a3fb1c3d11099cf36a",
+    "public_finish_guided_reserve_replication_08.json": "210d37241aa6dbe41d32c7c12554fad0089cf221a13754417665d87de6e53c26",
+    "public_finish_hybrid_guarded_policy_dev08.json": "a9ecee4edaa0a48dd1ea9efd86d0e72a3b099d0ea1aa989df33188be9d7d9784",
+    "public_finish_hybrid_leaf_td24_dev08.json": "f8dfb40d2130723c6d71e2ea56a16b2dcbbb4491c4dfcbd6f77b289c8d7a7885",
+    "public_finish_hybrid_value_dev08.json": "b5d596031f255fd4ee2caa3ec618e4059cbcf2af071095b08e8d15ae5ac5c05d",
+    "public_finish_hybrid_value_holdout08.json": "0125f45b000f29c6233e40c672d7b04da36aa874e58120453aa9e73cc450f724",
+    "public_finish_material_value_dev08.json": "37aefc9490f2520b000c8227bbbc1b3074334c071fc9e44f2906235a1ae92236",
+    "public_finish_prefix4_dev08.json": "6198cb1954ec871fc0d1b9ceecc1ca16fa05b7b728c5451ff4733c946d0f38c6",
+    "public_finish_prefix5_anytime_dev08.json": "01c776a0ddc416e0beed907c975f7bd0b253e808914bb73382a4ba47f0077a3b",
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_long512_08.json": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "public_finish_return_h12_dev08.json": "824cfa5edce2b0f65726285b6b642c42238d875af0b0b520ece80ac900ad0800",
+    "public_finish_reverse_suffix6_closed2649_dev08.json": "e8ef6f8b0a9ce5fc324b29b708012f835ec02d53f84d689efbb8d0f3fb8140c4",
+    "public_finish_reverse_suffix6_closed2649_rep08.json": "d30cdd72477e05f1e93b64b8e01c5ac584afb4a6cedf4db61367c372331d1d12",
+    "public_finish_reverse_suffix6_reset_dev08.json": "94c98112fe7e4295d37912d44064950d1f686b1ec2c481480cdbfe49842270fd",
+    "public_finish_reverse_suffix6_reset_rep08.json": "9e1428c8e78ac31dc1c7afc686b96806a978e964d6be7ef2bd51208f1a4667b8",
+    "public_finish_salvage_completed16.json": "46d4177efa70c3ef85f6ee64647edf549201376ebac6826724ff022f23e71418",
+    "public_finish_salvage_long512_08.json": "1c762ff16dcb0171b01f89121b2664d889b36185e0191535c079f0daa846f716",
+    "public_finish_salvage_replication_08.json": "e038e23e7336bc39eef0e3fe759455c263e16d02735ee8865874cfe94c7dbacb",
+    "public_finish_salvage_resume_seed262819406.json": "2f910757d8b33ff2d20fde854d2b47a06973aa35e4b2779867de6a621cf6ac70",
+    "public_finish_salvage_root_halving_08.json": "d60744688216d6443bad6adf83c3d2721e98f01027b697c53f7a95a7540dde28",
+    "public_finish_salvage_root_halving_completed16.json": "d53dadc71370c4d895cf2945a264cb1720655934bc5e297e31d1373deef8aded",
+    "public_finish_salvage_target_repair_08.json": "f43a140dc1f55ac5c4da1c36c8218fa01989e02ee6f7a6097323edd9dcb485a9",
+    "public_finish_static_pc_leaf_dev08.json": "391a76f27b942e8ecbfae095ad2d55b2c5190cf355035825849231d5611d71fd",
+    "public_finish_two_worlds_dev08.json": "336823d78eae414b64bc4020bc8644ab6c60ad9f2b6984abaa7aa1f785781e97",
+    "public_finish_utility_entry4_dev08.json": "befb85bc83e01a6e221399c5226d9a6160fd6bc7d09697dd6943a1c1cf8be2a6",
+    "public_finish_visit_calibration_dev08.json": "b19b351895b508522b5ee11a704eca46c047c85227d1a0ce00ef3a2c764ac0ca",
+    "public_finish_visit_prior_dev08.json": "6af096b3512ea2ca6f3a31fcdf41a09e773fafe5af6c7d78ac9d5f6ee917aa63",
+    "public_finish_wild_matched_dev08.json": "07e9bd924ce94879d7298351d3cc085f0c45cad3eb9fae35fa821116231947d4"
+  },
+  "counts": {
+    "different_physical_outcome": 91,
+    "different_distance": 29
+  },
+  "roots_by_seed": {
+    "1975973": 6,
+    "1961993348": 2,
+    "1193463149": 1,
+    "1928213415": 4,
+    "404752516": 6,
+    "1988729525": 1,
+    "283525261": 3,
+    "465936900": 1,
+    "620125470": 1,
+    "148935909": 1,
+    "1502492344": 1,
+    "1956974593": 1,
+    "794761747": 1
+  },
+  "columns": [
+    "reduction_in_minimum_locks",
+    "raw_credit",
+    "terminal_cells",
+    "stock_adjusted_credit",
+    "pc_within_horizon"
+  ],
+  "seed_means": {
+    "1975973": [
+      5,
+      -0.3611111111111119,
+      6.722222222222222,
+      1.6555555555555548,
+      -0.049999999999999996
+    ],
+    "1961993348": [
+      5,
+      2.125,
+      -7.5,
+      -0.125,
+      -0.16666666666666669
+    ],
+    "1193463149": [
+      5,
+      -2.1999999999999993,
+      2,
+      -1.5999999999999992,
+      0.2
+    ],
+    "1928213415": [
+      5,
+      2.5,
+      -3.75,
+      1.375,
+      -0.25
+    ],
+    "404752516": [
+      5,
+      -0.8333333333333334,
+      0.8333333333333334,
+      -0.5833333333333334,
+      -0.08333333333333333
+    ],
+    "1988729525": [
+      5,
+      2,
+      -10,
+      -1.0,
+      0
+    ],
+    "283525261": [
+      5,
+      -0.3333333333333333,
+      3.3333333333333335,
+      0.6666666666666666,
+      0.2222222222222222
+    ],
+    "465936900": [
+      5,
+      2,
+      5,
+      3.5,
+      0
+    ],
+    "620125470": [
+      5,
+      -5,
+      -10,
+      -8.0,
+      -1
+    ],
+    "148935909": [
+      5,
+      9,
+      0,
+      9.0,
+      0
+    ],
+    "1502492344": [
+      5,
+      0,
+      20,
+      6.0,
+      0
+    ],
+    "1956974593": [
+      5,
+      0,
+      0,
+      0.0,
+      1
+    ],
+    "794761747": [
+      5,
+      -1,
+      0,
+      -1.0,
+      0
+    ]
+  },
+  "mean_over_seeds": [
+    5,
+    0.6074786324786324,
+    0.5106837606837608,
+    0.7606837606837606,
+    -0.00982905982905983
+  ]
+}
