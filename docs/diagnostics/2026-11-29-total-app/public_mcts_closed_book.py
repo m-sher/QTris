@@ -226,6 +226,9 @@ class ClosedBookMCTS:
         pc5_book=None,
     ):
         self.fallback = fallback
+        self.couple_public_bags = getattr(args, "couple_public_bags", False)
+        if self.couple_public_bags:
+            self.original_root_builder = fallback.root_builder
         self.packed = packed
         self.library = library
         self.args = args
@@ -743,6 +746,14 @@ class ClosedBookMCTS:
         position = self.fallback.collect(observation, deadline=original)
         plan_started = perf_counter()
         lock = len(self.reasons) + 1
+        if self.couple_public_bags:
+            from public_bag_coupling import builder, opening_world
+
+            if lock == 1:
+                self.sampled_world = opening_world(position.observation.pieces)
+            self.fallback.root_builder = builder(
+                self.original_root_builder, position, self.sampled_world, lock
+            )
         choice = None
         book_checked = self.planner is not None and (
             self.attempt is not None or not position.observation.board.any()
@@ -960,6 +971,11 @@ def main():
         help="Probability of one incoming 1–4-row event per lock.",
     )
     parser.add_argument("--search-pending-packets", action="store_true")
+    parser.add_argument(
+        "--couple-public-bags",
+        action="store_true",
+        help="Retain the sampled public bag order across fallback decisions.",
+    )
     parser.add_argument("--nodes", type=int, default=750_000)
     parser.add_argument("--cache-bits", type=int, default=19)
     parser.add_argument("--pc-prior-bonus", type=float, default=0.0)
@@ -1113,6 +1129,10 @@ def main():
         or not 10 <= args.cache_bits <= 24
         or not 0 < args.planner_ms < args.decision_ms <= 97
         or not 0 < args.fallback_ms <= args.decision_ms
+        or (
+            args.couple_public_bags
+            and (args.worlds != 1 or args.full_leaf_worlds or args.pressure_chance)
+        )
         or not 0 <= args.pressure_chance <= 1
         or args.search_pending_packets
         and not args.pressure_chance
@@ -1278,6 +1298,10 @@ def main():
         episodes=[],
         control_episodes=[],
     )
+    if args.couple_public_bags:
+        result["coupled_public_bag_sha256"] = digest(
+            Path(__file__).with_name("public_bag_coupling.py")
+        )
     if args.search_geometry_prior:
         result["search_geometry_prior_sha256"] = digest(args.search_geometry_prior)
     if args.boundary_overlay:
