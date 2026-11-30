@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stdio.h>
 
+#include "lock_paths.h"
+
 #define BOARD_ROWS 40
 #define VISIBLE_ROWS 20
 #define BOARD_COLS 10
@@ -467,96 +469,71 @@ static void sort_candidates(SlotCandidates* slot) {
 }
 
 // Expand one BFS node: enqueue all reachable neighbors (taps, DAS, rotations w/ kicks, soft drop).
+static bool is_rotation_key(int key) {
+    return key >= KEY_CLOCKWISE && key <= KEY_ROTATE_180;
+}
+
+static int key_destination(const uint16_t* board, int height, int piece,
+                           int key, int* row, int* col, int* rot) {
+    if (key == KEY_SOFT_DROP) {
+        *row = hard_drop_row(board, height, piece, *rot, *row, *col);
+        return 0;
+    }
+    if (!is_rotation_key(key)) {
+        int direction = (key == KEY_TAP_LEFT || key == KEY_DAS_LEFT) ? -1 : 1;
+        int steps = key <= KEY_TAP_RIGHT ? 1 : BOARD_COLS;
+        while (steps-- && !check_collision(board, height, piece, *rot, *row,
+                                           *col + direction)) {
+            *col += direction;
+        }
+        return 0;
+    }
+
+    int delta = key == KEY_CLOCKWISE ? 1 : (key == KEY_ANTICLOCKWISE ? -1 : 2);
+    int next_rot = (*rot + delta + ROTATIONS) % ROTATIONS;
+    if (!check_collision(board, height, piece, next_rot, *row, *col)) {
+        *rot = next_rot;
+        return delta;
+    }
+
+    const int8_t (*table)[2] = piece == PIECE_I ? I_KICKS[*rot][next_rot]
+                                             : KICKS[*rot][next_rot];
+    int count = key == KEY_ROTATE_180 ? 5 : 4;
+    for (int i = 0; i < count; i++) {
+        int next_row = *row + table[i][0];
+        int next_col = *col + table[i][1];
+        if (!check_collision(board, height, piece, next_rot, next_row, next_col)) {
+            *row = next_row;
+            *col = next_col;
+            *rot = next_rot;
+            return delta;
+        }
+    }
+    return 0;
+}
+
 static void bfs_expand(const uint16_t* board_rows, int board_height, int piece_type,
                        int curr_state, int r, int c, int rot, int depth,
                        StateMeta* meta, bool* visited, int* queue, int* tail) {
-    int moves[] = {KEY_TAP_LEFT, KEY_TAP_RIGHT, KEY_DAS_LEFT, KEY_DAS_RIGHT,
-                   KEY_CLOCKWISE, KEY_ANTICLOCKWISE, KEY_ROTATE_180, KEY_SOFT_DROP};
-
-    for(int m=0; m<8; m++) {
-        int key = moves[m];
+    for (int key = KEY_TAP_LEFT; key <= KEY_SOFT_DROP; key++) {
         int nr = r, nc = c, nrot = rot;
-        int dr=0, drow=0, dcol=0;
+        int dr = key_destination(board_rows, board_height, piece_type, key,
+                                 &nr, &nc, &nrot);
+        if (nr == r && nc == c && nrot == rot) continue;
 
-        bool valid = false;
+        int next_s = encode_state(nr, nc, nrot, piece_type);
+        if (next_s == -1 || visited[next_s]) continue;
 
-        if (key == KEY_TAP_LEFT) {
-            if (!check_collision(board_rows, board_height, piece_type, rot, r, c-1)) {
-                nc--; valid = true; dcol=-1;
-            }
-        } else if (key == KEY_TAP_RIGHT) {
-            if (!check_collision(board_rows, board_height, piece_type, rot, r, c+1)) {
-                nc++; valid = true; dcol=1;
-            }
-        } else if (key == KEY_DAS_LEFT) {
-            int tmp = c;
-            while(!check_collision(board_rows, board_height, piece_type, rot, r, tmp-1)) {
-                tmp--;
-            }
-            if(tmp != c) { nc=tmp; valid=true; dcol=nc-c; }
-        } else if (key == KEY_DAS_RIGHT) {
-            int tmp = c;
-            while(!check_collision(board_rows, board_height, piece_type, rot, r, tmp+1)) {
-                tmp++;
-            }
-            if(tmp != c) { nc=tmp; valid=true; dcol=nc-c; }
-        } else if (key == KEY_SOFT_DROP) {
-             int tmp = r;
-             int max_row = PIECES[piece_type].orientations[rot].max_row;
-             while(!check_collision(board_rows, board_height, piece_type, rot, tmp+1, c)) {
-                 tmp++;
-                 if (tmp + max_row >= board_height - 1) break;
-             }
-             if(tmp != r) { nr=tmp; valid=true; drow=nr-r; }
-        } else {
-            int delta = 0;
-            if (key == KEY_CLOCKWISE) delta = 1;
-            else if (key == KEY_ANTICLOCKWISE) delta = 3;
-            else delta = 2;
+        visited[next_s] = true;
+        meta[next_s].parent = curr_state;
+        meta[next_s].last_move = key;
+        meta[next_s].depth = depth + 1;
+        meta[next_s].delta_r = dr;
+        meta[next_s].delta_row = nr - r;
+        meta[next_s].delta_col = nc - c;
 
-            int next_rot = (rot + delta) % 4;
-
-            if (!check_collision(board_rows, board_height, piece_type, next_rot, r, c)) {
-                nrot = next_rot; valid = true; dr = (delta==3)?-1:delta;
-            } else {
-                int8_t (*table)[2];
-                if (piece_type == PIECE_I) table = I_KICKS[rot][next_rot];
-                else table = KICKS[rot][next_rot];
-
-                int count = 4;
-                if (key == KEY_ROTATE_180) count = 5;
-
-                for(int k=0; k<count; k++) {
-                    int kdr = table[k][0];
-                    int kdc = table[k][1];
-                    if (kdr == 0 && kdc == 0 && count == 5) continue;
-
-                    if (!check_collision(board_rows, board_height, piece_type, next_rot, r+kdr, c+kdc)) {
-                        nr = r+kdr; nc = c+kdc; nrot = next_rot;
-                        valid = true;
-                        dr = (delta==3)?-1:delta;
-                        drow = kdr; dcol = kdc;
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (valid) {
-            int next_s = encode_state(nr, nc, nrot, piece_type);
-            if (next_s != -1 && !visited[next_s]) {
-                visited[next_s] = true;
-                meta[next_s].parent = curr_state;
-                meta[next_s].last_move = key;
-                meta[next_s].depth = depth + 1;
-                meta[next_s].delta_r = dr;
-                meta[next_s].delta_row = drow;
-                meta[next_s].delta_col = dcol;
-
-                queue[(*tail)++] = next_s;
-                *tail %= QUEUE_CAPACITY;
-            }
-        }
+        queue[(*tail)++] = next_s;
+        *tail %= QUEUE_CAPACITY;
     }
 }
 
@@ -575,6 +552,9 @@ void find_sequences_c(
     int64_t* output_buffer // Array of size [80 * num_row_tiers * max_len]
 ) {
     if (!initialized) init_pieces();
+
+    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    if (max_depth < 0) return;
 
     static StateMeta meta[STATE_SPACE];
     static bool visited[STATE_SPACE];
@@ -599,12 +579,7 @@ void find_sequences_c(
     
     queue[tail++] = start_state;
     visited[start_state] = true;
-    meta[start_state].depth = 0;
-    meta[start_state].last_move = KEY_START;
-    meta[start_state].delta_r = 0;
-    
-    int max_seq = is_hold ? max_len : max_len - 1;
-    int max_depth = max_seq - 2;
+    meta[start_state] = (StateMeta){.parent = -1, .last_move = KEY_START};
     
     int visible_start = board_height - VISIBLE_ROWS;
     
@@ -710,6 +685,9 @@ void find_placement_candidates_c(
     }
     for(int i=0; i<PLACEMENT_SLOTS; i++) out_landing_rows[i] = -1;
 
+    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    if (max_depth < 0) return;
+
     int start_state = encode_state(start_row, start_col, start_rot, piece_type);
     if (start_state == -1 || check_collision(board_rows, board_height, piece_type, start_rot, start_row, start_col)) {
         return;
@@ -718,12 +696,7 @@ void find_placement_candidates_c(
     int head = 0, tail = 0;
     queue[tail++] = start_state;
     visited[start_state] = true;
-    meta[start_state].depth = 0;
-    meta[start_state].last_move = KEY_START;
-    meta[start_state].delta_r = 0;
-
-    int max_seq = is_hold ? max_len : max_len - 1;
-    int max_depth = max_seq - 2;
+    meta[start_state] = (StateMeta){.parent = -1, .last_move = KEY_START};
 
     while(head != tail) {
         int curr_state = queue[head++];
@@ -782,6 +755,9 @@ int find_unique_placements_c(
     if (max_out <= 0 || !out_rot || !out_norm_col || !out_landing_row || !out_spin)
         return 0;
 
+    int max_depth = (is_hold ? max_len : max_len - 1) - 2;
+    if (max_depth < 0) return 0;
+
     StateMeta meta[STATE_SPACE];
     bool visited[STATE_SPACE];
     int queue[QUEUE_CAPACITY];
@@ -801,12 +777,8 @@ int find_unique_placements_c(
     int head = 0, tail = 0;
     queue[tail++] = start_state;
     visited[start_state] = true;
-    meta[start_state].depth = 0;
-    meta[start_state].last_move = KEY_START;
-    meta[start_state].delta_r = 0;
+    meta[start_state] = (StateMeta){.parent = -1, .last_move = KEY_START};
 
-    int max_seq = is_hold ? max_len : max_len - 1;
-    int max_depth = max_seq - 2;
     int n_out = 0;
 
     while (head != tail) {
@@ -861,4 +833,131 @@ int find_unique_placements_c(
                    meta, visited, queue, &tail);
     }
     return n_out;
+}
+
+enum {
+    LOCK_NO_ROTATION,
+    LOCK_SHORT_ROTATION,
+    LOCK_LONG_ROTATION,
+    LOCK_PROVENANCES,
+    LOCK_STATES = STATE_SPACE * LOCK_PROVENANCES,
+    LOCK_SPIN_TYPES = SPIN_ALL_MINI + 1,
+};
+
+typedef struct {
+    int16_t parent;
+    uint8_t key;
+    uint8_t depth;
+} LockState;
+
+static int lock_pose_index(int norm_row, int norm_col, int rot) {
+    return (norm_row * BOARD_COLS + norm_col) * ROTATIONS + rot;
+}
+
+static void write_lock_keys(const LockState* states, int state, bool hold,
+                            LockPath* out) {
+    int end = states[state].depth + hold;
+    out->length = end + 1;
+    out->keys[end] = KEY_HARD_DROP;
+    for (int i = end - 1; i >= hold; i--) {
+        out->keys[i] = states[state].key;
+        state = states[state].parent;
+    }
+    if (hold) out->keys[0] = KEY_HOLD;
+}
+
+int enumerate_bounded_lock_paths_c(const uint16_t* board, int height, int piece,
+                                    int start_row, int start_col, bool hold,
+                                    bool direct_only, int max_keys,
+                                    int capacity, LockPath* out) {
+    init_pieces();
+    if (piece < PIECE_I || piece > PIECE_Z || height < 1 || height > BOARD_ROWS)
+        return -1;
+    if (max_keys > LOCK_MAX_KEYS) max_keys = LOCK_MAX_KEYS;
+    int max_depth = max_keys - 1 - hold;
+    if (max_depth < 0 || check_collision(board, height, piece, 0, start_row, start_col))
+        return 0;
+
+    const PieceOrientation* orientations = PIECES[piece].orientations;
+    int canonical_rotation[ROTATIONS];
+    for (int rot = 0; rot < ROTATIONS; rot++) {
+        int r = 0;
+        while (orientations[r].shape_key != orientations[rot].shape_key) r++;
+        canonical_rotation[rot] = r;
+    }
+
+    LockState states[LOCK_STATES];
+    for (int i = 0; i < LOCK_STATES; i++) states[i].parent = -1;
+    int16_t queue[LOCK_STATES];
+    bool emitted[STATE_SPACE][LOCK_SPIN_TYPES] = {false};
+    int start_pose = lock_pose_index(start_row + orientations[0].min_row,
+                                     start_col + orientations[0].min_col, 0);
+    int start = start_pose * LOCK_PROVENANCES + LOCK_NO_ROTATION;
+    states[start] = (LockState){.parent = start};
+    queue[0] = start;
+
+    if (direct_only && max_depth > 2) max_depth = 2;
+    int last_move = direct_only ? KEY_DAS_RIGHT : KEY_SOFT_DROP;
+    int count = 0;
+    int tail = 1;
+    for (int head = 0; head < tail; head++) {
+        int state = queue[head];
+        int provenance = state % LOCK_PROVENANCES;
+        int pose = state / LOCK_PROVENANCES;
+        int rot = pose % ROTATIONS;
+        int norm_col = (pose / ROTATIONS) % BOARD_COLS;
+        int row = pose / (ROTATIONS * BOARD_COLS) - orientations[rot].min_row;
+        int col = norm_col - orientations[rot].min_col;
+        int landing_row = hard_drop_row(board, height, piece, rot, row, col);
+        int spin = SPIN_NONE;
+        if (row == landing_row && provenance != LOCK_NO_ROTATION) {
+            int kick_distance = provenance == LOCK_LONG_ROTATION ? 3 : 0;
+            spin = compute_spin_type(board, height, piece, rot, row, col, 1,
+                                     kick_distance);
+        }
+
+        int landing_pose = lock_pose_index(landing_row + orientations[rot].min_row,
+                                           norm_col, canonical_rotation[rot]);
+        if (!emitted[landing_pose][spin]) {
+            if (count >= capacity) return -1;
+            emitted[landing_pose][spin] = true;
+            out[count] = (LockPath){rot, norm_col, landing_row, spin, 0, {0}};
+            write_lock_keys(states, state, hold, &out[count++]);
+        }
+
+        int depth = states[state].depth;
+        if (depth >= max_depth) continue;
+
+        for (int key = KEY_TAP_LEFT; key <= last_move; key++) {
+            int next_row = row, next_col = col, next_rot = rot;
+            int delta_rot = key_destination(board, height, piece, key, &next_row,
+                                            &next_col, &next_rot);
+            int next_provenance = LOCK_NO_ROTATION;
+            if (delta_rot) {
+                int distance = abs(next_row - row) + abs(next_col - col);
+                next_provenance = piece == PIECE_T && distance > 2
+                                      ? LOCK_LONG_ROTATION : LOCK_SHORT_ROTATION;
+            } else if (!is_rotation_key(key) && next_row == row && next_col == col &&
+                       provenance != LOCK_NO_ROTATION) {
+                // A blocked translation clears kick distance and keeps rotation status.
+                next_provenance = LOCK_SHORT_ROTATION;
+            }
+
+            const PieceOrientation* ori = &orientations[next_rot];
+            int next_pose = lock_pose_index(next_row + ori->min_row,
+                                            next_col + ori->min_col, next_rot);
+            int next = next_pose * LOCK_PROVENANCES + next_provenance;
+            if (states[next].parent != -1) continue;
+            states[next] = (LockState){.parent = state, .key = key, .depth = depth + 1};
+            queue[tail++] = next;
+        }
+    }
+    return count;
+}
+
+int enumerate_lock_paths_c(const uint16_t* board, int piece, int start_row,
+                           int start_col, bool hold, bool direct_only,
+                           int capacity, LockPath* out) {
+    return enumerate_bounded_lock_paths_c(board, BOARD_ROWS, piece, start_row, start_col,
+                                           hold, direct_only, LOCK_MAX_KEYS, capacity, out);
 }

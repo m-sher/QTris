@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 
 from qtris.config import TRAINING_CHECKPOINT_DIR
@@ -6,12 +7,22 @@ from qtris.config import TRAINING_CHECKPOINT_DIR
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="demo")
+    parser.add_argument(
+        "--controller",
+        choices=["mcts", "survival-first", "legacy-attention"],
+        default="mcts",
+    )
     parser.add_argument("--mode", choices=["single", "1v1"], default="single")
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path(TRAINING_CHECKPOINT_DIR),
+        default=None,
         help=f"Checkpoint directory or prefix (default: {TRAINING_CHECKPOINT_DIR}).",
+    )
+    parser.add_argument(
+        "--geometry-residual",
+        type=Path,
+        help="Active-bank geometry bundle for legacy-attention.",
     )
     parser.add_argument(
         "--opponent",
@@ -89,7 +100,28 @@ def main() -> None:
         parser.error("--max-game-steps must be positive.")
     if args.four_wide and args.mode != "single":
         parser.error("--four-wide is only implemented for `demo --mode single`.")
+    if args.geometry_residual and args.controller != "legacy-attention":
+        parser.error("--geometry-residual requires --controller legacy-attention")
 
+    if args.controller in {"survival-first", "legacy-attention"}:
+        if args.four_wide or any(
+            x is not None
+            for x in (args.num_simulations, args.c_puct, args.leaves_per_round)
+        ):
+            parser.error(
+                f"{args.controller} uses standard board rules and single-pass inference"
+            )
+        if args.controller == "legacy-attention":
+            if args.checkpoint is None:
+                parser.error("--controller legacy-attention requires --checkpoint")
+            os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+        else:
+            args.checkpoint = args.checkpoint or Path("checkpoints/survival_first")
+        from qtris.demo.survival_first import main as run
+
+        run(args)
+        return
+    args.checkpoint = args.checkpoint or Path(TRAINING_CHECKPOINT_DIR)
     if args.mode == "1v1":
         if args.num_simulations == 0:
             parser.error(

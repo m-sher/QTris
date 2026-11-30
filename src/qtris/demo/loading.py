@@ -68,10 +68,14 @@ def load_placement_checkpoint(
         if profile is None and scale_key in names
         else 1.0
     )
+    search = (
+        f"{cfg.num_simulations} simulations, {cfg.leaves_per_round} leaves per round"
+        if cfg.num_simulations
+        else "single-pass policy (0 MCTS simulations)"
+    )
     print(
         f"Loaded {prefix}: {'attack/risk' if has_risk else 'scalar'} critic, "
-        f"{cfg.num_simulations} simulations, {cfg.leaves_per_round} leaves per round, "
-        f"gamma={cfg.gamma}, return_scale={return_scale:.3f}",
+        f"{search}, gamma={cfg.gamma}, return_scale={return_scale:.3f}",
         flush=True,
     )
     return net, cfg, return_scale

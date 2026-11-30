@@ -487,7 +487,9 @@ class PyTetrisEnv(py_environment.PyEnvironment):
                 )
             elif key in Keys.key_vectors.keys():
                 key_vector = Keys.key_vectors[key]
-                active_piece = self._try_key_vector(key_vector, active_piece, board)
+                active_piece = self._try_key_vector(
+                    key_vector, active_piece, board, hard_drop=key == Keys.HARD_DROP
+                )
 
                 if key == Keys.HARD_DROP:
                     clear, top_out, next_piece, next_board, next_vis_board, queue = (
@@ -607,7 +609,12 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         return key_sequence
 
     def _try_key_vector(
-        self, key_vector: np.ndarray, active_piece: Piece, board: np.ndarray
+        self,
+        key_vector: np.ndarray,
+        active_piece: Piece,
+        board: np.ndarray,
+        *,
+        hard_drop: bool = False,
     ) -> Piece:
         # Key vector is delta [row, column, rotation]
 
@@ -620,7 +627,10 @@ class PyTetrisEnv(py_environment.PyEnvironment):
             )
         else:
             active_piece = self._move(
-                try_delta_loc, active_piece=active_piece, board=board
+                try_delta_loc,
+                active_piece=active_piece,
+                board=board,
+                hard_drop=hard_drop,
             )
 
         return active_piece
@@ -651,7 +661,12 @@ class PyTetrisEnv(py_environment.PyEnvironment):
         return active_piece
 
     def _move(
-        self, try_delta_loc: np.ndarray, active_piece: Piece, board: np.ndarray
+        self,
+        try_delta_loc: np.ndarray,
+        active_piece: Piece,
+        board: np.ndarray,
+        *,
+        hard_drop: bool = False,
     ) -> Piece:
         # Vertical movement
         if try_delta_loc[0]:
@@ -694,9 +709,10 @@ class PyTetrisEnv(py_environment.PyEnvironment):
             raise ValueError(f"Should never reach this! Delta: {try_delta_loc}")
 
         active_piece.loc += delta_loc
-        active_piece.delta_loc = delta_loc
-
-        if np.any(delta_loc != 0):
+        moved = bool(delta_loc.any())
+        if moved or not hard_drop:
+            active_piece.delta_loc = delta_loc
+        if moved:
             active_piece.delta_r = 0
 
         return active_piece

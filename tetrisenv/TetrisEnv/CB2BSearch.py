@@ -2,6 +2,7 @@ import ctypes
 import numpy as np
 import os
 import glob
+from operator import index
 from typing import Tuple
 
 
@@ -86,6 +87,30 @@ class CB2BSearch:
             np.uint16
         )
 
+    def _beam_function(self, exact_locks, keep_bank, max_holes, max_len):
+        if not exact_locks and not keep_bank and max_holes is None:
+            return self._lib.b2b_search_c, ()
+        if max_len < (2 if exact_locks else 3):
+            raise ValueError("Beam key limit is too short")
+        if max_holes is not None:
+            max_holes = index(max_holes)
+            if not 0 <= max_holes <= np.iinfo(np.int32).max:
+                raise ValueError("Invalid max_holes")
+        try:
+            function = self._lib.b2b_search_with_options_c
+        except AttributeError:
+            raise RuntimeError(
+                "Rebuild tetrisenv to enable beam search options"
+            ) from None
+        if function.argtypes is None:
+            function.argtypes = self._lib.b2b_search_c.argtypes + [ctypes.c_int] * 3
+            function.restype = None
+        return function, (
+            bool(exact_locks),
+            bool(keep_bank),
+            -1 if max_holes is None else max_holes,
+        )
+
     def search(
         self,
         board: np.ndarray,
@@ -100,6 +125,10 @@ class CB2BSearch:
         search_depth: int = 7,
         beam_width: int = 128,
         max_len: int = 15,
+        *,
+        exact_locks: bool = False,
+        keep_bank: bool = False,
+        max_holes: int | None = None,
     ) -> Tuple[int, np.ndarray]:
         if not self._lib:
             raise RuntimeError("b2b_search C library not loaded")
@@ -121,7 +150,10 @@ class CB2BSearch:
         out_action = ctypes.c_int(-1)
         out_sequence = np.full(max_len, 11, dtype=np.int64)  # PAD = 11
 
-        self._lib.b2b_search_c(
+        search, options = self._beam_function(
+            exact_locks, keep_bank, max_holes, max_len
+        )
+        search(
             mask_rows,
             board_height,
             active_piece,
@@ -144,9 +176,83 @@ class CB2BSearch:
             None,
             None,
             None,  # no per-root output
+            *options,
         )
 
         return out_action.value, out_sequence
+
+    def preview_scores(
+        self,
+        board,
+        active,
+        hold,
+        queue,
+        b2b,
+        combo,
+        max_holes,
+        roots,
+        depth,
+        width,
+        seconds,
+    ):
+        """Score executable roots against the public preview at a common horizon."""
+        try:
+            score = self._lib.b2b_preview_scores_c
+        except AttributeError as exc:
+            raise RuntimeError(
+                "Rebuild tetrisenv to enable public-preview search"
+            ) from exc
+        if score.argtypes is None:
+            flat_i32 = np.ctypeslib.ndpointer(
+                dtype=np.int32, ndim=1, flags="C_CONTIGUOUS"
+            )
+            score.argtypes = [
+                np.ctypeslib.ndpointer(dtype=np.uint16, ndim=1, flags="C_CONTIGUOUS"),
+                ctypes.c_int,
+                ctypes.c_int,
+                flat_i32,
+                ctypes.c_int,
+                ctypes.c_int,
+                ctypes.c_int,
+                flat_i32,
+                ctypes.c_int,
+                ctypes.c_int,
+                ctypes.c_int,
+                ctypes.c_double,
+                np.ctypeslib.ndpointer(dtype=np.float32, ndim=1, flags="C_CONTIGUOUS"),
+            ]
+            score.restype = ctypes.c_int
+        board = np.asarray(board)
+        queue = np.asarray(queue, dtype=np.int32, order="C")
+        roots = np.asarray(roots, dtype=np.int32, order="C")
+        if board.shape != (40, 10) or queue.shape != (5,) or roots.shape[1:] != (5,):
+            raise ValueError("Expected a 40x10 board, five previews, and 5-value roots")
+        if (
+            not 1 <= active <= 7
+            or not 0 <= hold <= 7
+            or not np.all((1 <= queue) & (queue <= 7))
+        ):
+            raise ValueError("Invalid preview piece ID")
+        if np.any(roots < (0, 0, 0, -3, 0)) or np.any(roots > (1, 3, 9, 39, 3)):
+            raise ValueError("Invalid preview root descriptor")
+        rows = ((board != 0) * self._col_bits).sum(axis=1, dtype=np.uint16)
+        values = np.full(len(roots), -np.inf, dtype=np.float32)
+        reached = score(
+            rows,
+            active,
+            hold,
+            queue,
+            b2b,
+            combo,
+            max_holes,
+            roots.reshape(-1),
+            len(roots),
+            depth,
+            width,
+            seconds,
+            values,
+        )
+        return reached, values
 
     def search_with_scores(
         self,
@@ -163,6 +269,10 @@ class CB2BSearch:
         beam_width: int = 128,
         max_len: int = 15,
         max_roots: int = 512,
+        *,
+        exact_locks: bool = False,
+        keep_bank: bool = False,
+        max_holes: int | None = None,
     ) -> Tuple[int, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """Run the search and also return per-root candidates.
 
@@ -173,6 +283,9 @@ class CB2BSearch:
         has the played line's value as its maximum. All-dead fallback exports no roots.
         `cand_landing_rows` is each placement's BFS lock row (0..board_height-1).
         `best_sequence` is the chosen move's key sequence (PAD-filled to max_len).
+        `exact_locks` uses rotation-aware key paths at every depth. The bank and
+        hole limits apply to every simulated lock. A limited search with no surviving
+        frontier returns action -1 and no roots.
         """
         if not self._lib:
             raise RuntimeError("b2b_search C library not loaded")
@@ -195,7 +308,10 @@ class CB2BSearch:
         root_sequences = np.full(max_roots * max_len, 11, dtype=np.int64)
         root_landing_rows = np.zeros(max_roots, dtype=np.int32)
 
-        self._lib.b2b_search_c(
+        search, options = self._beam_function(
+            exact_locks, keep_bank, max_holes, max_len
+        )
+        search(
             mask_rows,
             board_height,
             active_piece,
@@ -218,6 +334,7 @@ class CB2BSearch:
             root_scores.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
             root_sequences.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)),
             root_landing_rows.ctypes.data_as(ctypes.POINTER(ctypes.c_int)),
+            *options,
         )
 
         n = num_roots.value

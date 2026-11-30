@@ -1,5 +1,7 @@
 # QTris
 
+The survival-first player has a separate training pipeline and CPU controller. [Train, evaluate and play the survival-first player](SURVIVAL_FIRST.md)
+
 Vision-transformer reinforcement-learning agent for modern Tetris, trained by behavioral
 cloning from a fast C beam-search oracle then refined with AlphaZero-style MCTS, in
 a Tetris environment added here as a subtree (mine).
