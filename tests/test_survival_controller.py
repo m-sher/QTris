@@ -91,6 +91,24 @@ def test_equal_pending_totals_keep_garbage_push_conditional():
         assert np.array_equal(position.features.board, game._board)
 
 
+def test_known_single_packet_law_reconstructs_oldest_push():
+    game = MatchedEnv(5, PressureLaw(1.0), 5)
+    bot = Controller(single_packet_limit=4)
+    for _ in range(5):
+        position = bot.collect(game.public())
+        actual = tuple(rows for rows, _, _ in game._garbage_queue)
+        assert position.pending_packets == actual
+        if actual:
+            nonclears = [c for c in position.candidates if not c.after.scalars[5]]
+            assert nonclears and all(
+                c.push_bounds == (actual[0], actual[0]) for c in nonclears
+            )
+        move, _ = bot.select_fallback(position)
+        assert move is not None
+        bot.commit(position, move)
+        assert not game.play(move.keys).died
+
+
 def test_partial_board_preserves_pc_and_ordinary_clear_possibilities():
     raw = _game().public()
     raw["pieces"] = np.array([4, 0, 6, 1, 3, 2, 5])
@@ -253,6 +271,23 @@ def test_immediate_rescue_and_forced_loss_are_distinct():
         None,
         "no_executable_move",
     )
+
+
+def test_possible_death_under_pressure_does_not_license_spending():
+    bot, position = _gate_fixture()
+    keep, second, spend = position.candidates
+    first_risky = replace(keep, possibly_dies=True)
+    second_risky = replace(second, possibly_dies=True)
+    under_pressure = replace(
+        position,
+        observation=replace(position.observation, pending=3),
+        candidates=(first_risky, second_risky, spend),
+        fallback=first_risky,
+    )
+    assert bot.select_fallback(under_pressure) == (first_risky, "keep")
+    assert bot.select_fallback(
+        replace(under_pressure, candidates=(keep, second_risky, spend), fallback=keep)
+    ) == (keep, "keep")
 
 
 @pytest.mark.parametrize("exhaust_before_inference", [False, True])
