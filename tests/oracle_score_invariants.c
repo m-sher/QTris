@@ -102,7 +102,32 @@ static void exact_beam_keeps_rotation_provenance(void) {
     else assert(choice == -1);
 }
 
+static void seven_bag_matches_python(void) {
+    static const struct {
+        int64_t seed;
+        int bags[2][7];
+    } cases[] = {
+        {5, {{PIECE_O, PIECE_T, PIECE_I, PIECE_L, PIECE_J, PIECE_S, PIECE_Z},
+             {PIECE_Z, PIECE_I, PIECE_S, PIECE_J, PIECE_T, PIECE_O, PIECE_L}}},
+        {42, {{PIECE_O, PIECE_T, PIECE_I, PIECE_L, PIECE_J, PIECE_S, PIECE_Z},
+              {PIECE_I, PIECE_J, PIECE_Z, PIECE_L, PIECE_O, PIECE_S, PIECE_T}}},
+        {739806647, {{PIECE_O, PIECE_S, PIECE_L, PIECE_Z, PIECE_I, PIECE_J, PIECE_T},
+                     {PIECE_O, PIECE_S, PIECE_Z, PIECE_I, PIECE_L, PIECE_T, PIECE_J}}},
+        {1237410126, {{PIECE_S, PIECE_Z, PIECE_L, PIECE_T, PIECE_I, PIECE_J, PIECE_O},
+                      {PIECE_L, PIECE_O, PIECE_T, PIECE_I, PIECE_Z, PIECE_J, PIECE_S}}},
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        TetrioRNG rng = {.t = cases[i].seed};
+        for (int j = 0; j < 2; j++) {
+            int bag[7];
+            rng_next_bag(&rng, bag);
+            assert(memcmp(bag, cases[i].bags[j], sizeof(bag)) == 0);
+        }
+    }
+}
+
 int main(void) {
+    seven_bag_matches_python();
     left_wall_spin_clear();
     exact_beam_keeps_rotation_provenance();
     float scores[4];

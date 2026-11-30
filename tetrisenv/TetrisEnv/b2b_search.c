@@ -2534,10 +2534,6 @@ static int rng_next_int(TetrioRNG* rng) {
     return (int)rng->t;
 }
 
-static float rng_next_float(TetrioRNG* rng) {
-    return (float)(rng_next_int(rng) - 1) / 2147483646.0f;
-}
-
 // Tetromino order matching Python: [Z, L, O, S, I, J, T]
 static void rng_next_bag(TetrioRNG* rng, int* bag) {
     int base[7] = {PIECE_Z, PIECE_L, PIECE_O, PIECE_S,
@@ -2545,7 +2541,7 @@ static void rng_next_bag(TetrioRNG* rng, int* bag) {
     memcpy(bag, base, sizeof(base));
     // Fisher-Yates shuffle (matching Python's while i > 0 loop)
     for (int i = 6; i > 0; i--) {
-        int j = (int)(rng_next_float(rng) * (i + 1));
+        int j = (int)((int64_t)(rng_next_int(rng) - 1) * (i + 1) / 2147483646);
         int tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
     }
 }
@@ -3226,13 +3222,18 @@ typedef struct {
     float vloss;                 // virtual-loss magnitude (scaled-Q units)
     float fpu;                   // unvisited q = node value - fpu; <0 scores 0
     int simulation_budget, risk_gate;
+    bool total_attack_credit;
+    float row_cost;
+    float pc_prior_bonus;
     float risk_threshold;
+    int root_halving;
 } MConfig;
 
 typedef struct {
     float prediction[MCAP][RISK_HORIZON];
     float sum[MCAP][RISK_HORIZON];
     bool breaks[MCAP], immediate_death[MCAP];
+    float pc_surplus[MCAP];
 } MRisk;
 
 typedef struct MNode {
@@ -3269,6 +3270,9 @@ typedef struct {
     float qmin, qmax;            // range of committed Q
     MRisk* risk_pool;
     int completed, max_depth, error;
+    uint8_t root_admitted[MCAP];
+    int focused[MCAP], focus_count, focus_quota, focus_stage_budget;
+    bool focus_ready;
 } MTree;
 
 typedef struct {
@@ -3312,30 +3316,26 @@ static void mstate_fill(MState* s, const MConfig* cfg) {
     while (s->qlen < cfg->queue_size) s->queue[s->qlen++] = mstate_draw(s);
 }
 
-// --- enclosed-hole count (replica of hole_finder.c count_enclosed_holes; terminal check) ---
-static int mcts_count_holes(const uint16_t* board, int bh) {
-    bool visited[MBH * BOARD_COLS];
-    for (int i = 0; i < bh * BOARD_COLS; i++) visited[i] = false;
-    int q[MBH * BOARD_COLS]; int head = 0, tail = 0;
-    for (int c = 0; c < BOARD_COLS; c++) {
-        if ((board[0] & (1 << c)) == 0) { visited[c] = true; q[tail++] = c; }
+static int mcts_first_filled(const uint16_t* board, int height) {
+    int row = 0;
+    while (row < height && !board[row]) row++;
+    return row;
+}
+
+static bool mcts_exceeds_holes(const uint16_t* board, int height, int limit) {
+    if (limit < 0) return false;
+    int top = mcts_first_filled(board, height);
+    if ((height - top) * BOARD_COLS <= limit) return false;
+    // Every enclosed empty cell has at least one occupied cell above it.
+    uint16_t covered = 0;
+    int upper = 0;
+    for (int r = top; r < height; r++) {
+        upper += __builtin_popcount(covered & ~board[r]);
+        if (upper > limit)
+            return count_board_enclosed_cells(board, height, top) > limit;
+        covered |= board[r];
     }
-    int dr[4] = {1, 0, 0, -1}, dc[4] = {0, -1, 1, 0};
-    while (head != tail) {
-        int cur = q[head++]; int r = cur / BOARD_COLS, c = cur % BOARD_COLS;
-        for (int i = 0; i < 4; i++) {
-            int nr = r + dr[i], nc = c + dc[i];
-            if (nr < 0 || nr >= bh || nc < 0 || nc >= BOARD_COLS) continue;
-            int nidx = nr * BOARD_COLS + nc;
-            if (visited[nidx]) continue;
-            if ((board[nr] & (1 << nc)) == 0) { visited[nidx] = true; q[tail++] = nidx; }
-        }
-    }
-    int holes = 0;
-    for (int r = 0; r < bh; r++)
-        for (int c = 0; c < BOARD_COLS; c++)
-            if ((board[r] & (1 << c)) == 0 && !visited[r * BOARD_COLS + c]) holes++;
-    return holes;
+    return false;
 }
 
 // --- 4-wide walls: filled up to FOUR_WIDE_WALL_HEIGHT, empty above ---
@@ -3367,9 +3367,16 @@ static int residual_match(const uint16_t* board, int bh) {
     return 0;
 }
 
+static float mcts_total_attack(float attack, int before, int after, bool dead) {
+    int starting_bank = before >= 4 ? before : 0;
+    int payable_bank = !dead && after >= 4 ? after : 0;
+    return attack + (payable_bank - starting_bank);
+}
+
 // One placement: full physical attack/cancellation, objective credit, and death.
 static float mcts_apply_step(MState* s, const MConfig* cfg, const int* d, bool* out_terminal,
-                             float* out_credit, bool* out_plain) {
+                             float* out_credit, bool* out_plain, int* out_clears,
+                             int* out_pc_rows) {
     int is_hold = d[0], rot = d[1], norm_col = d[2], landing_row = d[3], spin = d[4];
     int played;
     if (is_hold) {
@@ -3381,8 +3388,10 @@ static float mcts_apply_step(MState* s, const MConfig* cfg, const int* d, bool* 
     int col = norm_col - B2B_PIECES[played].orientations[rot].min_col;
     lock_piece_on_board(s->board, cfg->board_height, played, rot, landing_row, col);
     int clears = clear_lines(s->board, cfg->board_height);
+    if (out_clears) *out_clears = clears;
     bool pc = true;
     for (int r = 0; r < cfg->board_height; r++) if (s->board[r] != 0) { pc = false; break; }
+    if (out_pc_rows) *out_pc_rows = pc ? clears : 0;
     AttackResult ar = compute_attack(clears, spin, s->b2b, s->combo, pc);
     bool recovery = clears > 0 && s->b2b == -1 && s->combo >= 0;
     s->b2b = ar.new_b2b; s->combo = ar.new_combo;
@@ -3409,9 +3418,7 @@ static float mcts_apply_step(MState* s, const MConfig* cfg, const int* d, bool* 
     if (cfg->four_wide) four_wide_normalize(s->board, cfg->board_height);
 
     bool garbage_top_out = board_topped_out(s->board, cfg->board_height);
-    bool exceeded_holes = false;
-    if (cfg->max_holes >= 0)
-        exceeded_holes = mcts_count_holes(s->board, cfg->board_height) > cfg->max_holes;
+    bool exceeded_holes = mcts_exceeds_holes(s->board, cfg->board_height, cfg->max_holes);
 
     *out_terminal = top_out || exceeded_holes || garbage_top_out;
     if (cfg->auto_fill_queue) mstate_fill(s, cfg);
@@ -3461,9 +3468,18 @@ static bool mcts_enumerate(MNode* node, const MConfig* cfg) {
             MState post = node->st;
             bool terminal = false, plain = false;
             float credit = 0.0f;
-            mcts_apply_step(&post, cfg, node->desc[slot], &terminal, &credit, &plain);
+            int pc_rows = 0;
+            float attack = mcts_apply_step(&post, cfg, node->desc[slot], &terminal,
+                                           &credit, &plain, NULL,
+                                           cfg->pc_prior_bonus ? &pc_rows : NULL);
             node->risk->breaks[slot] = node->st.b2b >= 0 && post.b2b == -1;
             node->risk->immediate_death[slot] = terminal;
+            if (cfg->pc_prior_bonus) {
+                node->risk->pc_surplus[slot] = !terminal && pc_rows
+                    ? fmaxf(0.0f, mcts_total_attack(attack, node->st.b2b, post.b2b, false)
+                                      - 2.0f * pc_rows)
+                    : 0.0f;
+            }
         }
     }
     return node->n_legal > 0;
@@ -3611,6 +3627,127 @@ static float mcts_continuation_q(const MNode* node, const MConfig* cfg, int slot
     return node->edge_reward[slot] + cfg->gamma * value;
 }
 
+static bool root_preferred(const MNode* root, int a, int b) {
+    return root->prior[a] > root->prior[b] ||
+        (root->prior[a] == root->prior[b] && a < b);
+}
+
+static bool root_value_preferred(const MNode* root, int a, int b) {
+    return root->Q[a] > root->Q[b] ||
+        (root->Q[a] == root->Q[b] && root_preferred(root, a, b));
+}
+
+static bool mcts_start_root_focus(MTree* t, const MConfig* cfg) {
+    MNode* root = t->root;
+    uint8_t gate[MCAP];
+    mcts_gate(root, cfg, gate);
+    t->focus_ready = true;
+    t->focus_count = 0;
+    int limit = cfg->simulation_budget - t->completed;
+    if (limit > cfg->root_halving) limit = cfg->root_halving;
+    for (int k = 0; k < root->n_legal && limit > 0; k++) {
+        int slot = root->legal[k];
+        if (!gate[slot] || !t->root_admitted[slot]) continue;
+        int dst = t->focus_count;
+        if (dst == limit) {
+            dst--;
+            if (!root_preferred(root, slot, t->focused[dst])) continue;
+        } else t->focus_count++;
+        while (dst && root_preferred(root, slot, t->focused[dst - 1])) {
+            t->focused[dst] = t->focused[dst - 1];
+            dst--;
+        }
+        t->focused[dst] = slot;
+    }
+    if (!t->focus_count) return false;
+    int stages = 1;
+    for (int n = t->focus_count; n > 1; n = (n + 1) / 2) stages++;
+    t->focus_stage_budget = (cfg->simulation_budget - t->completed) / stages;
+    int quota = t->focus_stage_budget / t->focus_count;
+    t->focus_quota = 0;
+    for (int i = 0; i < t->focus_count; i++) {
+        int visits = (int)root->N[t->focused[i]];
+        if (visits > t->focus_quota) t->focus_quota = visits;
+    }
+    t->focus_quota += quota > 0 ? quota : 1;
+    return true;
+}
+
+static bool mcts_prepare_root_focus(MTree* t, const MConfig* cfg) {
+    MNode* root = t->root;
+    uint8_t allowed[MCAP];
+    mcts_admit(root, cfg, allowed);
+    int count = 0;
+    for (int i = 0; i < t->focus_count; i++) {
+        int slot = t->focused[i];
+        if (allowed[slot]) t->focused[count++] = slot;
+    }
+    t->focus_count = count;
+    if (!count) return mcts_start_root_focus(t, cfg);
+    if (count == 1) return true;
+    for (int i = 0; i < count; i++)
+        if (root->N[t->focused[i]] < t->focus_quota) return true;
+
+    uint8_t gate[MCAP];
+    mcts_gate(root, cfg, gate);
+    for (int i = 1; i < count; i++) {
+        int slot = t->focused[i], dst = i;
+        while (dst > 0) {
+            int prev = t->focused[dst - 1];
+            if (gate[slot] < gate[prev] ||
+                (gate[slot] == gate[prev] && !root_value_preferred(root, slot, prev))) break;
+            t->focused[dst--] = prev;
+        }
+        t->focused[dst] = slot;
+    }
+    t->focus_count = (count + 1) / 2;
+    int quota = t->focus_stage_budget / t->focus_count;
+    t->focus_quota += quota > 0 ? quota : 1;
+    return true;
+}
+
+static int mcts_focus_select(const MTree* t, const MConfig* cfg) {
+    const MNode* root = t->root;
+    uint8_t admitted[MCAP];
+    mcts_admit(root, cfg, admitted);
+    int best = -1;
+    float minimum = INFINITY;
+    for (int i = 0; i < t->focus_count; i++) {
+        int slot = t->focused[i];
+        if (!admitted[slot]) continue;
+        float visits = root->N[slot] + root->virtual_visits[slot];
+        if (t->focus_count > 1 && visits >= t->focus_quota) continue;
+        if (best < 0 || visits < minimum ||
+            (visits == minimum && root_preferred(root, slot, best))) {
+            best = slot;
+            minimum = visits;
+        }
+    }
+    return best;
+}
+
+static void mcts_root_gate(const MTree* t, const MConfig* cfg, uint8_t* eligible) {
+    const MNode* root = t->root;
+    mcts_gate(root, cfg, eligible);
+    if (!t->focus_ready) return;
+    int best = -1;
+    for (int i = 0; i < t->focus_count; i++) {
+        int slot = t->focused[i];
+        if (eligible[slot] && root->N[slot] &&
+            (best < 0 || root_value_preferred(root, slot, best))) best = slot;
+    }
+    if (best < 0)
+        for (int i = 0; i < root->n_legal; i++) {
+            int slot = root->legal[i];
+            if (!eligible[slot] || !t->root_admitted[slot]) continue;
+            if (best < 0 || (root->N[slot] > 0 && !root->N[best]) ||
+                ((root->N[slot] > 0) == (root->N[best] > 0) &&
+                 root_value_preferred(root, slot, best))) best = slot;
+        }
+    memset(eligible, 0, MCAP);
+    if (best >= 0) eligible[best] = 1;
+}
+
 // Current continuation values use admitted children weighted by committed visits.
 static void mtree_refresh_values(MTree* t, const MConfig* cfg) {
     if (!cfg->risk_gate) return;
@@ -3754,7 +3891,8 @@ static float mcts_board_penalty(const MConfig* cfg, const uint16_t* board) {
         pen += cfg->w_height * hr + cfg->w_bumpiness * br;
     }
     if (cfg->w_holes != 0.0f) {
-        float ho = (float)mcts_count_holes(board, cfg->board_height) / MCTS_HOLES_MAX;
+        int top = mcts_first_filled(board, cfg->board_height);
+        float ho = (float)count_board_enclosed_cells(board, cfg->board_height, top) / MCTS_HOLES_MAX;
         if (ho > 1.0f) ho = 1.0f;
         pen += cfg->w_holes * ho;
     }
@@ -3774,6 +3912,10 @@ static void mcts_collect_round(MTree* t, const MConfig* cfg) {
     if (cfg->simulation_budget >= 0 && L > cfg->simulation_budget - t->completed)
         L = cfg->simulation_budget - t->completed;
     if (t->error) return;
+    if (L > 0 && t->focus_ready && !mcts_prepare_root_focus(t, cfg)) {
+        t->alive = false;
+        return;
+    }
     // Every descent that backs up counts as one simulation: a pending leaf (backed up when
     // its evaluation arrives) or a dead end (backed up here). A collision counts for nothing,
     // so it gets a virtual loss and the round keeps going, bounded so an exhausted frontier
@@ -3799,7 +3941,9 @@ static void mcts_collect_round(MTree* t, const MConfig* cfg) {
                 break;
             }
             if (plen >= MAX_PATH) { t->error = 2; return; }
-            int slot = mcts_select(node, cfg, t->qmin, t->qmax);
+            int slot = t->focus_ready && node == t->root
+                ? mcts_focus_select(t, cfg) : mcts_select(node, cfg, t->qmin, t->qmax);
+            if (slot < 0) return;
             path[plen].node = node; path[plen].slot = slot; plen++;
             MNode* child = node->child[slot];
             if (child == NULL) {
@@ -3809,11 +3953,18 @@ static void mcts_collect_round(MTree* t, const MConfig* cfg) {
                 bool terminal = false;
                 float credit = 0.0f;
                 bool plain = false;
-                mcts_apply_step(&leaf->st, cfg, node->desc[slot], &terminal, &credit, &plain);
+                int clears;
+                float attack = mcts_apply_step(&leaf->st, cfg, node->desc[slot],
+                                               &terminal, &credit, &plain, &clears,
+                                               NULL);
                 float plain_cost = plain ? cfg->w_plain : 0.0f;
                 node->child[slot] = leaf;
                 // Death (top-out/holes, or a resulting no-legal position) is the loss signal.
                 bool dead = terminal || !mcts_enumerate(leaf, cfg);
+                if (cfg->total_attack_credit) {
+                    credit = mcts_total_attack(attack, node->st.b2b, leaf->st.b2b, dead)
+                             - cfg->row_cost * clears;
+                }
                 if (dead) {
                     leaf->terminal = true;
                     if (node->risk) node->risk->immediate_death[slot] = true;
@@ -3865,9 +4016,36 @@ static void mcts_collect_round(MTree* t, const MConfig* cfg) {
 
 static void msoftmax_into_prior(MNode* node, const float* logits) {
     float mx = -1e30f;
-    for (int k = 0; k < node->n_legal; k++) { float l = logits[node->legal[k]]; if (l > mx) mx = l; }
+    for (int k = 0; k < node->n_legal; k++) {
+        float logit = logits[node->legal[k]];
+        if (logit > mx) mx = logit;
+    }
     float sum = 0.0f;
-    for (int k = 0; k < node->n_legal; k++) { float e = expf(logits[node->legal[k]] - mx); node->prior[node->legal[k]] = e; sum += e; }
+    for (int k = 0; k < node->n_legal; k++) {
+        int slot = node->legal[k];
+        node->prior[slot] = expf(logits[slot] - mx);
+        sum += node->prior[slot];
+    }
+    for (int k = 0; k < node->n_legal; k++) node->prior[node->legal[k]] /= sum;
+}
+
+static void mcts_policy_prior(MNode* node, const float* logits, const MConfig* cfg) {
+    if (!cfg->pc_prior_bonus || !node->risk) {
+        msoftmax_into_prior(node, logits);
+        return;
+    }
+    double adjusted[MCAP], mx = -1e30f;
+    for (int k = 0; k < node->n_legal; k++) {
+        int slot = node->legal[k];
+        adjusted[k] = logits[slot] + (double)cfg->pc_prior_bonus * node->risk->pc_surplus[slot];
+        if (adjusted[k] > mx) mx = adjusted[k];
+    }
+    float sum = 0.0f;
+    for (int k = 0; k < node->n_legal; k++) {
+        float e = expf((float)(adjusted[k] - mx));
+        node->prior[node->legal[k]] = e;
+        sum += e;
+    }
     for (int k = 0; k < node->n_legal; k++) node->prior[node->legal[k]] /= sum;
 }
 
@@ -3939,6 +4117,9 @@ void mcts_set_root(void* h, int tree, const uint16_t* board, int active, int hol
     t->root = NULL; t->alive = false; t->dead = false;
     t->pool_used = 0; t->n_pending = 0;
     t->completed = t->max_depth = t->error = 0;
+    t->focus_ready = false;
+    t->focus_count = 0;
+    memset(t->root_admitted, 0, sizeof(t->root_admitted));
     MNode* root = mtree_alloc(t);
     MState* s = &root->st;
     memset(s, 0, sizeof(*s));
@@ -3993,12 +4174,13 @@ void mcts_apply_roots(void* h, const float* logits, const float* values,
         MNode* root = t->root;
         root->value = values[row];
         root->expanded = true;
-        msoftmax_into_prior(root, &logits[(size_t)row * MCAP]);
+        mcts_policy_prior(root, &logits[(size_t)row * MCAP], &e->cfg);
         const float* noise = &dir_noise[(size_t)row * MCAP];
         for (int k = 0; k < root->n_legal; k++) {
             int slot = root->legal[k];
             root->prior[slot] = (1.0f - dir_eps) * root->prior[slot] + dir_eps * noise[slot];
         }
+        if (e->cfg.root_halving && !mcts_start_root_focus(t, &e->cfg)) t->alive = false;
         row++;
     }
 }
@@ -4044,7 +4226,7 @@ void mcts_apply_leaves(void* h, const float* logits, const float* values) {
             leaf->value = values[row];
             leaf->expanded = true;
             leaf->awaiting_eval = false;
-            msoftmax_into_prior(leaf, &logits[(size_t)row * MCAP]);
+            mcts_policy_prior(leaf, &logits[(size_t)row * MCAP], cfg);
             float boot = leaf->value;
             mtree_revert_vloss(t->path[p], t->path_len[p], cfg->vloss);
             mtree_backup(t, cfg, t->path[p], t->path_len[p], boot);
@@ -4072,7 +4254,7 @@ void mcts_result(void* h, float* pi, float* counts, int* root_desc, int* dead,
         dead[i] = 0;
         MNode* root = t->root;
         uint8_t eligible[MCAP];
-        mcts_gate(root, &e->cfg, eligible);
+        mcts_root_gate(t, &e->cfg, eligible);
         float total = 0.0f, wv = 0.0f, prior_mass = 0.0f;
         int eligible_count = 0;
         for (int k = 0; k < root->n_legal; k++) {
@@ -4093,12 +4275,44 @@ void mcts_result(void* h, float* pi, float* counts, int* root_desc, int* dead,
                       : 1.0f / eligible_count));
             for (int d = 0; d < 5; d++) root_desc[((size_t)i * MCAP + slot) * 5 + d] = root->desc[slot][d];
         }
+        if (t->focus_ready && !eligible_count) dead[i] = 1;
     }
 }
 
 // Optional attack/risk protocol; scalar clients use the same search engine.
 int mcts_protocol_version(void) { return 7; }
 int mcts_risk_horizon(void) { return RISK_HORIZON; }
+
+void mcts_set_total_attack_credit(void* h, int enabled) {
+    ((MEngine*)h)->cfg.total_attack_credit = enabled != 0;
+}
+
+int mcts_set_row_cost(void* h, float row_cost) {
+    MConfig* cfg = &((MEngine*)h)->cfg;
+    if (!isfinite(row_cost) || row_cost < 0.0f ||
+        (row_cost > 0.0f && !cfg->total_attack_credit)) return 0;
+    cfg->row_cost = row_cost;
+    return 1;
+}
+
+int mcts_set_pc_prior_bonus(void* h, float bonus) {
+    MConfig* cfg = &((MEngine*)h)->cfg;
+    if (!isfinite(bonus) || bonus < 0.0f || (bonus > 0.0f && !cfg->risk_gate)) return 0;
+    cfg->pc_prior_bonus = bonus;
+    return 1;
+}
+
+int mcts_set_root_halving(void* h, int width) {
+    MConfig* cfg = &((MEngine*)h)->cfg;
+    if (width < 2 || width > MCAP || cfg->simulation_budget < 2) return 0;
+    cfg->root_halving = width;
+    return 1;
+}
+
+void mcts_set_root_admission(void* h, int tree, const uint8_t* admitted) {
+    MTree* t = &((MEngine*)h)->trees[tree];
+    memcpy(t->root_admitted, admitted, sizeof(t->root_admitted));
+}
 
 int mcts_configure(void* h, int budget, int risk_gate, float threshold) {
     MEngine* e = (MEngine*)h;
@@ -4154,7 +4368,7 @@ void mcts_root_risks(void* h, float* curves, uint8_t* eligible, uint8_t* breaks)
         MTree* t = &e->trees[i];
         if (!t->alive) continue;
         MNode* root = t->root;
-        mcts_gate(root, &e->cfg, eligible + (size_t)i * MCAP);
+        mcts_root_gate(t, &e->cfg, eligible + (size_t)i * MCAP);
         if (!root->risk) continue;
         for (int k = 0; k < root->n_legal; k++) {
             int slot = root->legal[k];
@@ -4234,7 +4448,7 @@ float mcts_debug_step(uint16_t* board, int board_height, int max_holes,
     bool term = false;
     float credit = 0.0f;
     bool plain = false;
-    float attack = mcts_apply_step(&s, &cfg, desc, &term, &credit, &plain);
+    float attack = mcts_apply_step(&s, &cfg, desc, &term, &credit, &plain, NULL, NULL);
     for (int r = 0; r < board_height; r++) board[r] = s.board[r];
     *active = s.active; *hold = s.hold; *qlen = s.qlen;
     for (int i = 0; i < s.qlen; i++) queue[i] = s.queue[i];

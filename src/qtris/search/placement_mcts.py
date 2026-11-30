@@ -39,6 +39,10 @@ class MCTSConfig:
     risk_gate: bool = False
     risk_threshold: float = 0.10
     vloss: float = 1.0  # virtual-loss magnitude (scaled-Q units)
+    total_attack_credit: bool = False
+    row_cost: float = 0.0
+    pc_prior_bonus: float = 0.0
+    root_halving_candidates: int = 0
 
 
 class PlacementMCTS:
@@ -90,13 +94,37 @@ class PlacementMCTS:
         probs = probs / probs.sum()
         return int(np.random.choice(legal, p=probs))
 
-    def search(self, real_envs, return_scale, temperatures):
+    def search(
+        self,
+        real_envs,
+        return_scale,
+        temperatures,
+        *,
+        deadline=None,
+        include_descriptors=False,
+        root_evaluator=None,
+        root_logit_adjuster=None,
+        on_round=None,
+        round_timing=None,
+        round_gate_masks=False,
+    ):
         """Search one move per game and return observations, visits, and gated actions.
 
         Counts retain all committed visits; pi and gate_mask describe final eligibility.
         risk_curve reports the admission forecast with known terminal overrides.
         Commit descriptor=(hold, rotation, column, landing_row, spin) with placement_step.
+        A perf_counter deadline stops new rounds. The root evaluator receives the
+        root input tuple and aligned descriptors. The logit adjuster receives the
+        evaluated root logits, legal mask, and descriptors. on_round receives native
+        results and committed simulation counts after each complete round.
+        Root halving also requires a native-slot admission mask from the root evaluator.
+        Set round_gate_masks to include each root's eligibility mask in the callback.
         """
+        if round_timing is not None and deadline is None:
+            raise ValueError("Round timing requires a deadline")
+        focused = self.cfg.root_halving_candidates
+        if focused and root_evaluator is None:
+            raise ValueError("Root halving requires exact root admission")
         started = time.monotonic()
         self.last_stats = {
             "seconds": 0.0,
@@ -105,6 +133,8 @@ class PlacementMCTS:
             "inference_rows": 0,
             "inference_capacity": 0,
         }
+        if round_timing is not None:
+            self.last_stats["round_budget_stopped"] = False
 
         def evaluate(*inputs):
             inference_started = time.monotonic()
@@ -152,6 +182,10 @@ class PlacementMCTS:
             w_residual=self.cfg.w_residual,
             risk_gate=self.cfg.risk_gate,
             risk_threshold=self.cfg.risk_threshold,
+            total_attack_credit=self.cfg.total_attack_credit,
+            row_cost=self.cfg.row_cost,
+            pc_prior_bonus=self.cfg.pc_prior_bonus,
+            root_halving_candidates=focused,
         )
         try:
             for i, env in enumerate(real_envs):
@@ -161,7 +195,26 @@ class PlacementMCTS:
             nv, req = engine.collect_roots()
             if nv:
                 boards, pieces, bcg, pls, masks, tree_ids = req
-                logits, values, risks = evaluate(boards, pieces, bcg, pls, masks)
+                inputs = boards, pieces, bcg, pls, masks
+                if root_evaluator is not None or root_logit_adjuster is not None:
+                    _, _, descriptors, _, _ = engine.result()
+                    root_descriptors = descriptors[tree_ids]
+                if root_evaluator is None:
+                    logits, values, risks = evaluate(*inputs)
+                else:
+                    evaluated = root_evaluator(inputs, root_descriptors)
+                    if focused:
+                        logits, values, risks, admitted = evaluated
+                        admitted = np.asarray(admitted, dtype=bool)
+                        if admitted.shape != masks.shape or np.any(admitted & ~masks):
+                            raise ValueError(
+                                "Root admission includes an unknown native slot"
+                            )
+                        engine.set_root_admission(tree_ids, admitted)
+                    else:
+                        logits, values, risks = evaluated
+                if root_logit_adjuster is not None:
+                    logits = root_logit_adjuster(logits, masks, root_descriptors)
                 noise = np.zeros((nv, MCTS_CANDIDATE_CAPACITY), dtype=np.float32)
                 for k in range(nv):
                     ls = np.flatnonzero(masks[k])
@@ -187,6 +240,14 @@ class PlacementMCTS:
 
             stats = engine.progress()
             while np.any((stats[:, 5] > 0) & (stats[:, 0] < self.cfg.num_simulations)):
+                if deadline is not None:
+                    round_started = time.perf_counter()
+                    remaining = deadline - round_started
+                    if remaining <= 0:
+                        break
+                    if round_timing is not None and not round_timing.fits(remaining):
+                        self.last_stats["round_budget_stopped"] = True
+                        break
                 before = stats[:, 0].copy()
                 nv, req = engine.collect_leaves()
                 if nv:
@@ -201,10 +262,22 @@ class PlacementMCTS:
                 engine.apply_leaves(logits, values, risks)
                 stats = engine.progress()
                 if np.array_equal(before, stats[:, 0]):
+                    if focused and not np.any(stats[:, 5] > 0):
+                        break
                     raise RuntimeError(
                         "MCTS stalled before completing its simulation budget"
                     )
+                if on_round is not None:
+                    completed = stats[:, 0].astype(np.int32)
+                    if round_gate_masks:
+                        on_round(engine.result(), completed, engine.root_risks()[1])
+                    else:
+                        on_round(engine.result(), completed)
+                if round_timing is not None:
+                    round_timing.observe_round(time.perf_counter() - round_started)
 
+            if round_timing is not None:
+                finalization_started = time.perf_counter()
             pi, counts, desc, dead, root_value = engine.result()
             curves, eligible, breaks = engine.root_risks()
         finally:
@@ -238,7 +311,13 @@ class PlacementMCTS:
                 "v_search": float(root_value[i]),
                 **obs[i],
             }
+            if include_descriptors:
+                row["descriptors"] = desc[i]
             results.append(row)
+        if round_timing is not None:
+            round_timing.observe_finalization(
+                time.perf_counter() - finalization_started
+            )
         self.last_stats["seconds"] = time.monotonic() - started
         return results
 
@@ -280,6 +359,9 @@ class PlacementMCTS:
             w_residual=self.cfg.w_residual,
             risk_gate=self.cfg.risk_gate,
             risk_threshold=self.cfg.risk_threshold,
+            total_attack_credit=self.cfg.total_attack_credit,
+            row_cost=self.cfg.row_cost,
+            pc_prior_bonus=self.cfg.pc_prior_bonus,
         )
         out = np.zeros(n, dtype=np.float32)
         try:
