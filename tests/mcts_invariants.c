@@ -157,30 +157,38 @@ static void attack_credit_and_cancellation(void) {
     MState original = state;
     bool terminal = false, plain = false;
     float credit = -1;
-    float raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain);
+    int clears;
+    float raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain,
+                                 &clears, NULL);
+    assert(clears == 1);
     assert(raw == 7 && credit == 0 && state.b2b == -1);
     assert(garb_total(state.gq, state.gcnt) == 3);
     state = original;
     plain_desc[4] = SPIN_ALL_MINI;
-    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain);
+    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain,
+                          NULL, NULL);
     assert(raw == 1 && credit == raw && state.b2b == 7);
     assert(garb_total(state.gq, state.gcnt) == 9);
     state = original;
     state.board[38] = 0;
     plain_desc[4] = 0;
-    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain);
+    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain,
+                          NULL, NULL);
     assert(raw == 6 && credit == raw && state.b2b == 7);
     state = original;
     for (int r = 36; r < 40; r++) state.board[r] = 0x3fe;
     state.board[35] = 0x200;
     int tetris_desc[] = {0, 1, 0, 36, 0};
-    raw = mcts_apply_step(&state, &cfg, tetris_desc, &terminal, &credit, &plain);
+    raw = mcts_apply_step(&state, &cfg, tetris_desc, &terminal, &credit, &plain,
+                          &clears, NULL);
+    assert(clears == 4);
     assert(raw == 5 && credit == raw && state.b2b == 7);
 
     state = original;
     state.b2b = -1;
     state.combo = 2;
-    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain);
+    raw = mcts_apply_step(&state, &cfg, plain_desc, &terminal, &credit, &plain,
+                          NULL, NULL);
     assert(raw == 1 && credit == 1 && state.b2b == -1 && state.combo == 3);
     for (int combo = -1; combo <= 0; combo++) {
         state = original;
@@ -188,7 +196,8 @@ static void attack_credit_and_cancellation(void) {
         state.combo = combo;
         for (int r = 37; r < 40; r++) state.board[r] = 0x3fe;
         state.board[36] = 0x200;
-        raw = mcts_apply_step(&state, &cfg, tetris_desc, &terminal, &credit, &plain);
+        raw = mcts_apply_step(&state, &cfg, tetris_desc, &terminal, &credit, &plain,
+                              NULL, NULL);
         assert(raw == 2 && credit == (combo >= 0 ? 2 : 0));
         assert(state.b2b == -1 && state.combo == combo + 1);
     }
@@ -273,7 +282,113 @@ static void continuation_selection_preserves_empirical_statistics(void) {
     assert(mcts_select(&root, &cfg, 0, 1) == 0);
 }
 
+static void pc_prior_surplus_uses_real_clear_and_survival(void) {
+    b2b_init_pieces();
+    MRisk risk = {0};
+    MNode node = {.risk = &risk};
+    node.st = (MState){.active = PIECE_I, .hold = PIECE_O, .queue = {PIECE_T},
+                       .qlen = 1, .b2b = 3, .combo = -1};
+    node.st.board[39] = 0x3f0;
+    MConfig cfg = {.board_height = 40, .max_holes = 50, .max_len = 15,
+                   .risk_gate = 1, .pc_prior_bonus = 0.25f};
+    int pc = -1, setup = -1;
+    assert(mcts_enumerate(&node, &cfg));
+    for (int k = 0; k < node.n_legal; k++) {
+        int slot = node.legal[k];
+        const int* desc = node.desc[slot];
+        if (desc[0] || desc[1]) continue;
+        if (desc[2] == 0 && desc[3] == 38) pc = slot;
+        if (desc[2] == 3 && desc[3] == 37) setup = slot;
+    }
+    assert(pc >= 0 && setup >= 0);
+    assert(risk.pc_surplus[pc] == 8.0f && risk.pc_surplus[setup] == 0.0f);
+    float logits[MCAP] = {0};
+    mcts_policy_prior(&node, logits, &cfg);
+    assert(fabsf(logf(node.prior[pc] / node.prior[setup]) - 2.0f) < 1e-6f);
+
+    node.st.board[38] = 0x200;
+    assert(mcts_enumerate(&node, &cfg));
+    for (int k = 0; k < node.n_legal; k++)
+        assert(risk.pc_surplus[node.legal[k]] == 0.0f);
+    node.st.board[38] = 0;
+    node.st.gcnt = 1;
+    node.st.gq[0] = (GarbEntry){.rows = 46, .col = 3, .timer = 0};
+    cfg.auto_push_garbage = 1;
+    assert(mcts_enumerate(&node, &cfg));
+    assert(risk.immediate_death[pc] && risk.pc_surplus[pc] == 0.0f);
+}
+
+static void total_attack_ledger(void) {
+    assert(mcts_total_attack(0, 20, 20, false) == 0);
+    assert(mcts_total_attack(5, 3, 4, false) == 9);
+    assert(mcts_total_attack(3, 54, 55, false) == 4);
+    assert(mcts_total_attack(55, 54, -1, false) == 1);
+    assert(mcts_total_attack(3, 54, 55, true) == -51);
+    assert(mcts_total_attack(55, 54, -1, true) == 1);
+}
+
+static void root_halving_preserves_admission_and_committed_visits(void) {
+    MRisk risk = {0};
+    MNode root = {.n_legal = 6, .legal = {0, 1, 2, 3, 4, 5}, .risk = &risk};
+    MTree* tree = calloc(1, sizeof(MTree));
+    MConfig cfg = {.root_halving = 4, .simulation_budget = 24,
+                   .risk_gate = 1, .risk_threshold = .10f};
+    tree->root = &root;
+    for (int slot = 0; slot < 6; slot++) root.prior[slot] = 6 - slot;
+    for (int slot = 1; slot < 6; slot++) tree->root_admitted[slot] = 1;
+    risk.immediate_death[1] = true;
+    assert(mcts_start_root_focus(tree, &cfg));
+    assert(tree->focus_count == 4 && tree->focus_quota == 2);
+    assert(mcts_focus_select(tree, &cfg) == 2);
+    root.virtual_visits[2] = 1;
+    assert(mcts_focus_select(tree, &cfg) == 3);
+    assert(mcts_prepare_root_focus(tree, &cfg));
+    assert(tree->focus_count == 4);
+    root.virtual_visits[2] = 0;
+    for (int slot = 2; slot < 6; slot++) root.N[slot] = 2;
+    root.Q[2] = .1f; root.Q[3] = .9f; root.Q[4] = .7f; root.Q[5] = .2f;
+    assert(mcts_focus_select(tree, &cfg) < 0);
+    assert(mcts_prepare_root_focus(tree, &cfg));
+    assert(tree->focus_count == 2 && tree->focus_quota == 6);
+    assert(tree->focused[0] == 3 && tree->focused[1] == 4);
+    uint8_t allowed[MCAP];
+    mcts_root_gate(tree, &cfg, allowed);
+    assert(allowed[3] && !allowed[4]);
+    risk.sum[3][RISK_HORIZON - 1] = 2;
+    mcts_root_gate(tree, &cfg, allowed);
+    assert(!allowed[0] && !allowed[3] && allowed[4]);
+    risk.immediate_death[3] = true;
+    assert(mcts_prepare_root_focus(tree, &cfg));
+    assert(tree->focus_count == 1 && mcts_focus_select(tree, &cfg) == 4);
+    free(tree);
+}
+
+extern int count_enclosed_holes(const uint16_t* board_rows, int board_height);
+
+static void enclosed_hole_cutoff(void) {
+    uint16_t board[MBH] = {0};
+    uint32_t state = 1234;
+    for (int i = 0; i < 500; i++) {
+        int height = 1 + i % MBH;
+        int top = (i / MBH) % (height + 1);
+        for (int r = 0; r < height; r++) {
+            state = 1664525u * state + 1013904223u;
+            board[r] = r < top ? 0 : ((state >> 12) & 1023);
+        }
+        int exact = count_enclosed_holes(board, height);
+        assert(count_board_enclosed_cells(board, height, mcts_first_filled(board, height)) == exact);
+        int limits[] = {-1, 0, exact - 1, exact, 50};
+        for (int j = 0; j < 5; j++)
+            assert(mcts_exceeds_holes(board, height, limits[j]) ==
+                   (limits[j] >= 0 && exact > limits[j]));
+    }
+}
+
 int main(void) {
+    root_halving_preserves_admission_and_committed_visits();
+    enclosed_hole_cutoff();
+    total_attack_ledger();
+    pc_prior_surplus_uses_real_clear_and_survival();
     current_continuation_values();
     continuation_selection_preserves_empirical_statistics();
     real_statistics();
