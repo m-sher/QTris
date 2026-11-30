@@ -1,0 +1,2975 @@
+{
+  "corpus_sha256": "830aaaf70bbed49e9905e856b84e9ac2263ec697faf1b3be28936788a0a45be1",
+  "traces": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7"
+  },
+  "typed_board_keys": 119304,
+  "cases": [
+    {
+      "seed": 1975973,
+      "lock": 21,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5238095238095238,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1975973,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5444444444444444,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1975973,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7142857142857143,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1975973,
+      "lock": 71,
+      "oracle_credit": 17,
+      "keys": [
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          6,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          5,
+          2,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          9,
+          3,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          2,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5583333333333333,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1975973,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7916666666666666,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1975973,
+      "lock": 91,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.30952380952380953,
+      "recorded_credit": 8,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 915569661,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7666666666666667,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 41,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7142857142857143,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6222222222222222,
+      "recorded_credit": 12,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 915569661,
+      "lock": 106,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          6,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          1,
+          6,
+          5,
+          10
+        ],
+        [
+          9,
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          7,
+          5,
+          9,
+          7,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          1,
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5142857142857142,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 116,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6666666666666666,
+      "recorded_credit": 15,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 126,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          4,
+          6,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          5,
+          2,
+          10
+        ],
+        [
+          2,
+          7,
+          10
+        ],
+        [
+          3,
+          7,
+          9,
+          8,
+          7,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          3,
+          9,
+          7,
+          8,
+          6,
+          10
+        ],
+        [
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          3,
+          8,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5142857142857142,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 136,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.8833333333333333,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 146,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7380952380952381,
+      "recorded_credit": 17,
+      "recorded_stock": 0
+    },
+    {
+      "seed": 915569661,
+      "lock": 161,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5571428571428572,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 915569661,
+      "lock": 171,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7833333333333333,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1961993348,
+      "lock": 21,
+      "oracle_credit": 17,
+      "keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          4,
+          9,
+          7,
+          10
+        ],
+        [
+          4,
+          3,
+          10
+        ],
+        [
+          2,
+          8,
+          10
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          1,
+          6,
+          4,
+          10
+        ],
+        [
+          6,
+          4,
+          9,
+          6,
+          10
+        ],
+        [
+          3,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.3,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1961993348,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5666666666666667,
+      "recorded_credit": 7,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 1961993348,
+      "lock": 66,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5833333333333334,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 21,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          9,
+          3,
+          10
+        ],
+        [
+          4,
+          3,
+          10
+        ],
+        [
+          6,
+          9,
+          3,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          8,
+          9,
+          7,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          4,
+          8,
+          9,
+          5,
+          6,
+          7,
+          10
+        ],
+        [
+          1,
+          4,
+          9,
+          5,
+          10
+        ],
+        [
+          1,
+          4,
+          6,
+          10
+        ],
+        [
+          1,
+          6,
+          4,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.6619047619047619,
+      "recorded_credit": 9,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7666666666666667,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 41,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6904761904761905,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7972222222222223,
+      "recorded_credit": 11,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.9285714285714286,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 71,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5797619047619048,
+      "recorded_credit": 15,
+      "recorded_stock": 0
+    },
+    {
+      "seed": 465936900,
+      "lock": 86,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6916666666666667,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 96,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 106,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5857142857142857,
+      "recorded_credit": 9,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 116,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.8333333333333334,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 465936900,
+      "lock": 176,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5083333333333333,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1193463149,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.575,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1193463149,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.4888888888888889,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1193463149,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1193463149,
+      "lock": 71,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6238095238095238,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1193463149,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5833333333333334,
+      "recorded_credit": 14,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 1928213415,
+      "lock": 21,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.580952380952381,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.9833333333333333,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 41,
+      "oracle_credit": 18,
+      "keys": [
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          3,
+          8,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          2,
+          2,
+          10
+        ],
+        [
+          1,
+          6,
+          9,
+          3,
+          6,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.7261904761904762,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7666666666666667,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7619047619047619,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 71,
+      "oracle_credit": 16,
+      "keys": [
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          9,
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          2,
+          9,
+          3,
+          9,
+          3,
+          6,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          1,
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.594047619047619,
+      "recorded_credit": 15,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 91,
+      "oracle_credit": 12,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          7,
+          10
+        ],
+        [
+          3,
+          3,
+          6,
+          10
+        ],
+        [
+          7,
+          5,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          3,
+          6,
+          10
+        ],
+        [
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.6571428571428571,
+      "recorded_credit": 8,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 1928213415,
+      "lock": 146,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6071428571428571,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 156,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5777777777777777,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1928213415,
+      "lock": 176,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.49642857142857144,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 21,
+      "oracle_credit": 13,
+      "keys": [
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          6,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          7,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          3,
+          8,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          5,
+          2,
+          7,
+          9,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.49047619047619045,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5416666666666666,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 41,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5476190476190477,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.4722222222222222,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.8809523809523809,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 71,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.4654761904761905,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.875,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1956974593,
+      "lock": 91,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5523809523809524,
+      "recorded_credit": 14,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 404752516,
+      "lock": 136,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6833333333333333,
+      "recorded_credit": 11,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 404752516,
+      "lock": 146,
+      "oracle_credit": 14,
+      "keys": [
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          8,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          3,
+          6,
+          9,
+          8,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          5,
+          2,
+          7,
+          9,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.7380952380952381,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 404752516,
+      "lock": 156,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.8555555555555555,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 404752516,
+      "lock": 166,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.30952380952380953,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 404752516,
+      "lock": 176,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5964285714285714,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 949150041,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.19047619047619047,
+      "recorded_credit": 10,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 949150041,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.9166666666666666,
+      "recorded_credit": 8,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 710661980,
+      "lock": 21,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          4,
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          9,
+          6,
+          8,
+          10
+        ],
+        [
+          1,
+          5,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          2,
+          8,
+          10
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          3,
+          3,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.35714285714285715,
+      "recorded_credit": 11,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 710661980,
+      "lock": 46,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.875,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 56,
+      "oracle_credit": 13,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          4,
+          6,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          8,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          9,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.580952380952381,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 66,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7833333333333333,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 76,
+      "oracle_credit": 11,
+      "keys": [
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          1,
+          6,
+          4,
+          9,
+          7,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          8,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.8452380952380952,
+      "recorded_credit": 11,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 86,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.49166666666666664,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 111,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.16666666666666666,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 141,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.3976190476190476,
+      "recorded_credit": 14,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 710661980,
+      "lock": 161,
+      "oracle_credit": 14,
+      "keys": [
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          6,
+          4,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          2,
+          6,
+          10
+        ],
+        [
+          1,
+          5,
+          2,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.44285714285714284,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 710661980,
+      "lock": 171,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5916666666666667,
+      "recorded_credit": 16,
+      "recorded_stock": 0
+    },
+    {
+      "seed": 1988729525,
+      "lock": 21,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.49523809523809526,
+      "recorded_credit": 8,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 1145745874,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7083333333333334,
+      "recorded_credit": 9,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1145745874,
+      "lock": 111,
+      "oracle_credit": 11,
+      "keys": [
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          1,
+          4,
+          8,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          5,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5476190476190477,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1145745874,
+      "lock": 121,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5305555555555556,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1145745874,
+      "lock": 131,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5952380952380952,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 21,
+      "oracle_credit": 14,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          6,
+          4,
+          9,
+          7,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          7,
+          5,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.38095238095238093,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 41,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5714285714285714,
+      "recorded_credit": 9,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 51,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          9,
+          4,
+          10
+        ],
+        [
+          2,
+          2,
+          6,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5305555555555556,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.2619047619047619,
+      "recorded_credit": 9,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 71,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5416666666666666,
+      "recorded_credit": 11,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 283525261,
+      "lock": 81,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 15,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 91,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.7142857142857143,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 101,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.875,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 111,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6666666666666666,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 121,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6916666666666667,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 131,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 283525261,
+      "lock": 141,
+      "oracle_credit": 13,
+      "keys": [
+        [
+          4,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          7,
+          5,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          2,
+          8,
+          10
+        ],
+        [
+          1,
+          6,
+          4,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          8,
+          9,
+          3,
+          10
+        ],
+        [
+          1,
+          9,
+          5,
+          10
+        ],
+        [
+          9,
+          6,
+          6,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          9,
+          6,
+          2,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.669047619047619,
+      "recorded_credit": 11,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 1502492344,
+      "lock": 21,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5190476190476191,
+      "recorded_credit": 15,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 31,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6416666666666667,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 41,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.30952380952380953,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 51,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.475,
+      "recorded_credit": 10,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 116,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.9583333333333334,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 126,
+      "oracle_credit": 16,
+      "keys": [
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          5,
+          8,
+          10
+        ],
+        [
+          2,
+          8,
+          10
+        ],
+        [
+          1,
+          6,
+          9,
+          6,
+          8,
+          9,
+          2,
+          6,
+          10
+        ],
+        [
+          3,
+          6,
+          9,
+          8,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          7,
+          9,
+          7,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.4714285714285714,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 136,
+      "oracle_credit": 13,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          4,
+          6,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          3,
+          3,
+          6,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          4,
+          7,
+          9,
+          7,
+          3,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          7,
+          5,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.6916666666666667,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 146,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5952380952380952,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 156,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6527777777777778,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 166,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 1502492344,
+      "lock": 176,
+      "oracle_credit": 13,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          3,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          3,
+          8,
+          10
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          1,
+          4,
+          8,
+          10
+        ],
+        [
+          2,
+          7,
+          9,
+          6,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          6,
+          9,
+          6,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.5904761904761905,
+      "recorded_credit": 8,
+      "recorded_stock": 30
+    },
+    {
+      "seed": 487023596,
+      "lock": 51,
+      "oracle_credit": 14,
+      "keys": [
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          3,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ],
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          1,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          7,
+          10
+        ],
+        [
+          2,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          8,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.6472222222222223,
+      "recorded_credit": 14,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 487023596,
+      "lock": 61,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.8571428571428571,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 487023596,
+      "lock": 71,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.5464285714285714,
+      "recorded_credit": 12,
+      "recorded_stock": 10
+    },
+    {
+      "seed": 487023596,
+      "lock": 121,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6555555555555556,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 262819406,
+      "lock": 131,
+      "oracle_credit": 14,
+      "keys": [
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ],
+        [
+          9,
+          4,
+          10
+        ],
+        [
+          5,
+          2,
+          10
+        ],
+        [
+          6,
+          9,
+          3,
+          10
+        ],
+        [
+          1,
+          3,
+          10
+        ],
+        [
+          2,
+          7,
+          9,
+          8,
+          9,
+          7,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          7,
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          9,
+          6,
+          2,
+          6,
+          10
+        ],
+        [
+          1,
+          2,
+          8,
+          10
+        ]
+      ],
+      "pc10_forecast": 1.0,
+      "recorded_credit": 16,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 262819406,
+      "lock": 141,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.38571428571428573,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 262819406,
+      "lock": 151,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.9583333333333334,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 262819406,
+      "lock": 161,
+      "oracle_credit": -1,
+      "keys": [],
+      "pc10_forecast": 0.6952380952380952,
+      "recorded_credit": 12,
+      "recorded_stock": 20
+    },
+    {
+      "seed": 262819406,
+      "lock": 171,
+      "oracle_credit": 15,
+      "keys": [
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          1,
+          4,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          5,
+          2,
+          8,
+          10
+        ],
+        [
+          6,
+          5,
+          10
+        ],
+        [
+          1,
+          2,
+          6,
+          9,
+          7,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          9,
+          5,
+          10
+        ],
+        [
+          2,
+          7,
+          9,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          4,
+          6,
+          10
+        ],
+        [
+          10
+        ],
+        [
+          6,
+          4,
+          10
+        ]
+      ],
+      "pc10_forecast": 0.85,
+      "recorded_credit": 13,
+      "recorded_stock": 20
+    }
+  ]
+}
