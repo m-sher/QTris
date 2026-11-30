@@ -1,0 +1,431 @@
+{
+  "inputs": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7"
+  },
+  "width": 32,
+  "max_gaps": 3,
+  "same_first_hold": true,
+  "horizon": 6,
+  "total": {
+    "max_stock": 48,
+    "max_height": 10,
+    "roots": 1610,
+    "ready": 1,
+    "ready_with_i": 1,
+    "actual_quad": 1,
+    "ready_rows": 13
+  },
+  "scoring_mix": {
+    "generated": 1182,
+    "payable": 421,
+    "lines": 623,
+    "t_placements": 223,
+    "non_pc_full_t": 204,
+    "non_t_spin_double": 50,
+    "combo_uplift": 1,
+    "non_pc_quad": 1
+  },
+  "games": [
+    {
+      "seed": 1975973,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 115,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 83,
+        "payable": 29,
+        "lines": 45,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 13,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 915569661,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 48,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 34,
+        "payable": 12,
+        "lines": 18,
+        "t_placements": 6,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 6,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1961993348,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 10,
+        "roots": 151,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 116,
+        "payable": 39,
+        "lines": 58,
+        "t_placements": 21,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 21,
+        "non_t_spin_double": 3,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 465936900,
+      "counts": {
+        "max_stock": 34,
+        "max_height": 7,
+        "roots": 64,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 41,
+        "payable": 16,
+        "lines": 22,
+        "t_placements": 9,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 7,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1193463149,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 9,
+        "roots": 120,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 94,
+        "payable": 30,
+        "lines": 47,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 16,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1928213415,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 6,
+        "roots": 65,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 48,
+        "payable": 19,
+        "lines": 25,
+        "t_placements": 9,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 9,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1956974593,
+      "counts": {
+        "max_stock": 34,
+        "max_height": 7,
+        "roots": 93,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 66,
+        "payable": 22,
+        "lines": 35,
+        "t_placements": 13,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 12,
+        "non_t_spin_double": 6,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 404752516,
+      "counts": {
+        "max_stock": 48,
+        "max_height": 8,
+        "roots": 107,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 83,
+        "payable": 27,
+        "lines": 42,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 15,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 949150041,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 10,
+        "roots": 146,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 107,
+        "payable": 39,
+        "lines": 56,
+        "t_placements": 21,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 19,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 710661980,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 5,
+        "roots": 76,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 44,
+        "payable": 20,
+        "lines": 26,
+        "t_placements": 7,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 7,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1988729525,
+      "counts": {
+        "max_stock": 40,
+        "max_height": 9,
+        "roots": 164,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 124,
+        "payable": 42,
+        "lines": 65,
+        "t_placements": 24,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 21,
+        "non_t_spin_double": 6,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1145745874,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 6,
+        "roots": 118,
+        "ready": 1,
+        "ready_with_i": 1,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 1,
+        "ready_rows": 13
+      },
+      "scoring": {
+        "generated": 87,
+        "payable": 30,
+        "lines": 47,
+        "t_placements": 16,
+        "combo_uplift": 1,
+        "pc": 0,
+        "non_pc_full_t": 14,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 1
+      },
+      "examples": []
+    },
+    {
+      "seed": 283525261,
+      "counts": {
+        "max_stock": 38,
+        "max_height": 7,
+        "roots": 42,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 28,
+        "payable": 12,
+        "lines": 16,
+        "t_placements": 6,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 5,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1502492344,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 6,
+        "roots": 68,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 52,
+        "payable": 19,
+        "lines": 27,
+        "t_placements": 10,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 9,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 487023596,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 7,
+        "roots": 126,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 96,
+        "payable": 35,
+        "lines": 51,
+        "t_placements": 19,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 16,
+        "non_t_spin_double": 3,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 262819406,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 107,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 79,
+        "payable": 30,
+        "lines": 43,
+        "t_placements": 14,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 14,
+        "non_t_spin_double": 5,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,2406 @@
+{
+  "inputs": {
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7"
+  },
+  "width": 32,
+  "max_gaps": 12,
+  "same_first_hold": false,
+  "horizon": 6,
+  "total": {
+    "max_stock": 48,
+    "max_height": 10,
+    "roots": 1610,
+    "improved_public_first_actions": 14,
+    "paired_horizon": 14,
+    "paired_best_paths_replayed": 28,
+    "well_lower_margin": 6,
+    "well_equal_margin": 8,
+    "ready": 1,
+    "ready_with_i": 1,
+    "actual_quad": 1,
+    "ready_rows": 13
+  },
+  "scoring_mix": {
+    "generated": 1182,
+    "payable": 421,
+    "lines": 623,
+    "t_placements": 223,
+    "non_pc_full_t": 204,
+    "non_t_spin_double": 50,
+    "combo_uplift": 1,
+    "non_pc_quad": 1
+  },
+  "games": [
+    {
+      "seed": 1975973,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 115,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0,
+        "improved_public_first_actions": 2,
+        "new_ready_first_actions": 0,
+        "new_ready_holes_and_height_safe": 0,
+        "paired_horizon": 2,
+        "paired_best_paths_replayed": 4,
+        "well_higher_margin": 0,
+        "well_lower_margin": 2,
+        "well_equal_margin": 0,
+        "equal_material_and_hold_positive": 0
+      },
+      "scoring": {
+        "generated": 83,
+        "payable": 29,
+        "lines": 45,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 13,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": [
+        {
+          "lock": 31,
+          "stock": 20,
+          "visible": [
+            1,
+            3,
+            2,
+            7,
+            6,
+            2,
+            3
+          ],
+          "base_well": [
+            false,
+            -29,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -12,
+            2,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              5,
+              49
+            ],
+            "hold": 1,
+            "end_well": [
+              false,
+              -34,
+              0,
+              9
+            ],
+            "keys": [
+              [
+                1,
+                4,
+                8,
+                10
+              ],
+              [
+                7,
+                5,
+                10
+              ],
+              [
+                5,
+                2,
+                10
+              ],
+              [
+                9,
+                3,
+                6,
+                10
+              ],
+              [
+                6,
+                4,
+                10
+              ],
+              [
+                2,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              5,
+              58
+            ],
+            "hold": 2,
+            "end_well": [
+              true,
+              0,
+              4,
+              0
+            ],
+            "keys": [
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                1,
+                2,
+                2,
+                7,
+                10
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                3,
+                8,
+                10
+              ],
+              [
+                5,
+                8,
+                10
+              ],
+              [
+                8,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 4,
+          "safe_positive": null
+        },
+        {
+          "lock": 166,
+          "stock": 20,
+          "visible": [
+            1,
+            4,
+            6,
+            1,
+            3,
+            5,
+            6
+          ],
+          "base_well": [
+            false,
+            -36,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              4,
+              48
+            ],
+            "hold": 1,
+            "end_well": [
+              false,
+              -36,
+              0,
+              9
+            ],
+            "keys": [
+              [
+                6,
+                4,
+                10
+              ],
+              [
+                3,
+                3,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                1,
+                3,
+                10
+              ],
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                2,
+                7,
+                10
+              ],
+              [
+                5,
+                8,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              6,
+              59
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -3,
+              1,
+              0
+            ],
+            "keys": [
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                10
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                1,
+                5,
+                8,
+                10
+              ],
+              [
+                1,
+                2,
+                8,
+                10
+              ],
+              [
+                3,
+                3,
+                8,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 4,
+          "safe_positive": null
+        }
+      ]
+    },
+    {
+      "seed": 915569661,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 48,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 34,
+        "payable": 12,
+        "lines": 18,
+        "t_placements": 6,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 6,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1961993348,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 10,
+        "roots": 151,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0,
+        "improved_public_first_actions": 1,
+        "new_ready_first_actions": 0,
+        "new_ready_holes_and_height_safe": 0,
+        "paired_horizon": 1,
+        "paired_best_paths_replayed": 2,
+        "well_higher_margin": 0,
+        "well_lower_margin": 0,
+        "well_equal_margin": 1,
+        "equal_material_and_hold_positive": 0
+      },
+      "scoring": {
+        "generated": 116,
+        "payable": 39,
+        "lines": 58,
+        "t_placements": 21,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 21,
+        "non_t_spin_double": 3,
+        "non_pc_quad": 0
+      },
+      "examples": [
+        {
+          "lock": 81,
+          "stock": 20,
+          "visible": [
+            1,
+            5,
+            3,
+            2,
+            1,
+            3,
+            5
+          ],
+          "base_well": [
+            false,
+            -36,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            0
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              57
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -27,
+              0,
+              9
+            ],
+            "keys": [
+              [
+                6,
+                4,
+                10
+              ],
+              [
+                3,
+                3,
+                9,
+                6,
+                3,
+                10
+              ],
+              [
+                2,
+                2,
+                8,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                1,
+                6,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                8,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              61
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -2,
+              3,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                3,
+                3,
+                6,
+                9,
+                6,
+                10
+              ],
+              [
+                1,
+                3,
+                6,
+                10
+              ],
+              [
+                5,
+                2,
+                6,
+                10
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                1,
+                4,
+                9,
+                3,
+                7,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 4,
+          "safe_positive": null
+        }
+      ]
+    },
+    {
+      "seed": 465936900,
+      "counts": {
+        "max_stock": 34,
+        "max_height": 7,
+        "roots": 64,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 41,
+        "payable": 16,
+        "lines": 22,
+        "t_placements": 9,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 7,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1193463149,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 9,
+        "roots": 120,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 94,
+        "payable": 30,
+        "lines": 47,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 16,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1928213415,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 6,
+        "roots": 65,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 48,
+        "payable": 19,
+        "lines": 25,
+        "t_placements": 9,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 9,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1956974593,
+      "counts": {
+        "max_stock": 34,
+        "max_height": 7,
+        "roots": 93,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 66,
+        "payable": 22,
+        "lines": 35,
+        "t_placements": 13,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 12,
+        "non_t_spin_double": 6,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 404752516,
+      "counts": {
+        "max_stock": 48,
+        "max_height": 8,
+        "roots": 107,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 83,
+        "payable": 27,
+        "lines": 42,
+        "t_placements": 16,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 15,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 949150041,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 10,
+        "roots": 146,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 107,
+        "payable": 39,
+        "lines": 56,
+        "t_placements": 21,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 19,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 710661980,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 5,
+        "roots": 76,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 44,
+        "payable": 20,
+        "lines": 26,
+        "t_placements": 7,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 7,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 1988729525,
+      "counts": {
+        "max_stock": 40,
+        "max_height": 9,
+        "roots": 164,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0,
+        "improved_public_first_actions": 7,
+        "new_ready_first_actions": 0,
+        "new_ready_holes_and_height_safe": 0,
+        "paired_horizon": 7,
+        "paired_best_paths_replayed": 14,
+        "well_higher_margin": 0,
+        "well_lower_margin": 4,
+        "well_equal_margin": 3,
+        "equal_material_and_hold_positive": 0
+      },
+      "scoring": {
+        "generated": 124,
+        "payable": 42,
+        "lines": 65,
+        "t_placements": 24,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 21,
+        "non_t_spin_double": 6,
+        "non_pc_quad": 0
+      },
+      "examples": [
+        {
+          "lock": 32,
+          "stock": 24,
+          "visible": [
+            4,
+            6,
+            5,
+            3,
+            7,
+            3,
+            1
+          ],
+          "base_well": [
+            false,
+            -13,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -11,
+            1,
+            0
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -23,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                1,
+                3,
+                7,
+                9,
+                7,
+                10
+              ],
+              [
+                1,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                2,
+                2,
+                7,
+                10
+              ],
+              [
+                6,
+                4,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              63
+            ],
+            "hold": 4,
+            "end_well": [
+              false,
+              -3,
+              3,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                4,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                3,
+                7,
+                10
+              ],
+              [
+                3,
+                3,
+                6,
+                10
+              ],
+              [
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                9,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 4,
+          "safe_positive": null
+        },
+        {
+          "lock": 34,
+          "stock": 22,
+          "visible": [
+            3,
+            6,
+            7,
+            3,
+            1,
+            5,
+            6
+          ],
+          "base_well": [
+            false,
+            -15,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -11,
+            1,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              6,
+              53
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -13,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                5,
+                10
+              ],
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                7,
+                9,
+                7,
+                3,
+                10
+              ],
+              [
+                1,
+                7,
+                9,
+                3,
+                9,
+                8,
+                10
+              ],
+              [
+                4,
+                9,
+                5,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              58
+            ],
+            "hold": 6,
+            "end_well": [
+              false,
+              -3,
+              1,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                3,
+                7,
+                9,
+                7,
+                10
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                3,
+                8,
+                10
+              ],
+              [
+                1,
+                2,
+                7,
+                10
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                1,
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 5,
+          "safe_positive": null
+        },
+        {
+          "lock": 35,
+          "stock": 26,
+          "visible": [
+            7,
+            6,
+            3,
+            1,
+            5,
+            6,
+            4
+          ],
+          "base_well": [
+            false,
+            -23,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -11,
+            1,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              6,
+              56
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -11,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                1,
+                3,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                9,
+                5,
+                10
+              ],
+              [
+                1,
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                2,
+                2,
+                8,
+                10
+              ],
+              [
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              7,
+              64
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -4,
+              1,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                3,
+                7,
+                9,
+                7,
+                10
+              ],
+              [
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                6,
+                9,
+                7,
+                5,
+                10
+              ],
+              [
+                7,
+                9,
+                3,
+                10
+              ],
+              [
+                4,
+                9,
+                5,
+                10
+              ],
+              [
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 7,
+          "safe_positive": null
+        },
+        {
+          "lock": 54,
+          "stock": 32,
+          "visible": [
+            2,
+            6,
+            5,
+            5,
+            6,
+            3,
+            7
+          ],
+          "base_well": [
+            false,
+            -16,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              7,
+              60
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -3,
+              2,
+              0
+            ],
+            "keys": [
+              [
+                5,
+                7,
+                10
+              ],
+              [
+                2,
+                7,
+                10
+              ],
+              [
+                1,
+                4,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                3,
+                3,
+                8,
+                10
+              ],
+              [
+                2,
+                9,
+                3,
+                10
+              ],
+              [
+                1,
+                2,
+                9,
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              8,
+              71
+            ],
+            "hold": 3,
+            "end_well": [
+              false,
+              -2,
+              2,
+              0
+            ],
+            "keys": [
+              [
+                2,
+                2,
+                10
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                1,
+                5,
+                7,
+                10
+              ],
+              [
+                3,
+                9,
+                3,
+                10
+              ],
+              [
+                1,
+                3,
+                9,
+                7,
+                10
+              ],
+              [
+                2,
+                7,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 9,
+          "safe_positive": null
+        },
+        {
+          "lock": 55,
+          "stock": 36,
+          "visible": [
+            5,
+            6,
+            5,
+            6,
+            3,
+            7,
+            2
+          ],
+          "base_well": [
+            false,
+            -12,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            0
+          ],
+          "margin_delta": -1,
+          "best_baseline": {
+            "rows": 1,
+            "generated": 3,
+            "payable": 1,
+            "margin": 1,
+            "quality": [
+              0,
+              7,
+              64
+            ],
+            "hold": 2,
+            "end_well": [
+              false,
+              -2,
+              2,
+              0
+            ],
+            "keys": [
+              [
+                2,
+                7,
+                10
+              ],
+              [
+                1,
+                4,
+                7,
+                9,
+                8,
+                10
+              ],
+              [
+                10
+              ],
+              [
+                3,
+                7,
+                10
+              ],
+              [
+                3,
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                2,
+                9,
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              8,
+              75
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -4,
+              1,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                2,
+                2,
+                10
+              ],
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                2,
+                8,
+                10
+              ],
+              [
+                1,
+                3,
+                9,
+                7,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                8,
+                10
+              ],
+              [
+                2,
+                6,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 7,
+          "safe_positive": null
+        },
+        {
+          "lock": 57,
+          "stock": 24,
+          "visible": [
+            6,
+            5,
+            3,
+            7,
+            2,
+            4,
+            1
+          ],
+          "base_well": [
+            false,
+            -29,
+            0,
+            0
+          ],
+          "new_well": [
+            false,
+            -12,
+            0,
+            0
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              6,
+              61
+            ],
+            "hold": 4,
+            "end_well": [
+              false,
+              -30,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                6,
+                4,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                1,
+                2,
+                6,
+                10
+              ],
+              [
+                1,
+                4,
+                8,
+                10
+              ],
+              [
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 4,
+            "end_well": [
+              false,
+              -1,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                10
+              ],
+              [
+                3,
+                7,
+                10
+              ],
+              [
+                3,
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                2,
+                9,
+                3,
+                10
+              ],
+              [
+                1,
+                4,
+                6,
+                10
+              ],
+              [
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 8,
+          "safe_positive": null
+        },
+        {
+          "lock": 84,
+          "stock": 22,
+          "visible": [
+            4,
+            1,
+            6,
+            2,
+            1,
+            5,
+            3
+          ],
+          "base_well": [
+            false,
+            -34,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            9
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              60
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -32,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                1,
+                6,
+                5,
+                10
+              ],
+              [
+                3,
+                6,
+                9,
+                8,
+                10
+              ],
+              [
+                1,
+                2,
+                2,
+                10
+              ],
+              [
+                1,
+                5,
+                6,
+                10
+              ],
+              [
+                1,
+                5,
+                10
+              ],
+              [
+                6,
+                9,
+                7,
+                7,
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              6,
+              59
+            ],
+            "hold": 3,
+            "end_well": [
+              false,
+              -1,
+              1,
+              9
+            ],
+            "keys": [
+              [
+                3,
+                10
+              ],
+              [
+                1,
+                2,
+                10
+              ],
+              [
+                1,
+                5,
+                9,
+                4,
+                10
+              ],
+              [
+                10
+              ],
+              [
+                5,
+                7,
+                10
+              ],
+              [
+                1,
+                4,
+                8,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 11,
+          "safe_positive": null
+        }
+      ]
+    },
+    {
+      "seed": 1145745874,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 6,
+        "roots": 118,
+        "ready": 1,
+        "ready_with_i": 1,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 1,
+        "ready_rows": 13,
+        "improved_public_first_actions": 3,
+        "new_ready_first_actions": 0,
+        "new_ready_holes_and_height_safe": 0,
+        "paired_horizon": 3,
+        "paired_best_paths_replayed": 6,
+        "well_higher_margin": 0,
+        "well_lower_margin": 0,
+        "well_equal_margin": 3,
+        "equal_material_and_hold_positive": 0
+      },
+      "scoring": {
+        "generated": 87,
+        "payable": 30,
+        "lines": 47,
+        "t_placements": 16,
+        "combo_uplift": 1,
+        "pc": 0,
+        "non_pc_full_t": 14,
+        "non_t_spin_double": 4,
+        "non_pc_quad": 1
+      },
+      "examples": [
+        {
+          "lock": 69,
+          "stock": 22,
+          "visible": [
+            1,
+            3,
+            5,
+            3,
+            4,
+            1,
+            7
+          ],
+          "base_well": [
+            false,
+            -36,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -10,
+            1,
+            9
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 5,
+            "end_well": [
+              false,
+              -29,
+              0,
+              0
+            ],
+            "keys": [
+              [
+                6,
+                5,
+                10
+              ],
+              [
+                1,
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                10
+              ],
+              [
+                4,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              6,
+              59
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -3,
+              1,
+              9
+            ],
+            "keys": [
+              [
+                6,
+                10
+              ],
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                2,
+                2,
+                7,
+                10
+              ],
+              [
+                1,
+                2,
+                6,
+                10
+              ],
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 6,
+          "safe_positive": null
+        },
+        {
+          "lock": 79,
+          "stock": 22,
+          "visible": [
+            5,
+            6,
+            4,
+            1,
+            2,
+            7,
+            7
+          ],
+          "base_well": [
+            false,
+            -11,
+            1,
+            9
+          ],
+          "new_well": [
+            false,
+            -10,
+            1,
+            9
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 1,
+            "end_well": [
+              true,
+              0,
+              4,
+              9
+            ],
+            "keys": [
+              [
+                2,
+                7,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                1,
+                2,
+                8,
+                10
+              ],
+              [
+                4,
+                7,
+                10
+              ],
+              [
+                3,
+                6,
+                9,
+                2,
+                10
+              ],
+              [
+                5,
+                2,
+                7,
+                9,
+                7,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 7,
+            "end_well": [
+              true,
+              0,
+              4,
+              9
+            ],
+            "keys": [
+              [
+                1,
+                2,
+                8,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                1,
+                4,
+                10
+              ],
+              [
+                2,
+                2,
+                8,
+                10
+              ],
+              [
+                3,
+                9,
+                7,
+                3,
+                7,
+                10
+              ],
+              [
+                1,
+                3,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 5,
+          "safe_positive": null
+        },
+        {
+          "lock": 81,
+          "stock": 30,
+          "visible": [
+            1,
+            6,
+            2,
+            7,
+            7,
+            6,
+            3
+          ],
+          "base_well": [
+            false,
+            -6,
+            2,
+            9
+          ],
+          "new_well": [
+            false,
+            -4,
+            2,
+            9
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              7,
+              72
+            ],
+            "hold": 7,
+            "end_well": [
+              true,
+              0,
+              4,
+              9
+            ],
+            "keys": [
+              [
+                1,
+                7,
+                10
+              ],
+              [
+                4,
+                6,
+                10
+              ],
+              [
+                3,
+                6,
+                9,
+                6,
+                10
+              ],
+              [
+                1,
+                6,
+                4,
+                10
+              ],
+              [
+                2,
+                8,
+                10
+              ],
+              [
+                3,
+                6,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              1,
+              7,
+              73
+            ],
+            "hold": 3,
+            "end_well": [
+              false,
+              -1,
+              2,
+              9
+            ],
+            "keys": [
+              [
+                1,
+                3,
+                3,
+                7,
+                10
+              ],
+              [
+                4,
+                6,
+                10
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                1,
+                6,
+                4,
+                10
+              ],
+              [
+                2,
+                6,
+                10
+              ],
+              [
+                1,
+                5,
+                2,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 6,
+          "safe_positive": null
+        }
+      ]
+    },
+    {
+      "seed": 283525261,
+      "counts": {
+        "max_stock": 38,
+        "max_height": 7,
+        "roots": 42,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0,
+        "improved_public_first_actions": 1,
+        "new_ready_first_actions": 0,
+        "new_ready_holes_and_height_safe": 0,
+        "paired_horizon": 1,
+        "paired_best_paths_replayed": 2,
+        "well_higher_margin": 0,
+        "well_lower_margin": 0,
+        "well_equal_margin": 1,
+        "equal_material_and_hold_positive": 0
+      },
+      "scoring": {
+        "generated": 28,
+        "payable": 12,
+        "lines": 16,
+        "t_placements": 6,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 5,
+        "non_t_spin_double": 2,
+        "non_pc_quad": 0
+      },
+      "examples": [
+        {
+          "lock": 146,
+          "stock": 20,
+          "visible": [
+            6,
+            3,
+            3,
+            7,
+            4,
+            6,
+            2
+          ],
+          "base_well": [
+            false,
+            -32,
+            0,
+            9
+          ],
+          "new_well": [
+            false,
+            -12,
+            1,
+            9
+          ],
+          "margin_delta": 0,
+          "best_baseline": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              62
+            ],
+            "hold": 4,
+            "end_well": [
+              false,
+              -36,
+              0,
+              9
+            ],
+            "keys": [
+              [
+                1,
+                7,
+                5,
+                10
+              ],
+              [
+                1,
+                3,
+                9,
+                2,
+                10
+              ],
+              [
+                1,
+                5,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                10
+              ],
+              [
+                5,
+                8,
+                10
+              ],
+              [
+                4,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "best_well": {
+            "rows": 0,
+            "generated": 0,
+            "payable": 0,
+            "margin": 0,
+            "quality": [
+              0,
+              6,
+              56
+            ],
+            "hold": 7,
+            "end_well": [
+              false,
+              -1,
+              3,
+              9
+            ],
+            "keys": [
+              [
+                3,
+                3,
+                7,
+                9,
+                6,
+                10
+              ],
+              [
+                3,
+                9,
+                2,
+                10
+              ],
+              [
+                1,
+                5,
+                2,
+                8,
+                10
+              ],
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                4,
+                10
+              ]
+            ],
+            "quads": 0
+          },
+          "equal_pairs": 7,
+          "safe_positive": null
+        }
+      ]
+    },
+    {
+      "seed": 1502492344,
+      "counts": {
+        "max_stock": 32,
+        "max_height": 6,
+        "roots": 68,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 52,
+        "payable": 19,
+        "lines": 27,
+        "t_placements": 10,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 9,
+        "non_t_spin_double": 1,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 487023596,
+      "counts": {
+        "max_stock": 42,
+        "max_height": 7,
+        "roots": 126,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 96,
+        "payable": 35,
+        "lines": 51,
+        "t_placements": 19,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 16,
+        "non_t_spin_double": 3,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    },
+    {
+      "seed": 262819406,
+      "counts": {
+        "max_stock": 36,
+        "max_height": 7,
+        "roots": 107,
+        "ready": 0,
+        "ready_with_i": 0,
+        "double_quad_material_supply_bound": 0,
+        "actual_quad": 0,
+        "ready_rows": 0
+      },
+      "scoring": {
+        "generated": 79,
+        "payable": 30,
+        "lines": 43,
+        "t_placements": 14,
+        "combo_uplift": 0,
+        "pc": 0,
+        "non_pc_full_t": 14,
+        "non_t_spin_double": 5,
+        "non_pc_quad": 0
+      },
+      "examples": []
+    }
+  ]
+}
