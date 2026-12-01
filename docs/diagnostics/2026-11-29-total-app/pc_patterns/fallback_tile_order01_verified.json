@@ -1,0 +1,252 @@
+{
+  "search_sha": "17be42c054d2b3d4ad8de74ed3611731fa6f347263349e927c266be1f107153e",
+  "totals": {
+    "locks": 7168,
+    "generated": 5905,
+    "payable": 1867,
+    "gain": 14,
+    "windows": 14
+  },
+  "games": [
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 1975973,
+      "locks": 192,
+      "generated": 149,
+      "payable": 50,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 915569661,
+      "locks": 192,
+      "generated": 181,
+      "payable": 50,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 1961993348,
+      "locks": 192,
+      "generated": 156,
+      "payable": 50,
+      "gain": 2,
+      "windows": 2
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 465936900,
+      "locks": 192,
+      "generated": 158,
+      "payable": 51,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 1193463149,
+      "locks": 192,
+      "generated": 159,
+      "payable": 47,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 1928213415,
+      "locks": 192,
+      "generated": 173,
+      "payable": 53,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 1956974593,
+      "locks": 192,
+      "generated": 170,
+      "payable": 48,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_dev08.json",
+      "arm": "episodes",
+      "seed": 404752516,
+      "locks": 192,
+      "generated": 153,
+      "payable": 48,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 949150041,
+      "locks": 192,
+      "generated": 148,
+      "payable": 50,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 710661980,
+      "locks": 192,
+      "generated": 158,
+      "payable": 51,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 1988729525,
+      "locks": 192,
+      "generated": 149,
+      "payable": 48,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 1145745874,
+      "locks": 192,
+      "generated": 152,
+      "payable": 48,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 283525261,
+      "locks": 192,
+      "generated": 161,
+      "payable": 51,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 1502492344,
+      "locks": 192,
+      "generated": 169,
+      "payable": 52,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 487023596,
+      "locks": 192,
+      "generated": 149,
+      "payable": 50,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_rep08.json",
+      "arm": "episodes",
+      "seed": 262819406,
+      "locks": 192,
+      "generated": 160,
+      "payable": 54,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 937950368,
+      "locks": 512,
+      "generated": 420,
+      "payable": 130,
+      "gain": 2,
+      "windows": 2
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 1608695232,
+      "locks": 512,
+      "generated": 426,
+      "payable": 135,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 1438986870,
+      "locks": 512,
+      "generated": 432,
+      "payable": 135,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 266817941,
+      "locks": 512,
+      "generated": 409,
+      "payable": 129,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 1992980595,
+      "locks": 512,
+      "generated": 426,
+      "payable": 134,
+      "gain": 0,
+      "windows": 0
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 470066858,
+      "locks": 512,
+      "generated": 408,
+      "payable": 133,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 701979977,
+      "locks": 512,
+      "generated": 415,
+      "payable": 133,
+      "gain": 1,
+      "windows": 1
+    },
+    {
+      "file": "public_finish_retile_closed2649_long512_08.json",
+      "arm": "episodes",
+      "seed": 500198114,
+      "locks": 512,
+      "generated": 424,
+      "payable": 137,
+      "gain": 1,
+      "windows": 1
+    }
+  ]
+}
