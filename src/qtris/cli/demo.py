@@ -32,8 +32,8 @@ def main() -> None:
         "--pc10-planner",
         nargs="?",
         const="reference",
-        choices=("reference", "closed2649"),
-        help="Use the reference PC10 planner or the evaluated closed2649 profile.",
+        choices=("reference", "closed2649", "wildcard197-guarded"),
+        help="Use a public PC10 planner profile. The bare flag selects reference.",
     )
     parser.add_argument(
         "--checkpoint",
@@ -162,7 +162,12 @@ def main() -> None:
         if args.checkpoint is None:
             parser.error("--controller public-mcts requires --checkpoint")
         if args.pc10_planner:
-            from qtris.survival.live_pc10 import require_checkout
+            if args.pc10_planner == "wildcard197-guarded":
+                from qtris.survival.live_wildcard197 import (
+                    require_wildcard_checkout as require_checkout,
+                )
+            else:
+                from qtris.survival.live_pc10 import require_checkout
 
             try:
                 require_checkout()
@@ -170,7 +175,10 @@ def main() -> None:
                 parser.error(str(exc))
         os.environ.setdefault("OMP_NUM_THREADS", "1")
         os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-        os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "2")
+        os.environ.setdefault(
+            "TF_NUM_INTRAOP_THREADS",
+            "1" if args.pc10_planner == "wildcard197-guarded" else "2",
+        )
         os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
         from qtris.demo.survival_first import main as run
 
