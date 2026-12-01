@@ -67,15 +67,10 @@ def chosen_slot(position, keys, rules):
     return matches[0]
 
 
-def capture(game, arm, controller, attention_inputs, rules):
+def replay_positions(game, controller, rules):
     bot = controller(single_packet_limit=4)
-    trajectory = game["trajectory"]
-    if len(trajectory) != game["locks"] or game["own_death"] != bool(
-        trajectory[-1]["effect"][4]
-    ):
-        raise ValueError("Pressure source has an incomplete or mislabeled key ledger")
     before, bank, combo = [0] * 40, -1, -1
-    for index, event in enumerate(trajectory, 1):
+    for index, event in enumerate(game["trajectory"], 1):
         pending = event["pressure"]["pending_before"]
         visible = (np.asarray(before[-24:])[:, None] & COLS) != 0
         observation = dict(
@@ -87,6 +82,21 @@ def capture(game, arm, controller, attention_inputs, rules):
         slot = chosen_slot(position, lock_keys(event["keys"]), rules)
         chosen = position.candidates[slot]
         bot.commit(position, chosen)
+        yield index, event, position, slot, before
+        before, bank, combo = event["board"], *event["effect"][:2]
+
+
+def capture(game, arm, controller, attention_inputs, rules):
+    trajectory = game["trajectory"]
+    if len(trajectory) != game["locks"] or game["own_death"] != bool(
+        trajectory[-1]["effect"][4]
+    ):
+        raise ValueError("Pressure source has an incomplete or mislabeled key ledger")
+    for index, event, position, slot, before in replay_positions(
+        game, controller, rules
+    ):
+        observed = position.observation
+        pending = observed.pending
         row = dict(
             arm=arm,
             seed=game["seed"],
@@ -114,16 +124,15 @@ def capture(game, arm, controller, attention_inputs, rules):
                 death=lethal,
                 locks_to_death=remaining if game["own_death"] else None,
                 height=next((40 - i for i, value in enumerate(exact) if value), 0),
-                active_bank=bank >= 0,
+                active_bank=observed.b2b >= 0,
                 certain_all=all(
                     action.certainly_dies for action in position.candidates
                 ),
-                certain_played=chosen.certainly_dies,
+                certain_played=position.candidates[slot].certainly_dies,
             )
             yield row, inputs
         else:
             yield {**row, "missing": "incomplete_public_coverage"}, None
-        before, bank, combo = event["board"], *event["effect"][:2]
 
 
 def main():

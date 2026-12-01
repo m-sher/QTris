@@ -1,0 +1,117 @@
+{
+  "cohort_sha256": "610c867db47ae735c0fab8f4fd13273dc1217bcd850a0ce256bba257bea6e1e6",
+  "rows": [
+    {
+      "seed": 465233029,
+      "lock": 32,
+      "simulations": 240,
+      "chosen": {
+        "eligible": true,
+        "visits": 127,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 10,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 842049079,
+      "lock": 116,
+      "simulations": 256,
+      "chosen": {
+        "eligible": true,
+        "visits": 45,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 9,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 637671754,
+      "lock": 124,
+      "simulations": 256,
+      "chosen": {
+        "eligible": true,
+        "visits": 5,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 118,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 115053949,
+      "lock": 40,
+      "simulations": 208,
+      "chosen": {
+        "eligible": true,
+        "visits": 59,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 123,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 28,
+      "simulations": 128,
+      "chosen": {
+        "eligible": true,
+        "visits": 55,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 8,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 1607311890,
+      "lock": 118,
+      "simulations": 208,
+      "chosen": {
+        "eligible": true,
+        "visits": 98,
+        "probability": 0.5632184147834778
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 7,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    },
+    {
+      "seed": 278741755,
+      "lock": 158,
+      "simulations": 240,
+      "chosen": {
+        "eligible": true,
+        "visits": 78,
+        "probability": 1.0
+      },
+      "alternate": {
+        "eligible": false,
+        "visits": 36,
+        "probability": 0.0
+      },
+      "replicated_choice": true
+    }
+  ]
+}

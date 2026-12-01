@@ -30,33 +30,21 @@ def ledger(sample):
     return meta
 
 
-def score(sample, output):
+def head_batches(arrays, hashes):
     import tensorflow as tf
 
     from qtris.demo.loading import load_placement_checkpoint
     from qtris.survival.geometry_residual import checkpoint_hashes
     from qtris.training.attack_risk import resolve_checkpoint
 
-    meta = ledger(sample)
     if not tf.config.list_physical_devices("GPU"):
         raise RuntimeError("The authorized selected-head pass requires the GPU")
     prefix = resolve_checkpoint(CHECKPOINT)
-    hashes = checkpoint_hashes(prefix)
-    if hashes != meta["checkpoint_hashes"]["selected"]:
+    if checkpoint_hashes(prefix) != hashes:
         raise ValueError("The loaded head differs from the selected source checkpoint")
-    with np.load(sample, allow_pickle=False) as archive:
-        arrays = tuple(archive[name] for name in FIELDS)
-    slots = np.array([row["slot"] for row in meta["rows"]])
-    count = len(slots)
-    if (
-        any(len(array) != count for array in arrays)
-        or not arrays[-1][np.arange(count), slots].all()
-    ):
-        raise ValueError("A frozen executed slot lies outside its legal candidate mask")
-
     batch = 32
+    count = len(arrays[0])
     device = "/GPU:0"
-    chosen = []
     with tf.device(device):
         net, _, _ = load_placement_checkpoint(CHECKPOINT)
         for i in range(0, count, batch):
@@ -73,7 +61,25 @@ def score(sample, output):
             device = curves.device
             if not device.endswith("/device:GPU:0"):
                 raise RuntimeError("The risk head returned from an unexpected device")
-            chosen.append(curves.numpy()[np.arange(n), slots[i : i + n]])
+            yield i, curves.numpy()[:n], device
+
+
+def score(sample, output):
+    meta = ledger(sample)
+    hashes = meta["checkpoint_hashes"]["selected"]
+    with np.load(sample, allow_pickle=False) as archive:
+        arrays = tuple(archive[name] for name in FIELDS)
+    slots = np.array([row["slot"] for row in meta["rows"]])
+    count = len(slots)
+    if (
+        any(len(array) != count for array in arrays)
+        or not arrays[-1][np.arange(count), slots].all()
+    ):
+        raise ValueError("A frozen executed slot lies outside its legal candidate mask")
+    chosen = []
+    for i, curves, device in head_batches(arrays, hashes):
+        n = len(curves)
+        chosen.append(curves[np.arange(n), slots[i : i + n]])
     curves = np.concatenate(chosen)
     if (
         curves.shape != (count, 24)

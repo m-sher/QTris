@@ -1,0 +1,2097 @@
+{
+  "source_sha256": "536854dc9d68b042ebbdc9b974a5ea12fedd212fa225189825996e56642d85b8",
+  "sample_sha256": "4744d13ac63fa2a88f9fe80574a78cbc2578b98252f50a8812f1a91373fa3ba8",
+  "plan_sha256": "f726a51f8e5f0ad7a1438bf7aea2ccfc62ee863049b88db5b84bd88e1c75a626",
+  "device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "split": {
+    "discovery": [
+      637671754,
+      842049079,
+      278741755,
+      465233029
+    ],
+    "confirmation": [
+      1607311890,
+      115053949,
+      919737082,
+      941730094
+    ]
+  },
+  "counts": {
+    "selected_executed": 1022,
+    "ordinary": 969,
+    "ordinary_at_least_point2": 141,
+    "matched_admission_roots": 91,
+    "no_distinct_safe_native_alternative": 4,
+    "inactive_bank_or_scheduled_horizon": 46
+  },
+  "checked": [
+    {
+      "seed": 465233029,
+      "lock": 24,
+      "lower_h24": 0.194221630692482,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 25,
+      "lower_h24": 0.27197471261024475,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 26,
+      "lower_h24": 0.28372839093208313,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 27,
+      "lower_h24": 0.29200562834739685,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 28,
+      "lower_h24": 0.2142828106880188,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 29,
+      "lower_h24": 0.2508623003959656,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 31,
+      "lower_h24": 0.37575799226760864,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 32,
+      "lower_h24": 0.32590723037719727,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 33,
+      "lower_h24": 0.32201722264289856,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 35,
+      "lower_h24": 0.22850243747234344,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 36,
+      "lower_h24": 0.24234308302402496,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 37,
+      "lower_h24": 0.2714439630508423,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 38,
+      "lower_h24": 0.2730131447315216,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 39,
+      "lower_h24": 0.23257118463516235,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 40,
+      "lower_h24": 0.3128454387187958,
+      "qualified": true
+    },
+    {
+      "seed": 465233029,
+      "lock": 46,
+      "lower_h24": 0.2047867476940155,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 47,
+      "lower_h24": 0.16698907315731049,
+      "qualified": false
+    },
+    {
+      "seed": 465233029,
+      "lock": 48,
+      "lower_h24": 0.2095072865486145,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 19,
+      "lower_h24": 0.1634889394044876,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 20,
+      "lower_h24": 0.15573570132255554,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 88,
+      "lower_h24": 0.22616006433963776,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 90,
+      "lower_h24": 0.1856476217508316,
+      "qualified": true
+    },
+    {
+      "seed": 842049079,
+      "lock": 93,
+      "lower_h24": 0.2865000367164612,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 94,
+      "lower_h24": 0.30533820390701294,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 95,
+      "lower_h24": 0.3967960774898529,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 96,
+      "lower_h24": 0.23698723316192627,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 97,
+      "lower_h24": 0.21957901120185852,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 98,
+      "lower_h24": 0.22764864563941956,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 113,
+      "lower_h24": 0.3652437627315521,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 114,
+      "lower_h24": 0.43081679940223694,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 115,
+      "lower_h24": 0.3891867399215698,
+      "qualified": false
+    },
+    {
+      "seed": 842049079,
+      "lock": 116,
+      "lower_h24": 0.5240116119384766,
+      "qualified": true
+    },
+    {
+      "seed": 842049079,
+      "lock": 117,
+      "lower_h24": 0.4285360872745514,
+      "qualified": false
+    },
+    {
+      "seed": 637671754,
+      "lock": 96,
+      "lower_h24": 0.2007460594177246,
+      "qualified": false
+    },
+    {
+      "seed": 637671754,
+      "lock": 119,
+      "lower_h24": 0.17926479876041412,
+      "qualified": false
+    },
+    {
+      "seed": 637671754,
+      "lock": 120,
+      "lower_h24": 0.33094602823257446,
+      "qualified": false
+    },
+    {
+      "seed": 637671754,
+      "lock": 121,
+      "lower_h24": 0.31384292244911194,
+      "qualified": false
+    },
+    {
+      "seed": 637671754,
+      "lock": 123,
+      "lower_h24": 0.6713473796844482,
+      "qualified": true
+    },
+    {
+      "seed": 637671754,
+      "lock": 124,
+      "lower_h24": 0.6543344855308533,
+      "qualified": true
+    },
+    {
+      "seed": 637671754,
+      "lock": 125,
+      "lower_h24": 0.8062136173248291,
+      "qualified": true
+    },
+    {
+      "seed": 637671754,
+      "lock": 126,
+      "lower_h24": 0.8116258382797241,
+      "qualified": true
+    },
+    {
+      "seed": 115053949,
+      "lock": 27,
+      "lower_h24": 0.21256110072135925,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 28,
+      "lower_h24": 0.28310146927833557,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 30,
+      "lower_h24": 0.33842888474464417,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 31,
+      "lower_h24": 0.30223533511161804,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 32,
+      "lower_h24": 0.3334861397743225,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 33,
+      "lower_h24": 0.42159539461135864,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 34,
+      "lower_h24": 0.24269987642765045,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 35,
+      "lower_h24": 0.21052096784114838,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 37,
+      "lower_h24": 0.4267176389694214,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 40,
+      "lower_h24": 0.3366290330886841,
+      "qualified": true
+    },
+    {
+      "seed": 115053949,
+      "lock": 42,
+      "lower_h24": 0.22417061030864716,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 43,
+      "lower_h24": 0.2825809121131897,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 45,
+      "lower_h24": 0.4451295733451843,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 47,
+      "lower_h24": 0.31313490867614746,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 48,
+      "lower_h24": 0.24407756328582764,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 49,
+      "lower_h24": 0.25719210505485535,
+      "qualified": false
+    },
+    {
+      "seed": 115053949,
+      "lock": 50,
+      "lower_h24": 0.2680557668209076,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 19,
+      "lower_h24": 0.179812952876091,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 20,
+      "lower_h24": 0.17749352753162384,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 21,
+      "lower_h24": 0.17848233878612518,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 22,
+      "lower_h24": 0.16301625967025757,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 23,
+      "lower_h24": 0.18886210024356842,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 25,
+      "lower_h24": 0.1971186399459839,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 26,
+      "lower_h24": 0.21279239654541016,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 27,
+      "lower_h24": 0.28296318650245667,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 28,
+      "lower_h24": 0.19934290647506714,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 29,
+      "lower_h24": 0.2733220160007477,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 30,
+      "lower_h24": 0.2594877779483795,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 31,
+      "lower_h24": 0.27160346508026123,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 32,
+      "lower_h24": 0.29554110765457153,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 33,
+      "lower_h24": 0.4154336452484131,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 34,
+      "lower_h24": 0.5698617696762085,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 35,
+      "lower_h24": 0.5718467235565186,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 36,
+      "lower_h24": 0.5984272956848145,
+      "qualified": true
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "lower_h24": 0.7148542404174805,
+      "qualified": false
+    },
+    {
+      "seed": 919737082,
+      "lock": 38,
+      "lower_h24": 0.9783934354782104,
+      "qualified": false
+    },
+    {
+      "seed": 1607311890,
+      "lock": 114,
+      "lower_h24": 0.3054831922054291,
+      "qualified": false
+    },
+    {
+      "seed": 1607311890,
+      "lock": 117,
+      "lower_h24": 0.20412975549697876,
+      "qualified": false
+    },
+    {
+      "seed": 1607311890,
+      "lock": 118,
+      "lower_h24": 0.18931613862514496,
+      "qualified": true
+    },
+    {
+      "seed": 1607311890,
+      "lock": 120,
+      "lower_h24": 0.2257133424282074,
+      "qualified": false
+    },
+    {
+      "seed": 1607311890,
+      "lock": 123,
+      "lower_h24": 0.18019403517246246,
+      "qualified": false
+    },
+    {
+      "seed": 1607311890,
+      "lock": 135,
+      "lower_h24": 0.24164018034934998,
+      "qualified": false
+    },
+    {
+      "seed": 278741755,
+      "lock": 86,
+      "lower_h24": 0.17669297754764557,
+      "qualified": true
+    },
+    {
+      "seed": 278741755,
+      "lock": 87,
+      "lower_h24": 0.34988266229629517,
+      "qualified": false
+    },
+    {
+      "seed": 278741755,
+      "lock": 88,
+      "lower_h24": 0.19450126588344574,
+      "qualified": false
+    },
+    {
+      "seed": 278741755,
+      "lock": 155,
+      "lower_h24": 0.15148372948169708,
+      "qualified": true
+    },
+    {
+      "seed": 278741755,
+      "lock": 157,
+      "lower_h24": 0.16408751904964447,
+      "qualified": true
+    },
+    {
+      "seed": 278741755,
+      "lock": 158,
+      "lower_h24": 0.1294838935136795,
+      "qualified": true
+    },
+    {
+      "seed": 278741755,
+      "lock": 160,
+      "lower_h24": 0.2049177885055542,
+      "qualified": false
+    },
+    {
+      "seed": 278741755,
+      "lock": 161,
+      "lower_h24": 0.19820022583007812,
+      "qualified": false
+    }
+  ],
+  "roots": [
+    {
+      "seed": 465233029,
+      "lock": 32,
+      "source_arm": "selected",
+      "split": "discovery",
+      "horizon": 48,
+      "chosen_slot": 28,
+      "chosen_keys": [
+        1,
+        6,
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.40391770005226135,
+      "chosen_native": {
+        "class_key": [
+          1,
+          9,
+          18,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          28
+        ],
+        "native_slots": [
+          76
+        ],
+        "exact_native_slots": [
+          76
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          5,
+          5
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "9e1e8315a93f19186fdb200306353f599a077bb7e3ee7cb609a4d309af4e5708",
+      "archived_simulations": 240,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          7,
+          31,
+          15,
+          719,
+          991,
+          895,
+          895,
+          767,
+          767,
+          767,
+          767,
+          1021,
+          1021,
+          1021,
+          1021,
+          1022,
+          1022,
+          1022,
+          1022,
+          1022,
+          1021
+        ],
+        "pieces": [
+          6,
+          1,
+          3,
+          5,
+          5,
+          7,
+          6
+        ],
+        "bank": 5,
+        "combo": -1,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          15
+        ]
+      },
+      "alternate_h24": 0.32590723037719727,
+      "alternate_keys": [
+        1,
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 10,
+        "keys": [
+          1,
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          1,
+          6,
+          21,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          10
+        ],
+        "native_slots": [
+          67
+        ],
+        "exact_native_slots": [
+          67
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          5,
+          5
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 842049079,
+      "lock": 116,
+      "source_arm": "selected",
+      "split": "discovery",
+      "horizon": 48,
+      "chosen_slot": 31,
+      "chosen_keys": [
+        1,
+        2,
+        9,
+        6,
+        4,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.7139337658882141,
+      "chosen_native": {
+        "class_key": [
+          1,
+          0,
+          16,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          31
+        ],
+        "native_slots": [
+          78
+        ],
+        "exact_native_slots": [
+          78
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          0,
+          0
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "2b040fc7189a8e44e1b5eca3befbcb87088b283f0ff0669ef5a1d2e8ad88c58e",
+      "archived_simulations": 256,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          453,
+          1015,
+          1015,
+          1015,
+          1019,
+          1019,
+          1007,
+          1007,
+          1007,
+          511,
+          511,
+          511,
+          511,
+          991,
+          991,
+          991,
+          1015,
+          1015,
+          1022,
+          895
+        ],
+        "pieces": [
+          7,
+          1,
+          2,
+          4,
+          4,
+          1,
+          3
+        ],
+        "bank": 0,
+        "combo": -1,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          114
+        ]
+      },
+      "alternate_h24": 0.5240116119384766,
+      "alternate_keys": [
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 5,
+        "keys": [
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          7,
+          18,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          5
+        ],
+        "native_slots": [
+          8
+        ],
+        "exact_native_slots": [],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          0,
+          0
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 637671754,
+      "lock": 124,
+      "source_arm": "selected",
+      "split": "discovery",
+      "horizon": 48,
+      "chosen_slot": 24,
+      "chosen_keys": [
+        5,
+        2,
+        7,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.8095933198928833,
+      "chosen_native": {
+        "class_key": [
+          0,
+          7,
+          16,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          24
+        ],
+        "native_slots": [
+          18
+        ],
+        "exact_native_slots": [
+          18
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          34,
+          34
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "898024086d24c3981b12784117e16df1b0d47bdcc985ea23b239b473e0099062",
+      "archived_simulations": 256,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          7,
+          7,
+          935,
+          767,
+          767,
+          735,
+          767,
+          767,
+          1019,
+          1007,
+          767,
+          767,
+          767,
+          1015,
+          1015,
+          1015,
+          1015,
+          959,
+          959,
+          959,
+          1015,
+          1015,
+          1015
+        ],
+        "pieces": [
+          6,
+          4,
+          1,
+          3,
+          6,
+          5,
+          7
+        ],
+        "bank": 34,
+        "combo": -1,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          11
+        ]
+      },
+      "alternate_h24": 0.6543344855308533,
+      "alternate_keys": [
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 3,
+        "keys": [
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          7,
+          17,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          3
+        ],
+        "native_slots": [
+          2
+        ],
+        "exact_native_slots": [
+          2
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          34,
+          34
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 115053949,
+      "lock": 40,
+      "source_arm": "selected",
+      "split": "confirmation",
+      "horizon": 48,
+      "chosen_slot": 55,
+      "chosen_keys": [
+        9,
+        2,
+        7,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.3880331218242645,
+      "chosen_native": {
+        "class_key": [
+          0,
+          2,
+          22,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          2
+        ],
+        "public_slots": [
+          55
+        ],
+        "native_slots": [
+          28
+        ],
+        "exact_native_slots": [
+          28
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          11,
+          11
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "1e49f7773d420e80cc9f1fa54806eee671d96df834903643c0d2c246bda4608d",
+      "archived_simulations": 208,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          451,
+          503,
+          511,
+          511,
+          511,
+          1019,
+          1019,
+          1019,
+          1019,
+          991,
+          767,
+          767,
+          767,
+          767,
+          959,
+          959,
+          959
+        ],
+        "pieces": [
+          6,
+          1,
+          4,
+          7,
+          2,
+          3,
+          6
+        ],
+        "bank": 11,
+        "combo": -1,
+        "pending": 3,
+        "packets": [
+          3
+        ],
+        "bag_remainders": [
+          25
+        ]
+      },
+      "alternate_h24": 0.3366290330886841,
+      "alternate_keys": [
+        9,
+        2,
+        8,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 56,
+        "keys": [
+          9,
+          2,
+          8,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          2,
+          23,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          2
+        ],
+        "public_slots": [
+          56
+        ],
+        "native_slots": [
+          29
+        ],
+        "exact_native_slots": [
+          29
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          11,
+          11
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 919737082,
+      "lock": 28,
+      "source_arm": "selected",
+      "split": "confirmation",
+      "horizon": 48,
+      "chosen_slot": 13,
+      "chosen_keys": [
+        5,
+        2,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.26070454716682434,
+      "chosen_native": {
+        "class_key": [
+          0,
+          7,
+          22,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          13
+        ],
+        "native_slots": [
+          6
+        ],
+        "exact_native_slots": [
+          6
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          3,
+          3
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "ffbd09f4c7be0e178616944739befd2f6b063259de06bd40e65042d684a7a742",
+      "archived_simulations": 128,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          3,
+          3,
+          3,
+          99,
+          609,
+          995,
+          1011,
+          1015,
+          1011,
+          1015,
+          767,
+          767,
+          1021,
+          1021,
+          1021,
+          991,
+          991,
+          991,
+          991,
+          991,
+          1007
+        ],
+        "pieces": [
+          4,
+          2,
+          5,
+          1,
+          7,
+          6,
+          3
+        ],
+        "bank": 3,
+        "combo": 0,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          2
+        ]
+      },
+      "alternate_h24": 0.19934290647506714,
+      "alternate_keys": [
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 5,
+        "keys": [
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          8,
+          21,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          5
+        ],
+        "native_slots": [
+          4
+        ],
+        "exact_native_slots": [
+          4
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          3,
+          3
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 1607311890,
+      "lock": 118,
+      "source_arm": "selected",
+      "split": "confirmation",
+      "horizon": 48,
+      "chosen_slot": 36,
+      "chosen_keys": [
+        1,
+        4,
+        6,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.27091288566589355,
+      "chosen_native": {
+        "class_key": [
+          1,
+          2,
+          25,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          36
+        ],
+        "native_slots": [
+          76
+        ],
+        "exact_native_slots": [
+          76
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          5.0,
+          5.0
+        ],
+        "bank_bounds": [
+          32,
+          32
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "d440c183d567f5a39d3d60781c17e423983412c1f075d2c7f6d73aee205aff67",
+      "archived_simulations": 208,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          512,
+          689,
+          1019,
+          1019,
+          1019,
+          1019,
+          1015,
+          1015,
+          1022,
+          1022,
+          959,
+          959,
+          1019,
+          1022,
+          1015,
+          1015,
+          1015
+        ],
+        "pieces": [
+          3,
+          1,
+          4,
+          7,
+          5,
+          3,
+          6
+        ],
+        "bank": 31,
+        "combo": -1,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          3
+        ]
+      },
+      "alternate_h24": 0.18931613862514496,
+      "alternate_keys": [
+        7,
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 31,
+        "keys": [
+          7,
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          8,
+          20,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          31
+        ],
+        "native_slots": [
+          27
+        ],
+        "exact_native_slots": [
+          27
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          31,
+          31
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    },
+    {
+      "seed": 278741755,
+      "lock": 158,
+      "source_arm": "selected",
+      "split": "discovery",
+      "horizon": 32,
+      "chosen_slot": 35,
+      "chosen_keys": [
+        1,
+        5,
+        2,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "chosen_h24": 0.20700523257255554,
+      "chosen_native": {
+        "class_key": [
+          1,
+          6,
+          22,
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          35
+        ],
+        "native_slots": [
+          85
+        ],
+        "exact_native_slots": [
+          85
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          41,
+          41
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "world": "30c84771ac9c91f05d5bad8948bf6e7c7d3eb3845f3685ed7c25402cca6e3d85",
+      "archived_simulations": 240,
+      "public": {
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          544,
+          1008,
+          1019,
+          1019,
+          1019,
+          1019,
+          987,
+          1007,
+          1021,
+          1021,
+          1015,
+          511,
+          1022,
+          1022,
+          991,
+          991,
+          991
+        ],
+        "pieces": [
+          5,
+          3,
+          6,
+          4,
+          6,
+          1,
+          4
+        ],
+        "bank": 41,
+        "combo": -1,
+        "pending": 0,
+        "packets": [],
+        "bag_remainders": [
+          86
+        ]
+      },
+      "alternate_h24": 0.1294838935136795,
+      "alternate_keys": [
+        5,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "alternate_native": {
+        "slot": 5,
+        "keys": [
+          5,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "class_key": [
+          0,
+          7,
+          22,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          0
+        ],
+        "public_slots": [
+          5
+        ],
+        "native_slots": [
+          4
+        ],
+        "exact_native_slots": [
+          4
+        ],
+        "ambiguous": false,
+        "public_aliases_agree": true,
+        "attack_bounds": [
+          0.0,
+          0.0
+        ],
+        "bank_bounds": [
+          41,
+          41
+        ],
+        "public_immediate_death_upper": 0
+      },
+      "propagated_alternative_admission": null
+    }
+  ]
+}
