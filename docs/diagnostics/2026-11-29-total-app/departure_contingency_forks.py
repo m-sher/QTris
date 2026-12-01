@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction
+import gzip
 import json
 from pathlib import Path
 from random import Random
@@ -30,6 +31,7 @@ from verify_departure_contingency import root_supply, verify_path
 
 ARMS = ("factual", "proposed")
 DOMAIN = "qtris-fourth-placement-exhaustive-forks-v1"
+UNIVERSAL_DOMAIN = "qtris-fourth-placement-universal-forks-v1"
 HORIZON = 48
 CAP = 512
 FIRST_REASON = "departure_forced_fourth"
@@ -40,10 +42,10 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def supply(seed, lock, known, mask, reveal):
+def supply(seed, lock, known, mask, reveal, domain=DOMAIN):
     choices = [p for p in range(1, 8) if (mask or 127) & (1 << (p - 1))]
     choices.remove(reveal)
-    rng = Random(f"{DOMAIN}/{seed}/{lock}/{reveal}")
+    rng = Random(f"{domain}/{seed}/{lock}/{reveal}")
     rng.shuffle(choices)
     result = [*known, reveal, *choices]
     while len(result) < HORIZON + 20:
@@ -62,11 +64,62 @@ def state_at(game, lock, rules):
     return state, raw
 
 
+def typed_movements(pieces, reveal, keys):
+    hold = pieces[1]
+    assert hold
+    result = []
+    for piece, movement in zip([pieces[0], *pieces[2:], reveal], keys, strict=True):
+        if movement[0] == 1:
+            piece, hold = hold, piece
+            movement = movement[1:]
+        result.append((piece, tuple(movement)))
+    return tuple(result)
+
+
+def universal_oracle(partial):
+    assert partial["include_zero"] and partial["per_seed"] == 0
+    counts = Counter()
+    arms = {}
+    for arm, games in partial["arms"].items():
+        selected = arms[arm] = []
+        for game in games:
+            for item in game["roots"]:
+                row = item["physical"]
+                counts["arm_roots"] += 1
+                if row["best_wins"] <= row["factual_upper"]:
+                    continue
+                counts["strict_improvements"] += 1
+                if row["best_wins"] != len(row["draws"]):
+                    continue
+                best = next(
+                    c for c in row["candidates"] if c["keys"] == row["best_keys"]
+                )
+                paths = {
+                    typed_movements(
+                        row["pieces"],
+                        reveal,
+                        [best["keys"], *best["branches"][str(reveal)]["keys"]],
+                    )
+                    for reveal in row["draws"]
+                }
+                common = len(paths) == 1
+                counts["universal_arm_roots"] += 1
+                counts["common_arm_roots"] += common
+                selected.append(
+                    dict(seed=game["seed"], root=row, common_typed_path=common)
+                )
+    return dict(inputs={"source": partial["source"]}, arms=arms, universal=counts)
+
+
 def make_plan(source, exhaustive, hashes):
     assert source["cap"] == CAP and exhaustive["inputs"]["source"] == hashes["source"]
     rules = shapes_and_kicks()
     assert set(exhaustive["arms"]) == {"selected", "paired_fit"}
-    seen, worlds, roots = set(), [], []
+    universal = exhaustive.get("universal")
+    domain = UNIVERSAL_DOMAIN if universal is not None else DOMAIN
+    seen, worlds, roots = {}, [], []
+    duplicate_roots = []
+    screen = Counter(universal or {})
     prefix_count = duplicates = 0
     for arm in ("selected", "paired_fit"):
         games = {g["seed"]: g for g in source[arm]}
@@ -75,7 +128,6 @@ def make_plan(source, exhaustive, hashes):
             if receipt is None or receipt["best_wins"] <= receipt["factual_upper"]:
                 continue
             seed, lock = item["seed"], receipt["lock"]
-            assert lock + HORIZON - 1 <= CAP
             game = games[seed]
             state, raw = state_at(game, lock, rules)
             known, _, mask, draws = root_supply(game, lock - 1)
@@ -85,10 +137,42 @@ def make_plan(source, exhaustive, hashes):
                 and list(draws) == receipt["draws"]
             )
             identity = seed, lock, state, mask, receipt["sunk"]
+            if universal is not None:
+                # The same geometry and mature phase can carry a different bank
+                # after different historical prefixes. Keep the selected source
+                # when the entire oracle receipt agrees.
+                identity = (
+                    seed,
+                    lock,
+                    replace(state, bank=4),
+                    mask,
+                    receipt["sunk"],
+                )
             if identity in seen:
                 duplicates += 1
+                if universal is not None:
+                    prior_arm, prior_bank, prior_receipt = seen[identity]
+                    assert receipt == prior_receipt
+                    duplicate_roots.append(
+                        dict(
+                            seed=seed,
+                            lock=lock,
+                            kept_arm=prior_arm,
+                            kept_bank=prior_bank,
+                            excluded_arm=arm,
+                            excluded_bank=state.bank,
+                        )
+                    )
                 continue
-            seen.add(identity)
+            seen[identity] = arm, state.bank, receipt
+            if universal is not None:
+                screen["distinct_public_roots"] += 1
+                screen["distinct_common_paths"] += item["common_typed_path"]
+                if lock + HORIZON - 1 > CAP:
+                    screen["over_cap"] += 1
+                    screen["over_cap_common_paths"] += item["common_typed_path"]
+                    continue
+            assert lock + HORIZON - 1 <= CAP
             prefix_count += lock - 1
             archived = tuple(lock_keys(game["trajectory"][lock - 1]["keys"]))
             actions = {}
@@ -151,13 +235,18 @@ def make_plan(source, exhaustive, hashes):
                             receipt["best_wins"] - receipt["factual_wins"], len(draws)
                         )
                     ),
+                    **(
+                        {"common_typed_path": item["common_typed_path"]}
+                        if universal is not None
+                        else {}
+                    ),
                 )
             )
             worlds.extend(
                 dict(
                     root=index,
                     reveal=p,
-                    draws=supply(seed, lock, known, mask, p),
+                    draws=supply(seed, lock, known, mask, p, domain),
                     order=list(ARMS if (index + j) % 2 == 0 else ARMS[::-1]),
                 )
                 for j, p in enumerate(draws)
@@ -165,7 +254,7 @@ def make_plan(source, exhaustive, hashes):
     assert len(worlds) == len({tuple(w["draws"]) for w in worlds})
     return dict(
         hashes=hashes,
-        domain=DOMAIN,
+        domain=domain,
         horizon=HORIZON,
         cap=CAP,
         checkpoint=selected_fingerprints(),
@@ -174,13 +263,23 @@ def make_plan(source, exhaustive, hashes):
         worlds=worlds,
         prefix_count=prefix_count,
         duplicates=duplicates,
+        **(
+            dict(screen=screen, duplicate_roots=duplicate_roots)
+            if universal is not None
+            else {}
+        ),
     )
 
 
 def inputs(source_path, oracle_path):
+    oracle = (
+        universal_oracle(json.loads(gzip.decompress(oracle_path.read_bytes())))
+        if oracle_path.suffix == ".gz"
+        else read(oracle_path)
+    )
     return (
         read(source_path),
-        read(oracle_path),
+        oracle,
         dict(source=fingerprint(source_path), exhaustive=fingerprint(oracle_path)),
     )
 
@@ -538,13 +637,26 @@ def smoke(source_path, oracle_path, plan_path, output):
                 counts["historical_keys"] += 1
             known, remainder, hand, bank, combo = root["public"]
             assert state.pieces(source_draws) == [known[0], hand, *known[1:]]
+            assert (state.board, state.held, state.bank, state.combo, state.cursor) == (
+                tuple(root["board"]),
+                hand,
+                bank,
+                combo,
+                root["cursor"],
+            )
             truth.install(env, world["draws"], remainder, [])
+            restored = env._create_observation()
+            assert all(
+                np.array_equal(observed[k], restored[k])
+                for k in ("board", "pieces", "b2b_combo_garbage")
+            )
             state = truth.State(state.board, 0, hand, bank, combo)
             recipe = root["actions"][arm]
             branch = recipe["branches"].get(str(world["reveal"]))
             keys = [recipe["first"], *(branch["follow"] if branch else ())]
             gross = 0
             for i, k in enumerate(keys):
+                previous_bank = state.bank
                 state, effects, _, _, _ = truth.apply(
                     state, world["draws"], tuple(k), (0, 0), rules
                 )
@@ -562,6 +674,7 @@ def smoke(source_path, oracle_path, plan_path, output):
                 assert (
                     tuple((env._board != 0) @ truth.COLS) == state.board
                     and not env._episode_ended
+                    and state.bank >= previous_bank
                 )
                 assert actual.observation["pieces"].tolist() == state.pieces(
                     world["draws"]

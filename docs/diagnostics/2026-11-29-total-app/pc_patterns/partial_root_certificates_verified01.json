@@ -1,0 +1,98 @@
+{
+  "partial_root_certificates01.json.gz": {
+    "sha256": "59729568c0fd9a344f63382887b217d7f16e734f7541b656ba94622fd802f965",
+    "results": {
+      "selected_partial": {
+        "no_completion": 8048,
+        "certified": 145,
+        "below_threshold": 151,
+        "candidates": 1695,
+        "roots": 32,
+        "any_universal": 3,
+        "strict": 1,
+        "strict_universal": 1,
+        "mean_coverage": [
+          "145/336",
+          "373/840"
+        ]
+      },
+      "selected_zero": {},
+      "paired_fit_partial": {
+        "no_completion": 6634,
+        "certified": 128,
+        "below_threshold": 153,
+        "candidates": 1656,
+        "roots": 32,
+        "any_universal": 4,
+        "strict": 1,
+        "strict_universal": 1,
+        "mean_coverage": [
+          "877/1920",
+          "901/1920"
+        ]
+      },
+      "paired_fit_zero": {}
+    }
+  },
+  "partial_root_certificates_all01.json.gz": {
+    "sha256": "a1162aeb40cb40fa31642456e1eb41afe41972026ab0563f92dda7fc0a1564b5",
+    "results": {
+      "selected_partial": {
+        "no_completion": 21681,
+        "certified": 371,
+        "below_threshold": 516,
+        "candidates": 4686,
+        "roots": 91,
+        "any_universal": 9,
+        "strict": 6,
+        "strict_universal": 5,
+        "mean_coverage": [
+          "307/780",
+          "229/546"
+        ]
+      },
+      "selected_zero": {
+        "no_completion": 10680,
+        "below_threshold": 274,
+        "candidates": 3081,
+        "roots": 66,
+        "any_universal": 4,
+        "strict": 17,
+        "strict_universal": 3,
+        "certified": 67,
+        "mean_coverage": [
+          "31/1386",
+          "83/616"
+        ]
+      },
+      "paired_fit_partial": {
+        "no_completion": 27888,
+        "certified": 513,
+        "below_threshold": 743,
+        "candidates": 6662,
+        "roots": 128,
+        "any_universal": 15,
+        "strict": 12,
+        "strict_universal": 8,
+        "mean_coverage": [
+          "7347/17920",
+          "12167/26880"
+        ]
+      },
+      "paired_fit_zero": {
+        "no_completion": 9721,
+        "candidates": 2881,
+        "roots": 58,
+        "any_universal": 7,
+        "strict": 17,
+        "strict_universal": 5,
+        "below_threshold": 273,
+        "certified": 78,
+        "mean_coverage": [
+          "7/116",
+          "787/4060"
+        ]
+      }
+    }
+  }
+}
