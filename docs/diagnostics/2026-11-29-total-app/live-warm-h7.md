@@ -81,8 +81,12 @@ Seed 815603409 first diverged at its actual first certificate (lock 54).
 Both arms cleared to empty on lock 60 with the same bank gain and
 different reserves. H7 earned one extra attack across those seven
 locks and finished the game 22 credits ahead. The other seven pairs
-first diverged in ordinary timed MCTS before any certificate. This
-panel measures the full controller under the same wall-clock deadline.
+first diverged in ordinary timed MCTS before any certificate, with
+different search round counts at all seven roots. On the shared fatal
+seed, a 21.03 ms H7 query found no completion at the first divergent
+lock and the treatment completed 144 MCTS simulations versus 208 in
+the control. This panel measures the full controller under the same
+wall-clock deadline.
 It cannot attribute the overall credit loss to playing the certificates.
 Neither arm set a qualifying gallery record. The opt-in remains
 experimental. [Live traces](live_warm_h7_512_08.json.gz) ·
