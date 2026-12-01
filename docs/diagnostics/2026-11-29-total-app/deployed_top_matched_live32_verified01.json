@@ -1,0 +1,704 @@
+{
+  "game_locks": 30504,
+  "scalar_locks": 3584,
+  "arms": 112,
+  "observed": {
+    "arms": {
+      "actual": {
+        "perfect_clears": 41,
+        "any_pc": 23,
+        "first_empty": 22,
+        "observed_paid_cycle": 12,
+        "next_paid": 12,
+        "next_paid_censored": 5,
+        "breaks": 0,
+        "misses": 0,
+        "forfeited_bank": 0
+      },
+      "alternative": {
+        "perfect_clears": 19,
+        "any_pc": 14,
+        "first_empty": 14,
+        "observed_paid_cycle": 4,
+        "next_paid": 4,
+        "next_paid_censored": 5,
+        "breaks": 0,
+        "misses": 0,
+        "forfeited_bank": 0
+      }
+    },
+    "pc_source_reasons": {
+      "actual": {
+        "public_pc_finish": 23,
+        "pc_book_warm": 18
+      },
+      "alternative": {
+        "public_pc_finish": 14,
+        "pc_book_warm": 5
+      }
+    },
+    "next_pc_pairs": {
+      "actual_only": 10,
+      "alternative_only": 3,
+      "both": 1,
+      "neither": 32
+    },
+    "by_seed": {
+      "406502221": {
+        "tails": 4,
+        "totals": {
+          "generated": -10,
+          "net_payable": 3,
+          "credit": -7,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": -130,
+          "tenths_late": -90
+        }
+      },
+      "826873563": {
+        "tails": 8,
+        "totals": {
+          "generated": 3,
+          "net_payable": 0,
+          "credit": 3,
+          "stock": -40,
+          "rows": 4,
+          "tenths_adjusted": -90,
+          "tenths_late": -100
+        }
+      },
+      "1291355251": {
+        "tails": 8,
+        "totals": {
+          "generated": -4,
+          "net_payable": 5,
+          "credit": 1,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": -50,
+          "tenths_late": -80
+        }
+      },
+      "927604299": {
+        "tails": 4,
+        "totals": {
+          "generated": -1,
+          "net_payable": -3,
+          "credit": -4,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -40,
+          "tenths_late": -40
+        }
+      },
+      "1663830140": {
+        "tails": 8,
+        "totals": {
+          "generated": -23,
+          "net_payable": -5,
+          "credit": -28,
+          "stock": 20,
+          "rows": -2,
+          "tenths_adjusted": -220,
+          "tenths_late": -340
+        }
+      },
+      "16135813": {
+        "tails": 8,
+        "totals": {
+          "generated": 1,
+          "net_payable": 5,
+          "credit": 6,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": 0,
+          "tenths_late": 90
+        }
+      },
+      "2106476123": {
+        "tails": 8,
+        "totals": {
+          "generated": -1,
+          "net_payable": -3,
+          "credit": -4,
+          "stock": 20,
+          "rows": -2,
+          "tenths_adjusted": 20,
+          "tenths_late": 100
+        }
+      },
+      "1148299355": {
+        "tails": 8,
+        "totals": {
+          "generated": -9,
+          "net_payable": 0,
+          "credit": -9,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": -150,
+          "tenths_late": -140
+        }
+      }
+    },
+    "independent_half_signs": {
+      "tenths_adjusted": {
+        "roots": 14,
+        "decisive_both": 9,
+        "sign_agreement": 9
+      },
+      "tenths_late": {
+        "roots": 14,
+        "decisive_both": 10,
+        "sign_agreement": 8
+      }
+    },
+    "mean_seed_intervals": {
+      "credit": [
+        -1.765625,
+        -0.015625
+      ],
+      "tenths_adjusted": [
+        -2.125,
+        -0.515625
+      ]
+    },
+    "by_root": {
+      "406502221:187": {
+        "0": {
+          "generated": -3,
+          "net_payable": 1,
+          "credit": -2,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -20,
+          "tenths_late": -10
+        },
+        "1": {
+          "generated": -3,
+          "net_payable": 1,
+          "credit": -2,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": -80,
+          "tenths_late": -70
+        },
+        "2": {
+          "generated": 0,
+          "net_payable": 1,
+          "credit": 1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 10,
+          "tenths_late": 20
+        },
+        "3": {
+          "generated": -4,
+          "net_payable": 0,
+          "credit": -4,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -40,
+          "tenths_late": -30
+        }
+      },
+      "826873563:183": {
+        "0": {
+          "generated": 3,
+          "net_payable": 2,
+          "credit": 5,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 20,
+          "tenths_late": 10
+        },
+        "1": {
+          "generated": -5,
+          "net_payable": -1,
+          "credit": -6,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -90,
+          "tenths_late": -100
+        },
+        "2": {
+          "generated": 2,
+          "net_payable": 0,
+          "credit": 2,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": -40,
+          "tenths_late": -20
+        },
+        "3": {
+          "generated": 5,
+          "net_payable": -1,
+          "credit": 4,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 40,
+          "tenths_late": 30
+        }
+      },
+      "826873563:445": {
+        "0": {
+          "generated": 0,
+          "net_payable": 1,
+          "credit": 1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 10,
+          "tenths_late": 10
+        },
+        "1": {
+          "generated": 1,
+          "net_payable": 0,
+          "credit": 1,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -20,
+          "tenths_late": -20
+        },
+        "2": {
+          "generated": -2,
+          "net_payable": 0,
+          "credit": -2,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -20,
+          "tenths_late": -20
+        },
+        "3": {
+          "generated": -1,
+          "net_payable": -1,
+          "credit": -2,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": 10,
+          "tenths_late": 10
+        }
+      },
+      "1291355251:86": {
+        "0": {
+          "generated": -5,
+          "net_payable": 1,
+          "credit": -4,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -10,
+          "tenths_late": -10
+        },
+        "1": {
+          "generated": 7,
+          "net_payable": 1,
+          "credit": 8,
+          "stock": -20,
+          "rows": 2,
+          "tenths_adjusted": 20,
+          "tenths_late": 20
+        },
+        "2": {
+          "generated": -5,
+          "net_payable": 1,
+          "credit": -4,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -10,
+          "tenths_late": -30
+        },
+        "3": {
+          "generated": -2,
+          "net_payable": 2,
+          "credit": 0,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -30,
+          "tenths_late": -40
+        }
+      },
+      "1291355251:353": {
+        "0": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        },
+        "1": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        },
+        "2": {
+          "generated": 1,
+          "net_payable": 0,
+          "credit": 1,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -20,
+          "tenths_late": -20
+        },
+        "3": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        }
+      },
+      "927604299:133": {
+        "0": {
+          "generated": -3,
+          "net_payable": -1,
+          "credit": -4,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -10,
+          "tenths_late": -10
+        },
+        "1": {
+          "generated": 7,
+          "net_payable": -1,
+          "credit": 6,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 30,
+          "tenths_late": 30
+        },
+        "2": {
+          "generated": -5,
+          "net_payable": -1,
+          "credit": -6,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -30,
+          "tenths_late": -30
+        },
+        "3": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -30,
+          "tenths_late": -30
+        }
+      },
+      "1663830140:189": {
+        "0": {
+          "generated": -2,
+          "net_payable": -1,
+          "credit": -3,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -60,
+          "tenths_late": -50
+        },
+        "1": {
+          "generated": -12,
+          "net_payable": -1,
+          "credit": -13,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -160,
+          "tenths_late": -150
+        },
+        "2": {
+          "generated": -3,
+          "net_payable": -2,
+          "credit": -5,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -20,
+          "tenths_late": -10
+        },
+        "3": {
+          "generated": -6,
+          "net_payable": -2,
+          "credit": -8,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -80,
+          "tenths_late": -70
+        }
+      },
+      "1663830140:69": {
+        "0": {
+          "generated": 3,
+          "net_payable": 2,
+          "credit": 5,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 20,
+          "tenths_late": -20
+        },
+        "1": {
+          "generated": -4,
+          "net_payable": -3,
+          "credit": -7,
+          "stock": 20,
+          "rows": -2,
+          "tenths_adjusted": -10,
+          "tenths_late": -50
+        },
+        "2": {
+          "generated": -2,
+          "net_payable": -1,
+          "credit": -3,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": 0,
+          "tenths_late": -40
+        },
+        "3": {
+          "generated": 3,
+          "net_payable": 3,
+          "credit": 6,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": 90,
+          "tenths_late": 50
+        }
+      },
+      "16135813:376": {
+        "0": {
+          "generated": 1,
+          "net_payable": 0,
+          "credit": 1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 10,
+          "tenths_late": 20
+        },
+        "1": {
+          "generated": -8,
+          "net_payable": -2,
+          "credit": -10,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -70,
+          "tenths_late": -80
+        },
+        "2": {
+          "generated": -3,
+          "net_payable": 2,
+          "credit": -1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -10,
+          "tenths_late": 0
+        },
+        "3": {
+          "generated": 5,
+          "net_payable": 2,
+          "credit": 7,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 40,
+          "tenths_late": 50
+        }
+      },
+      "16135813:305": {
+        "0": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 10
+        },
+        "1": {
+          "generated": 4,
+          "net_payable": 2,
+          "credit": 6,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 30,
+          "tenths_late": 60
+        },
+        "2": {
+          "generated": 2,
+          "net_payable": 1,
+          "credit": 3,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 30,
+          "tenths_late": 60
+        },
+        "3": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": -30,
+          "tenths_late": -30
+        }
+      },
+      "2106476123:39": {
+        "0": {
+          "generated": -1,
+          "net_payable": -1,
+          "credit": -2,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -20,
+          "tenths_late": 0
+        },
+        "1": {
+          "generated": -2,
+          "net_payable": 0,
+          "credit": -2,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -20,
+          "tenths_late": -30
+        },
+        "2": {
+          "generated": -1,
+          "net_payable": 0,
+          "credit": -1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -10,
+          "tenths_late": -10
+        },
+        "3": {
+          "generated": -3,
+          "net_payable": -1,
+          "credit": -4,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -10,
+          "tenths_late": 10
+        }
+      },
+      "2106476123:327": {
+        "0": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": 30,
+          "tenths_late": 20
+        },
+        "1": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": 30,
+          "tenths_late": 50
+        },
+        "2": {
+          "generated": 4,
+          "net_payable": 1,
+          "credit": 5,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 20,
+          "tenths_late": 40
+        },
+        "3": {
+          "generated": 2,
+          "net_payable": -2,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 20
+        }
+      },
+      "1148299355:218": {
+        "0": {
+          "generated": 2,
+          "net_payable": 2,
+          "credit": 4,
+          "stock": -30,
+          "rows": 3,
+          "tenths_adjusted": -50,
+          "tenths_late": -50
+        },
+        "1": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        },
+        "2": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        },
+        "3": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        }
+      },
+      "1148299355:469": {
+        "0": {
+          "generated": -10,
+          "net_payable": -2,
+          "credit": -12,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -90,
+          "tenths_late": -80
+        },
+        "1": {
+          "generated": 0,
+          "net_payable": 0,
+          "credit": 0,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": 0,
+          "tenths_late": 0
+        },
+        "2": {
+          "generated": 4,
+          "net_payable": 1,
+          "credit": 5,
+          "stock": -10,
+          "rows": 1,
+          "tenths_adjusted": 20,
+          "tenths_late": 20
+        },
+        "3": {
+          "generated": -5,
+          "net_payable": -1,
+          "credit": -6,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -30,
+          "tenths_late": -30
+        }
+      }
+    }
+  },
+  "source_sha256": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+  "frozen_sha256": "2cede59236ca89be46b097340574c9861750782b7178ff1102456929024b9c04",
+  "receipt_sha256": "96556aeac98b796fb25c8098ebb40ca416e0bedc122044947385a51afdc828b8"
+}
