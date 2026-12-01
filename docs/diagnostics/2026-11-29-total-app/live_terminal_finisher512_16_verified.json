@@ -1,0 +1,817 @@
+{
+  "raw_sha256": "1ea8b51070b065d738b549b607604dd08bdd0580d9825de0bcda00a533e93a19",
+  "plan_sha256": "df65614f6f309a5bc13ead9fb1fc27e01159d7fb6a5ed406c5f7e3582ac8c732",
+  "arms": {
+    "archived": {
+      "totals": {
+        "locks": 8192,
+        "generated": 6835,
+        "resolved_payable": 2182,
+        "censored": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "misses": 0,
+        "combo_uplift": 190,
+        "total_app": 1.1007080078125,
+        "perfect_clears": 350
+      },
+      "max_ms": 94.24695100460667,
+      "finishes": 72,
+      "book_cycles": 278,
+      "reasons": {
+        "pc_book_cold": 274,
+        "pc_book_warm": 2772,
+        "anytime_mcts": 4549,
+        "public_pc_finish": 420,
+        "pc_book_salvage": 136,
+        "anytime_prior": 5,
+        "pc_repair": 36
+      },
+      "stops": {
+        "cap": 16
+      }
+    },
+    "guarded": {
+      "totals": {
+        "locks": 8192,
+        "generated": 6927,
+        "resolved_payable": 2184,
+        "censored": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "misses": 0,
+        "combo_uplift": 230,
+        "total_app": 1.1121826171875,
+        "perfect_clears": 406
+      },
+      "max_ms": 94.27066799980821,
+      "finishes": 85,
+      "book_cycles": 321,
+      "reasons": {
+        "pc_book_cold": 274,
+        "pc_book_warm": 3266,
+        "anytime_mcts": 3994,
+        "public_pc_finish": 495,
+        "pc_book_salvage": 133,
+        "anytime_prior": 6,
+        "pc_repair": 24
+      },
+      "stops": {
+        "cap": 16
+      }
+    },
+    "physical": {
+      "totals": {
+        "locks": 7908,
+        "generated": 6625,
+        "resolved_payable": 2074,
+        "censored": 0,
+        "deaths": 1,
+        "breaks": 1,
+        "misses": 0,
+        "combo_uplift": 228,
+        "total_app": 1.1000252908447141,
+        "perfect_clears": 416
+      },
+      "max_ms": 94.28210499754641,
+      "finishes": 95,
+      "book_cycles": 321,
+      "reasons": {
+        "pc_book_cold": 274,
+        "pc_book_warm": 3232,
+        "anytime_mcts": 3599,
+        "public_pc_finish": 566,
+        "pc_book_salvage": 130,
+        "pc_repair": 90,
+        "anytime_prior": 10,
+        "visible_survival_rescue": 6,
+        "forced_loss": 1
+      },
+      "stops": {
+        "cap": 15,
+        "death": 1
+      }
+    }
+  },
+  "comparisons": {
+    "archived/guarded": {
+      "stats": {
+        "outcomes": {
+          "complete/complete": 16
+        },
+        "resolved": {
+          "pairs": 16,
+          "delta_credit": 94,
+          "delta_scheduled_app": 0.011474609375,
+          "paired_seed_95": [
+            -0.0032958984375,
+            0.0263671875
+          ]
+        },
+        "jointly_completed": {
+          "pairs": 16,
+          "delta_credit": 94,
+          "delta_scheduled_app": 0.011474609375,
+          "paired_seed_95": [
+            -0.0032958984375,
+            0.0263671875
+          ]
+        },
+        "censored_pairs": 0,
+        "exact_survival_sign_p": 1.0,
+        "selected_only_complete": 0,
+        "fit_only_complete": 0
+      },
+      "pairs": [
+        {
+          "seed": 714653688,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 17,
+          "first_difference": [
+            53,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1550326685,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 4,
+          "first_difference": [
+            357,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 554264715,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -8,
+          "first_difference": [
+            106,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1678530160,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 8,
+          "first_difference": [
+            325,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 20911020,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 18,
+          "first_difference": [
+            71,
+            "pc_book_warm",
+            "pc_book_warm"
+          ]
+        },
+        {
+          "seed": 426611062,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -7,
+          "first_difference": [
+            40,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 1473900896,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -9,
+          "first_difference": [
+            19,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1047100526,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 5,
+          "first_difference": [
+            66,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1153303617,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 6,
+          "first_difference": [
+            80,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1965804729,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -19,
+          "first_difference": [
+            167,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 751402328,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 18,
+          "first_difference": [
+            103,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 758357253,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 31,
+          "first_difference": [
+            240,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 746548019,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 32,
+          "first_difference": [
+            115,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 1374418007,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -5,
+          "first_difference": [
+            205,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 412453843,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 21,
+          "first_difference": [
+            84,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 133145674,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -18,
+          "first_difference": [
+            35,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        }
+      ]
+    },
+    "archived/physical": {
+      "stats": {
+        "outcomes": {
+          "complete/complete": 15,
+          "complete/death": 1
+        },
+        "resolved": {
+          "pairs": 16,
+          "delta_credit": -318,
+          "delta_scheduled_app": -0.038818359375,
+          "paired_seed_95": [
+            -0.13818359375,
+            0.0191650390625
+          ]
+        },
+        "jointly_completed": {
+          "pairs": 15,
+          "delta_credit": 57,
+          "delta_scheduled_app": 0.007421875,
+          "paired_seed_95": [
+            -0.008203125,
+            0.023567708333333333
+          ]
+        },
+        "censored_pairs": 0,
+        "exact_survival_sign_p": 1.0,
+        "selected_only_complete": 1,
+        "fit_only_complete": 0
+      },
+      "pairs": [
+        {
+          "seed": 714653688,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 11,
+          "first_difference": [
+            255,
+            "anytime_prior",
+            "pc_repair"
+          ]
+        },
+        {
+          "seed": 1550326685,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -9,
+          "first_difference": [
+            73,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 554264715,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -6,
+          "first_difference": [
+            121,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1678530160,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 14,
+          "first_difference": [
+            325,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 20911020,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 29,
+          "first_difference": [
+            31,
+            "pc_book_warm",
+            "pc_book_warm"
+          ]
+        },
+        {
+          "seed": 426611062,
+          "outcomes": [
+            "complete",
+            "death"
+          ],
+          "gain": -375,
+          "first_difference": [
+            35,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1473900896,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -7,
+          "first_difference": [
+            19,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1047100526,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 2,
+          "first_difference": [
+            66,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1153303617,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -20,
+          "first_difference": [
+            101,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1965804729,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -18,
+          "first_difference": [
+            167,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 751402328,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -11,
+          "first_difference": [
+            63,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 758357253,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 22,
+          "first_difference": [
+            198,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 746548019,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 26,
+          "first_difference": [
+            80,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 1374418007,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -6,
+          "first_difference": [
+            205,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 412453843,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 27,
+          "first_difference": [
+            84,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 133145674,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 3,
+          "first_difference": [
+            176,
+            "pc_book_warm",
+            "pc_book_warm"
+          ]
+        }
+      ]
+    },
+    "guarded/physical": {
+      "stats": {
+        "outcomes": {
+          "complete/complete": 15,
+          "complete/death": 1
+        },
+        "resolved": {
+          "pairs": 16,
+          "delta_credit": -412,
+          "delta_scheduled_app": -0.05029296875,
+          "paired_seed_95": [
+            -0.144775390625,
+            0.003173828125
+          ]
+        },
+        "jointly_completed": {
+          "pairs": 15,
+          "delta_credit": -44,
+          "delta_scheduled_app": -0.005729166666666666,
+          "paired_seed_95": [
+            -0.018489583333333334,
+            0.00625
+          ]
+        },
+        "censored_pairs": 0,
+        "exact_survival_sign_p": 1.0,
+        "selected_only_complete": 1,
+        "fit_only_complete": 0
+      },
+      "pairs": [
+        {
+          "seed": 714653688,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -6,
+          "first_difference": [
+            53,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1550326685,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -13,
+          "first_difference": [
+            73,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 554264715,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 2,
+          "first_difference": [
+            106,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1678530160,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 6,
+          "first_difference": [
+            332,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 20911020,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 11,
+          "first_difference": [
+            31,
+            "pc_book_warm",
+            "pc_book_warm"
+          ]
+        },
+        {
+          "seed": 426611062,
+          "outcomes": [
+            "complete",
+            "death"
+          ],
+          "gain": -368,
+          "first_difference": [
+            35,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1473900896,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 2,
+          "first_difference": [
+            160,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1047100526,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -3,
+          "first_difference": [
+            173,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1153303617,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -26,
+          "first_difference": [
+            80,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 1965804729,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 1,
+          "first_difference": [
+            315,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 751402328,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -29,
+          "first_difference": [
+            63,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 758357253,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -9,
+          "first_difference": [
+            198,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 746548019,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -6,
+          "first_difference": [
+            80,
+            "anytime_mcts",
+            "public_pc_finish"
+          ]
+        },
+        {
+          "seed": 1374418007,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": -1,
+          "first_difference": [
+            296,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 412453843,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 6,
+          "first_difference": [
+            460,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        },
+        {
+          "seed": 133145674,
+          "outcomes": [
+            "complete",
+            "complete"
+          ],
+          "gain": 21,
+          "first_difference": [
+            35,
+            "anytime_mcts",
+            "anytime_mcts"
+          ]
+        }
+      ]
+    }
+  }
+}

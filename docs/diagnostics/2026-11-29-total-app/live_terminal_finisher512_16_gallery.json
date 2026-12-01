@@ -1,0 +1,14 @@
+[
+  {
+    "arm": "guarded",
+    "path": "src/qtris/demo/best_replays/daa16cca69c493cfd2eceebe.json.gz",
+    "seed": 1047100526,
+    "records": {
+      "public/zero-garbage/512/individual": 1.20703125,
+      "public/zero-garbage/512/cohort/20911020,133145674,412453843,426611062,554264715,714653688,746548019,751402328,758357253,1047100526,1153303617,1374418007,1473900896,1550326685,1678530160,1965804729": 1.1121826171875
+    },
+    "verified_frames": 512,
+    "generated": 478,
+    "payable": 140
+  }
+]
