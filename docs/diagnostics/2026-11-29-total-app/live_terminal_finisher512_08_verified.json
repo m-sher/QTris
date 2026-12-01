@@ -1,0 +1,665 @@
+{
+  "raw_sha256": "a96e40a05c53e888d5760bb6cb46748d3b8289d06b87936684dcf868ea3241ce",
+  "plan_sha256": "682a6e633addaba213f7d03885590114cd938e0590755347708c0dfed4098d4d",
+  "arms": {
+    "archived": {
+      "totals": {
+        "locks": 4096,
+        "generated": 3370,
+        "resolved_payable": 1087,
+        "censored": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "misses": 0,
+        "combo_uplift": 77,
+        "total_app": 1.088134765625,
+        "perfect_clears": 152
+      },
+      "max_ms": 94.55846200580709,
+      "finishes": 33,
+      "book_cycles": 119,
+      "reasons": {
+        "pc_book_cold": 121,
+        "pc_book_warm": 1205,
+        "pc_repair": 12,
+        "pc_book_salvage": 33,
+        "anytime_mcts": 2534,
+        "public_pc_finish": 190,
+        "anytime_prior": 1
+      }
+    },
+    "guarded": {
+      "totals": {
+        "locks": 4096,
+        "generated": 3502,
+        "resolved_payable": 1127,
+        "censored": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "misses": 0,
+        "combo_uplift": 113,
+        "total_app": 1.130126953125,
+        "perfect_clears": 223
+      },
+      "max_ms": 94.42570599640021,
+      "finishes": 49,
+      "book_cycles": 174,
+      "reasons": {
+        "pc_book_cold": 121,
+        "pc_book_warm": 1797,
+        "pc_repair": 18,
+        "pc_book_salvage": 74,
+        "anytime_mcts": 1794,
+        "public_pc_finish": 290,
+        "anytime_prior": 2
+      }
+    }
+  },
+  "pairs": [
+    {
+      "seed": 1584376992,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 18,
+      "first_difference": [
+        342,
+        [
+          "anytime_mcts",
+          "anytime_mcts"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            190,
+            6,
+            9
+          ],
+          [
+            255,
+            6,
+            9
+          ],
+          [
+            270,
+            6,
+            11
+          ]
+        ],
+        "guarded": [
+          [
+            190,
+            6,
+            9
+          ],
+          [
+            255,
+            6,
+            9
+          ],
+          [
+            270,
+            6,
+            11
+          ],
+          [
+            365,
+            6,
+            11
+          ],
+          [
+            410,
+            6,
+            9
+          ],
+          [
+            455,
+            6,
+            11
+          ],
+          [
+            480,
+            6,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 65940966,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 31,
+      "first_difference": [
+        13,
+        [
+          "anytime_mcts",
+          "anytime_mcts"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            180,
+            6,
+            10
+          ],
+          [
+            285,
+            6,
+            9
+          ],
+          [
+            421,
+            5,
+            7
+          ]
+        ],
+        "guarded": [
+          [
+            75,
+            6,
+            9
+          ],
+          [
+            155,
+            6,
+            9
+          ],
+          [
+            180,
+            6,
+            11
+          ],
+          [
+            325,
+            6,
+            13
+          ],
+          [
+            400,
+            6,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1841666714,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -8,
+      "first_difference": [
+        135,
+        [
+          "anytime_mcts",
+          "public_pc_finish"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            31,
+            5,
+            7
+          ],
+          [
+            205,
+            6,
+            9
+          ],
+          [
+            245,
+            6,
+            12
+          ],
+          [
+            310,
+            6,
+            11
+          ],
+          [
+            331,
+            5,
+            9
+          ],
+          [
+            451,
+            5,
+            12
+          ]
+        ],
+        "guarded": [
+          [
+            31,
+            5,
+            7
+          ],
+          [
+            135,
+            6,
+            11
+          ],
+          [
+            300,
+            6,
+            13
+          ],
+          [
+            356,
+            5,
+            12
+          ],
+          [
+            385,
+            6,
+            10
+          ],
+          [
+            450,
+            6,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1300744611,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 19,
+      "first_difference": [
+        51,
+        [
+          "anytime_mcts",
+          "anytime_mcts"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            205,
+            6,
+            11
+          ],
+          [
+            280,
+            6,
+            11
+          ],
+          [
+            335,
+            6,
+            13
+          ]
+        ],
+        "guarded": [
+          [
+            75,
+            6,
+            10
+          ],
+          [
+            140,
+            6,
+            11
+          ],
+          [
+            205,
+            6,
+            15
+          ],
+          [
+            290,
+            6,
+            9
+          ],
+          [
+            400,
+            6,
+            13
+          ],
+          [
+            440,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 281504483,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 1,
+      "first_difference": [
+        71,
+        [
+          "pc_book_warm",
+          "pc_book_warm"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            155,
+            6,
+            10
+          ],
+          [
+            281,
+            5,
+            9
+          ]
+        ],
+        "guarded": [
+          [
+            155,
+            6,
+            10
+          ],
+          [
+            281,
+            5,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1745862133,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 60,
+      "first_difference": [
+        6,
+        [
+          "anytime_mcts",
+          "anytime_mcts"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            136,
+            5,
+            7
+          ],
+          [
+            190,
+            6,
+            7
+          ],
+          [
+            290,
+            6,
+            14
+          ],
+          [
+            411,
+            5,
+            9
+          ],
+          [
+            446,
+            5,
+            9
+          ]
+        ],
+        "guarded": [
+          [
+            30,
+            6,
+            13
+          ],
+          [
+            185,
+            6,
+            10
+          ],
+          [
+            295,
+            6,
+            9
+          ],
+          [
+            330,
+            6,
+            9
+          ],
+          [
+            385,
+            6,
+            15
+          ],
+          [
+            436,
+            5,
+            10
+          ],
+          [
+            475,
+            6,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 2089588118,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 32,
+      "first_difference": [
+        55,
+        [
+          "anytime_mcts",
+          "anytime_mcts"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            90,
+            6,
+            9
+          ],
+          [
+            165,
+            6,
+            15
+          ],
+          [
+            275,
+            6,
+            13
+          ],
+          [
+            300,
+            6,
+            13
+          ],
+          [
+            385,
+            6,
+            7
+          ],
+          [
+            490,
+            6,
+            9
+          ]
+        ],
+        "guarded": [
+          [
+            85,
+            6,
+            16
+          ],
+          [
+            120,
+            6,
+            10
+          ],
+          [
+            170,
+            6,
+            7
+          ],
+          [
+            225,
+            6,
+            9
+          ],
+          [
+            300,
+            6,
+            13
+          ],
+          [
+            325,
+            6,
+            9
+          ],
+          [
+            400,
+            6,
+            10
+          ],
+          [
+            450,
+            6,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1758974836,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 19,
+      "first_difference": [
+        91,
+        [
+          "pc_book_warm",
+          "pc_book_warm"
+        ]
+      ],
+      "starts": {
+        "archived": [
+          [
+            85,
+            6,
+            12
+          ],
+          [
+            105,
+            6,
+            13
+          ],
+          [
+            265,
+            6,
+            9
+          ],
+          [
+            325,
+            6,
+            10
+          ],
+          [
+            475,
+            6,
+            13
+          ]
+        ],
+        "guarded": [
+          [
+            85,
+            6,
+            12
+          ],
+          [
+            140,
+            6,
+            9
+          ],
+          [
+            220,
+            6,
+            12
+          ],
+          [
+            260,
+            6,
+            9
+          ],
+          [
+            350,
+            6,
+            10
+          ],
+          [
+            400,
+            6,
+            9
+          ],
+          [
+            435,
+            6,
+            10
+          ],
+          [
+            495,
+            6,
+            10
+          ]
+        ]
+      }
+    }
+  ],
+  "paired": {
+    "outcomes": {
+      "complete/complete": 8
+    },
+    "resolved": {
+      "pairs": 8,
+      "delta_credit": 172,
+      "delta_scheduled_app": 0.0419921875,
+      "paired_seed_95": [
+        0.016845703125,
+        0.069091796875
+      ]
+    },
+    "jointly_completed": {
+      "pairs": 8,
+      "delta_credit": 172,
+      "delta_scheduled_app": 0.0419921875,
+      "paired_seed_95": [
+        0.016845703125,
+        0.069091796875
+      ]
+    },
+    "censored_pairs": 0,
+    "exact_survival_sign_p": 1.0,
+    "selected_only_complete": 0,
+    "fit_only_complete": 0
+  }
+}
