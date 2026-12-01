@@ -1,0 +1,423 @@
+{
+  "header_sha256": "d732f9aca60f7c0f0ae271eea94de42b9022ef0af15003c48cb483143b1a7e7a",
+  "native_shapes": 28,
+  "binary_geometry": {
+    "2": {
+      "records": {
+        "1": 162,
+        "2": 185463
+      },
+      "words_bytes": 1298403
+    },
+    "3": {
+      "records": {
+        "1": 162,
+        "2": 87117,
+        "3": 10982090
+      },
+      "words_bytes": 472839851
+    }
+  },
+  "checked_word_queries": 840693,
+  "bypasses": {
+    "contiguous": false,
+    "row_gap": true,
+    "empty_hand": true,
+    "five_total_rows": true,
+    "full_row": true
+  },
+  "fixtures": {
+    "search": {
+      "inactive_bank": {
+        "control": {
+          "status": "certified",
+          "credit": 5,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "guarded": {
+          "status": "certified",
+          "credit": 5,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              10
+            ]
+          ]
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 5,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              10
+            ]
+          ]
+        }
+      },
+      "protect_active_bank": {
+        "control": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "filtered": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "guarded": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "fresh": {
+          "status": "no_completion",
+          "credit": null
+        }
+      },
+      "extra_draw_empty_hold": {
+        "control": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "guarded": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        }
+      },
+      "exact_draw_empty_hold": {
+        "control": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "guarded": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              2,
+              2,
+              10
+            ]
+          ]
+        }
+      },
+      "five_rows_at_depth_three": {
+        "control": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              2,
+              10
+            ],
+            [
+              6,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              2,
+              10
+            ],
+            [
+              6,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ]
+          ]
+        },
+        "guarded": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              2,
+              10
+            ],
+            [
+              6,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ]
+          ]
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              2,
+              10
+            ],
+            [
+              6,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ]
+          ]
+        }
+      },
+      "full_t_and_pc": {
+        "control": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        "guarded": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 13,
+          "keys": [
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        }
+      },
+      "malformed_full_row": {
+        "control": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ]
+          ]
+        },
+        "filtered": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "guarded": {
+          "status": "no_completion",
+          "credit": null
+        },
+        "fresh": {
+          "status": "certified",
+          "credit": 7,
+          "keys": [
+            [
+              4,
+              10
+            ]
+          ]
+        }
+      }
+    },
+    "independent_long_kick": {
+      "keys": [
+        6,
+        4,
+        9,
+        7,
+        7,
+        10
+      ],
+      "front": 1,
+      "filled_corners": 3,
+      "generated": 3
+    }
+  },
+  "fresh_guarded_sha256": "9dcd58c6831a70c689b1dd5dfcdfbf4bae9c3abe3dd2baac6ab4272202034b08"
+}

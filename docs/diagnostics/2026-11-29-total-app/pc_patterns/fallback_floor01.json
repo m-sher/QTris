@@ -1,0 +1,7139 @@
+{
+  "source": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+  "horizon": 30,
+  "arms": {
+    "selected": {
+      "945928515": {
+        "open": {
+          "roots": 224,
+          "floor6": 205,
+          "floor15": 224,
+          "pcs30": 76,
+          "target_credits": 7230,
+          "end_stock": 4104,
+          "start_stock": 4304
+        },
+        "open/h1": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 57,
+          "end_stock": 42,
+          "start_stock": 12
+        },
+        "open/age0": {
+          "roots": 223,
+          "floor6": 204,
+          "floor15": 223,
+          "pcs30": 75,
+          "target_credits": 7190,
+          "end_stock": 4076,
+          "start_stock": 4266
+        },
+        "open/h4": {
+          "roots": 64,
+          "floor6": 60,
+          "floor15": 64,
+          "pcs30": 31,
+          "target_credits": 2086,
+          "end_stock": 1086,
+          "start_stock": 1196
+        },
+        "sealed": {
+          "roots": 13,
+          "floor6": 8,
+          "floor15": 13,
+          "pcs30": 4,
+          "target_credits": 456,
+          "end_stock": 186,
+          "start_stock": 266
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 62,
+          "end_stock": 32,
+          "start_stock": 32
+        },
+        "sealed/age0": {
+          "roots": 13,
+          "floor6": 8,
+          "floor15": 13,
+          "pcs30": 4,
+          "target_credits": 456,
+          "end_stock": 186,
+          "start_stock": 266
+        },
+        "sealed/h5": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 181,
+          "end_stock": 66,
+          "start_stock": 116
+        },
+        "sealed/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 20,
+          "start_stock": 30
+        },
+        "open/h5": {
+          "roots": 52,
+          "floor6": 49,
+          "floor15": 52,
+          "pcs30": 16,
+          "target_credits": 1737,
+          "end_stock": 936,
+          "start_stock": 1186
+        },
+        "overhang": {
+          "roots": 53,
+          "floor6": 51,
+          "floor15": 53,
+          "pcs30": 12,
+          "target_credits": 1646,
+          "end_stock": 1096,
+          "start_stock": 1096
+        },
+        "overhang/h5": {
+          "roots": 15,
+          "floor6": 15,
+          "floor15": 15,
+          "pcs30": 5,
+          "target_credits": 470,
+          "end_stock": 320,
+          "start_stock": 340
+        },
+        "overhang/age0": {
+          "roots": 53,
+          "floor6": 51,
+          "floor15": 53,
+          "pcs30": 12,
+          "target_credits": 1646,
+          "end_stock": 1096,
+          "start_stock": 1096
+        },
+        "overhang/h4": {
+          "roots": 20,
+          "floor6": 19,
+          "floor15": 20,
+          "pcs30": 2,
+          "target_credits": 613,
+          "end_stock": 428,
+          "start_stock": 398
+        },
+        "open/h3": {
+          "roots": 53,
+          "floor6": 48,
+          "floor15": 53,
+          "pcs30": 10,
+          "target_credits": 1580,
+          "end_stock": 982,
+          "start_stock": 742
+        },
+        "open/h6": {
+          "roots": 24,
+          "floor6": 23,
+          "floor15": 24,
+          "pcs30": 11,
+          "target_credits": 854,
+          "end_stock": 462,
+          "start_stock": 672
+        },
+        "open/h2": {
+          "roots": 19,
+          "floor6": 14,
+          "floor15": 19,
+          "pcs30": 4,
+          "target_credits": 561,
+          "end_stock": 324,
+          "start_stock": 194
+        },
+        "overhang/h3": {
+          "roots": 13,
+          "floor6": 13,
+          "floor15": 13,
+          "pcs30": 1,
+          "target_credits": 391,
+          "end_stock": 230,
+          "start_stock": 230
+        },
+        "open/h7": {
+          "roots": 10,
+          "floor6": 10,
+          "floor15": 10,
+          "pcs30": 4,
+          "target_credits": 355,
+          "end_stock": 272,
+          "start_stock": 302
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 27,
+          "end_stock": 22,
+          "start_stock": 12
+        },
+        "sealed/h3": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 107,
+          "end_stock": 42,
+          "start_stock": 52
+        },
+        "overhang/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 28,
+          "start_stock": 28
+        },
+        "overhang/h6": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 3,
+          "target_credits": 139,
+          "end_stock": 90,
+          "start_stock": 100
+        },
+        "sealed/h7": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 44,
+          "end_stock": 4,
+          "start_stock": 24
+        },
+        "open/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 40,
+          "end_stock": 28,
+          "start_stock": 38
+        }
+      },
+      "109693629": {
+        "overhang": {
+          "roots": 77,
+          "floor6": 65,
+          "floor15": 77,
+          "pcs30": 20,
+          "target_credits": 2472,
+          "end_stock": 1272,
+          "start_stock": 1622
+        },
+        "overhang/h4": {
+          "roots": 31,
+          "floor6": 24,
+          "floor15": 31,
+          "pcs30": 12,
+          "target_credits": 1001,
+          "end_stock": 476,
+          "start_stock": 656
+        },
+        "overhang/age0": {
+          "roots": 70,
+          "floor6": 58,
+          "floor15": 70,
+          "pcs30": 20,
+          "target_credits": 2234,
+          "end_stock": 1154,
+          "start_stock": 1434
+        },
+        "overhang/h5": {
+          "roots": 19,
+          "floor6": 16,
+          "floor15": 19,
+          "pcs30": 4,
+          "target_credits": 634,
+          "end_stock": 326,
+          "start_stock": 466
+        },
+        "overhang/h6": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 169,
+          "end_stock": 88,
+          "start_stock": 148
+        },
+        "overhang/age1": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 238,
+          "end_stock": 118,
+          "start_stock": 188
+        },
+        "overhang/h3": {
+          "roots": 21,
+          "floor6": 20,
+          "floor15": 21,
+          "pcs30": 4,
+          "target_credits": 641,
+          "end_stock": 360,
+          "start_stock": 340
+        },
+        "open": {
+          "roots": 221,
+          "floor6": 207,
+          "floor15": 221,
+          "pcs30": 87,
+          "target_credits": 7142,
+          "end_stock": 3698,
+          "start_stock": 4038
+        },
+        "open/h2": {
+          "roots": 33,
+          "floor6": 29,
+          "floor15": 33,
+          "pcs30": 15,
+          "target_credits": 1006,
+          "end_stock": 524,
+          "start_stock": 334
+        },
+        "open/age0": {
+          "roots": 220,
+          "floor6": 206,
+          "floor15": 220,
+          "pcs30": 86,
+          "target_credits": 7109,
+          "end_stock": 3674,
+          "start_stock": 4014
+        },
+        "open/h4": {
+          "roots": 48,
+          "floor6": 46,
+          "floor15": 48,
+          "pcs30": 26,
+          "target_credits": 1610,
+          "end_stock": 732,
+          "start_stock": 942
+        },
+        "open/h3": {
+          "roots": 68,
+          "floor6": 63,
+          "floor15": 68,
+          "pcs30": 23,
+          "target_credits": 2114,
+          "end_stock": 1088,
+          "start_stock": 978
+        },
+        "open/h5": {
+          "roots": 43,
+          "floor6": 42,
+          "floor15": 43,
+          "pcs30": 16,
+          "target_credits": 1433,
+          "end_stock": 812,
+          "start_stock": 1022
+        },
+        "open/h6": {
+          "roots": 19,
+          "floor6": 19,
+          "floor15": 19,
+          "pcs30": 5,
+          "target_credits": 655,
+          "end_stock": 382,
+          "start_stock": 552
+        },
+        "overhang/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 27,
+          "end_stock": 22,
+          "start_stock": 12
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 88,
+          "end_stock": 56,
+          "start_stock": 16
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 6,
+          "floor15": 7,
+          "pcs30": 1,
+          "target_credits": 236,
+          "end_stock": 104,
+          "start_stock": 194
+        },
+        "sealed": {
+          "roots": 16,
+          "floor6": 5,
+          "floor15": 16,
+          "pcs30": 5,
+          "target_credits": 550,
+          "end_stock": 318,
+          "start_stock": 368
+        },
+        "sealed/h4": {
+          "roots": 4,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 134,
+          "end_stock": 94,
+          "start_stock": 94
+        },
+        "sealed/age0": {
+          "roots": 13,
+          "floor6": 2,
+          "floor15": 13,
+          "pcs30": 5,
+          "target_credits": 445,
+          "end_stock": 260,
+          "start_stock": 280
+        },
+        "sealed/h5": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 159,
+          "end_stock": 126,
+          "start_stock": 126
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 70,
+          "end_stock": 34,
+          "start_stock": 34
+        },
+        "sealed/h6": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 105,
+          "end_stock": 60,
+          "start_stock": 90
+        },
+        "sealed/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 105,
+          "end_stock": 58,
+          "start_stock": 88
+        },
+        "sealed/h2": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 82,
+          "end_stock": 4,
+          "start_stock": 24
+        },
+        "open/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 24,
+          "start_stock": 24
+        }
+      },
+      "1196208256": {
+        "open": {
+          "roots": 215,
+          "floor6": 195,
+          "floor15": 215,
+          "pcs30": 70,
+          "target_credits": 6913,
+          "end_stock": 3678,
+          "start_stock": 4028
+        },
+        "open/h2": {
+          "roots": 21,
+          "floor6": 18,
+          "floor15": 21,
+          "pcs30": 5,
+          "target_credits": 631,
+          "end_stock": 334,
+          "start_stock": 204
+        },
+        "open/age0": {
+          "roots": 213,
+          "floor6": 193,
+          "floor15": 213,
+          "pcs30": 70,
+          "target_credits": 6840,
+          "end_stock": 3660,
+          "start_stock": 3960
+        },
+        "open/h4": {
+          "roots": 65,
+          "floor6": 56,
+          "floor15": 65,
+          "pcs30": 18,
+          "target_credits": 2050,
+          "end_stock": 1158,
+          "start_stock": 1248
+        },
+        "open/h5": {
+          "roots": 36,
+          "floor6": 34,
+          "floor15": 36,
+          "pcs30": 12,
+          "target_credits": 1215,
+          "end_stock": 596,
+          "start_stock": 916
+        },
+        "sealed": {
+          "roots": 9,
+          "floor6": 6,
+          "floor15": 9,
+          "pcs30": 0,
+          "target_credits": 290,
+          "end_stock": 184,
+          "start_stock": 234
+        },
+        "sealed/h5": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 129,
+          "end_stock": 86,
+          "start_stock": 116
+        },
+        "sealed/age0": {
+          "roots": 8,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 0,
+          "target_credits": 259,
+          "end_stock": 154,
+          "start_stock": 204
+        },
+        "open/age1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 73,
+          "end_stock": 18,
+          "start_stock": 68
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 114,
+          "end_stock": 92,
+          "start_stock": 22
+        },
+        "open/h3": {
+          "roots": 57,
+          "floor6": 53,
+          "floor15": 57,
+          "pcs30": 26,
+          "target_credits": 1795,
+          "end_stock": 1004,
+          "start_stock": 814
+        },
+        "overhang": {
+          "roots": 74,
+          "floor6": 58,
+          "floor15": 74,
+          "pcs30": 23,
+          "target_credits": 2333,
+          "end_stock": 1328,
+          "start_stock": 1488
+        },
+        "overhang/h3": {
+          "roots": 20,
+          "floor6": 16,
+          "floor15": 20,
+          "pcs30": 5,
+          "target_credits": 591,
+          "end_stock": 384,
+          "start_stock": 314
+        },
+        "overhang/age0": {
+          "roots": 71,
+          "floor6": 55,
+          "floor15": 71,
+          "pcs30": 23,
+          "target_credits": 2234,
+          "end_stock": 1274,
+          "start_stock": 1404
+        },
+        "overhang/h4": {
+          "roots": 33,
+          "floor6": 24,
+          "floor15": 33,
+          "pcs30": 9,
+          "target_credits": 1058,
+          "end_stock": 550,
+          "start_stock": 650
+        },
+        "overhang/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 32,
+          "end_stock": 18,
+          "start_stock": 28
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 225,
+          "end_stock": 128,
+          "start_stock": 188
+        },
+        "open/h6": {
+          "roots": 25,
+          "floor6": 25,
+          "floor15": 25,
+          "pcs30": 8,
+          "target_credits": 883,
+          "end_stock": 366,
+          "start_stock": 636
+        },
+        "overhang/h5": {
+          "roots": 14,
+          "floor6": 12,
+          "floor15": 14,
+          "pcs30": 7,
+          "target_credits": 467,
+          "end_stock": 268,
+          "start_stock": 378
+        },
+        "sealed/h4": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 99,
+          "end_stock": 50,
+          "start_stock": 70
+        },
+        "overhang/h2": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 118,
+          "end_stock": 76,
+          "start_stock": 46
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 18,
+          "start_stock": 18
+        },
+        "sealed/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 30,
+          "start_stock": 30
+        },
+        "sealed/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 30,
+          "start_stock": 30
+        },
+        "overhang/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 99,
+          "end_stock": 54,
+          "start_stock": 84
+        },
+        "overhang/h6": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 67,
+          "end_stock": 32,
+          "start_stock": 72
+        }
+      },
+      "1232709899": {
+        "open": {
+          "roots": 158,
+          "floor6": 142,
+          "floor15": 158,
+          "pcs30": 114,
+          "target_credits": 5347,
+          "end_stock": 2462,
+          "start_stock": 3162
+        },
+        "open/h4": {
+          "roots": 37,
+          "floor6": 35,
+          "floor15": 37,
+          "pcs30": 22,
+          "target_credits": 1225,
+          "end_stock": 606,
+          "start_stock": 716
+        },
+        "open/age0": {
+          "roots": 154,
+          "floor6": 138,
+          "floor15": 154,
+          "pcs30": 114,
+          "target_credits": 5211,
+          "end_stock": 2400,
+          "start_stock": 3030
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 5,
+          "target_credits": 261,
+          "end_stock": 70,
+          "start_stock": 250
+        },
+        "open/h5": {
+          "roots": 42,
+          "floor6": 39,
+          "floor15": 42,
+          "pcs30": 31,
+          "target_credits": 1517,
+          "end_stock": 596,
+          "start_stock": 1076
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 99,
+          "end_stock": 36,
+          "start_stock": 16
+        },
+        "open/h2": {
+          "roots": 17,
+          "floor6": 16,
+          "floor15": 17,
+          "pcs30": 17,
+          "target_credits": 551,
+          "end_stock": 312,
+          "start_stock": 172
+        },
+        "overhang": {
+          "roots": 68,
+          "floor6": 55,
+          "floor15": 68,
+          "pcs30": 35,
+          "target_credits": 2140,
+          "end_stock": 1068,
+          "start_stock": 1348
+        },
+        "overhang/h4": {
+          "roots": 32,
+          "floor6": 25,
+          "floor15": 32,
+          "pcs30": 16,
+          "target_credits": 1010,
+          "end_stock": 524,
+          "start_stock": 644
+        },
+        "overhang/age0": {
+          "roots": 68,
+          "floor6": 55,
+          "floor15": 68,
+          "pcs30": 35,
+          "target_credits": 2140,
+          "end_stock": 1068,
+          "start_stock": 1348
+        },
+        "open/h3": {
+          "roots": 41,
+          "floor6": 33,
+          "floor15": 41,
+          "pcs30": 31,
+          "target_credits": 1321,
+          "end_stock": 628,
+          "start_stock": 608
+        },
+        "overhang/h3": {
+          "roots": 16,
+          "floor6": 12,
+          "floor15": 16,
+          "pcs30": 10,
+          "target_credits": 506,
+          "end_stock": 240,
+          "start_stock": 260
+        },
+        "overhang/h5": {
+          "roots": 15,
+          "floor6": 13,
+          "floor15": 15,
+          "pcs30": 7,
+          "target_credits": 477,
+          "end_stock": 204,
+          "start_stock": 364
+        },
+        "overhang/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 30,
+          "end_stock": 20,
+          "start_stock": 30
+        },
+        "open/h6": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 6,
+          "target_credits": 373,
+          "end_stock": 214,
+          "start_stock": 324
+        },
+        "overhang/h2": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 117,
+          "end_stock": 80,
+          "start_stock": 50
+        },
+        "sealed": {
+          "roots": 12,
+          "floor6": 11,
+          "floor15": 12,
+          "pcs30": 7,
+          "target_credits": 387,
+          "end_stock": 254,
+          "start_stock": 264
+        },
+        "sealed/h3": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 161,
+          "end_stock": 94,
+          "start_stock": 84
+        },
+        "sealed/age0": {
+          "roots": 11,
+          "floor6": 10,
+          "floor15": 11,
+          "pcs30": 7,
+          "target_credits": 351,
+          "end_stock": 240,
+          "start_stock": 240
+        },
+        "sealed/h5": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 162,
+          "end_stock": 108,
+          "start_stock": 128
+        },
+        "sealed/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 36,
+          "end_stock": 14,
+          "start_stock": 24
+        },
+        "open/age1": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 136,
+          "end_stock": 62,
+          "start_stock": 132
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 64,
+          "end_stock": 52,
+          "start_stock": 52
+        }
+      },
+      "2028617752": {
+        "open": {
+          "roots": 243,
+          "floor6": 217,
+          "floor15": 243,
+          "pcs30": 66,
+          "target_credits": 7891,
+          "end_stock": 4452,
+          "start_stock": 4602
+        },
+        "open/h1": {
+          "roots": 7,
+          "floor6": 3,
+          "floor15": 7,
+          "pcs30": 3,
+          "target_credits": 208,
+          "end_stock": 130,
+          "start_stock": 40
+        },
+        "open/age0": {
+          "roots": 238,
+          "floor6": 212,
+          "floor15": 238,
+          "pcs30": 66,
+          "target_credits": 7728,
+          "end_stock": 4348,
+          "start_stock": 4478
+        },
+        "open/h3": {
+          "roots": 73,
+          "floor6": 63,
+          "floor15": 73,
+          "pcs30": 29,
+          "target_credits": 2342,
+          "end_stock": 1382,
+          "start_stock": 1082
+        },
+        "open/h5": {
+          "roots": 48,
+          "floor6": 44,
+          "floor15": 48,
+          "pcs30": 10,
+          "target_credits": 1645,
+          "end_stock": 862,
+          "start_stock": 1192
+        },
+        "open/h4": {
+          "roots": 66,
+          "floor6": 62,
+          "floor15": 66,
+          "pcs30": 12,
+          "target_credits": 2117,
+          "end_stock": 1180,
+          "start_stock": 1290
+        },
+        "open/h6": {
+          "roots": 26,
+          "floor6": 25,
+          "floor15": 26,
+          "pcs30": 5,
+          "target_credits": 886,
+          "end_stock": 458,
+          "start_stock": 718
+        },
+        "overhang": {
+          "roots": 85,
+          "floor6": 70,
+          "floor15": 85,
+          "pcs30": 29,
+          "target_credits": 2796,
+          "end_stock": 1514,
+          "start_stock": 1884
+        },
+        "overhang/h4": {
+          "roots": 34,
+          "floor6": 24,
+          "floor15": 34,
+          "pcs30": 17,
+          "target_credits": 1128,
+          "end_stock": 620,
+          "start_stock": 660
+        },
+        "overhang/age0": {
+          "roots": 85,
+          "floor6": 70,
+          "floor15": 85,
+          "pcs30": 29,
+          "target_credits": 2796,
+          "end_stock": 1514,
+          "start_stock": 1884
+        },
+        "overhang/h6": {
+          "roots": 13,
+          "floor6": 13,
+          "floor15": 13,
+          "pcs30": 3,
+          "target_credits": 438,
+          "end_stock": 188,
+          "start_stock": 388
+        },
+        "overhang/h5": {
+          "roots": 15,
+          "floor6": 14,
+          "floor15": 15,
+          "pcs30": 3,
+          "target_credits": 476,
+          "end_stock": 356,
+          "start_stock": 416
+        },
+        "overhang/h3": {
+          "roots": 17,
+          "floor6": 14,
+          "floor15": 17,
+          "pcs30": 3,
+          "target_credits": 543,
+          "end_stock": 280,
+          "start_stock": 290
+        },
+        "open/h2": {
+          "roots": 20,
+          "floor6": 17,
+          "floor15": 20,
+          "pcs30": 7,
+          "target_credits": 595,
+          "end_stock": 408,
+          "start_stock": 198
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 111,
+          "end_stock": 4,
+          "start_stock": 34
+        },
+        "overhang/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 100,
+          "end_stock": 66,
+          "start_stock": 96
+        },
+        "sealed": {
+          "roots": 9,
+          "floor6": 4,
+          "floor15": 9,
+          "pcs30": 6,
+          "target_credits": 306,
+          "end_stock": 178,
+          "start_stock": 198
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 69,
+          "end_stock": 48,
+          "start_stock": 48
+        },
+        "sealed/age0": {
+          "roots": 9,
+          "floor6": 4,
+          "floor15": 9,
+          "pcs30": 6,
+          "target_credits": 306,
+          "end_stock": 178,
+          "start_stock": 198
+        },
+        "sealed/h5": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 101,
+          "end_stock": 62,
+          "start_stock": 82
+        },
+        "open/age1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 163,
+          "end_stock": 104,
+          "start_stock": 124
+        },
+        "open/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 98,
+          "end_stock": 32,
+          "start_stock": 82
+        },
+        "sealed/h3": {
+          "roots": 4,
+          "floor6": 1,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 136,
+          "end_stock": 68,
+          "start_stock": 68
+        }
+      },
+      "1617156585": {
+        "open": {
+          "roots": 285,
+          "floor6": 245,
+          "floor15": 272,
+          "pcs30": 18,
+          "target_credits": 8883,
+          "end_stock": 6014,
+          "start_stock": 5584
+        },
+        "open/h2": {
+          "roots": 31,
+          "floor6": 28,
+          "floor15": 31,
+          "pcs30": 0,
+          "target_credits": 896,
+          "end_stock": 636,
+          "start_stock": 306
+        },
+        "open/age0": {
+          "roots": 265,
+          "floor6": 234,
+          "floor15": 252,
+          "pcs30": 18,
+          "target_credits": 8261,
+          "end_stock": 5500,
+          "start_stock": 5040
+        },
+        "open/h3": {
+          "roots": 60,
+          "floor6": 54,
+          "floor15": 58,
+          "pcs30": 3,
+          "target_credits": 1827,
+          "end_stock": 1162,
+          "start_stock": 912
+        },
+        "open/h4": {
+          "roots": 82,
+          "floor6": 67,
+          "floor15": 79,
+          "pcs30": 5,
+          "target_credits": 2587,
+          "end_stock": 1622,
+          "start_stock": 1622
+        },
+        "open/h5": {
+          "roots": 69,
+          "floor6": 58,
+          "floor15": 63,
+          "pcs30": 3,
+          "target_credits": 2209,
+          "end_stock": 1580,
+          "start_stock": 1640
+        },
+        "open/age1": {
+          "roots": 14,
+          "floor6": 5,
+          "floor15": 14,
+          "pcs30": 0,
+          "target_credits": 439,
+          "end_stock": 316,
+          "start_stock": 366
+        },
+        "overhang": {
+          "roots": 85,
+          "floor6": 58,
+          "floor15": 79,
+          "pcs30": 18,
+          "target_credits": 2744,
+          "end_stock": 1696,
+          "start_stock": 2026
+        },
+        "overhang/h4": {
+          "roots": 28,
+          "floor6": 20,
+          "floor15": 27,
+          "pcs30": 7,
+          "target_credits": 896,
+          "end_stock": 542,
+          "start_stock": 582
+        },
+        "overhang/age0": {
+          "roots": 72,
+          "floor6": 51,
+          "floor15": 66,
+          "pcs30": 18,
+          "target_credits": 2308,
+          "end_stock": 1450,
+          "start_stock": 1650
+        },
+        "overhang/h3": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 1,
+          "target_credits": 314,
+          "end_stock": 184,
+          "start_stock": 174
+        },
+        "overhang/h2": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 143,
+          "end_stock": 132,
+          "start_stock": 52
+        },
+        "overhang/h5": {
+          "roots": 16,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 7,
+          "target_credits": 507,
+          "end_stock": 316,
+          "start_stock": 396
+        },
+        "open/h6": {
+          "roots": 25,
+          "floor6": 21,
+          "floor15": 23,
+          "pcs30": 3,
+          "target_credits": 792,
+          "end_stock": 590,
+          "start_stock": 670
+        },
+        "open/h7": {
+          "roots": 14,
+          "floor6": 14,
+          "floor15": 14,
+          "pcs30": 4,
+          "target_credits": 458,
+          "end_stock": 332,
+          "start_stock": 412
+        },
+        "overhang/h7": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 2,
+          "target_credits": 320,
+          "end_stock": 230,
+          "start_stock": 290
+        },
+        "overhang/h6": {
+          "roots": 16,
+          "floor6": 5,
+          "floor15": 13,
+          "pcs30": 1,
+          "target_credits": 564,
+          "end_stock": 292,
+          "start_stock": 532
+        },
+        "sealed": {
+          "roots": 10,
+          "floor6": 6,
+          "floor15": 10,
+          "pcs30": 0,
+          "target_credits": 333,
+          "end_stock": 220,
+          "start_stock": 270
+        },
+        "sealed/h4": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 118,
+          "end_stock": 108,
+          "start_stock": 88
+        },
+        "sealed/age0": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 153,
+          "end_stock": 130,
+          "start_stock": 120
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 114,
+          "end_stock": 92,
+          "start_stock": 22
+        },
+        "overhang/age1": {
+          "roots": 12,
+          "floor6": 6,
+          "floor15": 12,
+          "pcs30": 0,
+          "target_credits": 404,
+          "end_stock": 224,
+          "start_stock": 354
+        },
+        "sealed/h6": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 105,
+          "end_stock": 62,
+          "start_stock": 92
+        },
+        "sealed/age1": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 142,
+          "end_stock": 76,
+          "start_stock": 116
+        },
+        "sealed/h5": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 110,
+          "end_stock": 50,
+          "start_stock": 90
+        },
+        "sealed/age2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 38,
+          "end_stock": 14,
+          "start_stock": 34
+        },
+        "open/age2": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 0,
+          "target_credits": 183,
+          "end_stock": 198,
+          "start_stock": 178
+        },
+        "overhang/age2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 32,
+          "end_stock": 22,
+          "start_stock": 22
+        }
+      },
+      "393347703": {
+        "open": {
+          "roots": 244,
+          "floor6": 227,
+          "floor15": 244,
+          "pcs30": 67,
+          "target_credits": 7544,
+          "end_stock": 4488,
+          "start_stock": 4688
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 83,
+          "end_stock": 74,
+          "start_stock": 14
+        },
+        "open/age0": {
+          "roots": 238,
+          "floor6": 221,
+          "floor15": 238,
+          "pcs30": 65,
+          "target_credits": 7331,
+          "end_stock": 4428,
+          "start_stock": 4498
+        },
+        "sealed": {
+          "roots": 11,
+          "floor6": 5,
+          "floor15": 11,
+          "pcs30": 4,
+          "target_credits": 350,
+          "end_stock": 186,
+          "start_stock": 216
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 30,
+          "end_stock": 20,
+          "start_stock": 10
+        },
+        "sealed/age0": {
+          "roots": 11,
+          "floor6": 5,
+          "floor15": 11,
+          "pcs30": 4,
+          "target_credits": 350,
+          "end_stock": 186,
+          "start_stock": 216
+        },
+        "sealed/h3": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 93,
+          "end_stock": 50,
+          "start_stock": 50
+        },
+        "sealed/h4": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 166,
+          "end_stock": 90,
+          "start_stock": 100
+        },
+        "open/h3": {
+          "roots": 55,
+          "floor6": 50,
+          "floor15": 55,
+          "pcs30": 13,
+          "target_credits": 1613,
+          "end_stock": 1116,
+          "start_stock": 806
+        },
+        "open/h4": {
+          "roots": 66,
+          "floor6": 62,
+          "floor15": 66,
+          "pcs30": 13,
+          "target_credits": 2006,
+          "end_stock": 1218,
+          "start_stock": 1258
+        },
+        "open/h5": {
+          "roots": 64,
+          "floor6": 63,
+          "floor15": 64,
+          "pcs30": 19,
+          "target_credits": 2068,
+          "end_stock": 1148,
+          "start_stock": 1468
+        },
+        "open/h7": {
+          "roots": 14,
+          "floor6": 14,
+          "floor15": 14,
+          "pcs30": 6,
+          "target_credits": 458,
+          "end_stock": 188,
+          "start_stock": 358
+        },
+        "overhang": {
+          "roots": 70,
+          "floor6": 61,
+          "floor15": 70,
+          "pcs30": 22,
+          "target_credits": 2132,
+          "end_stock": 1220,
+          "start_stock": 1390
+        },
+        "overhang/h5": {
+          "roots": 12,
+          "floor6": 12,
+          "floor15": 12,
+          "pcs30": 6,
+          "target_credits": 373,
+          "end_stock": 192,
+          "start_stock": 292
+        },
+        "overhang/age0": {
+          "roots": 70,
+          "floor6": 61,
+          "floor15": 70,
+          "pcs30": 22,
+          "target_credits": 2132,
+          "end_stock": 1220,
+          "start_stock": 1390
+        },
+        "overhang/h4": {
+          "roots": 18,
+          "floor6": 14,
+          "floor15": 18,
+          "pcs30": 3,
+          "target_credits": 533,
+          "end_stock": 390,
+          "start_stock": 370
+        },
+        "overhang/h3": {
+          "roots": 28,
+          "floor6": 23,
+          "floor15": 28,
+          "pcs30": 10,
+          "target_credits": 854,
+          "end_stock": 426,
+          "start_stock": 466
+        },
+        "open/h2": {
+          "roots": 21,
+          "floor6": 16,
+          "floor15": 21,
+          "pcs30": 7,
+          "target_credits": 628,
+          "end_stock": 362,
+          "start_stock": 192
+        },
+        "open/h6": {
+          "roots": 21,
+          "floor6": 20,
+          "floor15": 21,
+          "pcs30": 9,
+          "target_credits": 688,
+          "end_stock": 382,
+          "start_stock": 592
+        },
+        "overhang/h6": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 1,
+          "target_credits": 192,
+          "end_stock": 92,
+          "start_stock": 152
+        },
+        "open/age1": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 2,
+          "target_credits": 213,
+          "end_stock": 60,
+          "start_stock": 190
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 87,
+          "end_stock": 54,
+          "start_stock": 34
+        },
+        "sealed/h5": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 61,
+          "end_stock": 26,
+          "start_stock": 56
+        },
+        "overhang/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 93,
+          "end_stock": 66,
+          "start_stock": 76
+        }
+      },
+      "1399825370": {
+        "open": {
+          "roots": 201,
+          "floor6": 163,
+          "floor15": 193,
+          "pcs30": 61,
+          "target_credits": 6298,
+          "end_stock": 4010,
+          "start_stock": 4180
+        },
+        "open/h2": {
+          "roots": 30,
+          "floor6": 18,
+          "floor15": 26,
+          "pcs30": 6,
+          "target_credits": 843,
+          "end_stock": 584,
+          "start_stock": 354
+        },
+        "open/age0": {
+          "roots": 178,
+          "floor6": 147,
+          "floor15": 170,
+          "pcs30": 48,
+          "target_credits": 5602,
+          "end_stock": 3632,
+          "start_stock": 3492
+        },
+        "open/h4": {
+          "roots": 50,
+          "floor6": 39,
+          "floor15": 46,
+          "pcs30": 16,
+          "target_credits": 1565,
+          "end_stock": 1018,
+          "start_stock": 1048
+        },
+        "overhang": {
+          "roots": 57,
+          "floor6": 45,
+          "floor15": 56,
+          "pcs30": 30,
+          "target_credits": 1936,
+          "end_stock": 910,
+          "start_stock": 1130
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 94,
+          "end_stock": 42,
+          "start_stock": 22
+        },
+        "overhang/age0": {
+          "roots": 56,
+          "floor6": 44,
+          "floor15": 55,
+          "pcs30": 30,
+          "target_credits": 1903,
+          "end_stock": 890,
+          "start_stock": 1110
+        },
+        "overhang/h4": {
+          "roots": 12,
+          "floor6": 10,
+          "floor15": 12,
+          "pcs30": 6,
+          "target_credits": 403,
+          "end_stock": 192,
+          "start_stock": 232
+        },
+        "sealed": {
+          "roots": 43,
+          "floor6": 16,
+          "floor15": 37,
+          "pcs30": 7,
+          "target_credits": 1363,
+          "end_stock": 830,
+          "start_stock": 1130
+        },
+        "sealed/h4": {
+          "roots": 13,
+          "floor6": 3,
+          "floor15": 12,
+          "pcs30": 3,
+          "target_credits": 407,
+          "end_stock": 186,
+          "start_stock": 316
+        },
+        "sealed/age0": {
+          "roots": 30,
+          "floor6": 7,
+          "floor15": 24,
+          "pcs30": 7,
+          "target_credits": 955,
+          "end_stock": 544,
+          "start_stock": 734
+        },
+        "open/h3": {
+          "roots": 44,
+          "floor6": 37,
+          "floor15": 44,
+          "pcs30": 12,
+          "target_credits": 1349,
+          "end_stock": 984,
+          "start_stock": 664
+        },
+        "open/h5": {
+          "roots": 46,
+          "floor6": 38,
+          "floor15": 46,
+          "pcs30": 18,
+          "target_credits": 1466,
+          "end_stock": 898,
+          "start_stock": 1178
+        },
+        "open/h6": {
+          "roots": 15,
+          "floor6": 15,
+          "floor15": 15,
+          "pcs30": 5,
+          "target_credits": 522,
+          "end_stock": 248,
+          "start_stock": 478
+        },
+        "open/h7": {
+          "roots": 13,
+          "floor6": 13,
+          "floor15": 13,
+          "pcs30": 4,
+          "target_credits": 469,
+          "end_stock": 204,
+          "start_stock": 444
+        },
+        "open/age1": {
+          "roots": 22,
+          "floor6": 15,
+          "floor15": 22,
+          "pcs30": 12,
+          "target_credits": 658,
+          "end_stock": 366,
+          "start_stock": 636
+        },
+        "sealed/h5": {
+          "roots": 14,
+          "floor6": 7,
+          "floor15": 12,
+          "pcs30": 3,
+          "target_credits": 448,
+          "end_stock": 330,
+          "start_stock": 390
+        },
+        "overhang/h3": {
+          "roots": 20,
+          "floor6": 15,
+          "floor15": 19,
+          "pcs30": 9,
+          "target_credits": 632,
+          "end_stock": 376,
+          "start_stock": 316
+        },
+        "overhang/h5": {
+          "roots": 16,
+          "floor6": 13,
+          "floor15": 16,
+          "pcs30": 10,
+          "target_credits": 576,
+          "end_stock": 222,
+          "start_stock": 362
+        },
+        "sealed/h3": {
+          "roots": 7,
+          "floor6": 3,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 208,
+          "end_stock": 154,
+          "start_stock": 134
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 84,
+          "end_stock": 74,
+          "start_stock": 14
+        },
+        "sealed/h6": {
+          "roots": 8,
+          "floor6": 3,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 264,
+          "end_stock": 146,
+          "start_stock": 256
+        },
+        "sealed/age1": {
+          "roots": 13,
+          "floor6": 9,
+          "floor15": 13,
+          "pcs30": 0,
+          "target_credits": 408,
+          "end_stock": 286,
+          "start_stock": 396
+        },
+        "overhang/h7": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 71,
+          "end_stock": 22,
+          "start_stock": 62
+        },
+        "sealed/h7": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 36,
+          "end_stock": 14,
+          "start_stock": 34
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 33,
+          "end_stock": 20,
+          "start_stock": 20
+        },
+        "overhang/h6": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 160,
+          "end_stock": 56,
+          "start_stock": 136
+        },
+        "open/age2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 38,
+          "end_stock": 12,
+          "start_stock": 52
+        }
+      },
+      "739068403": {
+        "open": {
+          "roots": 228,
+          "floor6": 209,
+          "floor15": 228,
+          "pcs30": 117,
+          "target_credits": 7550,
+          "end_stock": 3760,
+          "start_stock": 4480
+        },
+        "open/h4": {
+          "roots": 73,
+          "floor6": 63,
+          "floor15": 73,
+          "pcs30": 44,
+          "target_credits": 2416,
+          "end_stock": 1254,
+          "start_stock": 1414
+        },
+        "open/age0": {
+          "roots": 213,
+          "floor6": 194,
+          "floor15": 213,
+          "pcs30": 112,
+          "target_credits": 7063,
+          "end_stock": 3450,
+          "start_stock": 4100
+        },
+        "open/age1": {
+          "roots": 15,
+          "floor6": 15,
+          "floor15": 15,
+          "pcs30": 5,
+          "target_credits": 487,
+          "end_stock": 310,
+          "start_stock": 380
+        },
+        "open/h5": {
+          "roots": 46,
+          "floor6": 46,
+          "floor15": 46,
+          "pcs30": 19,
+          "target_credits": 1569,
+          "end_stock": 798,
+          "start_stock": 1118
+        },
+        "open/h6": {
+          "roots": 35,
+          "floor6": 35,
+          "floor15": 35,
+          "pcs30": 10,
+          "target_credits": 1187,
+          "end_stock": 574,
+          "start_stock": 994
+        },
+        "overhang": {
+          "roots": 56,
+          "floor6": 50,
+          "floor15": 56,
+          "pcs30": 18,
+          "target_credits": 1758,
+          "end_stock": 994,
+          "start_stock": 1114
+        },
+        "overhang/h4": {
+          "roots": 19,
+          "floor6": 15,
+          "floor15": 19,
+          "pcs30": 2,
+          "target_credits": 577,
+          "end_stock": 372,
+          "start_stock": 392
+        },
+        "overhang/age0": {
+          "roots": 56,
+          "floor6": 50,
+          "floor15": 56,
+          "pcs30": 18,
+          "target_credits": 1758,
+          "end_stock": 994,
+          "start_stock": 1114
+        },
+        "open/h3": {
+          "roots": 45,
+          "floor6": 42,
+          "floor15": 45,
+          "pcs30": 21,
+          "target_credits": 1421,
+          "end_stock": 776,
+          "start_stock": 656
+        },
+        "overhang/h6": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 0,
+          "target_credits": 184,
+          "end_stock": 130,
+          "start_stock": 180
+        },
+        "open/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 36,
+          "end_stock": 8,
+          "start_stock": 38
+        },
+        "open/h2": {
+          "roots": 25,
+          "floor6": 19,
+          "floor15": 25,
+          "pcs30": 20,
+          "target_credits": 830,
+          "end_stock": 288,
+          "start_stock": 248
+        },
+        "overhang/h3": {
+          "roots": 18,
+          "floor6": 17,
+          "floor15": 18,
+          "pcs30": 11,
+          "target_credits": 575,
+          "end_stock": 260,
+          "start_stock": 280
+        },
+        "overhang/h5": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 2,
+          "target_credits": 302,
+          "end_stock": 176,
+          "start_stock": 226
+        },
+        "sealed": {
+          "roots": 4,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 108,
+          "end_stock": 96,
+          "start_stock": 56
+        },
+        "sealed/h2": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 54,
+          "end_stock": 40,
+          "start_stock": 20
+        },
+        "sealed/age0": {
+          "roots": 4,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 108,
+          "end_stock": 96,
+          "start_stock": 56
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 54,
+          "end_stock": 56,
+          "start_stock": 36
+        },
+        "overhang/h2": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 3,
+          "target_credits": 120,
+          "end_stock": 56,
+          "start_stock": 36
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 91,
+          "end_stock": 62,
+          "start_stock": 12
+        }
+      },
+      "486539247": {
+        "open": {
+          "roots": 228,
+          "floor6": 190,
+          "floor15": 225,
+          "pcs30": 82,
+          "target_credits": 7412,
+          "end_stock": 4380,
+          "start_stock": 4620
+        },
+        "open/h2": {
+          "roots": 23,
+          "floor6": 19,
+          "floor15": 23,
+          "pcs30": 11,
+          "target_credits": 682,
+          "end_stock": 428,
+          "start_stock": 228
+        },
+        "open/age0": {
+          "roots": 213,
+          "floor6": 182,
+          "floor15": 213,
+          "pcs30": 82,
+          "target_credits": 6922,
+          "end_stock": 4116,
+          "start_stock": 4186
+        },
+        "open/h4": {
+          "roots": 50,
+          "floor6": 42,
+          "floor15": 49,
+          "pcs30": 16,
+          "target_credits": 1610,
+          "end_stock": 884,
+          "start_stock": 994
+        },
+        "overhang": {
+          "roots": 69,
+          "floor6": 56,
+          "floor15": 69,
+          "pcs30": 35,
+          "target_credits": 2321,
+          "end_stock": 1190,
+          "start_stock": 1500
+        },
+        "overhang/h4": {
+          "roots": 28,
+          "floor6": 22,
+          "floor15": 28,
+          "pcs30": 16,
+          "target_credits": 954,
+          "end_stock": 452,
+          "start_stock": 602
+        },
+        "overhang/age0": {
+          "roots": 69,
+          "floor6": 56,
+          "floor15": 69,
+          "pcs30": 35,
+          "target_credits": 2321,
+          "end_stock": 1190,
+          "start_stock": 1500
+        },
+        "overhang/h5": {
+          "roots": 15,
+          "floor6": 13,
+          "floor15": 15,
+          "pcs30": 10,
+          "target_credits": 539,
+          "end_stock": 224,
+          "start_stock": 374
+        },
+        "overhang/h6": {
+          "roots": 8,
+          "floor6": 8,
+          "floor15": 8,
+          "pcs30": 1,
+          "target_credits": 261,
+          "end_stock": 198,
+          "start_stock": 228
+        },
+        "open/h3": {
+          "roots": 56,
+          "floor6": 42,
+          "floor15": 56,
+          "pcs30": 20,
+          "target_credits": 1748,
+          "end_stock": 1162,
+          "start_stock": 802
+        },
+        "overhang/h3": {
+          "roots": 13,
+          "floor6": 10,
+          "floor15": 13,
+          "pcs30": 6,
+          "target_credits": 416,
+          "end_stock": 230,
+          "start_stock": 210
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 88,
+          "end_stock": 62,
+          "start_stock": 12
+        },
+        "open/h5": {
+          "roots": 51,
+          "floor6": 46,
+          "floor15": 49,
+          "pcs30": 18,
+          "target_credits": 1709,
+          "end_stock": 1014,
+          "start_stock": 1204
+        },
+        "open/h6": {
+          "roots": 26,
+          "floor6": 23,
+          "floor15": 26,
+          "pcs30": 10,
+          "target_credits": 893,
+          "end_stock": 524,
+          "start_stock": 794
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 85,
+          "end_stock": 54,
+          "start_stock": 34
+        },
+        "sealed": {
+          "roots": 29,
+          "floor6": 8,
+          "floor15": 16,
+          "pcs30": 5,
+          "target_credits": 938,
+          "end_stock": 620,
+          "start_stock": 840
+        },
+        "sealed/h4": {
+          "roots": 5,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 149,
+          "end_stock": 100,
+          "start_stock": 110
+        },
+        "sealed/age0": {
+          "roots": 18,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 5,
+          "target_credits": 598,
+          "end_stock": 338,
+          "start_stock": 448
+        },
+        "sealed/h5": {
+          "roots": 7,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 219,
+          "end_stock": 130,
+          "start_stock": 190
+        },
+        "open/age1": {
+          "roots": 10,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 331,
+          "end_stock": 156,
+          "start_stock": 256
+        },
+        "sealed/h6": {
+          "roots": 11,
+          "floor6": 7,
+          "floor15": 8,
+          "pcs30": 4,
+          "target_credits": 369,
+          "end_stock": 258,
+          "start_stock": 358
+        },
+        "open/h7": {
+          "roots": 19,
+          "floor6": 17,
+          "floor15": 19,
+          "pcs30": 5,
+          "target_credits": 682,
+          "end_stock": 306,
+          "start_stock": 586
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": false,
+          "pcs30": false,
+          "target_credits": 27,
+          "end_stock": 46,
+          "start_stock": 16
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 1,
+          "pcs30": 1,
+          "target_credits": 70,
+          "end_stock": 26,
+          "start_stock": 36
+        },
+        "sealed/h7": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 104,
+          "end_stock": 60,
+          "start_stock": 130
+        },
+        "sealed/age1": {
+          "roots": 5,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 148,
+          "end_stock": 104,
+          "start_stock": 134
+        },
+        "open/age2": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 124,
+          "end_stock": 92,
+          "start_stock": 132
+        },
+        "sealed/age2": {
+          "roots": 6,
+          "floor6": 3,
+          "floor15": 6,
+          "pcs30": 0,
+          "target_credits": 192,
+          "end_stock": 178,
+          "start_stock": 258
+        },
+        "open/age3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 16,
+          "start_stock": 46
+        },
+        "overhang/h7": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 66,
+          "end_stock": 32,
+          "start_stock": 52
+        }
+      },
+      "674634441": {
+        "open": {
+          "roots": 110,
+          "floor6": 97,
+          "floor15": 110,
+          "pcs30": 55,
+          "target_credits": 3608,
+          "end_stock": 1752,
+          "start_stock": 2102
+        },
+        "open/h2": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 7,
+          "target_credits": 310,
+          "end_stock": 172,
+          "start_stock": 102
+        },
+        "open/age0": {
+          "roots": 109,
+          "floor6": 96,
+          "floor15": 109,
+          "pcs30": 55,
+          "target_credits": 3579,
+          "end_stock": 1718,
+          "start_stock": 2078
+        },
+        "overhang": {
+          "roots": 52,
+          "floor6": 47,
+          "floor15": 52,
+          "pcs30": 32,
+          "target_credits": 1673,
+          "end_stock": 974,
+          "start_stock": 1044
+        },
+        "overhang/h4": {
+          "roots": 19,
+          "floor6": 17,
+          "floor15": 19,
+          "pcs30": 13,
+          "target_credits": 618,
+          "end_stock": 352,
+          "start_stock": 352
+        },
+        "overhang/age0": {
+          "roots": 52,
+          "floor6": 47,
+          "floor15": 52,
+          "pcs30": 32,
+          "target_credits": 1673,
+          "end_stock": 974,
+          "start_stock": 1044
+        },
+        "open/h3": {
+          "roots": 25,
+          "floor6": 20,
+          "floor15": 25,
+          "pcs30": 11,
+          "target_credits": 783,
+          "end_stock": 442,
+          "start_stock": 352
+        },
+        "open/h4": {
+          "roots": 33,
+          "floor6": 30,
+          "floor15": 33,
+          "pcs30": 22,
+          "target_credits": 1085,
+          "end_stock": 466,
+          "start_stock": 636
+        },
+        "open/h5": {
+          "roots": 30,
+          "floor6": 27,
+          "floor15": 30,
+          "pcs30": 12,
+          "target_credits": 1024,
+          "end_stock": 488,
+          "start_stock": 728
+        },
+        "sealed": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 134,
+          "end_stock": 56,
+          "start_stock": 76
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 67,
+          "end_stock": 28,
+          "start_stock": 38
+        },
+        "sealed/age0": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 134,
+          "end_stock": 56,
+          "start_stock": 76
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 16,
+          "start_stock": 26
+        },
+        "overhang/h3": {
+          "roots": 14,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 10,
+          "target_credits": 421,
+          "end_stock": 312,
+          "start_stock": 222
+        },
+        "overhang/h6": {
+          "roots": 11,
+          "floor6": 9,
+          "floor15": 11,
+          "pcs30": 3,
+          "target_credits": 383,
+          "end_stock": 174,
+          "start_stock": 324
+        },
+        "open/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 29,
+          "end_stock": 34,
+          "start_stock": 24
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 241,
+          "end_stock": 120,
+          "start_stock": 170
+        },
+        "overhang/h5": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 168,
+          "end_stock": 68,
+          "start_stock": 108
+        },
+        "open/h6": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 138,
+          "end_stock": 46,
+          "start_stock": 106
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 32,
+          "end_stock": 12,
+          "start_stock": 12
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 83,
+          "end_stock": 68,
+          "start_stock": 38
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 27,
+          "end_stock": 18,
+          "start_stock": 8
+        }
+      },
+      "1745572020": {
+        "overhang": {
+          "roots": 78,
+          "floor6": 61,
+          "floor15": 78,
+          "pcs30": 15,
+          "target_credits": 2511,
+          "end_stock": 1486,
+          "start_stock": 1746
+        },
+        "overhang/h4": {
+          "roots": 28,
+          "floor6": 20,
+          "floor15": 28,
+          "pcs30": 9,
+          "target_credits": 913,
+          "end_stock": 488,
+          "start_stock": 568
+        },
+        "overhang/age0": {
+          "roots": 76,
+          "floor6": 59,
+          "floor15": 76,
+          "pcs30": 15,
+          "target_credits": 2443,
+          "end_stock": 1458,
+          "start_stock": 1698
+        },
+        "sealed": {
+          "roots": 8,
+          "floor6": 4,
+          "floor15": 8,
+          "pcs30": 0,
+          "target_credits": 259,
+          "end_stock": 152,
+          "start_stock": 202
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 34,
+          "end_stock": 20,
+          "start_stock": 20
+        },
+        "sealed/age0": {
+          "roots": 8,
+          "floor6": 4,
+          "floor15": 8,
+          "pcs30": 0,
+          "target_credits": 259,
+          "end_stock": 152,
+          "start_stock": 202
+        },
+        "open": {
+          "roots": 308,
+          "floor6": 282,
+          "floor15": 308,
+          "pcs30": 45,
+          "target_credits": 9688,
+          "end_stock": 6086,
+          "start_stock": 6186
+        },
+        "open/h3": {
+          "roots": 61,
+          "floor6": 54,
+          "floor15": 61,
+          "pcs30": 8,
+          "target_credits": 1820,
+          "end_stock": 1252,
+          "start_stock": 882
+        },
+        "open/age0": {
+          "roots": 302,
+          "floor6": 276,
+          "floor15": 302,
+          "pcs30": 42,
+          "target_credits": 9480,
+          "end_stock": 5990,
+          "start_stock": 6020
+        },
+        "open/h4": {
+          "roots": 89,
+          "floor6": 82,
+          "floor15": 89,
+          "pcs30": 16,
+          "target_credits": 2791,
+          "end_stock": 1750,
+          "start_stock": 1740
+        },
+        "open/h7": {
+          "roots": 28,
+          "floor6": 27,
+          "floor15": 28,
+          "pcs30": 4,
+          "target_credits": 954,
+          "end_stock": 466,
+          "start_stock": 786
+        },
+        "open/h5": {
+          "roots": 63,
+          "floor6": 59,
+          "floor15": 63,
+          "pcs30": 7,
+          "target_credits": 2034,
+          "end_stock": 1212,
+          "start_stock": 1452
+        },
+        "open/h2": {
+          "roots": 25,
+          "floor6": 19,
+          "floor15": 25,
+          "pcs30": 2,
+          "target_credits": 725,
+          "end_stock": 514,
+          "start_stock": 224
+        },
+        "open/h6": {
+          "roots": 40,
+          "floor6": 39,
+          "floor15": 40,
+          "pcs30": 8,
+          "target_credits": 1310,
+          "end_stock": 850,
+          "start_stock": 1090
+        },
+        "overhang/h3": {
+          "roots": 15,
+          "floor6": 10,
+          "floor15": 15,
+          "pcs30": 3,
+          "target_credits": 446,
+          "end_stock": 346,
+          "start_stock": 256
+        },
+        "overhang/h7": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 1,
+          "target_credits": 369,
+          "end_stock": 210,
+          "start_stock": 330
+        },
+        "overhang/h5": {
+          "roots": 13,
+          "floor6": 10,
+          "floor15": 13,
+          "pcs30": 2,
+          "target_credits": 420,
+          "end_stock": 232,
+          "start_stock": 302
+        },
+        "overhang/h6": {
+          "roots": 10,
+          "floor6": 9,
+          "floor15": 10,
+          "pcs30": 0,
+          "target_credits": 336,
+          "end_stock": 178,
+          "start_stock": 278
+        },
+        "overhang/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 27,
+          "end_stock": 32,
+          "start_stock": 12
+        },
+        "overhang/age1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 68,
+          "end_stock": 28,
+          "start_stock": 48
+        },
+        "open/h1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 54,
+          "end_stock": 42,
+          "start_stock": 12
+        },
+        "open/age1": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 3,
+          "target_credits": 208,
+          "end_stock": 96,
+          "start_stock": 166
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 62,
+          "end_stock": 36,
+          "start_stock": 36
+        },
+        "sealed/h5": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 99,
+          "end_stock": 54,
+          "start_stock": 84
+        },
+        "sealed/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 33,
+          "end_stock": 26,
+          "start_stock": 36
+        },
+        "sealed/h6": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 16,
+          "start_stock": 26
+        }
+      },
+      "18202902": {
+        "overhang": {
+          "roots": 59,
+          "floor6": 46,
+          "floor15": 59,
+          "pcs30": 41,
+          "target_credits": 1826,
+          "end_stock": 804,
+          "start_stock": 1104
+        },
+        "overhang/h3": {
+          "roots": 21,
+          "floor6": 16,
+          "floor15": 21,
+          "pcs30": 13,
+          "target_credits": 656,
+          "end_stock": 278,
+          "start_stock": 288
+        },
+        "overhang/age0": {
+          "roots": 58,
+          "floor6": 45,
+          "floor15": 58,
+          "pcs30": 40,
+          "target_credits": 1799,
+          "end_stock": 776,
+          "start_stock": 1076
+        },
+        "overhang/h4": {
+          "roots": 20,
+          "floor6": 16,
+          "floor15": 20,
+          "pcs30": 13,
+          "target_credits": 612,
+          "end_stock": 288,
+          "start_stock": 418
+        },
+        "sealed": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 96,
+          "end_stock": 72,
+          "start_stock": 72
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 32,
+          "end_stock": 20,
+          "start_stock": 20
+        },
+        "sealed/age0": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 96,
+          "end_stock": 72,
+          "start_stock": 72
+        },
+        "sealed/h5": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 64,
+          "end_stock": 52,
+          "start_stock": 52
+        },
+        "open": {
+          "roots": 104,
+          "floor6": 92,
+          "floor15": 104,
+          "pcs30": 83,
+          "target_credits": 3348,
+          "end_stock": 1530,
+          "start_stock": 1790
+        },
+        "open/h3": {
+          "roots": 27,
+          "floor6": 26,
+          "floor15": 27,
+          "pcs30": 21,
+          "target_credits": 885,
+          "end_stock": 326,
+          "start_stock": 396
+        },
+        "open/age0": {
+          "roots": 104,
+          "floor6": 92,
+          "floor15": 104,
+          "pcs30": 83,
+          "target_credits": 3348,
+          "end_stock": 1530,
+          "start_stock": 1790
+        },
+        "open/h4": {
+          "roots": 35,
+          "floor6": 33,
+          "floor15": 35,
+          "pcs30": 29,
+          "target_credits": 1106,
+          "end_stock": 574,
+          "start_stock": 684
+        },
+        "open/h5": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 8,
+          "target_credits": 357,
+          "end_stock": 208,
+          "start_stock": 288
+        },
+        "overhang/h5": {
+          "roots": 14,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 14,
+          "target_credits": 447,
+          "end_stock": 180,
+          "start_stock": 350
+        },
+        "open/h6": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 137,
+          "end_stock": 70,
+          "start_stock": 110
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 102,
+          "end_stock": 24,
+          "start_stock": 14
+        },
+        "open/h2": {
+          "roots": 21,
+          "floor6": 15,
+          "floor15": 21,
+          "pcs30": 16,
+          "target_credits": 656,
+          "end_stock": 316,
+          "start_stock": 196
+        },
+        "overhang/h2": {
+          "roots": 4,
+          "floor6": 1,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 111,
+          "end_stock": 58,
+          "start_stock": 48
+        },
+        "open/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 105,
+          "end_stock": 12,
+          "start_stock": 102
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 27,
+          "end_stock": 28,
+          "start_stock": 28
+        }
+      },
+      "433635639": {
+        "overhang": {
+          "roots": 70,
+          "floor6": 58,
+          "floor15": 70,
+          "pcs30": 16,
+          "target_credits": 2270,
+          "end_stock": 1288,
+          "start_stock": 1428
+        },
+        "overhang/h2": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 57,
+          "end_stock": 44,
+          "start_stock": 14
+        },
+        "overhang/age0": {
+          "roots": 69,
+          "floor6": 57,
+          "floor15": 69,
+          "pcs30": 16,
+          "target_credits": 2242,
+          "end_stock": 1240,
+          "start_stock": 1400
+        },
+        "overhang/h3": {
+          "roots": 17,
+          "floor6": 14,
+          "floor15": 17,
+          "pcs30": 3,
+          "target_credits": 523,
+          "end_stock": 334,
+          "start_stock": 284
+        },
+        "open": {
+          "roots": 229,
+          "floor6": 201,
+          "floor15": 224,
+          "pcs30": 68,
+          "target_credits": 7362,
+          "end_stock": 4374,
+          "start_stock": 4584
+        },
+        "open/h3": {
+          "roots": 49,
+          "floor6": 42,
+          "floor15": 46,
+          "pcs30": 19,
+          "target_credits": 1538,
+          "end_stock": 886,
+          "start_stock": 776
+        },
+        "open/age0": {
+          "roots": 220,
+          "floor6": 196,
+          "floor15": 215,
+          "pcs30": 62,
+          "target_credits": 7052,
+          "end_stock": 4226,
+          "start_stock": 4346
+        },
+        "open/h2": {
+          "roots": 31,
+          "floor6": 27,
+          "floor15": 31,
+          "pcs30": 7,
+          "target_credits": 902,
+          "end_stock": 654,
+          "start_stock": 304
+        },
+        "open/h4": {
+          "roots": 71,
+          "floor6": 62,
+          "floor15": 69,
+          "pcs30": 19,
+          "target_credits": 2313,
+          "end_stock": 1318,
+          "start_stock": 1428
+        },
+        "overhang/h4": {
+          "roots": 32,
+          "floor6": 27,
+          "floor15": 32,
+          "pcs30": 9,
+          "target_credits": 1057,
+          "end_stock": 526,
+          "start_stock": 656
+        },
+        "open/h6": {
+          "roots": 27,
+          "floor6": 26,
+          "floor15": 27,
+          "pcs30": 5,
+          "target_credits": 875,
+          "end_stock": 586,
+          "start_stock": 716
+        },
+        "open/h5": {
+          "roots": 39,
+          "floor6": 33,
+          "floor15": 39,
+          "pcs30": 17,
+          "target_credits": 1312,
+          "end_stock": 740,
+          "start_stock": 1000
+        },
+        "open/h7": {
+          "roots": 11,
+          "floor6": 10,
+          "floor15": 11,
+          "pcs30": 1,
+          "target_credits": 397,
+          "end_stock": 162,
+          "start_stock": 352
+        },
+        "overhang/h6": {
+          "roots": 8,
+          "floor6": 6,
+          "floor15": 8,
+          "pcs30": 3,
+          "target_credits": 282,
+          "end_stock": 128,
+          "start_stock": 218
+        },
+        "overhang/h5": {
+          "roots": 7,
+          "floor6": 6,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 219,
+          "end_stock": 198,
+          "start_stock": 158
+        },
+        "open/age1": {
+          "roots": 9,
+          "floor6": 5,
+          "floor15": 9,
+          "pcs30": 6,
+          "target_credits": 310,
+          "end_stock": 148,
+          "start_stock": 238
+        },
+        "overhang/h7": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 132,
+          "end_stock": 58,
+          "start_stock": 98
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 28,
+          "end_stock": 48,
+          "start_stock": 28
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 25,
+          "end_stock": 28,
+          "start_stock": 8
+        }
+      },
+      "1679409549": {
+        "open": {
+          "roots": 293,
+          "floor6": 265,
+          "floor15": 293,
+          "pcs30": 96,
+          "target_credits": 9104,
+          "end_stock": 5422,
+          "start_stock": 6042
+        },
+        "open/h2": {
+          "roots": 25,
+          "floor6": 21,
+          "floor15": 25,
+          "pcs30": 6,
+          "target_credits": 712,
+          "end_stock": 480,
+          "start_stock": 250
+        },
+        "open/age0": {
+          "roots": 288,
+          "floor6": 260,
+          "floor15": 288,
+          "pcs30": 95,
+          "target_credits": 8935,
+          "end_stock": 5340,
+          "start_stock": 5860
+        },
+        "open/h3": {
+          "roots": 67,
+          "floor6": 60,
+          "floor15": 67,
+          "pcs30": 32,
+          "target_credits": 1989,
+          "end_stock": 1158,
+          "start_stock": 958
+        },
+        "open/h5": {
+          "roots": 77,
+          "floor6": 68,
+          "floor15": 77,
+          "pcs30": 19,
+          "target_credits": 2444,
+          "end_stock": 1352,
+          "start_stock": 1812
+        },
+        "open/h6": {
+          "roots": 35,
+          "floor6": 33,
+          "floor15": 35,
+          "pcs30": 8,
+          "target_credits": 1125,
+          "end_stock": 774,
+          "start_stock": 1044
+        },
+        "open/h7": {
+          "roots": 15,
+          "floor6": 15,
+          "floor15": 15,
+          "pcs30": 0,
+          "target_credits": 494,
+          "end_stock": 350,
+          "start_stock": 530
+        },
+        "open/age1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 169,
+          "end_stock": 82,
+          "start_stock": 182
+        },
+        "overhang": {
+          "roots": 87,
+          "floor6": 78,
+          "floor15": 87,
+          "pcs30": 33,
+          "target_credits": 2701,
+          "end_stock": 1638,
+          "start_stock": 1678
+        },
+        "overhang/h4": {
+          "roots": 31,
+          "floor6": 29,
+          "floor15": 31,
+          "pcs30": 16,
+          "target_credits": 945,
+          "end_stock": 652,
+          "start_stock": 622
+        },
+        "overhang/age0": {
+          "roots": 85,
+          "floor6": 76,
+          "floor15": 85,
+          "pcs30": 31,
+          "target_credits": 2641,
+          "end_stock": 1610,
+          "start_stock": 1630
+        },
+        "overhang/h3": {
+          "roots": 30,
+          "floor6": 25,
+          "floor15": 30,
+          "pcs30": 10,
+          "target_credits": 922,
+          "end_stock": 502,
+          "start_stock": 462
+        },
+        "overhang/h7": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 158,
+          "end_stock": 112,
+          "start_stock": 122
+        },
+        "open/h4": {
+          "roots": 69,
+          "floor6": 63,
+          "floor15": 69,
+          "pcs30": 27,
+          "target_credits": 2203,
+          "end_stock": 1232,
+          "start_stock": 1422
+        },
+        "overhang/h6": {
+          "roots": 8,
+          "floor6": 6,
+          "floor15": 8,
+          "pcs30": 2,
+          "target_credits": 257,
+          "end_stock": 156,
+          "start_stock": 196
+        },
+        "overhang/h5": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 4,
+          "target_credits": 361,
+          "end_stock": 184,
+          "start_stock": 254
+        },
+        "open/h1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 137,
+          "end_stock": 76,
+          "start_stock": 26
+        },
+        "sealed": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 4,
+          "target_credits": 182,
+          "end_stock": 130,
+          "start_stock": 160
+        },
+        "sealed/h5": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 118,
+          "end_stock": 92,
+          "start_stock": 112
+        },
+        "sealed/age0": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 4,
+          "target_credits": 182,
+          "end_stock": 130,
+          "start_stock": 160
+        },
+        "overhang/age1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 60,
+          "end_stock": 28,
+          "start_stock": 48
+        },
+        "overhang/h2": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 58,
+          "end_stock": 32,
+          "start_stock": 22
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 64,
+          "end_stock": 38,
+          "start_stock": 48
+        }
+      },
+      "406558542": {
+        "overhang": {
+          "roots": 66,
+          "floor6": 51,
+          "floor15": 66,
+          "pcs30": 38,
+          "target_credits": 2172,
+          "end_stock": 1030,
+          "start_stock": 1400
+        },
+        "overhang/h4": {
+          "roots": 16,
+          "floor6": 15,
+          "floor15": 16,
+          "pcs30": 10,
+          "target_credits": 536,
+          "end_stock": 232,
+          "start_stock": 312
+        },
+        "overhang/age0": {
+          "roots": 59,
+          "floor6": 44,
+          "floor15": 59,
+          "pcs30": 36,
+          "target_credits": 1939,
+          "end_stock": 886,
+          "start_stock": 1246
+        },
+        "sealed": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 4,
+          "target_credits": 293,
+          "end_stock": 140,
+          "start_stock": 210
+        },
+        "sealed/h4": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 3,
+          "target_credits": 190,
+          "end_stock": 84,
+          "start_stock": 134
+        },
+        "sealed/age0": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 4,
+          "target_credits": 293,
+          "end_stock": 140,
+          "start_stock": 210
+        },
+        "overhang/h3": {
+          "roots": 18,
+          "floor6": 18,
+          "floor15": 18,
+          "pcs30": 10,
+          "target_credits": 532,
+          "end_stock": 324,
+          "start_stock": 274
+        },
+        "open": {
+          "roots": 184,
+          "floor6": 155,
+          "floor15": 183,
+          "pcs30": 118,
+          "target_credits": 6037,
+          "end_stock": 3076,
+          "start_stock": 3436
+        },
+        "open/h2": {
+          "roots": 20,
+          "floor6": 14,
+          "floor15": 19,
+          "pcs30": 10,
+          "target_credits": 590,
+          "end_stock": 376,
+          "start_stock": 186
+        },
+        "open/age0": {
+          "roots": 182,
+          "floor6": 153,
+          "floor15": 181,
+          "pcs30": 118,
+          "target_credits": 5973,
+          "end_stock": 3020,
+          "start_stock": 3370
+        },
+        "open/h3": {
+          "roots": 36,
+          "floor6": 34,
+          "floor15": 36,
+          "pcs30": 26,
+          "target_credits": 1156,
+          "end_stock": 512,
+          "start_stock": 532
+        },
+        "open/h4": {
+          "roots": 54,
+          "floor6": 42,
+          "floor15": 54,
+          "pcs30": 33,
+          "target_credits": 1777,
+          "end_stock": 930,
+          "start_stock": 1000
+        },
+        "overhang/h2": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 25,
+          "end_stock": 12,
+          "start_stock": 12
+        },
+        "overhang/h5": {
+          "roots": 17,
+          "floor6": 11,
+          "floor15": 17,
+          "pcs30": 11,
+          "target_credits": 563,
+          "end_stock": 258,
+          "start_stock": 398
+        },
+        "open/h1": {
+          "roots": 6,
+          "floor6": 3,
+          "floor15": 6,
+          "pcs30": 4,
+          "target_credits": 167,
+          "end_stock": 110,
+          "start_stock": 30
+        },
+        "open/h5": {
+          "roots": 42,
+          "floor6": 40,
+          "floor15": 42,
+          "pcs30": 28,
+          "target_credits": 1451,
+          "end_stock": 656,
+          "start_stock": 986
+        },
+        "open/h6": {
+          "roots": 18,
+          "floor6": 14,
+          "floor15": 18,
+          "pcs30": 13,
+          "target_credits": 623,
+          "end_stock": 310,
+          "start_stock": 470
+        },
+        "overhang/h6": {
+          "roots": 11,
+          "floor6": 5,
+          "floor15": 11,
+          "pcs30": 7,
+          "target_credits": 420,
+          "end_stock": 132,
+          "start_stock": 332
+        },
+        "open/age1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 64,
+          "end_stock": 56,
+          "start_stock": 66
+        },
+        "overhang/age1": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 2,
+          "target_credits": 233,
+          "end_stock": 144,
+          "start_stock": 154
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 16,
+          "start_stock": 16
+        },
+        "overhang/h7": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 96,
+          "end_stock": 72,
+          "start_stock": 72
+        },
+        "open/h7": {
+          "roots": 8,
+          "floor6": 8,
+          "floor15": 8,
+          "pcs30": 4,
+          "target_credits": 273,
+          "end_stock": 182,
+          "start_stock": 232
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 28,
+          "start_stock": 28
+        },
+        "sealed/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 37,
+          "end_stock": 12,
+          "start_stock": 32
+        }
+      }
+    },
+    "paired_fit": {
+      "945928515": {
+        "open": {
+          "roots": 234,
+          "floor6": 191,
+          "floor15": 234,
+          "pcs30": 90,
+          "target_credits": 7503,
+          "end_stock": 4380,
+          "start_stock": 4600
+        },
+        "open/h1": {
+          "roots": 6,
+          "floor6": 3,
+          "floor15": 6,
+          "pcs30": 2,
+          "target_credits": 168,
+          "end_stock": 110,
+          "start_stock": 30
+        },
+        "open/age0": {
+          "roots": 225,
+          "floor6": 182,
+          "floor15": 225,
+          "pcs30": 85,
+          "target_credits": 7207,
+          "end_stock": 4192,
+          "start_stock": 4372
+        },
+        "open/h4": {
+          "roots": 65,
+          "floor6": 54,
+          "floor15": 65,
+          "pcs30": 23,
+          "target_credits": 2066,
+          "end_stock": 1338,
+          "start_stock": 1268
+        },
+        "open/h6": {
+          "roots": 28,
+          "floor6": 26,
+          "floor15": 28,
+          "pcs30": 10,
+          "target_credits": 956,
+          "end_stock": 450,
+          "start_stock": 720
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 4,
+          "target_credits": 234,
+          "end_stock": 138,
+          "start_stock": 218
+        },
+        "open/h5": {
+          "roots": 56,
+          "floor6": 43,
+          "floor15": 56,
+          "pcs30": 27,
+          "target_credits": 1865,
+          "end_stock": 992,
+          "start_stock": 1352
+        },
+        "overhang": {
+          "roots": 66,
+          "floor6": 50,
+          "floor15": 66,
+          "pcs30": 27,
+          "target_credits": 2113,
+          "end_stock": 1242,
+          "start_stock": 1312
+        },
+        "overhang/h5": {
+          "roots": 13,
+          "floor6": 10,
+          "floor15": 13,
+          "pcs30": 5,
+          "target_credits": 441,
+          "end_stock": 238,
+          "start_stock": 358
+        },
+        "overhang/age0": {
+          "roots": 65,
+          "floor6": 49,
+          "floor15": 65,
+          "pcs30": 27,
+          "target_credits": 2083,
+          "end_stock": 1214,
+          "start_stock": 1294
+        },
+        "overhang/h6": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 167,
+          "end_stock": 88,
+          "start_stock": 138
+        },
+        "open/h3": {
+          "roots": 53,
+          "floor6": 42,
+          "floor15": 53,
+          "pcs30": 18,
+          "target_credits": 1656,
+          "end_stock": 908,
+          "start_stock": 808
+        },
+        "overhang/h3": {
+          "roots": 17,
+          "floor6": 11,
+          "floor15": 17,
+          "pcs30": 7,
+          "target_credits": 529,
+          "end_stock": 340,
+          "start_stock": 260
+        },
+        "overhang/h4": {
+          "roots": 22,
+          "floor6": 16,
+          "floor15": 22,
+          "pcs30": 9,
+          "target_credits": 700,
+          "end_stock": 398,
+          "start_stock": 418
+        },
+        "open/h2": {
+          "roots": 19,
+          "floor6": 16,
+          "floor15": 19,
+          "pcs30": 6,
+          "target_credits": 558,
+          "end_stock": 444,
+          "start_stock": 204
+        },
+        "overhang/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 102,
+          "end_stock": 54,
+          "start_stock": 84
+        },
+        "open/age1": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 5,
+          "target_credits": 296,
+          "end_stock": 188,
+          "start_stock": 228
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 30,
+          "end_stock": 28,
+          "start_stock": 18
+        },
+        "sealed": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 140,
+          "end_stock": 68,
+          "start_stock": 158
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 20,
+          "start_stock": 20
+        },
+        "sealed/age0": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 140,
+          "end_stock": 68,
+          "start_stock": 158
+        },
+        "overhang/h2": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 3,
+          "target_credits": 174,
+          "end_stock": 124,
+          "start_stock": 54
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 12,
+          "start_stock": 42
+        },
+        "sealed/h7": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 70,
+          "end_stock": 36,
+          "start_stock": 96
+        }
+      },
+      "109693629": {
+        "overhang": {
+          "roots": 121,
+          "floor6": 82,
+          "floor15": 121,
+          "pcs30": 47,
+          "target_credits": 4019,
+          "end_stock": 2232,
+          "start_stock": 3062
+        },
+        "overhang/h4": {
+          "roots": 48,
+          "floor6": 36,
+          "floor15": 48,
+          "pcs30": 10,
+          "target_credits": 1525,
+          "end_stock": 938,
+          "start_stock": 958
+        },
+        "overhang/age0": {
+          "roots": 101,
+          "floor6": 64,
+          "floor15": 101,
+          "pcs30": 39,
+          "target_credits": 3320,
+          "end_stock": 1902,
+          "start_stock": 2362
+        },
+        "open": {
+          "roots": 212,
+          "floor6": 183,
+          "floor15": 209,
+          "pcs30": 75,
+          "target_credits": 6920,
+          "end_stock": 4138,
+          "start_stock": 4368
+        },
+        "open/h3": {
+          "roots": 48,
+          "floor6": 41,
+          "floor15": 47,
+          "pcs30": 13,
+          "target_credits": 1505,
+          "end_stock": 938,
+          "start_stock": 738
+        },
+        "open/age0": {
+          "roots": 207,
+          "floor6": 178,
+          "floor15": 204,
+          "pcs30": 70,
+          "target_credits": 6732,
+          "end_stock": 4062,
+          "start_stock": 4262
+        },
+        "open/h6": {
+          "roots": 29,
+          "floor6": 26,
+          "floor15": 29,
+          "pcs30": 14,
+          "target_credits": 965,
+          "end_stock": 618,
+          "start_stock": 838
+        },
+        "open/h7": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 5,
+          "target_credits": 317,
+          "end_stock": 180,
+          "start_stock": 290
+        },
+        "overhang/h5": {
+          "roots": 28,
+          "floor6": 16,
+          "floor15": 28,
+          "pcs30": 17,
+          "target_credits": 978,
+          "end_stock": 486,
+          "start_stock": 766
+        },
+        "open/h4": {
+          "roots": 62,
+          "floor6": 51,
+          "floor15": 60,
+          "pcs30": 20,
+          "target_credits": 2064,
+          "end_stock": 1168,
+          "start_stock": 1228
+        },
+        "overhang/h3": {
+          "roots": 11,
+          "floor6": 5,
+          "floor15": 11,
+          "pcs30": 6,
+          "target_credits": 367,
+          "end_stock": 146,
+          "start_stock": 186
+        },
+        "overhang/h7": {
+          "roots": 14,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 8,
+          "target_credits": 490,
+          "end_stock": 284,
+          "start_stock": 524
+        },
+        "open/h5": {
+          "roots": 46,
+          "floor6": 41,
+          "floor15": 46,
+          "pcs30": 18,
+          "target_credits": 1516,
+          "end_stock": 892,
+          "start_stock": 1082
+        },
+        "open/age1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 5,
+          "target_credits": 188,
+          "end_stock": 76,
+          "start_stock": 106
+        },
+        "overhang/h6": {
+          "roots": 20,
+          "floor6": 12,
+          "floor15": 20,
+          "pcs30": 6,
+          "target_credits": 659,
+          "end_stock": 378,
+          "start_stock": 628
+        },
+        "overhang/age1": {
+          "roots": 20,
+          "floor6": 18,
+          "floor15": 20,
+          "pcs30": 8,
+          "target_credits": 699,
+          "end_stock": 330,
+          "start_stock": 700
+        },
+        "open/h2": {
+          "roots": 17,
+          "floor6": 14,
+          "floor15": 17,
+          "pcs30": 5,
+          "target_credits": 525,
+          "end_stock": 316,
+          "start_stock": 186
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 28,
+          "end_stock": 26,
+          "start_stock": 6
+        }
+      },
+      "1196208256": {
+        "open": {
+          "roots": 152,
+          "floor6": 131,
+          "floor15": 151,
+          "pcs30": 93,
+          "target_credits": 5144,
+          "end_stock": 2380,
+          "start_stock": 2970
+        },
+        "open/h2": {
+          "roots": 13,
+          "floor6": 10,
+          "floor15": 12,
+          "pcs30": 6,
+          "target_credits": 407,
+          "end_stock": 200,
+          "start_stock": 130
+        },
+        "open/age0": {
+          "roots": 147,
+          "floor6": 129,
+          "floor15": 146,
+          "pcs30": 88,
+          "target_credits": 4949,
+          "end_stock": 2322,
+          "start_stock": 2832
+        },
+        "open/h3": {
+          "roots": 39,
+          "floor6": 31,
+          "floor15": 39,
+          "pcs30": 23,
+          "target_credits": 1280,
+          "end_stock": 600,
+          "start_stock": 580
+        },
+        "open/h5": {
+          "roots": 43,
+          "floor6": 38,
+          "floor15": 43,
+          "pcs30": 26,
+          "target_credits": 1484,
+          "end_stock": 700,
+          "start_stock": 1100
+        },
+        "open/h1": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 4,
+          "target_credits": 197,
+          "end_stock": 154,
+          "start_stock": 34
+        },
+        "open/h4": {
+          "roots": 37,
+          "floor6": 32,
+          "floor15": 37,
+          "pcs30": 29,
+          "target_credits": 1325,
+          "end_stock": 528,
+          "start_stock": 728
+        },
+        "overhang": {
+          "roots": 66,
+          "floor6": 37,
+          "floor15": 50,
+          "pcs30": 39,
+          "target_credits": 2149,
+          "end_stock": 1284,
+          "start_stock": 1654
+        },
+        "overhang/h3": {
+          "roots": 12,
+          "floor6": 8,
+          "floor15": 11,
+          "pcs30": 6,
+          "target_credits": 372,
+          "end_stock": 220,
+          "start_stock": 190
+        },
+        "overhang/age0": {
+          "roots": 48,
+          "floor6": 31,
+          "floor15": 38,
+          "pcs30": 21,
+          "target_credits": 1554,
+          "end_stock": 894,
+          "start_stock": 1084
+        },
+        "overhang/h4": {
+          "roots": 23,
+          "floor6": 17,
+          "floor15": 21,
+          "pcs30": 16,
+          "target_credits": 744,
+          "end_stock": 440,
+          "start_stock": 500
+        },
+        "overhang/h6": {
+          "roots": 10,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 4,
+          "target_credits": 345,
+          "end_stock": 222,
+          "start_stock": 342
+        },
+        "overhang/h5": {
+          "roots": 12,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 5,
+          "target_credits": 402,
+          "end_stock": 208,
+          "start_stock": 358
+        },
+        "overhang/age1": {
+          "roots": 10,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 10,
+          "target_credits": 342,
+          "end_stock": 190,
+          "start_stock": 360
+        },
+        "overhang/h7": {
+          "roots": 6,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 6,
+          "target_credits": 206,
+          "end_stock": 112,
+          "start_stock": 232
+        },
+        "overhang/age2": {
+          "roots": 7,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 7,
+          "target_credits": 225,
+          "end_stock": 162,
+          "start_stock": 182
+        },
+        "open/age2": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 105,
+          "end_stock": 38,
+          "start_stock": 78
+        },
+        "overhang/age3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 28,
+          "end_stock": 38,
+          "start_stock": 28
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 80,
+          "end_stock": 82,
+          "start_stock": 32
+        },
+        "open/h6": {
+          "roots": 8,
+          "floor6": 8,
+          "floor15": 8,
+          "pcs30": 4,
+          "target_credits": 266,
+          "end_stock": 106,
+          "start_stock": 216
+        },
+        "sealed": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 105,
+          "end_stock": 74,
+          "start_stock": 74
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 24,
+          "start_stock": 24
+        },
+        "sealed/age0": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 105,
+          "end_stock": 74,
+          "start_stock": 74
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 28,
+          "start_stock": 28
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 35,
+          "end_stock": 22,
+          "start_stock": 22
+        },
+        "open/age1": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 90,
+          "end_stock": 20,
+          "start_stock": 60
+        },
+        "open/h7": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 185,
+          "end_stock": 92,
+          "start_stock": 182
+        }
+      },
+      "1232709899": {
+        "open": {
+          "roots": 195,
+          "floor6": 171,
+          "floor15": 192,
+          "pcs30": 77,
+          "target_credits": 6269,
+          "end_stock": 3396,
+          "start_stock": 3666
+        },
+        "open/h5": {
+          "roots": 47,
+          "floor6": 40,
+          "floor15": 47,
+          "pcs30": 12,
+          "target_credits": 1506,
+          "end_stock": 844,
+          "start_stock": 1094
+        },
+        "open/age0": {
+          "roots": 187,
+          "floor6": 165,
+          "floor15": 184,
+          "pcs30": 77,
+          "target_credits": 5995,
+          "end_stock": 3256,
+          "start_stock": 3386
+        },
+        "open/h4": {
+          "roots": 63,
+          "floor6": 57,
+          "floor15": 62,
+          "pcs30": 27,
+          "target_credits": 2031,
+          "end_stock": 1148,
+          "start_stock": 1168
+        },
+        "open/h7": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 1,
+          "target_credits": 345,
+          "end_stock": 200,
+          "start_stock": 310
+        },
+        "overhang": {
+          "roots": 83,
+          "floor6": 65,
+          "floor15": 80,
+          "pcs30": 27,
+          "target_credits": 2670,
+          "end_stock": 1458,
+          "start_stock": 1778
+        },
+        "overhang/h5": {
+          "roots": 16,
+          "floor6": 15,
+          "floor15": 16,
+          "pcs30": 3,
+          "target_credits": 521,
+          "end_stock": 282,
+          "start_stock": 352
+        },
+        "overhang/age0": {
+          "roots": 76,
+          "floor6": 60,
+          "floor15": 73,
+          "pcs30": 24,
+          "target_credits": 2435,
+          "end_stock": 1306,
+          "start_stock": 1576
+        },
+        "open/h3": {
+          "roots": 39,
+          "floor6": 36,
+          "floor15": 38,
+          "pcs30": 21,
+          "target_credits": 1241,
+          "end_stock": 578,
+          "start_stock": 508
+        },
+        "overhang/h4": {
+          "roots": 32,
+          "floor6": 24,
+          "floor15": 30,
+          "pcs30": 14,
+          "target_credits": 1027,
+          "end_stock": 516,
+          "start_stock": 646
+        },
+        "open/h2": {
+          "roots": 15,
+          "floor6": 10,
+          "floor15": 14,
+          "pcs30": 8,
+          "target_credits": 456,
+          "end_stock": 218,
+          "start_stock": 138
+        },
+        "overhang/h3": {
+          "roots": 11,
+          "floor6": 9,
+          "floor15": 11,
+          "pcs30": 4,
+          "target_credits": 330,
+          "end_stock": 174,
+          "start_stock": 164
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 114,
+          "end_stock": 68,
+          "start_stock": 18
+        },
+        "overhang/h2": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 146,
+          "end_stock": 84,
+          "start_stock": 44
+        },
+        "sealed": {
+          "roots": 9,
+          "floor6": 7,
+          "floor15": 9,
+          "pcs30": 3,
+          "target_credits": 306,
+          "end_stock": 138,
+          "start_stock": 218
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 29,
+          "end_stock": 22,
+          "start_stock": 12
+        },
+        "sealed/age0": {
+          "roots": 8,
+          "floor6": 7,
+          "floor15": 8,
+          "pcs30": 3,
+          "target_credits": 270,
+          "end_stock": 128,
+          "start_stock": 188
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 6,
+          "start_stock": 16
+        },
+        "sealed/h6": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 71,
+          "end_stock": 20,
+          "start_stock": 50
+        },
+        "open/h6": {
+          "roots": 17,
+          "floor6": 17,
+          "floor15": 17,
+          "pcs30": 7,
+          "target_credits": 576,
+          "end_stock": 340,
+          "start_stock": 430
+        },
+        "overhang/h6": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 4,
+          "target_credits": 341,
+          "end_stock": 226,
+          "start_stock": 286
+        },
+        "overhang/age1": {
+          "roots": 7,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 3,
+          "target_credits": 235,
+          "end_stock": 152,
+          "start_stock": 202
+        },
+        "overhang/h7": {
+          "roots": 9,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 2,
+          "target_credits": 305,
+          "end_stock": 176,
+          "start_stock": 286
+        },
+        "sealed/h7": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 3,
+          "target_credits": 140,
+          "end_stock": 74,
+          "start_stock": 114
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 16,
+          "start_stock": 26
+        },
+        "open/age1": {
+          "roots": 7,
+          "floor6": 5,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 236,
+          "end_stock": 122,
+          "start_stock": 232
+        },
+        "sealed/age1": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 36,
+          "end_stock": 10,
+          "start_stock": 30
+        },
+        "open/age2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 38,
+          "end_stock": 18,
+          "start_stock": 48
+        }
+      },
+      "2028617752": {
+        "open": {
+          "roots": 139,
+          "floor6": 125,
+          "floor15": 139,
+          "pcs30": 99,
+          "target_credits": 4506,
+          "end_stock": 2232,
+          "start_stock": 2762
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 16,
+          "start_stock": 6
+        },
+        "open/age0": {
+          "roots": 136,
+          "floor6": 122,
+          "floor15": 136,
+          "pcs30": 97,
+          "target_credits": 4403,
+          "end_stock": 2198,
+          "start_stock": 2688
+        },
+        "open/h3": {
+          "roots": 25,
+          "floor6": 21,
+          "floor15": 25,
+          "pcs30": 19,
+          "target_credits": 778,
+          "end_stock": 466,
+          "start_stock": 356
+        },
+        "open/h4": {
+          "roots": 52,
+          "floor6": 47,
+          "floor15": 52,
+          "pcs30": 38,
+          "target_credits": 1647,
+          "end_stock": 970,
+          "start_stock": 990
+        },
+        "open/h5": {
+          "roots": 34,
+          "floor6": 32,
+          "floor15": 34,
+          "pcs30": 26,
+          "target_credits": 1152,
+          "end_stock": 446,
+          "start_stock": 816
+        },
+        "overhang": {
+          "roots": 50,
+          "floor6": 39,
+          "floor15": 50,
+          "pcs30": 32,
+          "target_credits": 1571,
+          "end_stock": 916,
+          "start_stock": 1056
+        },
+        "overhang/h4": {
+          "roots": 18,
+          "floor6": 13,
+          "floor15": 18,
+          "pcs30": 12,
+          "target_credits": 542,
+          "end_stock": 372,
+          "start_stock": 362
+        },
+        "overhang/age0": {
+          "roots": 49,
+          "floor6": 38,
+          "floor15": 49,
+          "pcs30": 32,
+          "target_credits": 1540,
+          "end_stock": 890,
+          "start_stock": 1030
+        },
+        "overhang/h7": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 150,
+          "end_stock": 100,
+          "start_stock": 130
+        },
+        "sealed": {
+          "roots": 8,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 2,
+          "target_credits": 254,
+          "end_stock": 146,
+          "start_stock": 156
+        },
+        "sealed/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 31,
+          "end_stock": 22,
+          "start_stock": 22
+        },
+        "sealed/age0": {
+          "roots": 8,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 2,
+          "target_credits": 254,
+          "end_stock": 146,
+          "start_stock": 156
+        },
+        "open/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 103,
+          "end_stock": 34,
+          "start_stock": 74
+        },
+        "open/h6": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 6,
+          "target_credits": 309,
+          "end_stock": 102,
+          "start_stock": 262
+        },
+        "open/h2": {
+          "roots": 11,
+          "floor6": 8,
+          "floor15": 11,
+          "pcs30": 5,
+          "target_credits": 332,
+          "end_stock": 144,
+          "start_stock": 94
+        },
+        "overhang/h2": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 165,
+          "end_stock": 62,
+          "start_stock": 62
+        },
+        "overhang/h5": {
+          "roots": 13,
+          "floor6": 9,
+          "floor15": 13,
+          "pcs30": 8,
+          "target_credits": 431,
+          "end_stock": 234,
+          "start_stock": 314
+        },
+        "overhang/h3": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 111,
+          "end_stock": 96,
+          "start_stock": 66
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 26,
+          "start_stock": 26
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 60,
+          "end_stock": 56,
+          "start_stock": 36
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 28,
+          "end_stock": 24,
+          "start_stock": 14
+        },
+        "sealed/h5": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 102,
+          "end_stock": 36,
+          "start_stock": 66
+        },
+        "open/h7": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 4,
+          "target_credits": 255,
+          "end_stock": 88,
+          "start_stock": 238
+        },
+        "overhang/h6": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 172,
+          "end_stock": 52,
+          "start_stock": 122
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 8,
+          "start_stock": 18
+        }
+      },
+      "1617156585": {
+        "open": {
+          "roots": 140,
+          "floor6": 111,
+          "floor15": 140,
+          "pcs30": 56,
+          "target_credits": 4257,
+          "end_stock": 2828,
+          "start_stock": 2868
+        },
+        "open/h2": {
+          "roots": 19,
+          "floor6": 10,
+          "floor15": 19,
+          "pcs30": 11,
+          "target_credits": 537,
+          "end_stock": 434,
+          "start_stock": 194
+        },
+        "open/age0": {
+          "roots": 139,
+          "floor6": 110,
+          "floor15": 139,
+          "pcs30": 56,
+          "target_credits": 4222,
+          "end_stock": 2816,
+          "start_stock": 2816
+        },
+        "open/h3": {
+          "roots": 28,
+          "floor6": 22,
+          "floor15": 28,
+          "pcs30": 11,
+          "target_credits": 824,
+          "end_stock": 580,
+          "start_stock": 450
+        },
+        "open/h4": {
+          "roots": 39,
+          "floor6": 33,
+          "floor15": 39,
+          "pcs30": 21,
+          "target_credits": 1191,
+          "end_stock": 812,
+          "start_stock": 792
+        },
+        "open/h5": {
+          "roots": 26,
+          "floor6": 19,
+          "floor15": 26,
+          "pcs30": 9,
+          "target_credits": 788,
+          "end_stock": 510,
+          "start_stock": 610
+        },
+        "open/h6": {
+          "roots": 16,
+          "floor6": 15,
+          "floor15": 16,
+          "pcs30": 3,
+          "target_credits": 512,
+          "end_stock": 278,
+          "start_stock": 478
+        },
+        "overhang": {
+          "roots": 37,
+          "floor6": 35,
+          "floor15": 37,
+          "pcs30": 25,
+          "target_credits": 1228,
+          "end_stock": 594,
+          "start_stock": 794
+        },
+        "overhang/h6": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 176,
+          "end_stock": 44,
+          "start_stock": 144
+        },
+        "overhang/age0": {
+          "roots": 37,
+          "floor6": 35,
+          "floor15": 37,
+          "pcs30": 25,
+          "target_credits": 1228,
+          "end_stock": 594,
+          "start_stock": 794
+        },
+        "open/h7": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 0,
+          "target_credits": 375,
+          "end_stock": 198,
+          "start_stock": 338
+        },
+        "open/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 12,
+          "start_stock": 52
+        },
+        "overhang/h4": {
+          "roots": 12,
+          "floor6": 12,
+          "floor15": 12,
+          "pcs30": 6,
+          "target_credits": 365,
+          "end_stock": 282,
+          "start_stock": 252
+        },
+        "overhang/h7": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 71,
+          "end_stock": 28,
+          "start_stock": 68
+        },
+        "overhang/h5": {
+          "roots": 8,
+          "floor6": 7,
+          "floor15": 8,
+          "pcs30": 6,
+          "target_credits": 302,
+          "end_stock": 92,
+          "start_stock": 182
+        },
+        "overhang/h2": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 0,
+          "start_stock": 10
+        },
+        "overhang/h3": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 7,
+          "target_credits": 281,
+          "end_stock": 148,
+          "start_stock": 138
+        },
+        "sealed": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 183,
+          "end_stock": 28,
+          "start_stock": 108
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 80,
+          "end_stock": 4,
+          "start_stock": 44
+        },
+        "sealed/age0": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 4,
+          "target_credits": 183,
+          "end_stock": 28,
+          "start_stock": 108
+        },
+        "sealed/h5": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 40,
+          "end_stock": 8,
+          "start_stock": 28
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 63,
+          "end_stock": 16,
+          "start_stock": 36
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 30,
+          "end_stock": 16,
+          "start_stock": 6
+        }
+      },
+      "393347703": {
+        "open": {
+          "roots": 181,
+          "floor6": 154,
+          "floor15": 181,
+          "pcs30": 71,
+          "target_credits": 5857,
+          "end_stock": 3086,
+          "start_stock": 3676
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 80,
+          "end_stock": 68,
+          "start_stock": 18
+        },
+        "open/age0": {
+          "roots": 176,
+          "floor6": 149,
+          "floor15": 176,
+          "pcs30": 68,
+          "target_credits": 5668,
+          "end_stock": 3038,
+          "start_stock": 3518
+        },
+        "sealed": {
+          "roots": 10,
+          "floor6": 5,
+          "floor15": 10,
+          "pcs30": 5,
+          "target_credits": 318,
+          "end_stock": 258,
+          "start_stock": 218
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 28,
+          "end_stock": 30,
+          "start_stock": 10
+        },
+        "sealed/age0": {
+          "roots": 10,
+          "floor6": 5,
+          "floor15": 10,
+          "pcs30": 5,
+          "target_credits": 318,
+          "end_stock": 258,
+          "start_stock": 218
+        },
+        "sealed/h4": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 96,
+          "end_stock": 74,
+          "start_stock": 54
+        },
+        "open/h3": {
+          "roots": 36,
+          "floor6": 27,
+          "floor15": 36,
+          "pcs30": 12,
+          "target_credits": 1079,
+          "end_stock": 620,
+          "start_stock": 520
+        },
+        "open/h4": {
+          "roots": 55,
+          "floor6": 45,
+          "floor15": 55,
+          "pcs30": 28,
+          "target_credits": 1813,
+          "end_stock": 914,
+          "start_stock": 1104
+        },
+        "open/h7": {
+          "roots": 25,
+          "floor6": 25,
+          "floor15": 25,
+          "pcs30": 4,
+          "target_credits": 852,
+          "end_stock": 446,
+          "start_stock": 716
+        },
+        "open/h5": {
+          "roots": 33,
+          "floor6": 33,
+          "floor15": 33,
+          "pcs30": 11,
+          "target_credits": 1093,
+          "end_stock": 552,
+          "start_stock": 792
+        },
+        "overhang": {
+          "roots": 58,
+          "floor6": 51,
+          "floor15": 58,
+          "pcs30": 24,
+          "target_credits": 1810,
+          "end_stock": 1092,
+          "start_stock": 1142
+        },
+        "overhang/h3": {
+          "roots": 11,
+          "floor6": 8,
+          "floor15": 11,
+          "pcs30": 7,
+          "target_credits": 344,
+          "end_stock": 186,
+          "start_stock": 176
+        },
+        "overhang/age0": {
+          "roots": 58,
+          "floor6": 51,
+          "floor15": 58,
+          "pcs30": 24,
+          "target_credits": 1810,
+          "end_stock": 1092,
+          "start_stock": 1142
+        },
+        "overhang/h4": {
+          "roots": 17,
+          "floor6": 16,
+          "floor15": 17,
+          "pcs30": 5,
+          "target_credits": 529,
+          "end_stock": 258,
+          "start_stock": 328
+        },
+        "overhang/h5": {
+          "roots": 14,
+          "floor6": 12,
+          "floor15": 14,
+          "pcs30": 6,
+          "target_credits": 454,
+          "end_stock": 310,
+          "start_stock": 350
+        },
+        "open/age1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 189,
+          "end_stock": 48,
+          "start_stock": 158
+        },
+        "open/h6": {
+          "roots": 12,
+          "floor6": 12,
+          "floor15": 12,
+          "pcs30": 7,
+          "target_credits": 418,
+          "end_stock": 206,
+          "start_stock": 346
+        },
+        "open/h2": {
+          "roots": 17,
+          "floor6": 11,
+          "floor15": 17,
+          "pcs30": 9,
+          "target_credits": 522,
+          "end_stock": 280,
+          "start_stock": 180
+        },
+        "overhang/h2": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 2,
+          "target_credits": 182,
+          "end_stock": 98,
+          "start_stock": 68
+        },
+        "overhang/h6": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 4,
+          "target_credits": 211,
+          "end_stock": 146,
+          "start_stock": 156
+        },
+        "overhang/h7": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 90,
+          "end_stock": 94,
+          "start_stock": 64
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 20,
+          "start_stock": 20
+        },
+        "sealed/h5": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 4,
+          "target_credits": 133,
+          "end_stock": 100,
+          "start_stock": 110
+        },
+        "sealed/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 28,
+          "end_stock": 34,
+          "start_stock": 24
+        }
+      },
+      "1399825370": {
+        "open": {
+          "roots": 241,
+          "floor6": 182,
+          "floor15": 237,
+          "pcs30": 53,
+          "target_credits": 7774,
+          "end_stock": 4830,
+          "start_stock": 5290
+        },
+        "open/h2": {
+          "roots": 14,
+          "floor6": 6,
+          "floor15": 13,
+          "pcs30": 5,
+          "target_credits": 415,
+          "end_stock": 288,
+          "start_stock": 128
+        },
+        "open/age0": {
+          "roots": 221,
+          "floor6": 165,
+          "floor15": 217,
+          "pcs30": 45,
+          "target_credits": 7093,
+          "end_stock": 4454,
+          "start_stock": 4744
+        },
+        "open/h5": {
+          "roots": 76,
+          "floor6": 61,
+          "floor15": 74,
+          "pcs30": 18,
+          "target_credits": 2536,
+          "end_stock": 1412,
+          "start_stock": 1852
+        },
+        "open/h6": {
+          "roots": 27,
+          "floor6": 25,
+          "floor15": 27,
+          "pcs30": 6,
+          "target_credits": 905,
+          "end_stock": 508,
+          "start_stock": 708
+        },
+        "overhang": {
+          "roots": 73,
+          "floor6": 60,
+          "floor15": 71,
+          "pcs30": 19,
+          "target_credits": 2372,
+          "end_stock": 1536,
+          "start_stock": 1706
+        },
+        "overhang/h6": {
+          "roots": 7,
+          "floor6": 6,
+          "floor15": 7,
+          "pcs30": 2,
+          "target_credits": 234,
+          "end_stock": 110,
+          "start_stock": 170
+        },
+        "overhang/age0": {
+          "roots": 68,
+          "floor6": 55,
+          "floor15": 66,
+          "pcs30": 19,
+          "target_credits": 2186,
+          "end_stock": 1486,
+          "start_stock": 1566
+        },
+        "open/h7": {
+          "roots": 31,
+          "floor6": 28,
+          "floor15": 31,
+          "pcs30": 5,
+          "target_credits": 1020,
+          "end_stock": 712,
+          "start_stock": 922
+        },
+        "sealed": {
+          "roots": 23,
+          "floor6": 10,
+          "floor15": 23,
+          "pcs30": 0,
+          "target_credits": 756,
+          "end_stock": 528,
+          "start_stock": 628
+        },
+        "sealed/h7": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 0,
+          "target_credits": 200,
+          "end_stock": 124,
+          "start_stock": 184
+        },
+        "sealed/age0": {
+          "roots": 16,
+          "floor6": 7,
+          "floor15": 16,
+          "pcs30": 0,
+          "target_credits": 520,
+          "end_stock": 372,
+          "start_stock": 422
+        },
+        "overhang/h5": {
+          "roots": 23,
+          "floor6": 22,
+          "floor15": 23,
+          "pcs30": 6,
+          "target_credits": 733,
+          "end_stock": 564,
+          "start_stock": 604
+        },
+        "open/h3": {
+          "roots": 36,
+          "floor6": 22,
+          "floor15": 36,
+          "pcs30": 10,
+          "target_credits": 1096,
+          "end_stock": 708,
+          "start_stock": 538
+        },
+        "overhang/h3": {
+          "roots": 15,
+          "floor6": 10,
+          "floor15": 15,
+          "pcs30": 5,
+          "target_credits": 478,
+          "end_stock": 270,
+          "start_stock": 250
+        },
+        "overhang/h4": {
+          "roots": 14,
+          "floor6": 10,
+          "floor15": 12,
+          "pcs30": 4,
+          "target_credits": 461,
+          "end_stock": 268,
+          "start_stock": 288
+        },
+        "open/h4": {
+          "roots": 57,
+          "floor6": 40,
+          "floor15": 56,
+          "pcs30": 9,
+          "target_credits": 1802,
+          "end_stock": 1202,
+          "start_stock": 1142
+        },
+        "overhang/h7": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 2,
+          "target_credits": 380,
+          "end_stock": 238,
+          "start_stock": 358
+        },
+        "sealed/h5": {
+          "roots": 7,
+          "floor6": 3,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 232,
+          "end_stock": 144,
+          "start_stock": 174
+        },
+        "sealed/h4": {
+          "roots": 5,
+          "floor6": 1,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 160,
+          "end_stock": 122,
+          "start_stock": 122
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 32,
+          "end_stock": 18,
+          "start_stock": 18
+        },
+        "sealed/age1": {
+          "roots": 7,
+          "floor6": 3,
+          "floor15": 7,
+          "pcs30": 0,
+          "target_credits": 236,
+          "end_stock": 156,
+          "start_stock": 206
+        },
+        "open/age1": {
+          "roots": 20,
+          "floor6": 17,
+          "floor15": 20,
+          "pcs30": 8,
+          "target_credits": 681,
+          "end_stock": 376,
+          "start_stock": 546
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 86,
+          "end_stock": 86,
+          "start_stock": 36
+        },
+        "sealed/h6": {
+          "roots": 4,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 132,
+          "end_stock": 120,
+          "start_stock": 130
+        },
+        "overhang/age1": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 186,
+          "end_stock": 50,
+          "start_stock": 140
+        }
+      },
+      "739068403": {
+        "open": {
+          "roots": 184,
+          "floor6": 173,
+          "floor15": 184,
+          "pcs30": 124,
+          "target_credits": 6109,
+          "end_stock": 2728,
+          "start_stock": 3608
+        },
+        "open/h4": {
+          "roots": 55,
+          "floor6": 54,
+          "floor15": 55,
+          "pcs30": 34,
+          "target_credits": 1793,
+          "end_stock": 940,
+          "start_stock": 1070
+        },
+        "open/age0": {
+          "roots": 181,
+          "floor6": 170,
+          "floor15": 181,
+          "pcs30": 121,
+          "target_credits": 6018,
+          "end_stock": 2648,
+          "start_stock": 3518
+        },
+        "open/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 91,
+          "end_stock": 80,
+          "start_stock": 90
+        },
+        "open/h5": {
+          "roots": 36,
+          "floor6": 36,
+          "floor15": 36,
+          "pcs30": 32,
+          "target_credits": 1284,
+          "end_stock": 448,
+          "start_stock": 918
+        },
+        "open/h3": {
+          "roots": 40,
+          "floor6": 34,
+          "floor15": 40,
+          "pcs30": 20,
+          "target_credits": 1270,
+          "end_stock": 570,
+          "start_stock": 560
+        },
+        "overhang": {
+          "roots": 61,
+          "floor6": 59,
+          "floor15": 61,
+          "pcs30": 37,
+          "target_credits": 1924,
+          "end_stock": 974,
+          "start_stock": 1214
+        },
+        "overhang/h3": {
+          "roots": 14,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 8,
+          "target_credits": 430,
+          "end_stock": 230,
+          "start_stock": 220
+        },
+        "overhang/age0": {
+          "roots": 61,
+          "floor6": 59,
+          "floor15": 61,
+          "pcs30": 37,
+          "target_credits": 1924,
+          "end_stock": 974,
+          "start_stock": 1214
+        },
+        "overhang/h4": {
+          "roots": 25,
+          "floor6": 25,
+          "floor15": 25,
+          "pcs30": 13,
+          "target_credits": 791,
+          "end_stock": 386,
+          "start_stock": 466
+        },
+        "overhang/h5": {
+          "roots": 11,
+          "floor6": 11,
+          "floor15": 11,
+          "pcs30": 11,
+          "target_credits": 351,
+          "end_stock": 202,
+          "start_stock": 282
+        },
+        "open/h2": {
+          "roots": 21,
+          "floor6": 19,
+          "floor15": 21,
+          "pcs30": 13,
+          "target_credits": 622,
+          "end_stock": 380,
+          "start_stock": 210
+        },
+        "overhang/h2": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 120,
+          "end_stock": 50,
+          "start_stock": 40
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 114,
+          "end_stock": 68,
+          "start_stock": 18
+        },
+        "open/h7": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 5,
+          "target_credits": 203,
+          "end_stock": 26,
+          "start_stock": 176
+        },
+        "sealed": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 124,
+          "end_stock": 64,
+          "start_stock": 64
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 58,
+          "end_stock": 28,
+          "start_stock": 28
+        },
+        "sealed/age0": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 124,
+          "end_stock": 64,
+          "start_stock": 64
+        },
+        "open/h6": {
+          "roots": 23,
+          "floor6": 23,
+          "floor15": 23,
+          "pcs30": 19,
+          "target_credits": 823,
+          "end_stock": 296,
+          "start_stock": 656
+        },
+        "overhang/h7": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 4,
+          "target_credits": 198,
+          "end_stock": 90,
+          "start_stock": 180
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 66,
+          "end_stock": 36,
+          "start_stock": 36
+        },
+        "overhang/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 34,
+          "end_stock": 16,
+          "start_stock": 26
+        }
+      },
+      "486539247": {
+        "open": {
+          "roots": 250,
+          "floor6": 197,
+          "floor15": 239,
+          "pcs30": 62,
+          "target_credits": 7812,
+          "end_stock": 4664,
+          "start_stock": 5144
+        },
+        "open/h2": {
+          "roots": 31,
+          "floor6": 23,
+          "floor15": 31,
+          "pcs30": 9,
+          "target_credits": 933,
+          "end_stock": 628,
+          "start_stock": 308
+        },
+        "open/age0": {
+          "roots": 229,
+          "floor6": 183,
+          "floor15": 218,
+          "pcs30": 55,
+          "target_credits": 7123,
+          "end_stock": 4348,
+          "start_stock": 4458
+        },
+        "open/h4": {
+          "roots": 58,
+          "floor6": 49,
+          "floor15": 58,
+          "pcs30": 17,
+          "target_credits": 1801,
+          "end_stock": 1164,
+          "start_stock": 1114
+        },
+        "overhang": {
+          "roots": 53,
+          "floor6": 48,
+          "floor15": 53,
+          "pcs30": 16,
+          "target_credits": 1551,
+          "end_stock": 1136,
+          "start_stock": 1016
+        },
+        "overhang/h4": {
+          "roots": 25,
+          "floor6": 22,
+          "floor15": 25,
+          "pcs30": 5,
+          "target_credits": 731,
+          "end_stock": 554,
+          "start_stock": 504
+        },
+        "overhang/age0": {
+          "roots": 52,
+          "floor6": 47,
+          "floor15": 52,
+          "pcs30": 15,
+          "target_credits": 1521,
+          "end_stock": 1108,
+          "start_stock": 988
+        },
+        "overhang/h5": {
+          "roots": 7,
+          "floor6": 6,
+          "floor15": 7,
+          "pcs30": 3,
+          "target_credits": 220,
+          "end_stock": 112,
+          "start_stock": 152
+        },
+        "overhang/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 27,
+          "end_stock": 22,
+          "start_stock": 32
+        },
+        "open/h5": {
+          "roots": 53,
+          "floor6": 41,
+          "floor15": 48,
+          "pcs30": 13,
+          "target_credits": 1698,
+          "end_stock": 958,
+          "start_stock": 1318
+        },
+        "open/h3": {
+          "roots": 58,
+          "floor6": 49,
+          "floor15": 53,
+          "pcs30": 12,
+          "target_credits": 1715,
+          "end_stock": 1118,
+          "start_stock": 818
+        },
+        "open/h6": {
+          "roots": 27,
+          "floor6": 19,
+          "floor15": 26,
+          "pcs30": 5,
+          "target_credits": 903,
+          "end_stock": 428,
+          "start_stock": 858
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 104,
+          "end_stock": 82,
+          "start_stock": 22
+        },
+        "overhang/h3": {
+          "roots": 17,
+          "floor6": 16,
+          "floor15": 17,
+          "pcs30": 6,
+          "target_credits": 495,
+          "end_stock": 358,
+          "start_stock": 278
+        },
+        "sealed": {
+          "roots": 11,
+          "floor6": 6,
+          "floor15": 11,
+          "pcs30": 1,
+          "target_credits": 328,
+          "end_stock": 276,
+          "start_stock": 296
+        },
+        "sealed/h3": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 61,
+          "end_stock": 38,
+          "start_stock": 38
+        },
+        "sealed/age0": {
+          "roots": 8,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 1,
+          "target_credits": 231,
+          "end_stock": 234,
+          "start_stock": 194
+        },
+        "sealed/h5": {
+          "roots": 4,
+          "floor6": 1,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 108,
+          "end_stock": 144,
+          "start_stock": 114
+        },
+        "open/age1": {
+          "roots": 18,
+          "floor6": 11,
+          "floor15": 18,
+          "pcs30": 7,
+          "target_credits": 592,
+          "end_stock": 264,
+          "start_stock": 554
+        },
+        "overhang/h2": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 47,
+          "end_stock": 66,
+          "start_stock": 26
+        },
+        "open/h7": {
+          "roots": 19,
+          "floor6": 13,
+          "floor15": 19,
+          "pcs30": 4,
+          "target_credits": 658,
+          "end_stock": 286,
+          "start_stock": 706
+        },
+        "sealed/h7": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 97,
+          "end_stock": 42,
+          "start_stock": 102
+        },
+        "sealed/age1": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 97,
+          "end_stock": 42,
+          "start_stock": 102
+        },
+        "open/age2": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 97,
+          "end_stock": 52,
+          "start_stock": 132
+        },
+        "overhang/h6": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 24,
+          "start_stock": 24
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 62,
+          "end_stock": 52,
+          "start_stock": 42
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 30,
+          "end_stock": 28,
+          "start_stock": 28
+        }
+      },
+      "674634441": {
+        "open": {
+          "roots": 188,
+          "floor6": 160,
+          "floor15": 186,
+          "pcs30": 79,
+          "target_credits": 5999,
+          "end_stock": 3368,
+          "start_stock": 3278
+        },
+        "open/h2": {
+          "roots": 17,
+          "floor6": 14,
+          "floor15": 17,
+          "pcs30": 5,
+          "target_credits": 501,
+          "end_stock": 334,
+          "start_stock": 164
+        },
+        "open/age0": {
+          "roots": 170,
+          "floor6": 147,
+          "floor15": 168,
+          "pcs30": 70,
+          "target_credits": 5378,
+          "end_stock": 3052,
+          "start_stock": 2882
+        },
+        "overhang": {
+          "roots": 99,
+          "floor6": 83,
+          "floor15": 93,
+          "pcs30": 49,
+          "target_credits": 3182,
+          "end_stock": 1748,
+          "start_stock": 1988
+        },
+        "overhang/h4": {
+          "roots": 33,
+          "floor6": 28,
+          "floor15": 30,
+          "pcs30": 17,
+          "target_credits": 1042,
+          "end_stock": 604,
+          "start_stock": 644
+        },
+        "overhang/age0": {
+          "roots": 99,
+          "floor6": 83,
+          "floor15": 93,
+          "pcs30": 49,
+          "target_credits": 3182,
+          "end_stock": 1748,
+          "start_stock": 1988
+        },
+        "open/h3": {
+          "roots": 51,
+          "floor6": 40,
+          "floor15": 50,
+          "pcs30": 20,
+          "target_credits": 1562,
+          "end_stock": 984,
+          "start_stock": 724
+        },
+        "open/h4": {
+          "roots": 52,
+          "floor6": 47,
+          "floor15": 51,
+          "pcs30": 22,
+          "target_credits": 1676,
+          "end_stock": 900,
+          "start_stock": 950
+        },
+        "open/h5": {
+          "roots": 40,
+          "floor6": 37,
+          "floor15": 40,
+          "pcs30": 16,
+          "target_credits": 1356,
+          "end_stock": 616,
+          "start_stock": 896
+        },
+        "overhang/h5": {
+          "roots": 26,
+          "floor6": 21,
+          "floor15": 24,
+          "pcs30": 9,
+          "target_credits": 850,
+          "end_stock": 454,
+          "start_stock": 634
+        },
+        "overhang/h3": {
+          "roots": 27,
+          "floor6": 23,
+          "floor15": 26,
+          "pcs30": 18,
+          "target_credits": 843,
+          "end_stock": 510,
+          "start_stock": 420
+        },
+        "sealed": {
+          "roots": 19,
+          "floor6": 5,
+          "floor15": 16,
+          "pcs30": 18,
+          "target_credits": 695,
+          "end_stock": 220,
+          "start_stock": 500
+        },
+        "sealed/h3": {
+          "roots": 6,
+          "floor6": 0,
+          "floor15": 4,
+          "pcs30": 5,
+          "target_credits": 211,
+          "end_stock": 44,
+          "start_stock": 114
+        },
+        "sealed/age0": {
+          "roots": 14,
+          "floor6": 4,
+          "floor15": 11,
+          "pcs30": 13,
+          "target_credits": 516,
+          "end_stock": 152,
+          "start_stock": 352
+        },
+        "overhang/h2": {
+          "roots": 6,
+          "floor6": 4,
+          "floor15": 6,
+          "pcs30": 2,
+          "target_credits": 183,
+          "end_stock": 108,
+          "start_stock": 68
+        },
+        "open/age1": {
+          "roots": 16,
+          "floor6": 11,
+          "floor15": 16,
+          "pcs30": 7,
+          "target_credits": 541,
+          "end_stock": 304,
+          "start_stock": 344
+        },
+        "open/h6": {
+          "roots": 12,
+          "floor6": 11,
+          "floor15": 12,
+          "pcs30": 9,
+          "target_credits": 428,
+          "end_stock": 218,
+          "start_stock": 298
+        },
+        "open/h7": {
+          "roots": 8,
+          "floor6": 6,
+          "floor15": 8,
+          "pcs30": 3,
+          "target_credits": 270,
+          "end_stock": 136,
+          "start_stock": 206
+        },
+        "sealed/h5": {
+          "roots": 9,
+          "floor6": 2,
+          "floor15": 8,
+          "pcs30": 9,
+          "target_credits": 336,
+          "end_stock": 120,
+          "start_stock": 270
+        },
+        "sealed/h6": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 80,
+          "end_stock": 24,
+          "start_stock": 64
+        },
+        "open/h1": {
+          "roots": 8,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 4,
+          "target_credits": 206,
+          "end_stock": 180,
+          "start_stock": 40
+        },
+        "overhang/h6": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 102,
+          "end_stock": 48,
+          "start_stock": 98
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 68,
+          "end_stock": 32,
+          "start_stock": 52
+        },
+        "sealed/age1": {
+          "roots": 5,
+          "floor6": 1,
+          "floor15": 5,
+          "pcs30": 5,
+          "target_credits": 179,
+          "end_stock": 68,
+          "start_stock": 148
+        },
+        "open/age2": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 80,
+          "end_stock": 12,
+          "start_stock": 52
+        },
+        "overhang/h7": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 162,
+          "end_stock": 24,
+          "start_stock": 124
+        }
+      },
+      "1745572020": {
+        "overhang": {
+          "roots": 88,
+          "floor6": 67,
+          "floor15": 87,
+          "pcs30": 37,
+          "target_credits": 2815,
+          "end_stock": 1520,
+          "start_stock": 1800
+        },
+        "overhang/h4": {
+          "roots": 31,
+          "floor6": 26,
+          "floor15": 31,
+          "pcs30": 6,
+          "target_credits": 935,
+          "end_stock": 672,
+          "start_stock": 622
+        },
+        "overhang/age0": {
+          "roots": 88,
+          "floor6": 67,
+          "floor15": 87,
+          "pcs30": 37,
+          "target_credits": 2815,
+          "end_stock": 1520,
+          "start_stock": 1800
+        },
+        "overhang/h2": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 142,
+          "end_stock": 76,
+          "start_stock": 56
+        },
+        "overhang/h3": {
+          "roots": 20,
+          "floor6": 13,
+          "floor15": 19,
+          "pcs30": 12,
+          "target_credits": 632,
+          "end_stock": 308,
+          "start_stock": 308
+        },
+        "open": {
+          "roots": 144,
+          "floor6": 130,
+          "floor15": 142,
+          "pcs30": 55,
+          "target_credits": 4695,
+          "end_stock": 2816,
+          "start_stock": 3136
+        },
+        "open/h2": {
+          "roots": 9,
+          "floor6": 5,
+          "floor15": 8,
+          "pcs30": 3,
+          "target_credits": 260,
+          "end_stock": 192,
+          "start_stock": 92
+        },
+        "open/age0": {
+          "roots": 137,
+          "floor6": 123,
+          "floor15": 135,
+          "pcs30": 52,
+          "target_credits": 4460,
+          "end_stock": 2694,
+          "start_stock": 2894
+        },
+        "open/h4": {
+          "roots": 25,
+          "floor6": 21,
+          "floor15": 24,
+          "pcs30": 7,
+          "target_credits": 797,
+          "end_stock": 494,
+          "start_stock": 444
+        },
+        "open/h7": {
+          "roots": 35,
+          "floor6": 35,
+          "floor15": 35,
+          "pcs30": 22,
+          "target_credits": 1226,
+          "end_stock": 560,
+          "start_stock": 1060
+        },
+        "overhang/h7": {
+          "roots": 9,
+          "floor6": 9,
+          "floor15": 9,
+          "pcs30": 8,
+          "target_credits": 338,
+          "end_stock": 56,
+          "start_stock": 256
+        },
+        "open/h6": {
+          "roots": 26,
+          "floor6": 25,
+          "floor15": 26,
+          "pcs30": 6,
+          "target_credits": 870,
+          "end_stock": 568,
+          "start_stock": 668
+        },
+        "open/h5": {
+          "roots": 26,
+          "floor6": 25,
+          "floor15": 26,
+          "pcs30": 10,
+          "target_credits": 870,
+          "end_stock": 478,
+          "start_stock": 578
+        },
+        "open/h3": {
+          "roots": 20,
+          "floor6": 18,
+          "floor15": 20,
+          "pcs30": 4,
+          "target_credits": 576,
+          "end_stock": 490,
+          "start_stock": 280
+        },
+        "overhang/h5": {
+          "roots": 13,
+          "floor6": 7,
+          "floor15": 13,
+          "pcs30": 6,
+          "target_credits": 423,
+          "end_stock": 220,
+          "start_stock": 270
+        },
+        "open/h1": {
+          "roots": 3,
+          "floor6": 1,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 96,
+          "end_stock": 34,
+          "start_stock": 14
+        },
+        "sealed": {
+          "roots": 7,
+          "floor6": 2,
+          "floor15": 7,
+          "pcs30": 1,
+          "target_credits": 224,
+          "end_stock": 162,
+          "start_stock": 212
+        },
+        "sealed/h4": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 30,
+          "end_stock": 24,
+          "start_stock": 24
+        },
+        "sealed/age0": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 5,
+          "pcs30": 1,
+          "target_credits": 166,
+          "end_stock": 106,
+          "start_stock": 156
+        },
+        "sealed/h5": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 68,
+          "end_stock": 32,
+          "start_stock": 52
+        },
+        "overhang/h6": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 4,
+          "target_credits": 345,
+          "end_stock": 188,
+          "start_stock": 288
+        },
+        "open/age1": {
+          "roots": 7,
+          "floor6": 7,
+          "floor15": 7,
+          "pcs30": 3,
+          "target_credits": 235,
+          "end_stock": 122,
+          "start_stock": 242
+        },
+        "sealed/h6": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 91,
+          "end_stock": 84,
+          "start_stock": 94
+        },
+        "sealed/h7": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 35,
+          "end_stock": 22,
+          "start_stock": 42
+        },
+        "sealed/age1": {
+          "roots": 2,
+          "floor6": 0,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 58,
+          "end_stock": 56,
+          "start_stock": 56
+        }
+      },
+      "18202902": {
+        "overhang": {
+          "roots": 75,
+          "floor6": 48,
+          "floor15": 64,
+          "pcs30": 18,
+          "target_credits": 2290,
+          "end_stock": 1862,
+          "start_stock": 1552
+        },
+        "overhang/h3": {
+          "roots": 26,
+          "floor6": 17,
+          "floor15": 22,
+          "pcs30": 8,
+          "target_credits": 778,
+          "end_stock": 586,
+          "start_stock": 396
+        },
+        "overhang/age0": {
+          "roots": 69,
+          "floor6": 45,
+          "floor15": 58,
+          "pcs30": 18,
+          "target_credits": 2096,
+          "end_stock": 1720,
+          "start_stock": 1370
+        },
+        "open": {
+          "roots": 145,
+          "floor6": 119,
+          "floor15": 145,
+          "pcs30": 81,
+          "target_credits": 4951,
+          "end_stock": 2652,
+          "start_stock": 3272
+        },
+        "open/h2": {
+          "roots": 10,
+          "floor6": 8,
+          "floor15": 10,
+          "pcs30": 5,
+          "target_credits": 318,
+          "end_stock": 202,
+          "start_stock": 92
+        },
+        "open/age0": {
+          "roots": 131,
+          "floor6": 110,
+          "floor15": 131,
+          "pcs30": 69,
+          "target_credits": 4449,
+          "end_stock": 2402,
+          "start_stock": 2792
+        },
+        "open/h4": {
+          "roots": 35,
+          "floor6": 34,
+          "floor15": 35,
+          "pcs30": 19,
+          "target_credits": 1208,
+          "end_stock": 608,
+          "start_stock": 748
+        },
+        "overhang/h5": {
+          "roots": 14,
+          "floor6": 12,
+          "floor15": 13,
+          "pcs30": 5,
+          "target_credits": 451,
+          "end_stock": 326,
+          "start_stock": 346
+        },
+        "overhang/h7": {
+          "roots": 7,
+          "floor6": 1,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 253,
+          "end_stock": 144,
+          "start_stock": 254
+        },
+        "open/h6": {
+          "roots": 22,
+          "floor6": 17,
+          "floor15": 22,
+          "pcs30": 13,
+          "target_credits": 742,
+          "end_stock": 482,
+          "start_stock": 602
+        },
+        "open/age1": {
+          "roots": 11,
+          "floor6": 6,
+          "floor15": 11,
+          "pcs30": 10,
+          "target_credits": 395,
+          "end_stock": 192,
+          "start_stock": 382
+        },
+        "open/h7": {
+          "roots": 22,
+          "floor6": 20,
+          "floor15": 22,
+          "pcs30": 11,
+          "target_credits": 830,
+          "end_stock": 314,
+          "start_stock": 764
+        },
+        "sealed": {
+          "roots": 18,
+          "floor6": 8,
+          "floor15": 15,
+          "pcs30": 4,
+          "target_credits": 645,
+          "end_stock": 310,
+          "start_stock": 610
+        },
+        "sealed/h7": {
+          "roots": 10,
+          "floor6": 2,
+          "floor15": 8,
+          "pcs30": 2,
+          "target_credits": 360,
+          "end_stock": 192,
+          "start_stock": 372
+        },
+        "sealed/age1": {
+          "roots": 9,
+          "floor6": 2,
+          "floor15": 9,
+          "pcs30": 2,
+          "target_credits": 321,
+          "end_stock": 164,
+          "start_stock": 324
+        },
+        "open/h5": {
+          "roots": 29,
+          "floor6": 22,
+          "floor15": 29,
+          "pcs30": 17,
+          "target_credits": 989,
+          "end_stock": 508,
+          "start_stock": 698
+        },
+        "open/age2": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 107,
+          "end_stock": 58,
+          "start_stock": 98
+        },
+        "open/h3": {
+          "roots": 26,
+          "floor6": 18,
+          "floor15": 26,
+          "pcs30": 16,
+          "target_credits": 841,
+          "end_stock": 514,
+          "start_stock": 364
+        },
+        "overhang/h2": {
+          "roots": 5,
+          "floor6": 4,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 126,
+          "end_stock": 144,
+          "start_stock": 54
+        },
+        "overhang/h4": {
+          "roots": 20,
+          "floor6": 12,
+          "floor15": 17,
+          "pcs30": 1,
+          "target_credits": 581,
+          "end_stock": 586,
+          "start_stock": 406
+        },
+        "open/h1": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 23,
+          "end_stock": 24,
+          "start_stock": 4
+        },
+        "sealed/h5": {
+          "roots": 4,
+          "floor6": 3,
+          "floor15": 4,
+          "pcs30": 2,
+          "target_credits": 146,
+          "end_stock": 56,
+          "start_stock": 126
+        },
+        "sealed/age0": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 182,
+          "end_stock": 86,
+          "start_stock": 166
+        },
+        "sealed/h4": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 1,
+          "pcs30": 0,
+          "target_credits": 65,
+          "end_stock": 42,
+          "start_stock": 52
+        },
+        "overhang/h6": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 1,
+          "target_credits": 101,
+          "end_stock": 76,
+          "start_stock": 96
+        },
+        "overhang/age1": {
+          "roots": 6,
+          "floor6": 3,
+          "floor15": 6,
+          "pcs30": 0,
+          "target_credits": 194,
+          "end_stock": 142,
+          "start_stock": 182
+        },
+        "sealed/age2": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 142,
+          "end_stock": 60,
+          "start_stock": 120
+        },
+        "sealed/h6": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 74,
+          "end_stock": 20,
+          "start_stock": 60
+        }
+      },
+      "433635639": {
+        "overhang": {
+          "roots": 66,
+          "floor6": 59,
+          "floor15": 66,
+          "pcs30": 10,
+          "target_credits": 2010,
+          "end_stock": 1270,
+          "start_stock": 1290
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 96,
+          "end_stock": 24,
+          "start_stock": 24
+        },
+        "overhang/age0": {
+          "roots": 63,
+          "floor6": 56,
+          "floor15": 63,
+          "pcs30": 10,
+          "target_credits": 1912,
+          "end_stock": 1232,
+          "start_stock": 1222
+        },
+        "overhang/h4": {
+          "roots": 22,
+          "floor6": 20,
+          "floor15": 22,
+          "pcs30": 5,
+          "target_credits": 680,
+          "end_stock": 376,
+          "start_stock": 406
+        },
+        "open": {
+          "roots": 290,
+          "floor6": 248,
+          "floor15": 289,
+          "pcs30": 49,
+          "target_credits": 9126,
+          "end_stock": 5642,
+          "start_stock": 5992
+        },
+        "open/h4": {
+          "roots": 85,
+          "floor6": 77,
+          "floor15": 85,
+          "pcs30": 23,
+          "target_credits": 2679,
+          "end_stock": 1632,
+          "start_stock": 1582
+        },
+        "open/age0": {
+          "roots": 280,
+          "floor6": 238,
+          "floor15": 279,
+          "pcs30": 48,
+          "target_credits": 8792,
+          "end_stock": 5466,
+          "start_stock": 5696
+        },
+        "open/h3": {
+          "roots": 52,
+          "floor6": 41,
+          "floor15": 51,
+          "pcs30": 2,
+          "target_credits": 1539,
+          "end_stock": 1108,
+          "start_stock": 758
+        },
+        "open/h6": {
+          "roots": 41,
+          "floor6": 34,
+          "floor15": 41,
+          "pcs30": 8,
+          "target_credits": 1354,
+          "end_stock": 748,
+          "start_stock": 1178
+        },
+        "open/h5": {
+          "roots": 71,
+          "floor6": 63,
+          "floor15": 71,
+          "pcs30": 12,
+          "target_credits": 2300,
+          "end_stock": 1340,
+          "start_stock": 1810
+        },
+        "open/h2": {
+          "roots": 25,
+          "floor6": 19,
+          "floor15": 25,
+          "pcs30": 3,
+          "target_credits": 725,
+          "end_stock": 540,
+          "start_stock": 250
+        },
+        "overhang/h5": {
+          "roots": 12,
+          "floor6": 11,
+          "floor15": 12,
+          "pcs30": 2,
+          "target_credits": 380,
+          "end_stock": 214,
+          "start_stock": 284
+        },
+        "open/h1": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 102,
+          "end_stock": 108,
+          "start_stock": 18
+        },
+        "open/age1": {
+          "roots": 10,
+          "floor6": 10,
+          "floor15": 10,
+          "pcs30": 1,
+          "target_credits": 334,
+          "end_stock": 176,
+          "start_stock": 296
+        },
+        "overhang/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 98,
+          "end_stock": 38,
+          "start_stock": 68
+        },
+        "open/h7": {
+          "roots": 12,
+          "floor6": 12,
+          "floor15": 12,
+          "pcs30": 1,
+          "target_credits": 427,
+          "end_stock": 166,
+          "start_stock": 396
+        },
+        "overhang/h3": {
+          "roots": 20,
+          "floor6": 17,
+          "floor15": 20,
+          "pcs30": 1,
+          "target_credits": 562,
+          "end_stock": 484,
+          "start_stock": 294
+        },
+        "overhang/h6": {
+          "roots": 4,
+          "floor6": 4,
+          "floor15": 4,
+          "pcs30": 1,
+          "target_credits": 128,
+          "end_stock": 78,
+          "start_stock": 108
+        },
+        "overhang/h7": {
+          "roots": 5,
+          "floor6": 5,
+          "floor15": 5,
+          "pcs30": 0,
+          "target_credits": 164,
+          "end_stock": 94,
+          "start_stock": 174
+        }
+      },
+      "1679409549": {
+        "open": {
+          "roots": 193,
+          "floor6": 168,
+          "floor15": 192,
+          "pcs30": 76,
+          "target_credits": 6058,
+          "end_stock": 3558,
+          "start_stock": 3648
+        },
+        "open/h2": {
+          "roots": 33,
+          "floor6": 28,
+          "floor15": 32,
+          "pcs30": 16,
+          "target_credits": 994,
+          "end_stock": 586,
+          "start_stock": 316
+        },
+        "open/age0": {
+          "roots": 179,
+          "floor6": 155,
+          "floor15": 178,
+          "pcs30": 72,
+          "target_credits": 5594,
+          "end_stock": 3248,
+          "start_stock": 3188
+        },
+        "open/h4": {
+          "roots": 61,
+          "floor6": 52,
+          "floor15": 61,
+          "pcs30": 26,
+          "target_credits": 1938,
+          "end_stock": 1136,
+          "start_stock": 1256
+        },
+        "open/h3": {
+          "roots": 41,
+          "floor6": 35,
+          "floor15": 41,
+          "pcs30": 17,
+          "target_credits": 1272,
+          "end_stock": 744,
+          "start_stock": 634
+        },
+        "overhang": {
+          "roots": 75,
+          "floor6": 59,
+          "floor15": 74,
+          "pcs30": 35,
+          "target_credits": 2197,
+          "end_stock": 1432,
+          "start_stock": 1582
+        },
+        "overhang/h5": {
+          "roots": 13,
+          "floor6": 13,
+          "floor15": 13,
+          "pcs30": 6,
+          "target_credits": 359,
+          "end_stock": 224,
+          "start_stock": 334
+        },
+        "overhang/age0": {
+          "roots": 74,
+          "floor6": 58,
+          "floor15": 73,
+          "pcs30": 34,
+          "target_credits": 2164,
+          "end_stock": 1410,
+          "start_stock": 1560
+        },
+        "overhang/h4": {
+          "roots": 27,
+          "floor6": 19,
+          "floor15": 27,
+          "pcs30": 15,
+          "target_credits": 799,
+          "end_stock": 504,
+          "start_stock": 554
+        },
+        "overhang/h6": {
+          "roots": 9,
+          "floor6": 8,
+          "floor15": 9,
+          "pcs30": 5,
+          "target_credits": 277,
+          "end_stock": 162,
+          "start_stock": 252
+        },
+        "sealed": {
+          "roots": 29,
+          "floor6": 8,
+          "floor15": 29,
+          "pcs30": 16,
+          "target_credits": 971,
+          "end_stock": 520,
+          "start_stock": 740
+        },
+        "sealed/h5": {
+          "roots": 13,
+          "floor6": 5,
+          "floor15": 13,
+          "pcs30": 5,
+          "target_credits": 411,
+          "end_stock": 264,
+          "start_stock": 334
+        },
+        "sealed/age0": {
+          "roots": 23,
+          "floor6": 3,
+          "floor15": 23,
+          "pcs30": 11,
+          "target_credits": 760,
+          "end_stock": 390,
+          "start_stock": 560
+        },
+        "overhang/h3": {
+          "roots": 22,
+          "floor6": 16,
+          "floor15": 21,
+          "pcs30": 7,
+          "target_credits": 645,
+          "end_stock": 464,
+          "start_stock": 344
+        },
+        "open/h5": {
+          "roots": 42,
+          "floor6": 38,
+          "floor15": 42,
+          "pcs30": 9,
+          "target_credits": 1375,
+          "end_stock": 784,
+          "start_stock": 1134
+        },
+        "open/h1": {
+          "roots": 6,
+          "floor6": 6,
+          "floor15": 6,
+          "pcs30": 2,
+          "target_credits": 166,
+          "end_stock": 134,
+          "start_stock": 24
+        },
+        "open/h6": {
+          "roots": 9,
+          "floor6": 8,
+          "floor15": 9,
+          "pcs30": 6,
+          "target_credits": 282,
+          "end_stock": 148,
+          "start_stock": 248
+        },
+        "sealed/h3": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 34,
+          "end_stock": 10,
+          "start_stock": 20
+        },
+        "sealed/h4": {
+          "roots": 7,
+          "floor6": 0,
+          "floor15": 7,
+          "pcs30": 5,
+          "target_credits": 243,
+          "end_stock": 110,
+          "start_stock": 150
+        },
+        "sealed/h6": {
+          "roots": 5,
+          "floor6": 3,
+          "floor15": 5,
+          "pcs30": 3,
+          "target_credits": 183,
+          "end_stock": 72,
+          "start_stock": 152
+        },
+        "open/age1": {
+          "roots": 14,
+          "floor6": 13,
+          "floor15": 14,
+          "pcs30": 4,
+          "target_credits": 464,
+          "end_stock": 310,
+          "start_stock": 460
+        },
+        "overhang/h2": {
+          "roots": 2,
+          "floor6": 1,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 59,
+          "end_stock": 42,
+          "start_stock": 22
+        },
+        "open/h7": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": false,
+          "target_credits": 31,
+          "end_stock": 26,
+          "start_stock": 36
+        },
+        "sealed/age1": {
+          "roots": 6,
+          "floor6": 5,
+          "floor15": 6,
+          "pcs30": 5,
+          "target_credits": 211,
+          "end_stock": 130,
+          "start_stock": 180
+        },
+        "sealed/h7": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 100,
+          "end_stock": 64,
+          "start_stock": 84
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 33,
+          "end_stock": 22,
+          "start_stock": 22
+        },
+        "overhang/h7": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 2,
+          "target_credits": 58,
+          "end_stock": 36,
+          "start_stock": 76
+        }
+      },
+      "406558542": {
+        "overhang": {
+          "roots": 57,
+          "floor6": 46,
+          "floor15": 57,
+          "pcs30": 30,
+          "target_credits": 1752,
+          "end_stock": 994,
+          "start_stock": 1144
+        },
+        "overhang/h4": {
+          "roots": 17,
+          "floor6": 13,
+          "floor15": 17,
+          "pcs30": 10,
+          "target_credits": 538,
+          "end_stock": 292,
+          "start_stock": 332
+        },
+        "overhang/age0": {
+          "roots": 56,
+          "floor6": 45,
+          "floor15": 56,
+          "pcs30": 29,
+          "target_credits": 1721,
+          "end_stock": 976,
+          "start_stock": 1116
+        },
+        "open": {
+          "roots": 159,
+          "floor6": 148,
+          "floor15": 159,
+          "pcs30": 74,
+          "target_credits": 4932,
+          "end_stock": 2938,
+          "start_stock": 2948
+        },
+        "open/h3": {
+          "roots": 29,
+          "floor6": 27,
+          "floor15": 29,
+          "pcs30": 14,
+          "target_credits": 871,
+          "end_stock": 486,
+          "start_stock": 426
+        },
+        "open/age0": {
+          "roots": 156,
+          "floor6": 145,
+          "floor15": 156,
+          "pcs30": 74,
+          "target_credits": 4833,
+          "end_stock": 2874,
+          "start_stock": 2864
+        },
+        "open/h5": {
+          "roots": 30,
+          "floor6": 29,
+          "floor15": 30,
+          "pcs30": 11,
+          "target_credits": 968,
+          "end_stock": 586,
+          "start_stock": 696
+        },
+        "open/h4": {
+          "roots": 54,
+          "floor6": 53,
+          "floor15": 54,
+          "pcs30": 26,
+          "target_credits": 1627,
+          "end_stock": 1098,
+          "start_stock": 988
+        },
+        "open/h2": {
+          "roots": 16,
+          "floor6": 12,
+          "floor15": 16,
+          "pcs30": 7,
+          "target_credits": 453,
+          "end_stock": 288,
+          "start_stock": 148
+        },
+        "sealed": {
+          "roots": 10,
+          "floor6": 6,
+          "floor15": 10,
+          "pcs30": 9,
+          "target_credits": 336,
+          "end_stock": 92,
+          "start_stock": 202
+        },
+        "sealed/h2": {
+          "roots": 1,
+          "floor6": false,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 34,
+          "end_stock": 0,
+          "start_stock": 10
+        },
+        "sealed/age0": {
+          "roots": 10,
+          "floor6": 6,
+          "floor15": 10,
+          "pcs30": 9,
+          "target_credits": 336,
+          "end_stock": 92,
+          "start_stock": 202
+        },
+        "sealed/h3": {
+          "roots": 3,
+          "floor6": 0,
+          "floor15": 3,
+          "pcs30": 2,
+          "target_credits": 94,
+          "end_stock": 40,
+          "start_stock": 50
+        },
+        "sealed/h4": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 100,
+          "end_stock": 40,
+          "start_stock": 70
+        },
+        "overhang/h7": {
+          "roots": 4,
+          "floor6": 2,
+          "floor15": 4,
+          "pcs30": 0,
+          "target_credits": 138,
+          "end_stock": 70,
+          "start_stock": 120
+        },
+        "open/h6": {
+          "roots": 17,
+          "floor6": 17,
+          "floor15": 17,
+          "pcs30": 10,
+          "target_credits": 595,
+          "end_stock": 248,
+          "start_stock": 458
+        },
+        "open/age1": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 0,
+          "target_credits": 99,
+          "end_stock": 64,
+          "start_stock": 84
+        },
+        "open/h7": {
+          "roots": 8,
+          "floor6": 8,
+          "floor15": 8,
+          "pcs30": 4,
+          "target_credits": 279,
+          "end_stock": 150,
+          "start_stock": 210
+        },
+        "sealed/h5": {
+          "roots": 3,
+          "floor6": 3,
+          "floor15": 3,
+          "pcs30": 3,
+          "target_credits": 108,
+          "end_stock": 12,
+          "start_stock": 72
+        },
+        "open/h1": {
+          "roots": 5,
+          "floor6": 2,
+          "floor15": 5,
+          "pcs30": 2,
+          "target_credits": 139,
+          "end_stock": 82,
+          "start_stock": 22
+        },
+        "overhang/h5": {
+          "roots": 15,
+          "floor6": 13,
+          "floor15": 15,
+          "pcs30": 8,
+          "target_credits": 441,
+          "end_stock": 350,
+          "start_stock": 360
+        },
+        "overhang/h3": {
+          "roots": 16,
+          "floor6": 14,
+          "floor15": 16,
+          "pcs30": 11,
+          "target_credits": 483,
+          "end_stock": 230,
+          "start_stock": 240
+        },
+        "overhang/h2": {
+          "roots": 3,
+          "floor6": 2,
+          "floor15": 3,
+          "pcs30": 1,
+          "target_credits": 90,
+          "end_stock": 32,
+          "start_stock": 32
+        },
+        "overhang/h6": {
+          "roots": 2,
+          "floor6": 2,
+          "floor15": 2,
+          "pcs30": 0,
+          "target_credits": 62,
+          "end_stock": 20,
+          "start_stock": 60
+        },
+        "overhang/age1": {
+          "roots": 1,
+          "floor6": true,
+          "floor15": true,
+          "pcs30": true,
+          "target_credits": 31,
+          "end_stock": 18,
+          "start_stock": 28
+        }
+      }
+    }
+  }
+}
