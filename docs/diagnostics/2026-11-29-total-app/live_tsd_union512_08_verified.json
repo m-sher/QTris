@@ -1,0 +1,3057 @@
+{
+  "source_sha256": "2b69076b1614bb3243cace2bb46f794a85ace365f9a47c88cffb0636379aebad",
+  "plan_sha256": "9ab04f8d185cb25579034e667de3da219835033ad444443d80bee3aaa21744e7",
+  "games": {
+    "closed": [
+      {
+        "seed": 2092644557,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 3,
+          "anytime_mcts": 399,
+          "public_pc_finish": 37,
+          "pc_book_warm": 56,
+          "pc_book_salvage": 16,
+          "anytime_prior": 1
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 0,
+          "anytime_mcts": 301,
+          "public_pc_finish": 54,
+          "pc_book_warm": 24,
+          "pc_book_salvage": 21,
+          "anytime_prior": 0
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 3
+        },
+        "warm_root_caps": {
+          "None": 10
+        }
+      },
+      {
+        "seed": 1148787337,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 221,
+          "anytime_mcts": 219,
+          "public_pc_finish": 40,
+          "pc_book_salvage": 6,
+          "pc_repair": 6
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 16,
+          "pc_book_warm": 182,
+          "anytime_mcts": 142,
+          "public_pc_finish": 74,
+          "pc_book_salvage": 7,
+          "pc_repair": 8
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 22
+        },
+        "warm_root_caps": {
+          "None": 27,
+          "partial_deadline": 1
+        }
+      },
+      {
+        "seed": 156434513,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 134,
+          "pc_book_salvage": 14,
+          "anytime_mcts": 311,
+          "public_pc_finish": 33
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 22,
+          "pc_book_warm": 112,
+          "pc_book_salvage": 18,
+          "anytime_mcts": 230,
+          "public_pc_finish": 48
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 13
+        },
+        "warm_root_caps": {
+          "None": 17
+        }
+      },
+      {
+        "seed": 581982785,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 13,
+          "anytime_mcts": 413,
+          "public_pc_finish": 28,
+          "pc_book_warm": 41,
+          "anytime_prior": 4,
+          "anytime_exact_fallback": 1,
+          "anytime_worker_busy": 1,
+          "pc_book_salvage": 5,
+          "pc_repair": 6
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 9,
+          "anytime_mcts": 307,
+          "public_pc_finish": 41,
+          "pc_book_warm": 22,
+          "anytime_prior": 3,
+          "anytime_exact_fallback": 0,
+          "anytime_worker_busy": 0,
+          "pc_book_salvage": 4,
+          "pc_repair": 8
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 4
+        },
+        "warm_root_caps": {
+          "None": 8
+        }
+      },
+      {
+        "seed": 821736668,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 14,
+          "pc_repair": 24,
+          "pc_book_warm": 122,
+          "pc_book_salvage": 10,
+          "anytime_mcts": 318,
+          "public_pc_finish": 24
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 10,
+          "pc_repair": 29,
+          "pc_book_warm": 90,
+          "pc_book_salvage": 10,
+          "anytime_mcts": 239,
+          "public_pc_finish": 35
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 14
+        },
+        "warm_root_caps": {
+          "None": 14,
+          "partial_deadline": 3
+        }
+      },
+      {
+        "seed": 999557268,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 78,
+          "anytime_mcts": 382,
+          "public_pc_finish": 24,
+          "pc_book_salvage": 8
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 55,
+          "anytime_mcts": 286,
+          "public_pc_finish": 38,
+          "pc_book_salvage": 8
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 8
+        },
+        "warm_root_caps": {
+          "None": 10,
+          "partial_deadline": 1
+        }
+      },
+      {
+        "seed": 375875609,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 4,
+          "anytime_mcts": 375,
+          "public_pc_finish": 18,
+          "pc_book_warm": 110,
+          "pc_book_salvage": 5
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 0,
+          "anytime_mcts": 281,
+          "public_pc_finish": 27,
+          "pc_book_warm": 93,
+          "pc_book_salvage": 4
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 10
+        },
+        "warm_root_caps": {
+          "None": 11,
+          "partial_deadline": 2
+        }
+      },
+      {
+        "seed": 1455552734,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 18,
+          "pc_repair": 18,
+          "pc_book_salvage": 17,
+          "anytime_mcts": 257,
+          "public_pc_finish": 40,
+          "pc_book_warm": 162
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 12,
+          "pc_repair": 21,
+          "pc_book_salvage": 15,
+          "anytime_mcts": 184,
+          "public_pc_finish": 64,
+          "pc_book_warm": 129
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 17
+        },
+        "warm_root_caps": {
+          "None": 18,
+          "partial_deadline": 3
+        }
+      }
+    ],
+    "union": [
+      {
+        "seed": 2092644557,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 3,
+          "anytime_mcts": 397,
+          "public_pc_finish": 20,
+          "pc_book_warm": 83,
+          "pc_book_salvage": 9
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 0,
+          "anytime_mcts": 295,
+          "public_pc_finish": 37,
+          "pc_book_warm": 67,
+          "pc_book_salvage": 9
+        },
+        "novel": [
+          {
+            "lock": 70,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                256,
+                995,
+                1011
+              ]
+            ],
+            "after": [
+              5,
+              [
+                262,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 7,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              2,
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              18,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 71,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                262,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              6,
+              [
+                96,
+                454,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 7,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              3,
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              18,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 72,
+            "depth": 6,
+            "before": [
+              6,
+              [
+                96,
+                454,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              7,
+              [
+                103,
+                455,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              18,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 73,
+            "depth": 7,
+            "before": [
+              7,
+              [
+                103,
+                455,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              8,
+              [
+                999,
+                967,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 2,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              18,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 74,
+            "depth": 8,
+            "before": [
+              8,
+              [
+                999,
+                967,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              9,
+              [
+                999,
+                1011
+              ]
+            ],
+            "piece": 6,
+            "swap": true,
+            "lines": 2,
+            "base": 5,
+            "keys": [
+              1,
+              7,
+              9,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              19,
+              0,
+              2,
+              5,
+              0
+            ]
+          },
+          {
+            "lock": 89,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                512,
+                512,
+                611,
+                563
+              ]
+            ],
+            "after": [
+              4,
+              [
+                512,
+                518,
+                623,
+                563
+              ]
+            ],
+            "piece": 7,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              23,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 90,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                512,
+                518,
+                623,
+                563
+              ]
+            ],
+            "after": [
+              5,
+              [
+                519,
+                519,
+                623,
+                563
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              23,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 91,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                519,
+                519,
+                623,
+                563
+              ]
+            ],
+            "after": [
+              6,
+              [
+                519,
+                519,
+                751,
+                1011
+              ]
+            ],
+            "piece": 6,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              7,
+              9,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              23,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 92,
+            "depth": 6,
+            "before": [
+              6,
+              [
+                519,
+                519,
+                751,
+                1011
+              ]
+            ],
+            "after": [
+              7,
+              [
+                903,
+                775,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              23,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 93,
+            "depth": 7,
+            "before": [
+              7,
+              [
+                903,
+                775,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              8,
+              [
+                999,
+                967,
+                1007,
+                1011
+              ]
+            ],
+            "piece": 7,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              9,
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              23,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 94,
+            "depth": 8,
+            "before": [
+              8,
+              [
+                999,
+                967,
+                1007,
+                1011
+              ]
+            ],
+            "after": [
+              9,
+              [
+                999,
+                1011
+              ]
+            ],
+            "piece": 6,
+            "swap": false,
+            "lines": 2,
+            "base": 5,
+            "keys": [
+              7,
+              9,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              24,
+              0,
+              2,
+              5,
+              0
+            ]
+          },
+          {
+            "lock": 233,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                512,
+                515,
+                771
+              ]
+            ],
+            "after": [
+              3,
+              [
+                526,
+                519,
+                771
+              ]
+            ],
+            "piece": 6,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              59,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 234,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                526,
+                519,
+                771
+              ]
+            ],
+            "after": [
+              4,
+              [
+                7,
+                527,
+                519,
+                771
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              59,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 235,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                7,
+                527,
+                519,
+                771
+              ]
+            ],
+            "after": [
+              5,
+              [
+                775,
+                783,
+                775,
+                771
+              ]
+            ],
+            "piece": 2,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              59,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 236,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                775,
+                783,
+                775,
+                771
+              ]
+            ],
+            "after": [
+              6,
+              [
+                775,
+                783,
+                799,
+                783
+              ]
+            ],
+            "piece": 5,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              3,
+              9,
+              4,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              59,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "expanded": 2,
+          "original": 5
+        },
+        "warm_root_caps": {
+          "None": 11
+        }
+      },
+      {
+        "seed": 1148787337,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 165,
+          "anytime_mcts": 290,
+          "public_pc_finish": 29,
+          "pc_book_salvage": 2,
+          "pc_repair": 6
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 16,
+          "pc_book_warm": 128,
+          "anytime_mcts": 208,
+          "public_pc_finish": 45,
+          "pc_book_salvage": 3,
+          "pc_repair": 8
+        },
+        "novel": [
+          {
+            "lock": 287,
+            "depth": 1,
+            "before": [
+              1,
+              [
+                512,
+                896
+              ]
+            ],
+            "after": [
+              2,
+              [
+                128,
+                736,
+                896
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              3,
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              76,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 288,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                128,
+                736,
+                896
+              ]
+            ],
+            "after": [
+              3,
+              [
+                512,
+                896,
+                992,
+                896
+              ]
+            ],
+            "piece": 7,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              76,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 330,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                513,
+                515,
+                543,
+                527
+              ]
+            ],
+            "after": [
+              5,
+              [
+                561,
+                539,
+                543,
+                527
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              87,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 331,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                561,
+                539,
+                543,
+                527
+              ]
+            ],
+            "after": [
+              6,
+              [
+                575,
+                543,
+                543,
+                527
+              ]
+            ],
+            "piece": 6,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              87,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 429,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                1,
+                5,
+                15,
+                31
+              ]
+            ],
+            "after": [
+              4,
+              [
+                49,
+                29,
+                15,
+                31
+              ]
+            ],
+            "piece": 5,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              114,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 430,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                49,
+                29,
+                15,
+                31
+              ]
+            ],
+            "after": [
+              5,
+              [
+                63,
+                31,
+                15,
+                31
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              114,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "original": 14,
+          "expanded": 3
+        },
+        "warm_root_caps": {
+          "None": 19,
+          "partial_deadline": 2
+        }
+      },
+      {
+        "seed": 156434513,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 183,
+          "pc_book_salvage": 8,
+          "anytime_mcts": 272,
+          "public_pc_finish": 29
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 23,
+          "pc_book_warm": 161,
+          "pc_book_salvage": 10,
+          "anytime_mcts": 204,
+          "public_pc_finish": 46
+        },
+        "novel": [
+          {
+            "lock": 13,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                512,
+                518,
+                774
+              ]
+            ],
+            "after": [
+              3,
+              [
+                512,
+                902,
+                966
+              ]
+            ],
+            "piece": 5,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              2,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 14,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                512,
+                902,
+                966
+              ]
+            ],
+            "after": [
+              4,
+              [
+                515,
+                903,
+                967
+              ]
+            ],
+            "piece": 2,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              6,
+              4,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              2,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "original": 17,
+          "expanded": 1
+        },
+        "warm_root_caps": {
+          "None": 17,
+          "partial_deadline": 5
+        }
+      },
+      {
+        "seed": 581982785,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 13,
+          "anytime_mcts": 336,
+          "public_pc_finish": 35,
+          "pc_book_warm": 128
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 9,
+          "anytime_mcts": 250,
+          "public_pc_finish": 51,
+          "pc_book_warm": 103
+        },
+        "novel": [
+          {
+            "lock": 58,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                513,
+                513,
+                513,
+                513
+              ]
+            ],
+            "after": [
+              3,
+              [
+                513,
+                641,
+                897,
+                769
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              13,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 59,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                513,
+                641,
+                897,
+                769
+              ]
+            ],
+            "after": [
+              4,
+              [
+                961,
+                897,
+                897,
+                769
+              ]
+            ],
+            "piece": 2,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              13,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 243,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                17,
+                63
+              ]
+            ],
+            "after": [
+              3,
+              [
+                96,
+                48,
+                17,
+                63
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              63,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 244,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                96,
+                48,
+                17,
+                63
+              ]
+            ],
+            "after": [
+              4,
+              [
+                96,
+                60,
+                29,
+                63
+              ]
+            ],
+            "piece": 4,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              63,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 245,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                96,
+                60,
+                29,
+                63
+              ]
+            ],
+            "after": [
+              5,
+              [
+                97,
+                63,
+                31,
+                63
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              63,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 264,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                48,
+                28,
+                14,
+                30
+              ]
+            ],
+            "after": [
+              4,
+              [
+                49,
+                29,
+                15,
+                31
+              ]
+            ],
+            "piece": 1,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              6,
+              4,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              68,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 265,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                49,
+                29,
+                15,
+                31
+              ]
+            ],
+            "after": [
+              5,
+              [
+                63,
+                31,
+                15,
+                31
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              68,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 276,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                783,
+                775,
+                775,
+                771
+              ]
+            ],
+            "after": [
+              6,
+              [
+                783,
+                775,
+                871,
+                963
+              ]
+            ],
+            "piece": 7,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              3,
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              71,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 277,
+            "depth": 6,
+            "before": [
+              6,
+              [
+                783,
+                775,
+                871,
+                963
+              ]
+            ],
+            "after": [
+              7,
+              [
+                911,
+                967,
+                999,
+                963
+              ]
+            ],
+            "piece": 6,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              2,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              71,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "original": 9,
+          "expanded": 3
+        },
+        "warm_root_caps": {
+          "None": 13,
+          "partial_deadline": 3
+        }
+      },
+      {
+        "seed": 821736668,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 24,
+          "pc_book_salvage": 20,
+          "anytime_mcts": 251,
+          "public_pc_finish": 46,
+          "pc_book_warm": 170,
+          "anytime_prior": 1
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 15,
+          "pc_book_salvage": 19,
+          "anytime_mcts": 172,
+          "public_pc_finish": 77,
+          "pc_book_warm": 140,
+          "anytime_prior": 0
+        },
+        "novel": [
+          {
+            "lock": 4,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                3,
+                3,
+                129,
+                455
+              ]
+            ],
+            "after": [
+              4,
+              [
+                99,
+                195,
+                129,
+                455
+              ]
+            ],
+            "piece": 7,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              3,
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 5,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                99,
+                195,
+                129,
+                455
+              ]
+            ],
+            "after": [
+              5,
+              [
+                611,
+                707,
+                641,
+                967
+              ]
+            ],
+            "piece": 1,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              6,
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 6,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                611,
+                707,
+                641,
+                967
+              ]
+            ],
+            "after": [
+              6,
+              [
+                995,
+                963,
+                897,
+                967
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              7,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 24,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                1,
+                5,
+                135,
+                899
+              ]
+            ],
+            "after": [
+              4,
+              [
+                513,
+                517,
+                903,
+                899
+              ]
+            ],
+            "piece": 2,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              7,
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              3,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 25,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                513,
+                517,
+                903,
+                899
+              ]
+            ],
+            "after": [
+              5,
+              [
+                527,
+                519,
+                903,
+                899
+              ]
+            ],
+            "piece": 3,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              3,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 128,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                512,
+                896,
+                960
+              ]
+            ],
+            "after": [
+              3,
+              [
+                512,
+                903,
+                961
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              32,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 129,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                512,
+                903,
+                961
+              ]
+            ],
+            "after": [
+              4,
+              [
+                608,
+                999,
+                961
+              ]
+            ],
+            "piece": 4,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              3,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              32,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 130,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                608,
+                999,
+                961
+              ]
+            ],
+            "after": [
+              5,
+              [
+                768,
+                992,
+                999,
+                961
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              32,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 153,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                1,
+                9,
+                31
+              ]
+            ],
+            "after": [
+              3,
+              [
+                1,
+                137,
+                927
+              ]
+            ],
+            "piece": 2,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              39,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 154,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                1,
+                137,
+                927
+              ]
+            ],
+            "after": [
+              4,
+              [
+                769,
+                905,
+                927
+              ]
+            ],
+            "piece": 4,
+            "swap": true,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              1,
+              5,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              39,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "expanded": 2,
+          "original": 14
+        },
+        "warm_root_caps": {
+          "None": 16,
+          "partial_deadline": 6
+        }
+      },
+      {
+        "seed": 999557268,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 75,
+          "anytime_mcts": 386,
+          "public_pc_finish": 30,
+          "pc_book_salvage": 1
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 20,
+          "pc_book_warm": 60,
+          "anytime_mcts": 287,
+          "public_pc_finish": 47,
+          "pc_book_salvage": 1
+        },
+        "novel": [
+          {
+            "lock": 141,
+            "depth": 5,
+            "before": [
+              5,
+              [
+                897,
+                963,
+                771,
+                903
+              ]
+            ],
+            "after": [
+              6,
+              [
+                897,
+                963,
+                783,
+                927
+              ]
+            ],
+            "piece": 7,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              38,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 142,
+            "depth": 6,
+            "before": [
+              6,
+              [
+                897,
+                963,
+                783,
+                927
+              ]
+            ],
+            "after": [
+              7,
+              [
+                911,
+                967,
+                783,
+                927
+              ]
+            ],
+            "piece": 6,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              2,
+              2,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              38,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 143,
+            "depth": 7,
+            "before": [
+              7,
+              [
+                911,
+                967,
+                783,
+                927
+              ]
+            ],
+            "after": [
+              8,
+              [
+                911,
+                967,
+                1007,
+                959
+              ]
+            ],
+            "piece": 3,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              6,
+              9,
+              3,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              38,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 144,
+            "depth": 8,
+            "before": [
+              8,
+              [
+                911,
+                967,
+                1007,
+                959
+              ]
+            ],
+            "after": [
+              9,
+              [
+                911,
+                959
+              ]
+            ],
+            "piece": 6,
+            "swap": true,
+            "lines": 2,
+            "base": 5,
+            "keys": [
+              1,
+              6,
+              9,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              39,
+              0,
+              2,
+              5,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "original": 7,
+          "expanded": 1
+        },
+        "warm_root_caps": {
+          "partial_deadline": 3,
+          "None": 8
+        }
+      },
+      {
+        "seed": 375875609,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 4,
+          "anytime_mcts": 346,
+          "public_pc_finish": 30,
+          "pc_book_warm": 121,
+          "pc_book_salvage": 5,
+          "pc_repair": 6
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 0,
+          "anytime_mcts": 260,
+          "public_pc_finish": 41,
+          "pc_book_warm": 99,
+          "pc_book_salvage": 4,
+          "pc_repair": 8
+        },
+        "novel": [],
+        "completed_routes": {
+          "original": 11
+        },
+        "warm_root_caps": {
+          "None": 12,
+          "partial_deadline": 4
+        }
+      },
+      {
+        "seed": 1455552734,
+        "outcome": "complete",
+        "counts": {
+          "pc_book_cold": 18,
+          "pc_repair": 12,
+          "pc_book_salvage": 13,
+          "anytime_mcts": 286,
+          "public_pc_finish": 30,
+          "pc_book_warm": 153
+        },
+        "attack_by_reason": {
+          "pc_book_cold": 12,
+          "pc_repair": 11,
+          "pc_book_salvage": 10,
+          "anytime_mcts": 215,
+          "public_pc_finish": 46,
+          "pc_book_warm": 125
+        },
+        "novel": [
+          {
+            "lock": 268,
+            "depth": 2,
+            "before": [
+              2,
+              [
+                2,
+                771,
+                769
+              ]
+            ],
+            "after": [
+              3,
+              [
+                386,
+                963,
+                769
+              ]
+            ],
+            "piece": 5,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              2,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              66,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 269,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                386,
+                963,
+                769
+              ]
+            ],
+            "after": [
+              4,
+              [
+                896,
+                898,
+                963,
+                769
+              ]
+            ],
+            "piece": 2,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              66,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 404,
+            "depth": 3,
+            "before": [
+              3,
+              [
+                96,
+                448,
+                896,
+                960
+              ]
+            ],
+            "after": [
+              4,
+              [
+                96,
+                448,
+                896,
+                975
+              ]
+            ],
+            "piece": 1,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              4,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              102,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "lock": 405,
+            "depth": 4,
+            "before": [
+              4,
+              [
+                96,
+                448,
+                896,
+                975
+              ]
+            ],
+            "after": [
+              5,
+              [
+                992,
+                960,
+                896,
+                975
+              ]
+            ],
+            "piece": 2,
+            "swap": false,
+            "lines": 0,
+            "base": 0,
+            "keys": [
+              5,
+              8,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "effect": [
+              102,
+              -1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "completed_routes": {
+          "original": 15,
+          "expanded": 1
+        },
+        "warm_root_caps": {
+          "None": 17,
+          "partial_deadline": 2
+        }
+      }
+    ]
+  },
+  "closed": {
+    "locks": 4096,
+    "generated": 3303,
+    "resolved_payable": 1077,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 47,
+    "total_app": 1.0693359375,
+    "perfect_clears": 134
+  },
+  "union": {
+    "locks": 4096,
+    "generated": 3342,
+    "resolved_payable": 1074,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 53,
+    "total_app": 1.078125,
+    "perfect_clears": 148
+  },
+  "paired": {
+    "outcomes": {
+      "complete/complete": 8
+    },
+    "resolved": {
+      "pairs": 8,
+      "delta_credit": 36,
+      "delta_scheduled_app": 0.0087890625,
+      "paired_seed_95": [
+        -0.00732421875,
+        0.021728515625
+      ]
+    },
+    "jointly_completed": {
+      "pairs": 8,
+      "delta_credit": 36,
+      "delta_scheduled_app": 0.0087890625,
+      "paired_seed_95": [
+        -0.00732421875,
+        0.021728515625
+      ]
+    },
+    "censored_pairs": 0,
+    "exact_survival_sign_p": 1.0,
+    "selected_only_complete": 0,
+    "fit_only_complete": 0
+  },
+  "pairs": [
+    {
+      "seed": 2092644557,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 11,
+      "first_difference": 66,
+      "first_novel": 70
+    },
+    {
+      "seed": 1148787337,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -19,
+      "first_difference": 91,
+      "first_novel": 287
+    },
+    {
+      "seed": 156434513,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 13,
+      "first_difference": 12,
+      "first_novel": 13
+    },
+    {
+      "seed": 581982785,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 13,
+      "first_difference": 33,
+      "first_novel": 58
+    },
+    {
+      "seed": 821736668,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 9,
+      "first_difference": 3,
+      "first_novel": 4
+    },
+    {
+      "seed": 999557268,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 11,
+      "first_difference": 138,
+      "first_novel": 141
+    },
+    {
+      "seed": 375875609,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 6,
+      "first_difference": 86,
+      "first_novel": null
+    },
+    {
+      "seed": 1455552734,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -8,
+      "first_difference": 45,
+      "first_novel": 268
+    }
+  ]
+}

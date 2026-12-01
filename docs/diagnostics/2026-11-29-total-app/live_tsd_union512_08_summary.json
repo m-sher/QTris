@@ -1,0 +1,458 @@
+{
+  "source_sha256": "2b69076b1614bb3243cace2bb46f794a85ace365f9a47c88cffb0636379aebad",
+  "families": {
+    "distinct": {
+      "ninth": 49
+    },
+    "played": {
+      "ninth": 50
+    }
+  },
+  "arms": {
+    "closed": {
+      "timing_ms": {
+        "n": 4096,
+        "median": 78.95232949886122,
+        "p95": 82.63527799863368,
+        "max": 96.8288650001341
+      },
+      "warm_root_ms": {
+        "n": 125,
+        "median": 23.869809996540425,
+        "p95": 75.56033199944068,
+        "max": 76.61750500119524
+      },
+      "warm_selected_ms": {
+        "n": 125,
+        "median": 23.869809996540425,
+        "p95": 75.56033199944068,
+        "max": 76.61750500119524
+      },
+      "book_starts": 139,
+      "book_route_completions": {
+        "original": 91
+      },
+      "warm_completions": {
+        "original": 80
+      },
+      "unique_completed_routes": {
+        "original": 91
+      },
+      "highest_route_repetitions": {
+        "original": 1
+      },
+      "warm_root_caps": {
+        "None": 115,
+        "partial_deadline": 10
+      },
+      "locks_by_reason": {
+        "pc_book_cold": 112,
+        "anytime_mcts": 2674,
+        "public_pc_finish": 244,
+        "pc_book_warm": 924,
+        "pc_book_salvage": 81,
+        "anytime_prior": 5,
+        "pc_repair": 54,
+        "anytime_exact_fallback": 1,
+        "anytime_worker_busy": 1
+      },
+      "fallback_finish_events": 43,
+      "episodes": [
+        {
+          "seed": 2092644557,
+          "realized": 400,
+          "bank": 133,
+          "payable": 133,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 3
+          },
+          "warm_root_caps": {
+            "None": 10
+          }
+        },
+        {
+          "seed": 1148787337,
+          "realized": 429,
+          "bank": 134,
+          "payable": 134,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 22
+          },
+          "warm_root_caps": {
+            "None": 27,
+            "partial_deadline": 1
+          }
+        },
+        {
+          "seed": 156434513,
+          "realized": 430,
+          "bank": 135,
+          "payable": 135,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 13
+          },
+          "warm_root_caps": {
+            "None": 17
+          }
+        },
+        {
+          "seed": 581982785,
+          "realized": 394,
+          "bank": 137,
+          "payable": 137,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 4
+          },
+          "warm_root_caps": {
+            "None": 8
+          }
+        },
+        {
+          "seed": 821736668,
+          "realized": 413,
+          "bank": 137,
+          "payable": 137,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 14
+          },
+          "warm_root_caps": {
+            "None": 14,
+            "partial_deadline": 3
+          }
+        },
+        {
+          "seed": 999557268,
+          "realized": 407,
+          "bank": 135,
+          "payable": 135,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 8
+          },
+          "warm_root_caps": {
+            "None": 10,
+            "partial_deadline": 1
+          }
+        },
+        {
+          "seed": 375875609,
+          "realized": 405,
+          "bank": 133,
+          "payable": 133,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 10
+          },
+          "warm_root_caps": {
+            "None": 11,
+            "partial_deadline": 2
+          }
+        },
+        {
+          "seed": 1455552734,
+          "realized": 425,
+          "bank": 133,
+          "payable": 133,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 17
+          },
+          "warm_root_caps": {
+            "None": 18,
+            "partial_deadline": 3
+          }
+        }
+      ]
+    },
+    "union": {
+      "timing_ms": {
+        "n": 4096,
+        "median": 78.80366249992221,
+        "p95": 82.58699499856448,
+        "max": 94.41840699946624
+      },
+      "warm_root_ms": {
+        "n": 138,
+        "median": 30.360222001036163,
+        "p95": 75.9820960010984,
+        "max": 76.79211300273892
+      },
+      "warm_selected_ms": {
+        "n": 138,
+        "median": 30.360222001036163,
+        "p95": 75.9820960010984,
+        "max": 76.79211300273892
+      },
+      "book_starts": 154,
+      "book_route_completions": {
+        "expanded": 13,
+        "original": 92
+      },
+      "warm_completions": {
+        "expanded": 11,
+        "original": 83
+      },
+      "unique_completed_routes": {
+        "expanded": 13,
+        "original": 92
+      },
+      "highest_route_repetitions": {
+        "expanded": 1,
+        "original": 1
+      },
+      "warm_root_caps": {
+        "None": 113,
+        "partial_deadline": 25
+      },
+      "locks_by_reason": {
+        "pc_book_cold": 122,
+        "anytime_mcts": 2564,
+        "public_pc_finish": 249,
+        "pc_book_warm": 1078,
+        "pc_book_salvage": 58,
+        "pc_repair": 24,
+        "anytime_prior": 1
+      },
+      "fallback_finish_events": 43,
+      "episodes": [
+        {
+          "seed": 2092644557,
+          "realized": 408,
+          "bank": 136,
+          "payable": 136,
+          "novel_locks": 15,
+          "completed_routes": {
+            "expanded": 2,
+            "original": 5
+          },
+          "warm_root_caps": {
+            "None": 11
+          }
+        },
+        {
+          "seed": 1148787337,
+          "realized": 408,
+          "bank": 136,
+          "payable": 136,
+          "novel_locks": 6,
+          "completed_routes": {
+            "original": 14,
+            "expanded": 3
+          },
+          "warm_root_caps": {
+            "None": 19,
+            "partial_deadline": 2
+          }
+        },
+        {
+          "seed": 156434513,
+          "realized": 444,
+          "bank": 134,
+          "payable": 134,
+          "novel_locks": 2,
+          "completed_routes": {
+            "original": 17,
+            "expanded": 1
+          },
+          "warm_root_caps": {
+            "None": 17,
+            "partial_deadline": 5
+          }
+        },
+        {
+          "seed": 581982785,
+          "realized": 413,
+          "bank": 131,
+          "payable": 131,
+          "novel_locks": 9,
+          "completed_routes": {
+            "original": 9,
+            "expanded": 3
+          },
+          "warm_root_caps": {
+            "None": 13,
+            "partial_deadline": 3
+          }
+        },
+        {
+          "seed": 821736668,
+          "realized": 423,
+          "bank": 136,
+          "payable": 136,
+          "novel_locks": 10,
+          "completed_routes": {
+            "expanded": 2,
+            "original": 14
+          },
+          "warm_root_caps": {
+            "None": 16,
+            "partial_deadline": 6
+          }
+        },
+        {
+          "seed": 999557268,
+          "realized": 415,
+          "bank": 138,
+          "payable": 138,
+          "novel_locks": 4,
+          "completed_routes": {
+            "original": 7,
+            "expanded": 1
+          },
+          "warm_root_caps": {
+            "partial_deadline": 3,
+            "None": 8
+          }
+        },
+        {
+          "seed": 375875609,
+          "realized": 412,
+          "bank": 132,
+          "payable": 132,
+          "novel_locks": 0,
+          "completed_routes": {
+            "original": 11
+          },
+          "warm_root_caps": {
+            "None": 12,
+            "partial_deadline": 4
+          }
+        },
+        {
+          "seed": 1455552734,
+          "realized": 419,
+          "bank": 131,
+          "payable": 131,
+          "novel_locks": 4,
+          "completed_routes": {
+            "original": 15,
+            "expanded": 1
+          },
+          "warm_root_caps": {
+            "None": 17,
+            "partial_deadline": 2
+          }
+        }
+      ]
+    }
+  },
+  "divergences": [
+    {
+      "seed": 2092644557,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 11,
+      "first_difference": 66,
+      "first_novel": 70,
+      "reasons": [
+        "pc_book_warm",
+        "pc_book_warm"
+      ]
+    },
+    {
+      "seed": 1148787337,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -19,
+      "first_difference": 91,
+      "first_novel": 287,
+      "reasons": [
+        "pc_book_warm",
+        "pc_book_warm"
+      ]
+    },
+    {
+      "seed": 156434513,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 13,
+      "first_difference": 12,
+      "first_novel": 13,
+      "reasons": [
+        "pc_book_cold",
+        "pc_book_cold"
+      ]
+    },
+    {
+      "seed": 581982785,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 13,
+      "first_difference": 33,
+      "first_novel": 58,
+      "reasons": [
+        "anytime_mcts",
+        "anytime_mcts"
+      ]
+    },
+    {
+      "seed": 821736668,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 9,
+      "first_difference": 3,
+      "first_novel": 4,
+      "reasons": [
+        "pc_book_cold",
+        "pc_book_cold"
+      ]
+    },
+    {
+      "seed": 999557268,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 11,
+      "first_difference": 138,
+      "first_novel": 141,
+      "reasons": [
+        "pc_book_warm",
+        "pc_book_warm"
+      ]
+    },
+    {
+      "seed": 375875609,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 6,
+      "first_difference": 86,
+      "first_novel": null,
+      "reasons": [
+        "pc_book_warm",
+        "pc_book_warm"
+      ]
+    },
+    {
+      "seed": 1455552734,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -8,
+      "first_difference": 45,
+      "first_novel": 268,
+      "reasons": [
+        "anytime_mcts",
+        "anytime_mcts"
+      ]
+    }
+  ]
+}
