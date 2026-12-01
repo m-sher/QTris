@@ -206,9 +206,25 @@ def open_live_pc10(
     pc_prior_bonus=None,
     single_packet_limit=None,
     planner="reference",
+    known_zero_garbage=False,
 ):
     """Use the measured hybrid profile with an optional real episode cap."""
-    hybrid, packed, library, openings = _load_planner(require_checkout(), planner)
+    if known_zero_garbage and single_packet_limit is not None:
+        raise ValueError("A zero-garbage game cannot have incoming packets")
+    diagnostics = require_checkout()
+    hybrid, packed, library, openings = _load_planner(diagnostics, planner)
+    visible_survival = None
+    if known_zero_garbage and planner == "closed2649":
+        engine = _ROOT / "tetrisenv" / "TetrisEnv"
+        visible_survival = native_library(
+            diagnostics / "pc_patterns" / "visible_survival.c",
+            _ROOT / "build" / "pc10",
+            units=(engine / "pathfinder.c",),
+            headers=tuple(
+                engine / name
+                for name in ("b2b_search.c", "lock_paths.h", "residuals.h")
+            ),
+        )
     from . import public_mcts
 
     device = (
@@ -241,6 +257,7 @@ def open_live_pc10(
         fallback_finish=True,
         warm_credit_target=12,
         anytime_book=planner == "closed2649",
+        visible_survival_library=visible_survival,
     )
     player = hybrid(fallback, packed, library, options, openings)
     try:

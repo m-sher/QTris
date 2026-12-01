@@ -207,16 +207,22 @@ def test_pc10_native_cache_rebuilds_for_new_source(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "planner,packet_limit,search_pending",
-    [("reference", None, False), ("closed2649", 4, True)],
+    "planner,packet_limit,search_pending,known_zero,visible_rescue",
+    [
+        ("reference", None, False, True, False),
+        ("closed2649", 4, True, False, False),
+        ("closed2649", None, False, False, False),
+        ("closed2649", None, False, True, True),
+    ],
 )
 def test_live_pc10_open_preserves_measured_profile_and_resets(
-    monkeypatch, planner, packet_limit, search_pending
+    monkeypatch, planner, packet_limit, search_pending, known_zero, visible_rescue
 ):
     from qtris import survival
     from qtris.survival import live_pc10
 
     calls = []
+    builds = []
     book, native, table = object(), object(), object()
     cfg = SimpleNamespace(total_attack_credit=False)
     fixed = SimpleNamespace(searcher=SimpleNamespace(cfg=cfg))
@@ -234,6 +240,9 @@ def test_live_pc10_open_preserves_measured_profile_and_resets(
         )
         assert options.fallback_finish and options.prefetch_forced_exit
         assert options.warm_credit_target == 12
+        assert options.visible_survival_library == (
+            Path("visible_survival.so") if visible_rescue else None
+        )
         calls.append((options.steps, options.decision_ms, options.planner_ms))
         return player
 
@@ -268,10 +277,22 @@ def test_live_pc10_open_preserves_measured_profile_and_resets(
     monkeypatch.setattr(
         live_pc10, "_load_planner", lambda _, selected: (hybrid, book, native, table)
     )
+
+    def build(source, cache, *, units, headers):
+        builds.append(source.name)
+        assert units[0].name == "pathfinder.c"
+        assert "b2b_search.c" in [header.name for header in headers]
+        return Path("visible_survival.so")
+
+    monkeypatch.setattr(live_pc10, "native_library", build)
     with live_pc10.open_live_pc10(
-        "model", planner=planner, single_packet_limit=packet_limit
+        "model",
+        planner=planner,
+        single_packet_limit=packet_limit,
+        known_zero_garbage=known_zero,
     ) as actual:
         assert actual is player
+    assert builds == (["visible_survival.c"] if visible_rescue else [])
     assert calls == [
         ("model", 256, 16, "/GPU:0", None),
         88,
@@ -281,6 +302,68 @@ def test_live_pc10_open_preserves_measured_profile_and_resets(
         "player_close",
         "fallback_close",
     ]
+
+
+def test_live_pc10_rejects_conflicting_zero_garbage_profile():
+    from qtris.survival import live_pc10
+
+    with pytest.raises(ValueError, match="zero-garbage"):
+        with live_pc10.open_live_pc10(
+            "model",
+            planner="closed2649",
+            single_packet_limit=4,
+            known_zero_garbage=True,
+        ):
+            pytest.fail("Incompatible pressure and rescue profiles started")
+
+
+@pytest.mark.parametrize("max_holes,expected", [(37, 37), (None, 400)])
+def test_visible_survival_requires_known_zero_pressure_root(
+    monkeypatch, max_holes, expected
+):
+    from time import perf_counter
+
+    import numpy as np
+
+    from qtris.survival import visible_rescue
+
+    calls = []
+
+    def query(*args):
+        calls.append(args[5])
+        return 0
+
+    monkeypatch.setattr(
+        visible_rescue.ctypes,
+        "CDLL",
+        lambda _: SimpleNamespace(visible_survival_c=query),
+    )
+    guard = visible_rescue.VisibleSurvival(
+        Path("visible_survival.so"), max_holes, cap=6
+    )
+    board = np.zeros((40, 10), dtype=bool)
+    board[21, 0] = 1
+    observation = SimpleNamespace(
+        pending=1, pieces=(1, 2, 3, 4, 5, 6, 7), b2b=4, combo=-1
+    )
+    features = SimpleNamespace(board=board, known=np.ones_like(board))
+    position = SimpleNamespace(
+        observation=observation, features=features, coverage_complete=True
+    )
+
+    deadline = perf_counter() + 1
+    guard.plan.append(object())
+    assert guard.decide(position, 1, deadline) is None
+    assert not guard.plan
+    observation.pending = 0
+    features.known[0, 0] = False
+    assert guard.decide(position, 1, deadline) is None
+    features.known[0, 0] = True
+    assert guard.decide(position, 1, perf_counter()) is None
+    assert guard.decide(position, 2, deadline) is None
+    assert not calls
+    assert guard.decide(position, 1, deadline) is None
+    assert calls == [expected] and guard.events[0]["status"] == 0
 
 
 def _pc10_diagnostic(monkeypatch):
