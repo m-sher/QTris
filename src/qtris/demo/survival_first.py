@@ -48,6 +48,7 @@ def main(args):
                     args.checkpoint,
                     cap=args.max_game_steps,
                     planner=args.pc10_planner,
+                    known_zero_garbage=not law.chance and not law.traces,
                     **profile,
                 )
             else:
