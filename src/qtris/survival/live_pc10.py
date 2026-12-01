@@ -208,6 +208,7 @@ def open_live_pc10(
     planner="reference",
     known_zero_garbage=False,
     protect_high_stack=False,
+    polish_finish=False,
 ):
     """Use the measured hybrid profile with an optional real episode cap."""
     if known_zero_garbage and single_packet_limit is not None:
@@ -260,6 +261,7 @@ def open_live_pc10(
         planner_ms=82,
         prefetch_forced_exit=True,
         fallback_finish=True,
+        polish_finish=polish_finish,
         warm_credit_target=12,
         anytime_book=planner == "closed2649",
         visible_survival_library=visible_survival,
