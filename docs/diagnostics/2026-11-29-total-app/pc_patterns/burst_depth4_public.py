@@ -57,7 +57,7 @@ def host_prefix(records, missing):
 
 
 def known_routes(book, indices, board, raw, hand, combo):
-    start = indices.get((4, board_key(rows(board))))
+    start = indices.get((10 - len(raw), board_key(rows(board))))
     if start is None:
         return None
 

@@ -64,7 +64,7 @@ def queried_words(atlas, cohort, first_only):
     )
 
 
-def build_index(atlas, wanted=None):
+def build_index(atlas, wanted=None, *, minimum_credit=13):
     goals = {tuple(s) for s in atlas["targets"]}
     tails = {}
     groups = defaultdict(lambda: defaultdict(list))
@@ -87,7 +87,7 @@ def build_index(atlas, wanted=None):
                     parent[b].append((w, sc, path))
                 else:
                     value = gain(seq, sc)
-                    if value >= 13:
+                    if value >= minimum_credit:
                         groups[len(seq)][w].append((value, b, path, seq))
                         counts[",".join(map(str, seq))] += 1
         if seq not in goals:
@@ -105,12 +105,13 @@ def solve(
     hold,
     origin=0,
     *,
+    minimum_credit=13,
     desired_hold=None,
     incoming_combo=-1,
     desired_combo=None,
 ):
     best = None
-    best_value = 12
+    best_value = minimum_credit - 1
     for n, words in index.items():
         pos = len(word) - n
         if pos < 0:
