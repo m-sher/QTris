@@ -295,7 +295,9 @@ class ClosedBookMCTS:
             self.pc5 = CertifiedPC5(self.pc5_book)
         finish_solver = self.finish_solver or self.repair
         if finish_solver is not None and getattr(self.args, "fallback_finish", False):
-            self.finish = FallbackFinish(finish_solver)
+            self.finish = FallbackFinish(
+                finish_solver, polish=getattr(self.args, "polish_finish", False)
+            )
         self.visible_survival = None
         if getattr(self.args, "visible_survival_library", None):
             from qtris.survival.visible_rescue import VisibleSurvival

@@ -1,0 +1,1706 @@
+{
+  "library_sha256": "8e0234a8ed2213c6a361e603e3bbf6d1a843466565a1a99165f862dddb278158",
+  "prototype_sha256": "b095cee9df7f1b2e347ac53c9da586e4fdd9bf514c1cf785d72fba6359ab109f",
+  "previous_sha256": "7659cee3d971441c30ca2e0b182848ddf795708a3d06ab24e4e9abe5dfdd808e",
+  "changes": [
+    {
+      "panel": "fork_projection_fresh512_08",
+      "seed": 684084007,
+      "lock": 270,
+      "gain": 3,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 270,
+            "length": 6,
+            "credit": 10,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 10,
+          "generated": 8,
+          "bank": 75,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              10
+            ],
+            [
+              4,
+              7,
+              10
+            ],
+            [
+              5,
+              8,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              7,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.1440619998902548,
+            0.22927400277694687,
+            0.2933850009867456,
+            0.08520200208295137,
+            0.05391100057750009,
+            0.051869999879272655
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 270,
+            "length": 6,
+            "credit": 10,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 10,
+          "generated": 8,
+          "bank": 75,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              10
+            ],
+            [
+              4,
+              7,
+              10
+            ],
+            [
+              5,
+              8,
+              10
+            ],
+            [
+              1,
+              5,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              7,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.18363300114287995,
+            0.22849400193081237,
+            0.34308500107727014,
+            0.07393100167973898,
+            0.05488000169862062,
+            0.051471000915626064
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 270,
+            "length": 6,
+            "credit": 13,
+            "played": 6,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 270,
+                "generated_gain": 3,
+                "bank_gain": 0
+              }
+            ]
+          },
+          "established_credit": 10,
+          "generated": 11,
+          "bank": 75,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              10
+            ],
+            [
+              4,
+              7,
+              10
+            ],
+            [
+              5,
+              9,
+              4,
+              8,
+              10
+            ],
+            [
+              5,
+              2,
+              7,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            2.713702000619378,
+            3.86955900103203,
+            2.357486002438236,
+            0.7729819990345277,
+            0.33599500238779,
+            0.031180999940261245
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        },
+        "fresh": {
+          "prior": {
+            "spent_ms": 1.4358820008055773,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 270,
+                "length": 6,
+                "credit": 10,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              10
+            ]
+          },
+          "default": {
+            "spent_ms": 1.3062309990345966,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 270,
+                "length": 6,
+                "credit": 10,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              10
+            ]
+          },
+          "polish": {
+            "spent_ms": 3.7855179980397224,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 270,
+                "length": 6,
+                "credit": 13,
+                "played": 1,
+                "completed": false,
+                "polishes": [
+                  {
+                    "lock": 270,
+                    "generated_gain": 3,
+                    "bank_gain": 0
+                  }
+                ]
+              }
+            ],
+            "calls": [
+              "certified",
+              "certified"
+            ],
+            "keys": [
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "panel": "fork_projection_fresh512_08",
+      "seed": 109279617,
+      "lock": 316,
+      "gain": 1,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 316,
+            "length": 5,
+            "credit": 11,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 11,
+          "generated": 8,
+          "bank": 87,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              1,
+              4,
+              8,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              2,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.2539939996495377,
+            0.04049100243719295,
+            0.10884099901886657,
+            0.09247100024367683,
+            0.10930200005532242
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 316,
+            "length": 5,
+            "credit": 11,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 11,
+          "generated": 8,
+          "bank": 87,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              1,
+              4,
+              8,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              2,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.24978399960673414,
+            0.04065100074512884,
+            0.11168199853273109,
+            0.040360999264521524,
+            0.047391000407515094
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 316,
+            "length": 5,
+            "credit": 12,
+            "played": 5,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 316,
+                "generated_gain": 1,
+                "bank_gain": 0
+              }
+            ]
+          },
+          "established_credit": 11,
+          "generated": 9,
+          "bank": 87,
+          "combo": 1,
+          "hold": 4,
+          "keys": [
+            [
+              1,
+              4,
+              8,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              2,
+              10
+            ],
+            [
+              7,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            1.9166099991707597,
+            0.8993039991764817,
+            0.5216780009504873,
+            0.2671040019777138,
+            0.0405509999836795
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        },
+        "fresh": {
+          "prior": {
+            "spent_ms": 1.5992549997463357,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 316,
+                "length": 5,
+                "credit": 11,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              1,
+              4,
+              8,
+              10
+            ]
+          },
+          "default": {
+            "spent_ms": 1.516582997282967,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 316,
+                "length": 5,
+                "credit": 11,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              1,
+              4,
+              8,
+              10
+            ]
+          },
+          "polish": {
+            "spent_ms": 3.09244799791486,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 316,
+                "length": 5,
+                "credit": 12,
+                "played": 1,
+                "completed": false,
+                "polishes": [
+                  {
+                    "lock": 316,
+                    "generated_gain": 1,
+                    "bank_gain": 0
+                  }
+                ]
+              }
+            ],
+            "calls": [
+              "certified",
+              "certified"
+            ],
+            "keys": [
+              1,
+              4,
+              8,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "panel": "sparse_projection_512_08",
+      "seed": 1291355251,
+      "lock": 111,
+      "gain": 3,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 111,
+            "length": 5,
+            "credit": 9,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 9,
+          "generated": 7,
+          "bank": 32,
+          "combo": 0,
+          "hold": 2,
+          "keys": [
+            [
+              2,
+              2,
+              10
+            ],
+            [
+              10
+            ],
+            [
+              9,
+              5,
+              6,
+              6,
+              10
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              1,
+              4,
+              6,
+              9,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.2796640001179185,
+            0.07352099783020094,
+            0.05247100125416182,
+            0.157513000885956,
+            0.09503199908067472
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 111,
+            "length": 5,
+            "credit": 9,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 9,
+          "generated": 7,
+          "bank": 32,
+          "combo": 0,
+          "hold": 2,
+          "keys": [
+            [
+              2,
+              2,
+              10
+            ],
+            [
+              10
+            ],
+            [
+              9,
+              5,
+              6,
+              6,
+              10
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              1,
+              4,
+              6,
+              9,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.21019300038460642,
+            0.07151099998736754,
+            0.052961000619689,
+            0.15281200103345327,
+            0.046441000449704006
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 111,
+            "length": 5,
+            "credit": 12,
+            "played": 5,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 111,
+                "generated_gain": 2,
+                "bank_gain": 1
+              }
+            ]
+          },
+          "established_credit": 9,
+          "generated": 9,
+          "bank": 33,
+          "combo": 2,
+          "hold": 2,
+          "keys": [
+            [
+              2,
+              2,
+              10
+            ],
+            [
+              10
+            ],
+            [
+              9,
+              5,
+              6,
+              6,
+              10
+            ],
+            [
+              1,
+              4,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            4.4323879992589355,
+            0.5957389985269401,
+            0.5674590029229876,
+            0.37388499913504347,
+            0.03975100116804242
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        },
+        "fresh": {
+          "prior": {
+            "spent_ms": 3.1002780015114695,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 111,
+                "length": 5,
+                "credit": 9,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              2,
+              2,
+              10
+            ]
+          },
+          "default": {
+            "spent_ms": 3.0366879982466344,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 111,
+                "length": 5,
+                "credit": 9,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              2,
+              2,
+              10
+            ]
+          },
+          "polish": {
+            "spent_ms": 6.274767001741566,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 111,
+                "length": 5,
+                "credit": 12,
+                "played": 1,
+                "completed": false,
+                "polishes": [
+                  {
+                    "lock": 111,
+                    "generated_gain": 2,
+                    "bank_gain": 1
+                  }
+                ]
+              }
+            ],
+            "calls": [
+              "certified",
+              "certified"
+            ],
+            "keys": [
+              2,
+              2,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "panel": "sparse_projection_512_08",
+      "seed": 927604299,
+      "lock": 380,
+      "gain": 3,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 380,
+            "length": 6,
+            "credit": 9,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 9,
+          "generated": 7,
+          "bank": 101,
+          "combo": 0,
+          "hold": 2,
+          "keys": [
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              7,
+              5,
+              9,
+              7,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.2035430006799288,
+            0.2661239996086806,
+            0.06830100028309971,
+            0.0384599989047274,
+            0.11301199992885813,
+            0.04774000262841582
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 380,
+            "length": 6,
+            "credit": 9,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 9,
+          "generated": 7,
+          "bank": 101,
+          "combo": 0,
+          "hold": 2,
+          "keys": [
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              7,
+              5,
+              9,
+              7,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.2419439988443628,
+            0.2052830022876151,
+            0.06997099990257993,
+            0.041560000681784004,
+            0.11426199853303842,
+            0.045969998609507456
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 380,
+            "length": 6,
+            "credit": 12,
+            "played": 6,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 380,
+                "generated_gain": 2,
+                "bank_gain": 1
+              }
+            ]
+          },
+          "established_credit": 9,
+          "generated": 9,
+          "bank": 102,
+          "combo": 2,
+          "hold": 2,
+          "keys": [
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              7,
+              5,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            2.86785400021472,
+            1.972726000531111,
+            0.6352199998218566,
+            0.45810699884896167,
+            0.34381500154267997,
+            0.03997000021627173
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        },
+        "fresh": {
+          "prior": {
+            "spent_ms": 4.525361000560224,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 380,
+                "length": 6,
+                "credit": 9,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "no_completion",
+              "certified"
+            ],
+            "keys": [
+              5,
+              10
+            ]
+          },
+          "default": {
+            "spent_ms": 4.231065999192651,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 380,
+                "length": 6,
+                "credit": 9,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "no_completion",
+              "certified"
+            ],
+            "keys": [
+              5,
+              10
+            ]
+          },
+          "polish": {
+            "spent_ms": 7.1034890024748165,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 380,
+                "length": 6,
+                "credit": 9,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "no_completion",
+              "certified",
+              "deadline"
+            ],
+            "keys": [
+              5,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "panel": "live_fork_weighted_fresh512_08",
+      "seed": 791226076,
+      "lock": 286,
+      "gain": 2,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 13,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 13,
+          "generated": 11,
+          "bank": 77,
+          "combo": 0,
+          "hold": 7,
+          "keys": [
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              10
+            ],
+            [
+              1,
+              4,
+              3,
+              10
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              7,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.08169099965016358,
+            0.16554200192331336,
+            0.07337100032600574,
+            0.23829400015529245,
+            0.05008000152884051
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 13,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 13,
+          "generated": 11,
+          "bank": 77,
+          "combo": 0,
+          "hold": 7,
+          "keys": [
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              10
+            ],
+            [
+              1,
+              4,
+              3,
+              10
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              7,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.059701000282075256,
+            0.17318200116278604,
+            0.09105199933401309,
+            0.2619339975353796,
+            0.050291000661673024
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 15,
+            "played": 6,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 286,
+                "generated_gain": 1,
+                "bank_gain": 1
+              }
+            ]
+          },
+          "established_credit": 13,
+          "generated": 12,
+          "bank": 78,
+          "combo": 1,
+          "hold": 7,
+          "keys": [
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              4,
+              3,
+              10
+            ],
+            [
+              5,
+              2,
+              7,
+              10
+            ],
+            [
+              1,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            3.2945519997156225,
+            0.6547399971168488,
+            1.274259000638267,
+            0.26823399821296334,
+            0.04973999966750853
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        }
+      }
+    },
+    {
+      "panel": "live_fork_weighted_fresh512_08",
+      "seed": 198468633,
+      "lock": 501,
+      "gain": 2,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 501,
+            "length": 5,
+            "credit": 7,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 7,
+          "generated": 6,
+          "bank": 133,
+          "combo": 0,
+          "hold": 3,
+          "keys": [
+            [
+              1,
+              7,
+              10
+            ],
+            [
+              7,
+              5,
+              10
+            ],
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              5,
+              2,
+              8,
+              10
+            ],
+            [
+              1,
+              2,
+              2,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.11835199984489009,
+            0.23870399672887288,
+            0.11644199912552722,
+            0.19961300131399184,
+            0.050331000238657
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 501,
+            "length": 5,
+            "credit": 7,
+            "played": 5,
+            "completed": true
+          },
+          "established_credit": 7,
+          "generated": 6,
+          "bank": 133,
+          "combo": 0,
+          "hold": 3,
+          "keys": [
+            [
+              1,
+              7,
+              10
+            ],
+            [
+              7,
+              5,
+              10
+            ],
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              5,
+              2,
+              8,
+              10
+            ],
+            [
+              1,
+              2,
+              2,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.1268419982807245,
+            0.2080529993691016,
+            0.11479199747554958,
+            0.24389399914070964,
+            0.0810310011729598
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 501,
+            "length": 5,
+            "credit": 9,
+            "played": 5,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 501,
+                "generated_gain": 1,
+                "bank_gain": 1
+              }
+            ]
+          },
+          "established_credit": 7,
+          "generated": 7,
+          "bank": 134,
+          "combo": 1,
+          "hold": 3,
+          "keys": [
+            [
+              1,
+              7,
+              10
+            ],
+            [
+              1,
+              2,
+              2,
+              6,
+              10
+            ],
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              5,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            3.00330599930021,
+            1.4504819991998374,
+            0.7024409969744738,
+            0.28994400054216385,
+            0.05382100061979145
+          ],
+          "calls": [
+            "certified",
+            "below_threshold",
+            "below_threshold",
+            "below_threshold"
+          ]
+        },
+        "fresh": {
+          "prior": {
+            "spent_ms": 2.0486620014708024,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 501,
+                "length": 5,
+                "credit": 7,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              1,
+              7,
+              10
+            ]
+          },
+          "default": {
+            "spent_ms": 2.2266150008363184,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 501,
+                "length": 5,
+                "credit": 7,
+                "played": 1,
+                "completed": false
+              }
+            ],
+            "calls": [
+              "certified"
+            ],
+            "keys": [
+              1,
+              7,
+              10
+            ]
+          },
+          "polish": {
+            "spent_ms": 4.9311619986838195,
+            "reason": "public_pc_finish",
+            "events": [
+              {
+                "start": 501,
+                "length": 5,
+                "credit": 9,
+                "played": 1,
+                "completed": false,
+                "polishes": [
+                  {
+                    "lock": 501,
+                    "generated_gain": 1,
+                    "bank_gain": 1
+                  }
+                ]
+              }
+            ],
+            "calls": [
+              "certified",
+              "certified"
+            ],
+            "keys": [
+              1,
+              7,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "panel": "live_fork_weighted_fresh512_08",
+      "seed": 1753683135,
+      "lock": 286,
+      "gain": 3,
+      "results": {
+        "prior": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 13,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 13,
+          "generated": 11,
+          "bank": 74,
+          "combo": 0,
+          "hold": 1,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              3,
+              9,
+              2,
+              10
+            ],
+            [
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              8,
+              10
+            ],
+            [
+              5,
+              2,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.11259200255153701,
+            0.11414099935791455,
+            0.05257099837763235,
+            0.20374399900902063,
+            0.04994100163457915
+          ],
+          "calls": []
+        },
+        "default": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 13,
+            "played": 6,
+            "completed": true
+          },
+          "established_credit": 13,
+          "generated": 11,
+          "bank": 74,
+          "combo": 0,
+          "hold": 1,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              3,
+              9,
+              2,
+              10
+            ],
+            [
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              8,
+              10
+            ],
+            [
+              5,
+              2,
+              6,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            0.11129199992865324,
+            0.11685199933708645,
+            0.1164619970950298,
+            0.19467299716779962,
+            0.049770998884923756
+          ],
+          "calls": []
+        },
+        "polish": {
+          "event": {
+            "start": 285,
+            "length": 6,
+            "credit": 16,
+            "played": 6,
+            "completed": true,
+            "polishes": [
+              {
+                "lock": 286,
+                "generated_gain": 0,
+                "bank_gain": 1
+              },
+              {
+                "lock": 287,
+                "generated_gain": 2,
+                "bank_gain": 0
+              }
+            ]
+          },
+          "established_credit": 13,
+          "generated": 13,
+          "bank": 75,
+          "combo": 2,
+          "hold": 1,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              3,
+              9,
+              2,
+              10
+            ],
+            [
+              3,
+              3,
+              6,
+              9,
+              6,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              2,
+              8,
+              10
+            ]
+          ],
+          "latencies_ms": [
+            1.8905889992311131,
+            1.3421010007732548,
+            0.9634249981900211,
+            0.3421260007598903,
+            0.04968100256519392
+          ],
+          "calls": [
+            "certified",
+            "certified",
+            "below_threshold",
+            "below_threshold"
+          ]
+        }
+      }
+    }
+  ],
+  "fallback": {
+    "too_late": {
+      "calls": [],
+      "ms": 0.10524200115469284,
+      "retained": true
+    },
+    "timeout": {
+      "calls": [
+        "deadline"
+      ],
+      "ms": 2.414957001747098,
+      "retained": true
+    },
+    "invalid_plan": {
+      "calls": [
+        "certified"
+      ],
+      "ms": 2.288126001076307,
+      "retained": true
+    },
+    "early_empty": {
+      "calls": [
+        "certified"
+      ],
+      "ms": 2.3655170007259585,
+      "retained": true
+    },
+    "wrong_key": {
+      "calls": [
+        "certified"
+      ],
+      "ms": 2.5839600020844955,
+      "retained": true
+    },
+    "native_deadline": {
+      "seed": 791226076,
+      "lock": 135,
+      "ms": 4.172381002717884,
+      "calls": [
+        "deadline"
+      ],
+      "retained": true
+    }
+  }
+}
