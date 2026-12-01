@@ -1,0 +1,55 @@
+# Seven-lock certificates during a warm indexed-wildcard cycle
+
+The opt-in looks immediately before the fourth lock of a genuine warm
+ten-lock attempt. It uses the ordinary graph recommendation when that
+edge certifies the target across all lawful continuations. At lower
+target coverage it gives the indexed wildcard solver the current board,
+the six public pieces, the occupied reserve and the attack and bank
+credit still needed for the cycle. It keeps the ordinary decision if
+the new search expires or fails exact admission.
+
+The admission window is at most 40 ms and retains four milliseconds
+before the ordinary 82 ms planner deadline. The first six certificate
+placements follow the observed board, reserve and remaining public
+prefix with exact physical admission at every lock. At the seventh
+lock the controller resolves the reserved piece using the actual active
+piece and hold. It omits hold when both types match. A stale lock,
+changed observation or missed exact admission releases the commitment.
+The ordinary guarded finisher, repair, salvage, MCTS and all other book
+settings use the same policy in both arms. [Controller](warm_h7.py)
+
+## CPU preflight on the verified guarded games
+
+The preflight restored every eligible active warm depth-three state
+from the 16 prior guarded confirmation games. It had 381 public roots
+and tried H7 at 182. Eleven roots across seven seeds admitted a
+certificate. They guarantee the remaining target on all 44 compatible
+seventh-piece worlds, including two same-type terminal holds. Nine
+change the baseline's first physical effect. The chosen graph edge
+averaged 44.85% target coverage at the eleven admissions. The original
+first physical decision matched the opt-in on all 370 other roots.
+
+The real QTris core and independent scalar scorer replayed each world
+through the production admission wrapper and replayed the original
+tape from reset. Seven deadline fixtures retained the selected baseline
+action. Seven stale-lock fixtures released the pending route. Maximum
+H7 attempt time was 38.10 ms, and maximum planner-plus-serialization
+time was 38.70 ms. The 11 accepted certificates earn 33 generated and 12
+bank credits more than the corresponding factual seven locks, with
+80 fewer cells left in play. At the previously used 0.3 credits per
+cell that amounts to +21 credits. Those local windows use fixed past
+prefixes. Episode outcomes require the separate live comparison.
+[CPU receipt](warm_h7_public_cpu16.json)
+
+## Frozen live comparison
+
+The experiment alternates guarded-only and guarded-plus-H7 on eight
+new 512-lock seeds from reset. The study preserves the indexed
+218,965-node wildcard197 book, selected checkpoint, zero garbage,
+256 simulations, 16 leaves, target 12, established ordinary 8 ms
+finisher and 100 ms overall key deadline. The plan records compiler
+and binary fingerprints, all exclusion artifacts and the independently
+replayed 55-pair H48 intervention evidence. Every arm will run to the
+original cap, death or controller stop.
+[Frozen plan](live_warm_h7_512_08_plan.json) ·
+[Independent H48 evidence](departure_universal_forks48_verified01.json)
