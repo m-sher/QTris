@@ -1,0 +1,262 @@
+{
+  "hashes": {
+    "atlas": "251a215a34efb4cc10658cb9ce490ac48aa009fe813c0d686d2ec591962980ce",
+    "cohort": "f8c6ae61ba342bd4cab63340804b2ec75acb0703d04db20ee8951c96a66afab3",
+    "source": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+    "pilot": "1fba7a50b55e7f6512b5744961e46c26bcf3f9deaea4d178372b622013c86dc3"
+  },
+  "atlas_edge_counts": {
+    "1": 7,
+    "2": 97,
+    "1,1": 184,
+    "1,2": 3757,
+    "2,1": 330,
+    "2,2": 3150,
+    "3,1": 12,
+    "1,1,1": 8570,
+    "1,1,2": 195956,
+    "1,2,1": 19882,
+    "2,1,1": 9380,
+    "1,1,1,1": 445008
+  },
+  "arms": {
+    "selected": {
+      "counts": {
+        "roots": 16,
+        "earlier_family": 4,
+        "bursts": 10,
+        "new_vs_earlier_family": 6,
+        "above_13": 9,
+        "beat_factual": 8,
+        "positive_same_handoff": 1,
+        "core_keys_including_prefix": 435
+      },
+      "witnesses": [
+        {
+          "seed": 945928515,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 41,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 136,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 21,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 21,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        }
+      ]
+    },
+    "paired_fit": {
+      "counts": {
+        "roots": 16,
+        "earlier_family": 3,
+        "bursts": 11,
+        "new_vs_earlier_family": 8,
+        "above_13": 9,
+        "beat_factual": 10,
+        "positive_same_handoff": 2,
+        "core_keys_including_prefix": 740
+      },
+      "witnesses": [
+        {
+          "seed": 945928515,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 126,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 41,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 433635639,
+          "lock": 306,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1679409549,
+          "lock": 21,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 21,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        }
+      ]
+    }
+  }
+}
