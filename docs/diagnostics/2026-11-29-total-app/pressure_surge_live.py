@@ -22,6 +22,8 @@ from pressure_risk_calibration import fingerprint
 
 ARMS = ("control", "surge")
 DOMAIN = "qtris-pressure-emergency-surge-live-v1"
+LONG_DOMAIN = "qtris-pressure-emergency-surge-live512-v1"
+LONG_CAP = 512
 ORIGINAL = "live_fork_pressure15_fresh08.json"
 COHORTS = ("pressure_surge_cohort01.json", "pressure_surge_replication_cohort01.json")
 
@@ -30,19 +32,28 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def plan():
+def plan(cap=CAP):
     references = (
         *HELD_OUT_FROM,
         ORIGINAL,
         "live_finish_polish512_08_plan.json",
     )
+    if cap == LONG_CAP:
+        references = (
+            *references,
+            "pressure_surge_live192_08.json",
+            "live_fork_survival_confirm512_16_plan.json",
+        )
+    elif cap != CAP:
+        raise ValueError("Choose the 192-lock pilot or 512-lock confirmation")
+    domain = LONG_DOMAIN if cap == LONG_CAP else DOMAIN
     exclude = set()
     for name in references:
         panel = read(ROOT / name)
         for key in ("seeds", "train_seeds", "validation_seeds"):
             exclude.update(panel.get(key, ()))
     seeds = [
-        int.from_bytes(sha256(f"{DOMAIN}/{i}".encode()).digest()[:8], "big")
+        int.from_bytes(sha256(f"{domain}/{i}".encode()).digest()[:8], "big")
         % 2147483646
         + 1
         for i in range(8)
@@ -52,8 +63,8 @@ def plan():
     for name, digest in original["checkpoints"]["selected"].items():
         assert fingerprint(PARENT / name) == digest
     return dict(
-        domain=DOMAIN,
-        cap=CAP,
+        domain=domain,
+        cap=cap,
         seeds=seeds,
         order=[list(ARMS if i % 2 == 0 else ARMS[::-1]) for i in range(8)],
         checkpoint=original["checkpoints"]["selected"],
@@ -253,8 +264,11 @@ def run(plan_path, target, smoke_path):
     from qtris.survival.live_pc10 import open_live_pc10
 
     registered = read(plan_path)
-    assert registered == plan()
-    if target.exists() or smoke_path.exists():
+    cap = registered["cap"]
+    assert registered == plan(cap)
+    if (smoke_path is None) != (cap == LONG_CAP):
+        raise ValueError("Request the controlled smoke for the 192-lock pilot")
+    if target.exists() or smoke_path is not None and smoke_path.exists():
         raise FileExistsError("Expected fresh run and smoke outputs")
     law = PressureLaw(CHANCE)
     assert registered["pressure"]["reference_id"] == law.reference_id
@@ -263,7 +277,7 @@ def run(plan_path, target, smoke_path):
     )
     with open_live_pc10(
         PARENT,
-        cap=CAP,
+        cap=cap,
         planner="closed2649",
         single_packet_limit=PACKET_LIMIT,
         emergency_surge=True,
@@ -286,7 +300,8 @@ def run(plan_path, target, smoke_path):
             fallback_ms=1000 * bot.search_budget,
             deadline_ms=100,
         )
-        smoke(player, law, smoke_path)
+        if smoke_path is not None:
+            smoke(player, law, smoke_path)
         for seed, order in zip(registered["seeds"], registered["order"], strict=True):
             for arm in order:
                 if bot._job is not None:
@@ -296,8 +311,8 @@ def run(plan_path, target, smoke_path):
                 tape = []
                 game = run_episode(
                     observed,
-                    MatchedEnv(seed, law, CAP),
-                    CAP,
+                    MatchedEnv(seed, law, cap),
+                    cap,
                     True,
                     tape,
                     trace_pressure=True,
@@ -324,7 +339,7 @@ def run(plan_path, target, smoke_path):
                 )
 
 
-def verify(plan_path, raw_path, target):
+def verify(plan_path, raw_path, target, runner_source):
     enable_patterns()
     from mcts_pc_options import lock_keys
     from pressure_risk_sample import (
@@ -343,10 +358,11 @@ def verify(plan_path, raw_path, target):
 
     sys.meta_path.insert(0, BlockTensorFlow())
     registered = read(plan_path)
+    cap = registered["cap"]
     data = read(raw_path)
-    assert registered == plan() and all(data[k] == v for k, v in registered.items())
+    assert registered == plan(cap) and all(data[k] == v for k, v in registered.items())
     assert fingerprint(plan_path) == data["plan_sha256"]
-    assert data["profile"]["runner_sha256"] == fingerprint(Path(__file__))
+    assert data["profile"]["runner_sha256"] == fingerprint(runner_source)
     env, native, rules = pressure_environment(), load_rollout(), shapes_and_kicks()
     controller, _ = public_helpers()
     bot = controller(single_packet_limit=PACKET_LIMIT)
@@ -360,7 +376,7 @@ def verify(plan_path, raw_path, target):
         assert [game["seed"] for game in games] == registered["seeds"]
         rows = []
         for game in games:
-            row = replay(game, env, rules, native, CAP, CHANCE, 100)
+            row = replay(game, env, rules, native, cap, CHANCE, 100)
             activations = {event["lock"]: event for event in game["emergency_surge"]}
             assert len(activations) == len(game["emergency_surge"])
             assert arm == "surge" or not activations
@@ -400,7 +416,7 @@ def verify(plan_path, raw_path, target):
             row["activations"] = checked
             row["censored_activation"] = missed
             rows.append(row)
-        result[arm] = dict(summary=summarize(rows, games, CAP), games=rows)
+        result[arm] = dict(summary=summarize(rows, games, cap), games=rows)
     pairs = []
     for control, surge in zip(data["control"], data["surge"], strict=True):
         shared = tuple(zip(control["trajectory"], surge["trajectory"]))
@@ -428,21 +444,29 @@ def main():
     for mode, names in (
         ("plan", ("output",)),
         ("prove", ("output",)),
-        ("run", ("plan", "output", "smoke")),
+        ("run", ("plan", "output")),
         ("verify", ("plan", "raw", "output")),
     ):
         command = sub.add_parser(mode)
         for name in names:
             command.add_argument(name, type=Path)
+        if mode == "plan":
+            command.add_argument(
+                "--cap", type=int, choices=(CAP, LONG_CAP), default=CAP
+            )
+        elif mode == "run":
+            command.add_argument("smoke", type=Path, nargs="?")
+        elif mode == "verify":
+            command.add_argument("--runner-source", type=Path, default=Path(__file__))
     args = parser.parse_args()
     if args.command == "plan":
-        output(args.output, plan())
+        output(args.output, plan(args.cap))
     elif args.command == "prove":
         prove(args.output)
     elif args.command == "run":
         run(args.plan, args.output, args.smoke)
     else:
-        verify(args.plan, args.raw, args.output)
+        verify(args.plan, args.raw, args.output, args.runner_source)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ same controller with the frozen emergency surge rule enabled. Both
 arms start at reset with 192 scheduled locks and matched 15% uniform
 one-to-four-row pressure. The plan hashes the selected checkpoint and
 the prior seed panels. The arm order alternates by seed. Each arm has
-an independent controller reset and uses the default timing and beam
+an independent controller reset and uses the default timing and search
 settings, with a 100 ms limit through key serialization.
 
 The override runs only after an ordinary current-root attention or
@@ -85,7 +85,9 @@ CUDA_VISIBLE_DEVICES=-1 taskset -c 13 uv run --no-sync python "$D/pressure_surge
 TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 taskset -c 0-7 uv run --no-sync python "$D/pressure_surge_live.py" \
   run "$D/pressure_surge_live192_plan01.json" "$D/pressure_surge_live192_08.json" \
   "$D/pressure_surge_live_smoke01.json"
+git show "092afd2:$D/pressure_surge_live.py" >build/pc10-research/pressure_surge_live192_runner.py
 CUDA_VISIBLE_DEVICES=-1 taskset -c 13 uv run --no-sync python "$D/pressure_surge_live.py" \
   verify "$D/pressure_surge_live192_plan01.json" "$D/pressure_surge_live192_08.json" \
-  "$D/pressure_surge_live192_08_verified.json"
+  "$D/pressure_surge_live192_08_verified.json" \
+  --runner-source build/pc10-research/pressure_surge_live192_runner.py
 ```
