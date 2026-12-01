@@ -307,6 +307,12 @@ class ClosedBookMCTS:
             )
         self.reasons = []
         self.full_leaf_turns = []
+        self.high_stack_protection = None
+        self.high_stack_exclusions = []
+        if getattr(self.args, "protect_high_stack", False):
+            from qtris.survival.high_stack_protection import excluded_actions
+
+            self.high_stack_protection = excluded_actions
         self.counts = Counter()
         self.last_completed_simulations = 0
 
@@ -817,8 +823,23 @@ class ClosedBookMCTS:
         else:
             book_elapsed = perf_counter() - plan_started if book_checked else 0
             deadline = min(absolute, original + book_elapsed)
+            options = {}
+            if self.high_stack_protection is not None:
+                began = perf_counter()
+                excluded = self.high_stack_protection(
+                    position,
+                    self.fallback._holes.count_holes,
+                    min(deadline, began + 0.003),
+                )
+                if excluded:
+                    options["excluded_keys"] = excluded
+                    self.high_stack_exclusions.append(
+                        dict(
+                            lock=lock, keys=excluded, ms=1000 * (perf_counter() - began)
+                        )
+                    )
             decision = self.fallback.decide_from_position(
-                position, started=started, deadline=deadline
+                position, started=started, deadline=deadline, **options
             )
             self.last_completed_simulations = self.fallback.last_completed_simulations
             if getattr(self.args, "full_leaf_worlds", None):
@@ -928,6 +949,8 @@ class ClosedBookMCTS:
             result["certified_pc5"] = self.pc5.report(trace)
         if self.visible_survival is not None:
             result["visible_survival_queries"] = self.visible_survival.events
+        if getattr(self.args, "protect_high_stack", False):
+            result["high_stack_exclusions"] = self.high_stack_exclusions
         if getattr(self.args, "full_leaf_worlds", None):
             result["full_leaf_turns"] = self.full_leaf_turns
         if getattr(self.args, "target_repair", False):
@@ -1001,6 +1024,11 @@ def main():
         help="Probability of one incoming 1–4-row event per lock.",
     )
     parser.add_argument("--search-pending-packets", action="store_true")
+    parser.add_argument(
+        "--protect-high-stack",
+        action="store_true",
+        help="Exclude large avoidable hole increases from preserving zero-garbage fallback actions.",
+    )
     parser.add_argument("--complete-root-t-spins", action="store_true")
     parser.add_argument(
         "--paired-root-t-spins",
@@ -1189,6 +1217,7 @@ def main():
             and (args.worlds != 1 or args.full_leaf_worlds or args.pressure_chance)
         )
         or (args.visible_survival_library and args.pressure_chance)
+        or (args.protect_high_stack and args.pressure_chance)
         or not 0 <= args.pressure_chance <= 1
         or args.search_pending_packets
         and not args.pressure_chance
@@ -1359,6 +1388,8 @@ def main():
         result["visible_survival_library_sha256"] = digest(
             args.visible_survival_library
         )
+    if args.protect_high_stack:
+        result["protect_high_stack"] = True
     if args.warm_surplus_library:
         result["warm_surplus_library_sha256"] = digest(args.warm_surplus_library)
     if args.couple_public_bags:

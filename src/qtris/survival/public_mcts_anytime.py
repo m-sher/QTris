@@ -13,6 +13,7 @@ from .controller import (
     _BUDGET,
     _OUTPUT_RESERVE,
     _action_order,
+    _fallback_order,
     Controller,
     Decision,
 )
@@ -305,9 +306,29 @@ class AnytimePublicMCTSController(Controller):
         position = self.collect(observation, deadline=deadline)
         return self.decide_from_position(position, started=started, deadline=deadline)
 
-    def decide_from_position(self, position, *, started, deadline):
+    def decide_from_position(self, position, *, started, deadline, excluded_keys=()):
         """Choose and commit using an already collected position and absolute budget."""
         choice, reason = self.select_fallback(position)
+        if excluded_keys and reason == "keep":
+            excluded_keys = frozenset(excluded_keys)
+            if choice is not None and choice.keys in excluded_keys:
+                replacement = min(
+                    (
+                        candidate
+                        for candidate in position.candidates
+                        if candidate.is_keep
+                        and not candidate.possibly_dies
+                        and candidate.keys not in excluded_keys
+                    ),
+                    key=_fallback_order,
+                    default=None,
+                )
+                if replacement is None:
+                    excluded_keys = ()
+                else:
+                    choice = replacement
+        else:
+            excluded_keys = ()
         timing = self.timing_probe
         if timing is not None:
             timing.mark("exact_gate_ready")
@@ -344,7 +365,9 @@ class AnytimePublicMCTSController(Controller):
                 indices = [
                     i
                     for i, action in enumerate(position.candidates)
-                    if action.is_keep and not action.possibly_dies
+                    if action.is_keep
+                    and not action.possibly_dies
+                    and action.keys not in excluded_keys
                 ]
                 if indices:
                     updates = SimpleQueue()
