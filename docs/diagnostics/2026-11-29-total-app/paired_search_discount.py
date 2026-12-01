@@ -1,4 +1,4 @@
-"""Compare two search discounts with the same live player on matched public games."""
+"""Compare two settings of one search parameter with the same live player on matched public games."""
 
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -16,7 +16,13 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("references", type=Path, nargs="+")
+    parser.add_argument("--parameter", choices=("gamma", "c_puct"), default="gamma")
     args = parser.parse_args()
+    arms = (
+        [("gamma_097", 0.97), ("gamma_100", 1.0)]
+        if args.parameter == "gamma"
+        else [("puct_15", 1.5), ("puct_30", 3.0)]
+    )
     if args.output.exists():
         parser.error("Choose a fresh output")
     reports = [json.loads(p.read_bytes()) for p in args.references]
@@ -34,18 +40,18 @@ def main():
         cap=cap,
         seeds=seeds,
         inputs={p.name: sha256(p.read_bytes()).hexdigest() for p in args.references},
-        gamma_097=[],
-        gamma_100=[],
+        parameter=args.parameter,
+        arms=dict(arms),
+        **{name: [] for name, _ in arms},
     )
     with open_live_pc10(
         checkpoint, cap=cap, planner="closed2649", known_zero_garbage=True
     ) as player:
         cfg = player.fallback.searcher.cfg
-        assert cfg.gamma == 0.97 and cfg.total_attack_credit
+        assert getattr(cfg, args.parameter) == arms[0][1] and cfg.total_attack_credit
         for i, seed in enumerate(seeds):
-            arms = [("gamma_097", 0.97), ("gamma_100", 1.0)]
-            for name, discount in reversed(arms) if i % 2 else arms:
-                cfg.gamma = discount
+            for name, value in reversed(arms) if i % 2 else arms:
+                setattr(cfg, args.parameter, value)
                 trajectory = []
                 episode = run_episode(
                     player, MatchedEnv(seed, PressureLaw(), cap), cap, True, trajectory

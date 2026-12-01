@@ -45,7 +45,8 @@ def main():
     trial = json.loads(raw)
     rules, env = shapes_and_kicks(), core()
     out = dict(source_sha256=sha256(raw).hexdigest())
-    arms = ("gamma_097", "gamma_100")
+    arms = tuple(trial.get("arms", ("gamma_097", "gamma_100")))
+    assert len(arms) == 2
     for arm in arms:
         games = trial[arm]
         assert [g["seed"] for g in games] == trial["seeds"]
