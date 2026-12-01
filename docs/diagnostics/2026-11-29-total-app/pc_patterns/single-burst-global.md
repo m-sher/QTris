@@ -62,3 +62,38 @@ uv run --no-sync python "$P/single_burst_regions.py" "$P/terminal_clear_bursts01
 uv run --no-sync python "$P/single_burst_expand.py" "$B/single_regions.json.gz" "$P/terminal_clear_bursts01.json.gz" "$B/single_burst_expand.so" tetrisenv/TetrisEnv/b2b_search*.so "$B/single_graph.npz"
 uv run --no-sync python "$P/verify_single_burst.py" "$B/single_regions.json.gz" "$B/single_graph.npz" "$B/single_verified.json"
 ```
+
+## Bounded public continuations
+
+The first mature empty seam in each confirmation game gave 32
+observations across the two arms and the same 16 seeds. The
+control combines closed2649, the lock-nine atlas, the discovery
+burst overlay, the depth-four wildcard overlay and the mixed
+burst graph. The treatment adds the complete four-single graph.
+They use the same native anytime solver with an 82 ms planner
+budget and a 100 ms key decision cutoff. Each subsequent query
+uses the piece revealed at that lock.
+
+| Arm | Target | Control successes | Extended successes |
+| --- | ---: | ---: | ---: |
+| Selected | 13 | 5 | 6 |
+| Selected | 16 | 4 | 6 |
+| Paired-fit | 13 | 8 | 8 |
+| Paired-fit | 16 | 3 | 5 |
+
+The control lost none of its successful cases in the extension.
+All 729 played continuation keys passed scalar score checks.
+The longest serialized decision took 82.14 ms. Two of the five
+new successes are the same 16-credit route at seed 109693629,
+lock 21, appearing in both arms. Its locks four through eight
+require effects outside the control graph. The other winning
+routes already exist in the control. Their outcomes show changed
+search choices under the bound. Independent QTris replay checked
+the newly successful routes and their real prefixes in 150 keys.
+
+The complete treatment packs 419,044 nodes and 3,625,432
+hold-expanded arcs. Packing took 27 seconds. The two-arm process
+peaked at 4.41 GiB. The experiment measures a local ten-lock
+attempt. It has no fallback after a book departure and yields no
+whole-game APP estimate.
+[Bounded public receipts](single_burst_public_first32_01.json)
