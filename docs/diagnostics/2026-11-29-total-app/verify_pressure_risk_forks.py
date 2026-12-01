@@ -268,8 +268,22 @@ def replay_arm(row, root, game, overall, cap, environment, rules):
     prefix = game["trajectory"][: lock - 1]
     assert len(prefix) == lock - 1
     factual = game["trajectory"][lock - 1]
-    assert root["source_arm"] == "selected" and factual["keys"] == root["chosen_keys"]
-    assert factual["decision_reason"] in ("anytime_mcts", "anytime_prior")
+    assert root["source_arm"] == "selected"
+    if root.get("factual_spend"):
+        assert (
+            root["intervention"] == "spend"
+            and factual["keys"] == root["alternate_keys"]
+        )
+        assert factual["decision_reason"] == "anytime_emergency_surge"
+        (activation,) = [
+            event for event in game["emergency_surge"] if event["lock"] == lock
+        ]
+        assert tuple(activation["chosen_keys"]) == lock_keys(root["chosen_keys"])
+        assert activation["chosen_h24"] == root["chosen_h24"]
+        assert activation["source"] in ("anytime_mcts", "anytime_prior")
+    else:
+        assert factual["keys"] == root["chosen_keys"]
+        assert factual["decision_reason"] in ("anytime_mcts", "anytime_prior")
     source_arrivals = original_arrivals(seed, cap)
     env = environment(seed, source_arrivals)
     obs = env._reset().observation
@@ -480,9 +494,7 @@ def verify(source, cohort, receipt, allow_partial):
     assert allow_partial or actual == expected
     roots = {(r["seed"], r["lock"]): r for r in cohort["roots"]}
     games = {game["seed"]: game for game in source["selected"]}
-    assert (
-        len(roots) == len(cohort["roots"]) == len({r["seed"] for r in cohort["roots"]})
-    )
+    assert len(roots) == len(cohort["roots"])
     assert all(r["seed"] in cohort["split"][r["split"]] for r in cohort["roots"])
     assert [game["seed"] for game in source["selected"]] == source["seeds"]
 

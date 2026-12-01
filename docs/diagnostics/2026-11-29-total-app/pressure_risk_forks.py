@@ -87,8 +87,16 @@ def one_arm(player, source, root, trial, arm, horizon, rules, law):
     g = next(g for g in source["selected"] if g["seed"] == seed)
     prefix = g["trajectory"][: lock - 1]
     event = g["trajectory"][lock - 1]
-    assert tuple(lock_keys(event["keys"])) == tuple(lock_keys(root["chosen_keys"]))
-    assert event["decision_reason"].startswith("anytime_")
+    if root.get("factual_spend"):
+        assert root["intervention"] == "spend"
+        assert event["keys"] == root["alternate_keys"]
+        assert event["decision_reason"] == "anytime_emergency_surge"
+        activation = next(item for item in g["emergency_surge"] if item["lock"] == lock)
+        assert tuple(activation["chosen_keys"]) == lock_keys(root["chosen_keys"])
+        assert activation["chosen_h24"] == root["chosen_h24"]
+    else:
+        assert tuple(lock_keys(event["keys"])) == tuple(lock_keys(root["chosen_keys"]))
+        assert event["decision_reason"].startswith("anytime_")
     origin_bank = prefix[-1]["effect"][0] if prefix else -1
     length = min(horizon, root["horizon"], source["cap"] - lock + 1)
     draws, remainder, arrivals = world(
@@ -198,7 +206,7 @@ def main():
     plan = json.loads(args.cohort.read_bytes())
     assert plan["source_sha256"] == sha256(args.source.read_bytes()).hexdigest()
     arms = plan["roots"]
-    assert len({r["seed"] for r in arms}) == len(arms) > 0
+    assert len({(r["seed"], r["lock"]) for r in arms}) == len(arms) > 0
     output = dict(
         source_sha256=sha256(args.source.read_bytes()).hexdigest(),
         cohort_sha256=sha256(args.cohort.read_bytes()).hexdigest(),
