@@ -1,0 +1,92 @@
+{
+  "graph_sha256": "888c83fdd891aec17daf517c7c884a29526244ffe9e76dc38778bf2ec9efc543",
+  "meta": {
+    "format": "single-burst-compact-v1",
+    "atlas_sha256": "251a215a34efb4cc10658cb9ce490ac48aa009fe813c0d686d2ec591962980ce",
+    "regions_sha256": "e95137d04eb4c35b7c9bbb83fa4194dbd956d4bf631474f904143c215279a8f5",
+    "movement_sha256": "cb7fbd702b5bf392ae73f3a0e9c805b21209ec55c4775b5a1b4905607c1675eb",
+    "expansion_sha256": "b416cf707cb9a6c8cea8816e56cda0b58b07ef40fa8d74ef5207c5e95eef2677",
+    "ground_targets": 22500,
+    "physical_targets": 8698,
+    "layers": [
+      {
+        "depth": 0,
+        "states": 156,
+        "edges": 156,
+        "native_pairs": 7,
+        "useful_edges": 152,
+        "useful_origins": 1
+      },
+      {
+        "depth": 1,
+        "states": 7945,
+        "edges": 14742,
+        "native_pairs": 1092,
+        "useful_edges": 12256,
+        "useful_origins": 152
+      },
+      {
+        "depth": 2,
+        "states": 82120,
+        "edges": 220784,
+        "native_pairs": 50176,
+        "useful_edges": 147407,
+        "useful_origins": 6540
+      },
+      {
+        "depth": 3,
+        "states": 161859,
+        "edges": 597990,
+        "native_pairs": 353717,
+        "useful_edges": 373097,
+        "useful_origins": 52706
+      },
+      {
+        "depth": 4,
+        "states": 78178,
+        "edges": 395370,
+        "native_pairs": 415677,
+        "useful_edges": 279831,
+        "useful_origins": 95664
+      },
+      {
+        "depth": 5,
+        "states": 8698,
+        "edges": 62156,
+        "native_pairs": 92074,
+        "useful_edges": 62156,
+        "useful_origins": 53028
+      },
+      {
+        "depth": 6,
+        "useful_edges": 9258,
+        "useful_origins": 8698
+      },
+      {
+        "depth": 7,
+        "useful_edges": 3120,
+        "useful_origins": 3050
+      },
+      {
+        "depth": 8,
+        "useful_edges": 178,
+        "useful_origins": 178
+      },
+      {
+        "depth": 9,
+        "useful_edges": 7,
+        "useful_origins": 7
+      }
+    ]
+  },
+  "keyed_edges": 887462,
+  "parity": {
+    "native_pairs": 3367,
+    "native_edges": 10730
+  },
+  "scalar_and_core": {
+    "scalar_edges": 439,
+    "core_active": 878,
+    "core_held": 878
+  }
+}
