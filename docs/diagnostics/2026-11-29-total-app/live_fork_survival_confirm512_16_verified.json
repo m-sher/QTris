@@ -1,0 +1,213 @@
+{
+  "plan_sha256": "6b693e3d82a91a751b7a34f6b28f6792a157730252b29c93d002bc4f8e76bb55",
+  "source_sha256": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+  "seeds": [
+    945928515,
+    109693629,
+    1196208256,
+    1232709899,
+    2028617752,
+    1617156585,
+    393347703,
+    1399825370,
+    739068403,
+    486539247,
+    674634441,
+    1745572020,
+    18202902,
+    433635639,
+    1679409549,
+    406558542
+  ],
+  "cap": 512,
+  "summary": {
+    "selected": {
+      "locks": 8192,
+      "generated": 6718,
+      "resolved_payable": 2181,
+      "censored": 0,
+      "deaths": 0,
+      "breaks": 0,
+      "misses": 0,
+      "combo_uplift": 130,
+      "total_app": 1.0863037109375,
+      "perfect_clears": 307,
+      "completed": 16,
+      "forfeited_bank": 0,
+      "max_decision_ms": 94.78810899963719
+    },
+    "paired_fit": {
+      "locks": 8192,
+      "generated": 6756,
+      "resolved_payable": 2165,
+      "censored": 0,
+      "deaths": 0,
+      "breaks": 0,
+      "misses": 0,
+      "combo_uplift": 132,
+      "total_app": 1.0889892578125,
+      "perfect_clears": 333,
+      "completed": 16,
+      "forfeited_bank": 0,
+      "max_decision_ms": 95.10976000092342
+    }
+  },
+  "confirmation_status": "complete",
+  "comparison": {
+    "outcomes": {
+      "complete/complete": 16
+    },
+    "resolved": {
+      "pairs": 16,
+      "delta_credit": 22,
+      "delta_scheduled_app": 0.002685546875,
+      "paired_seed_95": [
+        -0.01318359375,
+        0.018798828125
+      ]
+    },
+    "jointly_completed": {
+      "pairs": 16,
+      "delta_credit": 22,
+      "delta_scheduled_app": 0.002685546875,
+      "paired_seed_95": [
+        -0.01318359375,
+        0.018798828125
+      ]
+    },
+    "censored_pairs": 0,
+    "exact_survival_sign_p": 1.0,
+    "selected_only_complete": 0,
+    "fit_only_complete": 0
+  },
+  "pairs": [
+    {
+      "seed": 945928515,
+      "gain": -4,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 109693629,
+      "gain": 6,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1196208256,
+      "gain": 13,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1232709899,
+      "gain": -5,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 2028617752,
+      "gain": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1617156585,
+      "gain": 32,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 393347703,
+      "gain": 28,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1399825370,
+      "gain": -3,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 739068403,
+      "gain": -19,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 486539247,
+      "gain": -18,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 674634441,
+      "gain": -21,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1745572020,
+      "gain": 20,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 18202902,
+      "gain": 7,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 433635639,
+      "gain": -26,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 1679409549,
+      "gain": 14,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "seed": 406558542,
+      "gain": -4,
+      "outcomes": [
+        "complete",
+        "complete"
+      ]
+    }
+  ]
+}
