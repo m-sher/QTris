@@ -1,0 +1,120 @@
+{
+  "training": [
+    {
+      "name": "public_finish_retile_closed2649_dev08.json",
+      "sha256": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+      "arm": null,
+      "cap": 192,
+      "seeds": [
+        1975973,
+        915569661,
+        1961993348,
+        465936900,
+        1193463149,
+        1928213415,
+        1956974593,
+        404752516
+      ],
+      "verified_locks": 1536,
+      "admitted_locks": 1359,
+      "deaths": 0,
+      "breaks": 0,
+      "censored": 0
+    },
+    {
+      "name": "public_finish_retile_closed2649_rep08.json",
+      "sha256": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+      "arm": null,
+      "cap": 192,
+      "seeds": [
+        949150041,
+        710661980,
+        1988729525,
+        1145745874,
+        283525261,
+        1502492344,
+        487023596,
+        262819406
+      ],
+      "verified_locks": 1536,
+      "admitted_locks": 1361,
+      "deaths": 0,
+      "breaks": 0,
+      "censored": 0
+    },
+    {
+      "name": "public_finish_retile_closed2649_long512_08.json",
+      "sha256": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+      "arm": null,
+      "cap": 512,
+      "seeds": [
+        937950368,
+        1608695232,
+        1438986870,
+        266817941,
+        1992980595,
+        470066858,
+        701979977,
+        500198114
+      ],
+      "verified_locks": 4096,
+      "admitted_locks": 3937,
+      "deaths": 0,
+      "breaks": 0,
+      "censored": 0
+    }
+  ],
+  "board_piece_pairs": 11215,
+  "moves": 11556,
+  "missing_reflections": 0,
+  "panels": {
+    "fork_projection_fresh512_08": {
+      "sha256": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+      "counts": {
+        "roots": 2463
+      },
+      "certificates": [],
+      "query_ms": {
+        "0.5": 0.0014700017345603555,
+        "0.95": 0.002339998900424689,
+        "1.0": 0.05500100087374449
+      }
+    },
+    "sparse_projection_192_08": {
+      "sha256": "033ed00545dfda9636bb19020f25f731904a3a2726b1994dab133c756c581ff9",
+      "counts": {
+        "roots": 906
+      },
+      "certificates": [],
+      "query_ms": {
+        "0.5": 0.0014599972928408533,
+        "0.95": 0.0020900006347801536,
+        "1.0": 0.04465099846129306
+      }
+    },
+    "sparse_projection_512_08": {
+      "sha256": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+      "counts": {
+        "roots": 2513
+      },
+      "certificates": [],
+      "query_ms": {
+        "0.5": 0.0014800025383010507,
+        "0.95": 0.0025699991965666413,
+        "1.0": 0.054230000387178734
+      }
+    },
+    "live_fork_weighted_fresh512_08": {
+      "sha256": "d8abd9480dfa5cbc52bca85c0dda387d2621db634fb39e8bf27d696e8a892d35",
+      "counts": {
+        "roots": 2216
+      },
+      "certificates": [],
+      "query_ms": {
+        "0.5": 0.0015000005078036338,
+        "0.95": 0.002849999873433262,
+        "1.0": 0.028509999538073316
+      }
+    }
+  }
+}
