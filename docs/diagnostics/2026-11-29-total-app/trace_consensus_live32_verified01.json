@@ -1,0 +1,161 @@
+{
+  "game_locks": 1568,
+  "scalar_locks": 512,
+  "arms": 16,
+  "observed": {
+    "arms": {
+      "actual": {
+        "perfect_clears": 4,
+        "any_pc": 3,
+        "first_empty": 3,
+        "observed_paid_cycle": 1,
+        "next_paid": 1,
+        "next_paid_censored": 2,
+        "breaks": 0,
+        "misses": 0,
+        "forfeited_bank": 0
+      },
+      "alternative": {
+        "perfect_clears": 2,
+        "any_pc": 2,
+        "first_empty": 2,
+        "observed_paid_cycle": 0,
+        "next_paid": 0,
+        "next_paid_censored": 1,
+        "breaks": 0,
+        "misses": 0,
+        "forfeited_bank": 0
+      }
+    },
+    "pc_source_reasons": {
+      "actual": {
+        "public_pc_finish": 3,
+        "pc_book_warm": 1
+      },
+      "alternative": {
+        "public_pc_finish": 2
+      }
+    },
+    "next_pc_pairs": {
+      "actual_only": 1,
+      "alternative_only": 0,
+      "both": 0,
+      "neither": 4
+    },
+    "by_seed": {
+      "915569661": {
+        "tails": 8,
+        "totals": {
+          "generated": -20,
+          "net_payable": -10,
+          "credit": -30,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -270,
+          "tenths_late": -80
+        }
+      }
+    },
+    "independent_half_signs": {
+      "tenths_adjusted": {
+        "roots": 1,
+        "decisive_both": 1,
+        "sign_agreement": 1
+      },
+      "tenths_late": {
+        "roots": 1,
+        "decisive_both": 1,
+        "sign_agreement": 1
+      }
+    },
+    "mean_seed_intervals": {
+      "credit": [
+        -3.75,
+        -3.75
+      ],
+      "tenths_adjusted": [
+        -3.375,
+        -3.375
+      ]
+    },
+    "by_root": {
+      "915569661:67": {
+        "0": {
+          "generated": -5,
+          "net_payable": -1,
+          "credit": -6,
+          "stock": 10,
+          "rows": -1,
+          "tenths_adjusted": -30,
+          "tenths_late": 10
+        },
+        "1": {
+          "generated": 0,
+          "net_payable": -3,
+          "credit": -3,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -30,
+          "tenths_late": -10
+        },
+        "2": {
+          "generated": -6,
+          "net_payable": -1,
+          "credit": -7,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -70,
+          "tenths_late": -40
+        },
+        "3": {
+          "generated": -2,
+          "net_payable": -1,
+          "credit": -3,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -30,
+          "tenths_late": -10
+        },
+        "4": {
+          "generated": -4,
+          "net_payable": -1,
+          "credit": -5,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -50,
+          "tenths_late": -20
+        },
+        "5": {
+          "generated": -4,
+          "net_payable": 0,
+          "credit": -4,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -40,
+          "tenths_late": -20
+        },
+        "6": {
+          "generated": 0,
+          "net_payable": -1,
+          "credit": -1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -10,
+          "tenths_late": 10
+        },
+        "7": {
+          "generated": 1,
+          "net_payable": -2,
+          "credit": -1,
+          "stock": 0,
+          "rows": 0,
+          "tenths_adjusted": -10,
+          "tenths_late": 0
+        }
+      }
+    }
+  },
+  "source_sha256": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+  "frozen_sha256": "caba4fdf6304bc96547b547176c728076bddfdd25bd1d54a2b03d29d819c59af",
+  "receipt_sha256": "7ec5c93c3cb96d6458bb860204e3aeaa95a2eb746b1f7d4f1516880b3e20027e"
+}
