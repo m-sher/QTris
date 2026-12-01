@@ -396,7 +396,7 @@ def cpu_smoke(args, roots, rules):
     return witnessed
 
 
-def verify(source, receipt, source_sha, rules):
+def verify(source, receipt, source_sha, rules, reference=None):
     if receipt["source_sha256"] != source_sha:
         raise ValueError("The live receipt does not match the exact source snapshot")
     roots, selection = cohort(source, receipt["horizon"], rules)
@@ -431,7 +431,63 @@ def verify(source, receipt, source_sha, rules):
             counts["arms"] += 1
     if summarize(receipt["forks"], receipt["horizon"]) != receipt["summary"]:
         raise ValueError("Paired summary drifted")
-    return dict(counts, observed=paired_analysis(receipt["forks"], receipt["horizon"]))
+    verified = dict(
+        counts, observed=paired_analysis(receipt["forks"], receipt["horizon"])
+    )
+    if receipt.get("reference"):
+        if reference is None:
+            raise ValueError("Verify the extended receipt with its --reference")
+        selected = [entry for entry in roots if entry[0]["seed"] in receipt["chosen"]]
+        if (
+            match_reference(
+                reference, selected, receipt["horizon"], receipt["tails"], source_sha
+            )
+            != receipt["reference"]
+        ):
+            raise ValueError("The archived shorter reference does not match")
+        verified["extension"] = compare_horizons(
+            json.loads(reference.read_bytes()), receipt
+        )
+    return verified
+
+
+def compare_horizons(reference, extension):
+    short, long = str(reference["horizon"]), str(extension["horizon"])
+    old = {(f["seed"], f["trial"]): f for f in reference["forks"]}
+    count, delta = Counter(), defaultdict(list)
+    for fresh in extension["forks"]:
+        pair = old[fresh["seed"], fresh["trial"]]
+        if fresh["draws"][: len(pair["draws"])] != pair["draws"]:
+            raise ValueError("Recorded tapes do not share the archived shorter prefix")
+        count["recorded_bag_prefixes"] += 1
+        for arm in ARMS:
+            longer = fresh["arms"][arm]["trajectory"][: int(short)]
+            shorter = pair["arms"][arm]["trajectory"]
+            count["same_short_keys"] += [m["keys"] for m in longer] == [
+                m["keys"] for m in shorter
+            ]
+            count["compared_arms"] += 1
+        a, b = (fresh["arms"][arm]["endpoints"] for arm in ARMS)
+        if any(e[long]["stock_adjusted"] is None for e in (a, b)):
+            continue
+
+        def advantage(h):
+            return 10 * (b[h]["credit"] - a[h]["credit"]) + 3 * (
+                b[h]["stock"] - a[h]["stock"]
+            )
+
+        first = advantage(short)
+        late = advantage(long) - first
+        count["surviving_short_tenths"] += first
+        count["surviving_late_tenths"] += late
+        delta[fresh["seed"]].append(late)
+    if delta:
+        common = lcm(*(len(rows) for rows in delta.values()))
+        sums = [sum(rows) * (common // len(rows)) for rows in delta.values()]
+        mean_late_95 = bootstrap(sums, len(sums) * common * 10)
+    else:
+        mean_late_95 = None
+    return dict(count, seed_mean_late_95=mean_late_95)
 
 
 def paired_analysis(records, horizon):
@@ -718,6 +774,7 @@ def main():
                     json.loads(args.out.read_bytes()),
                     sha256(payload).hexdigest(),
                     rules,
+                    args.reference,
                 )
             ),
             flush=True,
