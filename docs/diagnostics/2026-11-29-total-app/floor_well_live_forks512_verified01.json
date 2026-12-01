@@ -1,0 +1,213 @@
+{
+  "plan": "af00b6d4a710dd90c7e43e07f810703abca72969626bf06a6023f01e13669698",
+  "trace": "cd65a82b989724cb6e07f143fa0ecdd432331ba3c696f41a9ec685695b783905",
+  "verified_locks": 4541,
+  "rows": [
+    {
+      "seed": 426611062,
+      "lock": 132,
+      "kind": "avoid",
+      "results": {
+        "factual": {
+          "absolute_lock": 180,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 2,
+          "terminal_bank": 33,
+          "payable": 0,
+          "max_ms": 83.45453500078293
+        },
+        "alternative": {
+          "absolute_lock": 251,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 39,
+          "terminal_bank": 53,
+          "payable": 0,
+          "max_ms": 83.47501100070076
+        }
+      }
+    },
+    {
+      "seed": 426611062,
+      "lock": 140,
+      "kind": "spend",
+      "results": {
+        "alternative": {
+          "absolute_lock": 512,
+          "first_spend": true,
+          "broke": 1,
+          "generated": 338,
+          "terminal_bank": 99,
+          "payable": 99,
+          "max_ms": 84.41956499882508
+        },
+        "factual": {
+          "absolute_lock": 225,
+          "first_spend": false,
+          "broke": 1,
+          "generated": 76,
+          "terminal_bank": -1,
+          "payable": 0,
+          "max_ms": 83.04513899929589
+        }
+      }
+    },
+    {
+      "seed": 1975973,
+      "lock": 47,
+      "kind": "avoid",
+      "results": {
+        "factual": {
+          "absolute_lock": 108,
+          "first_spend": false,
+          "broke": 1,
+          "generated": 25,
+          "terminal_bank": -1,
+          "payable": 0,
+          "max_ms": 82.92581899877405
+        },
+        "alternative": {
+          "absolute_lock": 96,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 5,
+          "terminal_bank": 12,
+          "payable": 0,
+          "max_ms": 82.96916499966756
+        }
+      }
+    },
+    {
+      "seed": 1975973,
+      "lock": 54,
+      "kind": "spend",
+      "results": {
+        "alternative": {
+          "absolute_lock": 512,
+          "first_spend": true,
+          "broke": 1,
+          "generated": 383,
+          "terminal_bank": 123,
+          "payable": 123,
+          "max_ms": 87.87592900625896
+        },
+        "factual": {
+          "absolute_lock": 201,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 78,
+          "terminal_bank": 37,
+          "payable": 0,
+          "max_ms": 83.0034099999466
+        }
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 141,
+      "kind": "avoid",
+      "results": {
+        "factual": {
+          "absolute_lock": 188,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 1,
+          "terminal_bank": 36,
+          "payable": 0,
+          "max_ms": 83.43892500124639
+        },
+        "alternative": {
+          "absolute_lock": 212,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 21,
+          "terminal_bank": 42,
+          "payable": 0,
+          "max_ms": 82.75836199754849
+        }
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 150,
+      "kind": "spend",
+      "results": {
+        "alternative": {
+          "absolute_lock": 512,
+          "first_spend": true,
+          "broke": 1,
+          "generated": 368,
+          "terminal_bank": 103,
+          "payable": 103,
+          "max_ms": 94.18090699909953
+        },
+        "factual": {
+          "absolute_lock": 188,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 1,
+          "terminal_bank": 36,
+          "payable": 0,
+          "max_ms": 83.50690299994312
+        }
+      }
+    },
+    {
+      "seed": 626294333,
+      "lock": 76,
+      "kind": "spend",
+      "results": {
+        "factual": {
+          "absolute_lock": 158,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 30,
+          "terminal_bank": 28,
+          "payable": 0,
+          "max_ms": 82.97579999634763
+        },
+        "alternative": {
+          "absolute_lock": 512,
+          "first_spend": true,
+          "broke": 1,
+          "generated": 391,
+          "terminal_bank": 117,
+          "payable": 117,
+          "max_ms": 83.33520700398367
+        }
+      }
+    },
+    {
+      "seed": 626294333,
+      "lock": 128,
+      "kind": "spend",
+      "results": {
+        "alternative": {
+          "absolute_lock": 512,
+          "first_spend": true,
+          "broke": 1,
+          "generated": 347,
+          "terminal_bank": 107,
+          "payable": 107,
+          "max_ms": 94.34204999706708
+        },
+        "factual": {
+          "absolute_lock": 174,
+          "first_spend": false,
+          "broke": 0,
+          "generated": 6,
+          "terminal_bank": 36,
+          "payable": 0,
+          "max_ms": 83.17550999345258
+        }
+      }
+    }
+  ],
+  "outcomes": {
+    "avoid/factual/death": 3,
+    "avoid/alternative/death": 3,
+    "spend/alternative/cap": 5,
+    "spend/factual/death": 5
+  }
+}
