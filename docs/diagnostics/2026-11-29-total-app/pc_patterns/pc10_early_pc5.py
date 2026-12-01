@@ -69,7 +69,7 @@ def solve(engine, board, position, horizon):
     return {"ms": answer.milliseconds, "nodes": answer.nodes, "steps": steps}
 
 
-def replay(environment, seed, public_state, raw, steps, board, rules):
+def replay(environment, seed, public_state, raw, steps, board, rules, *, preserve=True):
     visible, _, hold, bank, combo = public_state
     if tuple(raw[:6]) != tuple(visible):
         raise ValueError("Replay uses a different visible six")
@@ -128,10 +128,10 @@ def replay(environment, seed, public_state, raw, steps, board, rules):
             or ((env._board != 0) @ COLS).tolist() != board
             or observed.observation["pieces"].tolist() != next_pieces
             or event.get("hold", hold) != hold
-            or bank < old_bank
+            or (preserve and bank < old_bank)
         ):
             raise ValueError(
-                "Production key playback disagrees with the preserving witness"
+                "Production key playback disagrees with the public witness"
             )
     return len(steps)
 
