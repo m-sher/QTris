@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import replace
 from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -90,6 +91,7 @@ def sample(source, source_sha, *, matched_top=False):
         plan.update(
             bounds=[list(bound) for bound in bounds],
             screen_per_band=TOP_PER_BAND,
+            selection="first qualifying per band, or first separated pair in the sole qualifying band",
             split=dict(discovery=ordered[:midpoint], confirmation=ordered[midpoint:]),
         )
     return plan
@@ -582,15 +584,13 @@ def screen(source, plan, device):
                 seed=seed, lock=lock, archived_sims=sims, **pair
             )
 
-        for band in range(1, len(TOP_BANDS) + 1):
-            ranked = sorted(rank for b, rank in successes if b == band)
-            if ranked:
-                roots.append(successes[band, ranked[0]])
+        selected_roots = choose_screen_roots(successes)
+        roots.extend(selected_roots)
         print(
             seed,
             len(sampling),
             len(successes),
-            sum(root["seed"] == seed for root in roots),
+            len(selected_roots),
             flush=True,
         )
 
@@ -613,6 +613,24 @@ def screen(source, plan, device):
             c_puct=selected.searcher.cfg.c_puct,
             gamma=selected.searcher.cfg.gamma,
         ),
+    )
+
+
+def choose_screen_roots(successes):
+    by_band = [
+        [root for (key, _), root in sorted(successes.items()) if key == band]
+        for band in range(1, len(TOP_BANDS) + 1)
+    ]
+    if all(by_band):
+        return [ranked[0] for ranked in by_band]
+    ranked = next((band for band in by_band if band), [])
+    return next(
+        (
+            [a, b]
+            for a, b in combinations(ranked, 2)
+            if abs(a["lock"] - b["lock"]) >= HORIZON
+        ),
+        ranked[:1],
     )
 
 
