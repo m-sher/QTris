@@ -55,3 +55,44 @@ risk to be measured. CPU preflight replayed 971 archived prefix locks
 and checked the first spending move in each of the 72 worlds. This
 study still conditions on archived positions and cannot estimate the
 frequency of a live trigger from reset. [Preflight receipt](floor_well_risk96_smoke02.json)
+
+## Matched hidden-bag continuations through 96 locks
+
+All 72 early-spend continuations reached 96 locks, compared with 18
+under usual play. Both arms survived every pair through 24 locks. The
+matched survival gain was 54 of 72 worlds at 96 locks, with no pair
+surviving only under usual play. Equal-weighting the seven original
+seed groups gives a gain of 67.9 percentage points (paired seed
+bootstrap 95% interval 37.5 to 96.4). Five seeds benefited and two tied.
+Seed 626294333 supplies three positions, so the 72 sampled continuations
+do not represent 72 independent seed groups.
+
+| Further locks | Usual survivors | Spend survivors | Usual generated | Usual payable | Spend generated | Spend payable |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 | 72 | 72 | 689 | 1,930 | 3,150 | 361 |
+| 48 | 52 | 72 | 1,493 | 1,458 | 4,520 | 827 |
+| 96 | 18 | 72 | 2,484 | 699 | 7,383 | 1,752 |
+
+The first triples generated 1,864 attack, including 1,648 credits drawn
+from the starting banks. Every spending continuation broke B2B once,
+at entry. Usual play spent no bank at entry, used none of the prescribed
+physical first moves, and broke 19 times later. Payable values reflect
+the bank at each horizon for survivors. At 96 locks, among the 18 pairs
+where both arms survived, the spending arm earned 224 additional
+generated-plus-payable credits (12.4 per pair). The all-world attack
+totals also reflect the additional locks played after survival diverged.
+
+Usual play survived all eight worlds at the 111650951 and 2087594791
+positions. Six of the nine positions came from archived games that
+eventually died. The other three historical arms completed a 192-lock
+cap. This follow-up estimates risk at the sampled positions and cannot
+establish the effect of a trigger across fresh games from reset.
+
+The independent scalar and core replay checked 971 archived prefix
+locks across the nine positions (15,536 with repeated restores) and
+11,641 continuation locks. It regenerated every hidden bag, verified
+the same public observation before and after each substitution, and
+reconciled exact keys, attack, breaks, the bank and death. Both arms were
+free of censors and 100 ms deadline misses. Their largest measured
+decision times were 90.30 and 94.17 ms. [Live receipt](floor_well_risk96_01.json.gz) ·
+[Independent verification](floor_well_risk96_verified01.json)
