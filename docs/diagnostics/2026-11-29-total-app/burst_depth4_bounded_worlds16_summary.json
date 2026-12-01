@@ -1,0 +1,1119 @@
+{
+  "arms": {
+    "closed": {
+      "mean_forecast": 0.5127976190476191,
+      "mean_bounded": 0.5375744047619048,
+      "mean_bounded_13_plus": 0.3211309523809524,
+      "mean_bounded_14_plus": 0.19813988095238094,
+      "categories": {
+        "salvage_handoff": 1302,
+        "target": 1779,
+        "low_pc": 468,
+        "salvage_deadline": 57
+      },
+      "actual_tail_wins": 9,
+      "recorded_tail_wins": 9,
+      "sampled_tail_agreement": 16,
+      "continuation_deadline_worlds": 57,
+      "continuation_node_cap_worlds": 0,
+      "max_continuation_ms": 82.225,
+      "queried": 17531,
+      "root_timed_same_key": 15
+    },
+    "expanded": {
+      "mean_forecast": 0.6396577380952381,
+      "mean_bounded": 0.6405505952380952,
+      "mean_bounded_13_plus": 0.3286458333333333,
+      "mean_bounded_14_plus": 0.2162202380952381,
+      "categories": {
+        "target": 2179,
+        "salvage_handoff": 965,
+        "low_pc": 403,
+        "salvage_deadline": 59
+      },
+      "actual_tail_wins": 7,
+      "recorded_tail_wins": 7,
+      "sampled_tail_agreement": 16,
+      "continuation_deadline_worlds": 59,
+      "continuation_node_cap_worlds": 0,
+      "max_continuation_ms": 82.291,
+      "queried": 18352,
+      "root_timed_same_key": 16
+    }
+  },
+  "rows": [
+    {
+      "seed": 945928515,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 64,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 83,
+            "target": 79,
+            "low_pc": 48
+          },
+          "completed_credit_counts": {
+            "12": 68,
+            "11": 14,
+            "9": 15,
+            "7": 13,
+            "10": 6,
+            "13": 2,
+            "14": 9
+          },
+          "actual_tail": [
+            "low_pc",
+            7,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 62.015,
+          "queried": 880,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 120,
+          "worlds": 210,
+          "states": {
+            "target": 121,
+            "salvage_handoff": 52,
+            "low_pc": 37
+          },
+          "completed_credit_counts": {
+            "12": 93,
+            "11": 8,
+            "14": 20,
+            "9": 12,
+            "10": 6,
+            "7": 11,
+            "13": 8
+          },
+          "actual_tail": [
+            "low_pc",
+            7,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 61.369,
+          "queried": 1065,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 109693629,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 97,
+          "worlds": 210,
+          "states": {
+            "target": 104,
+            "salvage_handoff": 91,
+            "low_pc": 15
+          },
+          "completed_credit_counts": {
+            "12": 52,
+            "14": 52,
+            "7": 5,
+            "9": 10
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 45.676,
+          "queried": 810,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 131,
+          "worlds": 210,
+          "states": {
+            "target": 131,
+            "salvage_handoff": 68,
+            "low_pc": 11
+          },
+          "completed_credit_counts": {
+            "12": 54,
+            "11": 2,
+            "14": 60,
+            "13": 5,
+            "16": 11,
+            "9": 6,
+            "7": 1,
+            "15": 1,
+            "10": 2
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 61.669,
+          "queried": 1005,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1196208256,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 92,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 111,
+            "target": 92,
+            "low_pc": 7
+          },
+          "completed_credit_counts": {
+            "13": 31,
+            "9": 2,
+            "16": 29,
+            "7": 2,
+            "14": 23,
+            "11": 3,
+            "15": 9
+          },
+          "actual_tail": [
+            "target",
+            16,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 17.465,
+          "queried": 1241,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 122,
+          "worlds": 210,
+          "states": {
+            "target": 123,
+            "salvage_deadline": 10,
+            "low_pc": 25,
+            "salvage_handoff": 52
+          },
+          "completed_credit_counts": {
+            "13": 21,
+            "12": 26,
+            "16": 39,
+            "9": 4,
+            "10": 21,
+            "14": 37
+          },
+          "actual_tail": [
+            "target",
+            16,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 10,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.291,
+          "queried": 1065,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1232709899,
+      "lock": 41,
+      "arms": {
+        "closed": {
+          "forecast_mass": 39,
+          "worlds": 84,
+          "states": {
+            "target": 45,
+            "salvage_handoff": 32,
+            "low_pc": 7
+          },
+          "completed_credit_counts": {
+            "12": 33,
+            "11": 5,
+            "16": 12,
+            "10": 2
+          },
+          "actual_tail": [
+            "target",
+            16,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 36.043,
+          "queried": 362,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 46,
+          "worlds": 84,
+          "states": {
+            "target": 46,
+            "salvage_handoff": 32,
+            "low_pc": 6
+          },
+          "completed_credit_counts": {
+            "12": 34,
+            "11": 5,
+            "16": 12,
+            "10": 1
+          },
+          "actual_tail": [
+            "target",
+            16,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 28.531,
+          "queried": 362,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 2028617752,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 125,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 50,
+            "target": 128,
+            "low_pc": 22,
+            "salvage_deadline": 10
+          },
+          "completed_credit_counts": {
+            "13": 26,
+            "9": 15,
+            "12": 30,
+            "7": 2,
+            "10": 5,
+            "16": 12,
+            "14": 45,
+            "15": 15
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            8,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 10,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.209,
+          "queried": 1226,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 152,
+          "worlds": 210,
+          "states": {
+            "target": 152,
+            "low_pc": 21,
+            "salvage_handoff": 30,
+            "salvage_deadline": 7
+          },
+          "completed_credit_counts": {
+            "13": 30,
+            "12": 46,
+            "9": 14,
+            "10": 7,
+            "16": 17,
+            "14": 44,
+            "15": 15
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            8,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 7,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.166,
+          "queried": 1255,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1617156585,
+      "lock": 136,
+      "arms": {
+        "closed": {
+          "forecast_mass": 81,
+          "worlds": 120,
+          "states": {
+            "target": 81,
+            "low_pc": 29,
+            "salvage_handoff": 10
+          },
+          "completed_credit_counts": {
+            "13": 14,
+            "16": 2,
+            "14": 12,
+            "11": 19,
+            "9": 7,
+            "12": 53,
+            "10": 1,
+            "7": 2
+          },
+          "actual_tail": [
+            "low_pc",
+            11,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 49.247,
+          "queried": 758,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 93,
+          "worlds": 120,
+          "states": {
+            "target": 93,
+            "low_pc": 16,
+            "salvage_handoff": 10,
+            "salvage_deadline": 1
+          },
+          "completed_credit_counts": {
+            "12": 71,
+            "10": 3,
+            "11": 7,
+            "13": 16,
+            "9": 6,
+            "16": 2,
+            "14": 4
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 1,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.097,
+          "queried": 766,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 393347703,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 103,
+          "worlds": 210,
+          "states": {
+            "target": 111,
+            "low_pc": 43,
+            "salvage_handoff": 55,
+            "salvage_deadline": 1
+          },
+          "completed_credit_counts": {
+            "12": 77,
+            "9": 21,
+            "10": 16,
+            "11": 6,
+            "15": 9,
+            "13": 2,
+            "14": 23
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 1,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.056,
+          "queried": 1065,
+          "root_timed_same_key": false
+        },
+        "expanded": {
+          "forecast_mass": 140,
+          "worlds": 210,
+          "states": {
+            "target": 140,
+            "salvage_deadline": 10,
+            "salvage_handoff": 35,
+            "low_pc": 25
+          },
+          "completed_credit_counts": {
+            "14": 40,
+            "12": 98,
+            "13": 2,
+            "7": 1,
+            "9": 15,
+            "10": 9
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 10,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.103,
+          "queried": 1085,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1399825370,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 109,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 63,
+            "target": 114,
+            "low_pc": 33
+          },
+          "completed_credit_counts": {
+            "12": 68,
+            "9": 20,
+            "13": 36,
+            "10": 8,
+            "11": 5,
+            "14": 9,
+            "15": 1
+          },
+          "actual_tail": [
+            "target",
+            13,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 69.172,
+          "queried": 1075,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 131,
+          "worlds": 210,
+          "states": {
+            "target": 131,
+            "low_pc": 43,
+            "salvage_handoff": 36
+          },
+          "completed_credit_counts": {
+            "13": 33,
+            "12": 90,
+            "9": 10,
+            "10": 23,
+            "7": 1,
+            "15": 8,
+            "11": 9
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 79.406,
+          "queried": 1125,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 739068403,
+      "lock": 96,
+      "arms": {
+        "closed": {
+          "forecast_mass": 37,
+          "worlds": 42,
+          "states": {
+            "target": 37,
+            "salvage_handoff": 5
+          },
+          "completed_credit_counts": {
+            "12": 14,
+            "15": 14,
+            "16": 1,
+            "14": 1,
+            "13": 7
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 15.721,
+          "queried": 267,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 37,
+          "worlds": 42,
+          "states": {
+            "target": 37,
+            "low_pc": 1,
+            "salvage_handoff": 4
+          },
+          "completed_credit_counts": {
+            "13": 8,
+            "12": 14,
+            "15": 14,
+            "7": 1,
+            "14": 1
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 20.963,
+          "queried": 267,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 486539247,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 104,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 103,
+            "target": 105,
+            "low_pc": 2
+          },
+          "completed_credit_counts": {
+            "12": 23,
+            "16": 14,
+            "13": 51,
+            "15": 10,
+            "10": 1,
+            "9": 1,
+            "14": 7
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            6,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 47.315,
+          "queried": 1123,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 106,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 101,
+            "target": 106,
+            "low_pc": 3
+          },
+          "completed_credit_counts": {
+            "12": 21,
+            "16": 14,
+            "13": 54,
+            "15": 10,
+            "10": 1,
+            "9": 2,
+            "14": 7
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 43.013,
+          "queried": 1081,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 674634441,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 96,
+          "worlds": 210,
+          "states": {
+            "target": 101,
+            "low_pc": 42,
+            "salvage_handoff": 39,
+            "salvage_deadline": 28
+          },
+          "completed_credit_counts": {
+            "12": 47,
+            "13": 20,
+            "11": 7,
+            "10": 12,
+            "9": 20,
+            "14": 34,
+            "7": 3
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 28,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.225,
+          "queried": 978,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 145,
+          "worlds": 210,
+          "states": {
+            "target": 145,
+            "low_pc": 20,
+            "salvage_handoff": 32,
+            "salvage_deadline": 13
+          },
+          "completed_credit_counts": {
+            "12": 92,
+            "13": 31,
+            "9": 6,
+            "7": 4,
+            "10": 3,
+            "16": 1,
+            "11": 7,
+            "14": 19,
+            "15": 2
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            6,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 13,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.234,
+          "queried": 1130,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1745572020,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 127,
+          "worlds": 210,
+          "states": {
+            "target": 147,
+            "low_pc": 52,
+            "salvage_deadline": 5,
+            "salvage_handoff": 6
+          },
+          "completed_credit_counts": {
+            "14": 31,
+            "9": 7,
+            "13": 64,
+            "12": 14,
+            "15": 28,
+            "10": 21,
+            "11": 20,
+            "7": 4,
+            "16": 10
+          },
+          "actual_tail": [
+            "low_pc",
+            11,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 5,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.152,
+          "queried": 1285,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 178,
+          "worlds": 210,
+          "states": {
+            "target": 178,
+            "low_pc": 26,
+            "salvage_deadline": 3,
+            "salvage_handoff": 3
+          },
+          "completed_credit_counts": {
+            "14": 43,
+            "13": 62,
+            "12": 26,
+            "10": 19,
+            "15": 37,
+            "11": 5,
+            "7": 1,
+            "16": 10,
+            "9": 1
+          },
+          "actual_tail": [
+            "target",
+            14,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 3,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.284,
+          "queried": 1293,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 18202902,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 97,
+          "worlds": 210,
+          "states": {
+            "target": 97,
+            "low_pc": 17,
+            "salvage_handoff": 96
+          },
+          "completed_credit_counts": {
+            "13": 46,
+            "11": 6,
+            "12": 24,
+            "9": 9,
+            "14": 20,
+            "7": 2,
+            "15": 7
+          },
+          "actual_tail": [
+            "target",
+            13,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 44.684,
+          "queried": 1121,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 124,
+          "worlds": 210,
+          "states": {
+            "target": 125,
+            "low_pc": 22,
+            "salvage_handoff": 56,
+            "salvage_deadline": 7
+          },
+          "completed_credit_counts": {
+            "12": 84,
+            "11": 8,
+            "14": 21,
+            "9": 9,
+            "10": 5,
+            "16": 13,
+            "13": 3,
+            "15": 4
+          },
+          "actual_tail": [
+            "low_pc",
+            9,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 7,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.158,
+          "queried": 990,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 433635639,
+      "lock": 36,
+      "arms": {
+        "closed": {
+          "forecast_mass": 327,
+          "worlds": 840,
+          "states": {
+            "target": 332,
+            "salvage_handoff": 440,
+            "low_pc": 65,
+            "salvage_deadline": 3
+          },
+          "completed_credit_counts": {
+            "12": 72,
+            "11": 19,
+            "13": 119,
+            "14": 84,
+            "15": 13,
+            "16": 44,
+            "10": 26,
+            "9": 20
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 3,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.178,
+          "queried": 3099,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 418,
+          "worlds": 840,
+          "states": {
+            "target": 418,
+            "salvage_handoff": 355,
+            "salvage_deadline": 1,
+            "low_pc": 66
+          },
+          "completed_credit_counts": {
+            "12": 159,
+            "13": 119,
+            "14": 82,
+            "10": 44,
+            "11": 9,
+            "15": 13,
+            "16": 45,
+            "9": 12,
+            "7": 1
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            6,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 1,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.013,
+          "queried": 3662,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 1679409549,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 88,
+          "worlds": 210,
+          "states": {
+            "low_pc": 61,
+            "salvage_deadline": 10,
+            "target": 90,
+            "salvage_handoff": 49
+          },
+          "completed_credit_counts": {
+            "11": 25,
+            "12": 35,
+            "16": 29,
+            "9": 17,
+            "14": 25,
+            "13": 1,
+            "10": 19
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 10,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.088,
+          "queried": 995,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 99,
+          "worlds": 210,
+          "states": {
+            "target": 99,
+            "low_pc": 52,
+            "salvage_deadline": 7,
+            "salvage_handoff": 52
+          },
+          "completed_credit_counts": {
+            "12": 42,
+            "9": 16,
+            "11": 25,
+            "16": 30,
+            "14": 23,
+            "13": 4,
+            "10": 11
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 7,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 82.121,
+          "queried": 995,
+          "root_timed_same_key": true
+        }
+      }
+    },
+    {
+      "seed": 406558542,
+      "lock": 21,
+      "arms": {
+        "closed": {
+          "forecast_mass": 115,
+          "worlds": 210,
+          "states": {
+            "target": 116,
+            "salvage_handoff": 69,
+            "low_pc": 25
+          },
+          "completed_credit_counts": {
+            "13": 45,
+            "12": 26,
+            "11": 9,
+            "9": 12,
+            "14": 36,
+            "7": 1,
+            "15": 9,
+            "10": 3
+          },
+          "actual_tail": [
+            "target",
+            12,
+            0
+          ],
+          "recorded_reached_12": true,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 54.455,
+          "queried": 1246,
+          "root_timed_same_key": true
+        },
+        "expanded": {
+          "forecast_mass": 134,
+          "worlds": 210,
+          "states": {
+            "salvage_handoff": 47,
+            "low_pc": 29,
+            "target": 134
+          },
+          "completed_credit_counts": {
+            "11": 15,
+            "12": 57,
+            "9": 10,
+            "13": 27,
+            "14": 43,
+            "7": 1,
+            "15": 7,
+            "10": 3
+          },
+          "actual_tail": [
+            "salvage_handoff",
+            0,
+            0
+          ],
+          "recorded_reached_12": false,
+          "continuation_deadline_worlds": 0,
+          "continuation_node_cap_worlds": 0,
+          "max_ms": 56.04,
+          "queried": 1206,
+          "root_timed_same_key": true
+        }
+      }
+    }
+  ],
+  "observed_recorded_delta": -2,
+  "compatible_tape_delta_distribution": {
+    "-12": 3.176270185577055e-16,
+    "-11": 8.914044871179375e-14,
+    "-10": 1.0159653361614654e-11,
+    "-9": 6.322896093550131e-10,
+    "-8": 2.422616555646202e-08,
+    "-7": 6.085974227464579e-07,
+    "-6": 1.0400168018989637e-05,
+    "-5": 0.0001235665343543142,
+    "-4": 0.0010326103851232798,
+    "-3": 0.006092626197333352,
+    "-2": 0.025333026648506268,
+    "-1": 0.07386737203182132,
+    "0": 0.15051346594948917,
+    "1": 0.21530937015165796,
+    "2": 0.2199620632451893,
+    "3": 0.16386418411196516,
+    "4": 0.09066967085189706,
+    "5": 0.03777672958206937,
+    "6": 0.011952737794930916,
+    "7": 0.002881758356928312,
+    "8": 0.0005284648924275634,
+    "9": 7.317501663505899e-05,
+    "10": 7.546344866086251e-06,
+    "11": 5.67122056106255e-07,
+    "12": 3.005565221585802e-08,
+    "13": 1.0690617379345684e-09,
+    "14": 2.360624731483971e-11,
+    "15": 2.818967662699601e-13,
+    "16": 1.3294371282905904e-15
+  },
+  "probability_of_delta_at_most_observed": 0.032592863399463226,
+  "worlds_sha256": "89fba9151257c5ec0accdb8591e8dc0bae450e214bc8a57d8e5a12749d5f7e9a"
+}
