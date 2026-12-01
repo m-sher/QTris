@@ -1,0 +1,88 @@
+--- retro_bellman_native_v2.cpp
++++ retro_bellman_native_v2.cpp
+@@ -141,9 +141,11 @@
+           table_(size_t{1} << log_slots), sets_(table_.size() / Ways),
+           inventory_cache_(size_t{1} << std::min(log_slots, 20)),
+           clears_(nodes, false), ranks_(supply_ranks()), bit_offsets_(nodes) {
++        reveal_offsets_.resize(nodes);
+         for (int node = 0; node < nodes; ++node) {
+             int left = Locks - depths_[node];
+             if (left > 0 && left <= Preview) add_exact_supersets(node, left);
++            if (left == Preview || left == Preview + 1) add_reveal_types(node, left);
+             for (int edge = offsets_[14 * node]; edge < offsets_[14 * (node + 1)]; ++edge) {
+                 if (edges_[4 * edge + 1]) {
+                     clears_[node] = true;
+@@ -200,7 +202,8 @@
+         out[2] = exact_supplies_;
+         out[3] = inventory_cache_.capacity() * sizeof(uint64_t) +
+                  exact_bits_.capacity() * sizeof(uint64_t) +
+-                 bit_offsets_.capacity() * sizeof(size_t) + clears_.capacity() / 8 +
++                 (bit_offsets_.capacity() + reveal_offsets_.capacity()) * sizeof(size_t) +
++                 reveal_types_.capacity() + clears_.capacity() / 8 +
+                  ranks_.by_queue.capacity() * sizeof(uint16_t);
+         for (const auto& keys : ranks_.counts) out[3] += keys.capacity() * sizeof(uint64_t);
+     }
+@@ -242,6 +245,28 @@
+             exact_supplies_ += __builtin_popcountll(exact_bits_[i]);
+     }
+ 
++    std::vector<size_t> reveal_offsets_;
++    std::vector<uint8_t> reveal_types_;
++
++    void add_reveal_types(int node, int left) {
++        const size_t offset = reveal_types_.size();
++        reveal_offsets_[node] = offset;
++        reveal_types_.resize(offset + ranks_.counts[left].size());
++        for (int i = profile_offsets_[node]; i < profile_offsets_[node + 1]; ++i) {
++            uint64_t placed = profiles_[i];
++            reveal_types_[offset + ranks_.index(left, placed)] = Bag;
++            for (int missing = 1; missing <= 7; ++missing) {
++                if (!(placed & (31 * unit(missing)))) continue;
++                for (int extra = 1; extra <= 7; ++extra) {
++                    if (extra == missing) continue;
++                    uint64_t visible = placed - unit(missing) + unit(extra);
++                    int id = ranks_.index(left, visible);
++                    reveal_types_[offset + id] |= uint8_t(1 << (missing - 1));
++                }
++            }
++        }
++    }
++
+     bool verify_partial_inventory(int node, uint64_t known) const {
+         const uint64_t* first = profiles_ + profile_offsets_[node];
+         const uint64_t* last = profiles_ + profile_offsets_[node + 1];
+@@ -256,7 +281,13 @@
+         return false;
+     }
+ 
+-    bool inventory(int node, uint32_t queue, int hold, bool exact, Budget& budget) {
++    bool inventory(int node, uint32_t queue, int hold, bool exact, Budget& budget, int bag_mask) {
++        int needed = remaining_pieces(Locks - depths_[node], hold);
++        if (needed == Preview + 1) {
++            ++budget.inv_cache_hits;
++            int rank = ranks_.by_queue[queue * 8 + hold];
++            return reveal_types_[reveal_offsets_[node] + rank] & (bag_mask ? bag_mask : Bag);
++        }
+         if (exact) {
+             ++budget.inv_cache_hits;
+             uint16_t rank = ranks_.by_queue[queue * 8 + hold];
+@@ -326,7 +357,7 @@
+             queue &= (1u << (3 * length)) - 1;
+             mask = 0;
+         }
+-        if (!inventory(node, queue, hold, exact, budget)) {
++        if (!inventory(node, queue, hold, exact, budget, mask)) {
+             ++budget.rejects;
+             return {};
+         }
+--- retro_bellman_anytime.cpp
++++ retro_bellman_anytime.cpp
+@@ -60,7 +60,7 @@
+     int status = 0;
+     try {
+         budget.visit();
+-        if (!solver.inventory(node, queue, hold, exact, budget)) {
++        if (!solver.inventory(node, queue, hold, exact, budget, mask)) {
+             ++budget.rejects;
+         } else {
+             ++budget.nodes;

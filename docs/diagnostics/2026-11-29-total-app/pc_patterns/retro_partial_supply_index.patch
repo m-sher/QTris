@@ -1,0 +1,113 @@
+--- retro_bellman_native_v2.cpp
++++ retro_bellman_native_v2.cpp
+@@ -6,6 +6,7 @@
+ #include <new>
+ #include <tuple>
+ #include <vector>
++#include <unordered_map>
+ 
+ namespace {
+ using Clock = std::chrono::steady_clock;
+@@ -141,9 +142,12 @@
+           table_(size_t{1} << log_slots), sets_(table_.size() / Ways),
+           inventory_cache_(size_t{1} << std::min(log_slots, 20)),
+           clears_(nodes, false), ranks_(supply_ranks()), bit_offsets_(nodes) {
++        partial_offsets_.resize(nodes);
++        std::unordered_map<uint64_t, std::vector<uint64_t>> masks;
+         for (int node = 0; node < nodes; ++node) {
+             int left = Locks - depths_[node];
+             if (left > 0 && left <= Preview) add_exact_supersets(node, left);
++            if (left >= Preview) add_partial_counts(node, left > Preview, masks);
+             for (int edge = offsets_[14 * node]; edge < offsets_[14 * (node + 1)]; ++edge) {
+                 if (edges_[4 * edge + 1]) {
+                     clears_[node] = true;
+@@ -200,7 +204,8 @@
+         out[2] = exact_supplies_;
+         out[3] = inventory_cache_.capacity() * sizeof(uint64_t) +
+                  exact_bits_.capacity() * sizeof(uint64_t) +
+-                 bit_offsets_.capacity() * sizeof(size_t) + clears_.capacity() / 8 +
++                 (bit_offsets_.capacity() + partial_offsets_.capacity()) * sizeof(size_t) +
++                 partial_bits_.capacity() * sizeof(uint64_t) + clears_.capacity() / 8 +
+                  ranks_.by_queue.capacity() * sizeof(uint16_t);
+         for (const auto& keys : ranks_.counts) out[3] += keys.capacity() * sizeof(uint64_t);
+     }
+@@ -242,38 +247,53 @@
+             exact_supplies_ += __builtin_popcountll(exact_bits_[i]);
+     }
+ 
+-    bool verify_partial_inventory(int node, uint64_t known) const {
+-        const uint64_t* first = profiles_ + profile_offsets_[node];
+-        const uint64_t* last = profiles_ + profile_offsets_[node + 1];
+-        for (; first != last; ++first) {
+-            uint64_t misses = Guards ^ (((*first | Guards) - known) & Guards);
+-            if (misses == 0) return true;
+-            if ((misses & (misses - 1)) == 0) {
+-                int shift = 59 - __builtin_clzll(misses);
+-                if (((known >> shift) & 31) == ((*first >> shift) & 31) + 1) return true;
++    std::vector<size_t> partial_offsets_;
++    std::vector<uint64_t> partial_bits_;
++
++    static bool compatible(uint64_t supply, uint64_t known) {
++        uint64_t misses = Guards ^ (((supply | Guards) - known) & Guards);
++        if (!misses) return true;
++        if (misses & (misses - 1)) return false;
++        int shift = 59 - __builtin_clzll(misses);
++        return ((known >> shift) & 31) == ((supply >> shift) & 31) + 1;
++    }
++
++    size_t words_for(int count) const {
++        return (ranks_.counts[count].size() + 63) / 64;
++    }
++
++    void add_partial_counts(int node, bool with_held,
++                            std::unordered_map<uint64_t, std::vector<uint64_t>>& masks) {
++        size_t start = partial_bits_.size();
++        partial_offsets_[node] = start;
++        size_t n6 = words_for(6), width = n6 + (with_held ? words_for(7) : 0);
++        partial_bits_.resize(start + width);
++        for (int i = profile_offsets_[node]; i < profile_offsets_[node + 1]; ++i) {
++            uint64_t supply = profiles_[i];
++            auto inserted = masks.try_emplace(supply);
++            auto& bits = inserted.first->second;
++            if (inserted.second) {
++                bits.resize(n6 + words_for(7));
++                for (int count : {6, 7}) {
++                    const auto& ranked = ranks_.counts[count];
++                    size_t offset = count == 7 ? n6 : 0;
++                    for (size_t j = 0; j < ranked.size(); ++j)
++                        if (compatible(supply, ranked[j]))
++                            bits[offset + j / 64] |= uint64_t{1} << (j % 64);
++                }
+             }
++            for (size_t j = 0; j < width; ++j)
++                partial_bits_[start + j] |= bits[j];
+         }
+-        return false;
+     }
+ 
+     bool inventory(int node, uint32_t queue, int hold, bool exact, Budget& budget) {
+-        if (exact) {
+-            ++budget.inv_cache_hits;
+-            uint16_t rank = ranks_.by_queue[queue * 8 + hold];
++        ++budget.inv_cache_hits;
++        uint16_t rank = ranks_.by_queue[queue * 8 + hold];
++        if (exact)
+             return (exact_bits_[bit_offsets_[node] + rank / 64] >> (rank % 64)) & 1;
+-        }
+-        uint64_t known = QueueCounts[queue & 511] + QueueCounts[(queue >> 9) & 511];
+-        if (hold) known += unit(hold);
+-        uint64_t key = known | (uint64_t(node) << 35);
+-        auto& entry = inventory_cache_[hash(key) & (inventory_cache_.size() - 1)];
+-        if ((entry & ~InventoryHit) == key) {
+-            ++budget.inv_cache_hits;
+-            return entry & InventoryHit;
+-        }
+-        ++budget.inv_checks;
+-        bool possible = verify_partial_inventory(node, known);
+-        entry = key | (possible ? InventoryHit : 0);
+-        return possible;
++        size_t offset = partial_offsets_[node] + (hold ? words_for(6) : 0);
++        return (partial_bits_[offset + rank / 64] >> (rank % 64)) & 1;
+     }
+ 
+     int rank(int edge) const { return edges_[4 * edge + 3]; }

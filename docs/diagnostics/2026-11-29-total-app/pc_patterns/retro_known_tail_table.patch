@@ -1,0 +1,173 @@
+--- retro_bellman_native_v2.cpp
++++ retro_bellman_native_v2.cpp
+@@ -5,6 +5,7 @@
+ #include <cstdint>
+ #include <new>
+ #include <tuple>
++#include <unordered_map>
+ #include <vector>
+ 
+ namespace {
+@@ -97,6 +98,14 @@
+     return key ^ (key >> 31);
+ }
+ 
++struct SignatureHash {
++    size_t operator()(const std::vector<uint64_t>& words) const {
++        uint64_t value = words.size();
++        for (uint64_t word : words) value = hash(value ^ word);
++        return value;
++    }
++};
++
+ class Solver {
+ public:
+     Solver(const uint8_t* depths, int nodes, const int32_t* offsets,
+@@ -106,7 +115,7 @@
+           profile_offsets_(profile_offsets), profiles_(profiles),
+           table_(size_t{1} << log_slots), sets_(table_.size() / Ways),
+           inventory_cache_(size_t{1} << std::min(log_slots, 20)),
+-          exact_offsets_(nodes + 1), clears_(nodes, false) {
++          exact_offsets_(nodes + 1), clears_(nodes, false), value_node_(nodes) {
+         for (int node = 0; node < nodes; ++node) {
+             if (Locks - depths_[node] <= Preview && depths_[node] < Locks)
+                 add_exact_supersets(node);
+@@ -118,6 +127,17 @@
+                 }
+             }
+         }
++        build_value_nodes();
++        tail_offset_.resize(nodes_);
++        size_t extent = 0;
++        for (int node = 0; node < nodes_; ++node) {
++            int left = Locks - depths_[node];
++            if (left < 1 || left > 3 || value_node_[node] != node) continue;
++            tail_offset_[node] = extent;
++            int combos = clears_[node] ? 8 - left : 1;
++            extent += size_t(combos) << (3 * (left + 1));
++        }
++        tail_value_.resize(extent);
+     }
+ 
+     int query(int node, uint32_t queue, int mask, int hold, int bank, int combo, int target,
+@@ -138,7 +158,7 @@
+         int status = 0;
+         Result result;
+         try {
+-            result = solve(node, queue, mask, hold, std::min(bank, 4), combo, target, budget);
++            result = solve(node, queue, mask, hold, std::min(bank, 4), combo, target, budget, true);
+             budget.check();
+         } catch (Stop reason) {
+             status = static_cast<int>(reason);
+@@ -161,6 +181,12 @@
+         return status;
+     }
+ 
++    void value_counts(int64_t* out) const {
++        std::fill(out, out + Locks + 1, 0);
++        for (int node = 0; node < nodes_; ++node)
++            out[depths_[node]] += value_node_[node] == node;
++    }
++
+     void cache_stats(int64_t* out) const {
+         out[0] = inv_hits_;
+         out[1] = inv_checks_;
+@@ -184,8 +210,71 @@
+     std::vector<size_t> exact_offsets_;
+     std::vector<uint64_t> exact_profiles_;
+     std::vector<bool> clears_;
++    std::vector<int> value_node_;
++    std::vector<size_t> tail_offset_;
++    std::vector<uint8_t> tail_value_;
+     int inv_hits_ = 0, inv_checks_ = 0;
+ 
++    // With every draw visible, a completed suffix has a single credit and lock count.
++    int known_credit(int node, uint32_t queue, int hold, int combo, int left, Budget& budget) {
++        if (!left) return 0;
++        node = value_node_[node];
++        if (!clears_[node]) combo = -1;
++        int bits = 3 * left;
++        queue &= (1u << bits) - 1;
++        size_t key = tail_offset_[node] + (size_t(combo + 1) << (bits + 3)) + (queue << 3) + hold;
++        uint8_t& cached = tail_value_[key];
++        if (cached) {
++            ++budget.hits;
++            return int(cached) - 2;
++        }
++        budget.visit();
++        if (budget.nodes >= budget.max_nodes) throw Stop::Nodes;
++        ++budget.nodes;
++        int active = queue & 7, best = -1;
++        for (int swap = 0; swap < 2; ++swap) {
++            if (swap && active == hold) continue;
++            int kind = swap ? hold : active;
++            int branch = 14 * node + 2 * (kind - 1) + swap;
++            for (int edge = offsets_[branch]; edge < offsets_[branch + 1]; ++edge) {
++                ++budget.actions;
++                const int32_t* link = edges_ + 4 * edge;
++                bool cleared = link[1] > 0;
++                int gain = cleared ? placement_gain(link[2], 4, 5, combo) : 0;
++                int tail = known_credit(link[0], queue >> 3, swap ? active : hold,
++                                        cleared ? combo + 1 : -1, left - 1, budget);
++                if (tail >= 0) best = std::max(best, gain + tail);
++            }
++        }
++        cached = static_cast<uint8_t>(best + 2);
++        return best;
++    }
++
++    void build_value_nodes() {
++        for (int node = 0; node < nodes_; ++node) value_node_[node] = node;
++        for (int depth = Locks; depth >= Locks - Preview; --depth) {
++            std::unordered_map<std::vector<uint64_t>, int, SignatureHash> classes;
++            for (int node = 0; node < nodes_; ++node) {
++                if (depths_[node] != depth) continue;
++                std::vector<uint64_t> signature;
++                for (int branch = 14 * node; branch < 14 * (node + 1); ++branch) {
++                    const size_t start = signature.size();
++                    for (int edge = offsets_[branch]; edge < offsets_[branch + 1]; ++edge) {
++                        const int32_t* link = edges_ + 4 * edge;
++                        uint64_t target = static_cast<uint64_t>(value_node_[link[0]]);
++                        signature.push_back((target << 8) | (link[1] << 4) | link[2]);
++                    }
++                    auto first = signature.begin() + start;
++                    std::sort(first, signature.end());
++                    signature.erase(std::unique(first, signature.end()), signature.end());
++                    signature.push_back(UINT64_MAX);
++                }
++                auto inserted = classes.emplace(std::move(signature), node);
++                value_node_[node] = inserted.first->second;
++            }
++        }
++    }
++
+     Slot* slots(uint64_t key) {
+         return table_.data() + (hash(key) & (sets_ - 1)) * Ways;
+     }
+@@ -272,10 +361,17 @@
+     }
+ 
+     Result solve(int node, uint32_t queue, int mask, int hold, int bank, int combo, int target,
+-                 Budget& budget) {
++                 Budget& budget, bool need_physical_edge = false) {
+         budget.visit();
+         int left = Locks - depths_[node];
+         if (!left) return Result{1, target <= 0, 0, 0, 0, -1};
++        if (!need_physical_edge && left <= 3 && hold && bank == 4 && combo <= 6 - left) {
++            int credit = known_credit(node, queue, hold, combo, left, budget);
++            if (credit < 0) return {};
++            return Result{1, credit >= target, credit, credit, left, -1};
++        }
++        if (!need_physical_edge && remaining_pieces(left, hold) <= Preview)
++            node = value_node_[node];
+         if (!clears_[node]) combo = -1;
+         int needed = remaining_pieces(left, hold);
+         int length = std::min(needed, Preview);
+@@ -411,3 +507,7 @@
+ extern "C" void public_bellman_inventory_stats(void* handle, int64_t* out) {
+     static_cast<Solver*>(handle)->cache_stats(out);
+ }
++
++extern "C" void suffix_value_counts(void* handle, int64_t* out) {
++    static_cast<Solver*>(handle)->value_counts(out);
++}
