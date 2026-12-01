@@ -1,0 +1,151 @@
+{
+  "source_sha256": "ddddec2335dca0eea5d34d87153c4be8d049db4e1b50bc65a9399256cbd5db1e",
+  "plan_sha256": "9ac729a514941c6060ab473597ef32e641cfe9a226a45069e3d58484c78862f1",
+  "default": {
+    "locks": 4096,
+    "generated": 3302,
+    "resolved_payable": 1078,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 54,
+    "total_app": 1.0693359375,
+    "perfect_clears": 147,
+    "max_ms": 94.55885499846772,
+    "queries": {
+      "initial/no_completion": 1158,
+      "initial/deadline": 195,
+      "initial/certified": 45,
+      "improvements": 0,
+      "initial/below_threshold": 3
+    }
+  },
+  "polish": {
+    "locks": 4096,
+    "generated": 3258,
+    "resolved_payable": 1078,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 48,
+    "total_app": 1.05859375,
+    "perfect_clears": 128,
+    "max_ms": 94.16639199844212,
+    "queries": {
+      "initial/no_completion": 1325,
+      "initial/deadline": 189,
+      "initial/certified": 37,
+      "polish/deadline": 46,
+      "polish/below_threshold": 130,
+      "improvements": 1,
+      "polish/certified": 3,
+      "completed_polished_finishes": 1,
+      "completed_generated_gain": 1,
+      "completed_bank_gain": 1,
+      "polish/no_query": 1
+    }
+  },
+  "paired": {
+    "outcomes": {
+      "complete/complete": 8
+    },
+    "resolved": {
+      "pairs": 8,
+      "delta_credit": -44,
+      "delta_scheduled_app": -0.0107421875,
+      "paired_seed_95": [
+        -0.03125,
+        0.0107421875
+      ]
+    },
+    "jointly_completed": {
+      "pairs": 8,
+      "delta_credit": -44,
+      "delta_scheduled_app": -0.0107421875,
+      "paired_seed_95": [
+        -0.03125,
+        0.0107421875
+      ]
+    },
+    "censored_pairs": 0,
+    "exact_survival_sign_p": 1.0,
+    "selected_only_complete": 0,
+    "fit_only_complete": 0
+  },
+  "pairs": [
+    {
+      "seed": 482121706,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -18,
+      "first_physical_difference": 115
+    },
+    {
+      "seed": 177800608,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -19,
+      "first_physical_difference": 278
+    },
+    {
+      "seed": 1355269698,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 15,
+      "first_physical_difference": 141
+    },
+    {
+      "seed": 1029339148,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 0,
+      "first_physical_difference": 128
+    },
+    {
+      "seed": 1482406439,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -25,
+      "first_physical_difference": 280
+    },
+    {
+      "seed": 1462592357,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 3,
+      "first_physical_difference": 445
+    },
+    {
+      "seed": 762952706,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -18,
+      "first_physical_difference": 122
+    },
+    {
+      "seed": 1272300174,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 18,
+      "first_physical_difference": 110
+    }
+  ]
+}
