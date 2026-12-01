@@ -1001,6 +1001,7 @@ def main():
         help="Probability of one incoming 1–4-row event per lock.",
     )
     parser.add_argument("--search-pending-packets", action="store_true")
+    parser.add_argument("--complete-root-t-spins", action="store_true")
     parser.add_argument(
         "--visible-survival-library",
         type=Path,
@@ -1300,6 +1301,7 @@ def main():
     fixed.searcher.cfg.total_attack_credit = True
     fixed.searcher.cfg.pc_prior_bonus = args.pc_prior_bonus
     fixed.searcher.cfg.root_halving_candidates = args.root_halving_candidates
+    fixed.searcher.cfg.complete_root_t_spins = args.complete_root_t_spins
     result = dict(
         controller="public closed-book PC10 with anytime QTris MCTS fallback",
         checkpoint=str(args.checkpoint),
@@ -1425,6 +1427,8 @@ def main():
         )
     if args.root_halving_candidates:
         result["root_halving_candidates"] = args.root_halving_candidates
+    if args.complete_root_t_spins:
+        result["complete_root_t_spins"] = True
     if args.full_leaf_worlds:
         result["full_leaf_worlds"] = args.full_leaf_worlds
     arms = (
