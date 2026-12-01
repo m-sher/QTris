@@ -1,0 +1,463 @@
+{
+  "source_sha256": "07c6b2a553928d558f31cb75e5cdae4ac1098aa4ee546203ee0cd991420d3186",
+  "reference_sha256": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+  "verified_locks": 8192,
+  "games": [
+    {
+      "seed": 937950368,
+      "first": {
+        "lock": 163,
+        "control": "anytime_mcts",
+        "treatment": "anytime_mcts",
+        "control_completed_sims": 208,
+        "treatment_completed_sims": 144,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 937950368,
+        "locks": 512,
+        "generated": 388,
+        "payable": 131,
+        "breaks": 0,
+        "pcs": 11,
+        "roots_with_supplemental": 57,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.35491300246213,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 937950368,
+        "locks": 512,
+        "generated": 420,
+        "payable": 137,
+        "breaks": 0,
+        "pcs": 27,
+        "roots_with_supplemental": 31,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 87.91570799803594,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 1608695232,
+      "first": {
+        "lock": 156,
+        "control": "pc_book_warm",
+        "treatment": "pc_book_warm",
+        "control_completed_sims": 0,
+        "treatment_completed_sims": 0,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 1608695232,
+        "locks": 512,
+        "generated": 418,
+        "payable": 134,
+        "breaks": 0,
+        "pcs": 18,
+        "roots_with_supplemental": 45,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 86.22643099806737,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 1608695232,
+        "locks": 512,
+        "generated": 422,
+        "payable": 133,
+        "breaks": 0,
+        "pcs": 19,
+        "roots_with_supplemental": 41,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 88.45270199890365,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 1438986870,
+      "first": {
+        "lock": 26,
+        "control": "anytime_mcts",
+        "treatment": "anytime_mcts",
+        "control_completed_sims": 176,
+        "treatment_completed_sims": 192,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 1438986870,
+        "locks": 512,
+        "generated": 421,
+        "payable": 133,
+        "breaks": 0,
+        "pcs": 23,
+        "roots_with_supplemental": 34,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.26230099779787,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 1438986870,
+        "locks": 512,
+        "generated": 416,
+        "payable": 136,
+        "breaks": 0,
+        "pcs": 17,
+        "roots_with_supplemental": 50,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.23623100155964,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 266817941,
+      "first": {
+        "lock": 61,
+        "control": "anytime_mcts",
+        "treatment": "anytime_mcts",
+        "control_completed_sims": 192,
+        "treatment_completed_sims": 208,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 266817941,
+        "locks": 512,
+        "generated": 424,
+        "payable": 143,
+        "breaks": 0,
+        "pcs": 18,
+        "roots_with_supplemental": 47,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.26944599908893,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 266817941,
+        "locks": 512,
+        "generated": 427,
+        "payable": 132,
+        "breaks": 0,
+        "pcs": 19,
+        "roots_with_supplemental": 38,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.27042600145796,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 1992980595,
+      "first": {
+        "lock": 106,
+        "control": "pc_book_warm",
+        "treatment": "pc_book_warm",
+        "control_completed_sims": 0,
+        "treatment_completed_sims": 0,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 1992980595,
+        "locks": 512,
+        "generated": 437,
+        "payable": 136,
+        "breaks": 0,
+        "pcs": 27,
+        "roots_with_supplemental": 22,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 94.38099299950409,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 1992980595,
+        "locks": 512,
+        "generated": 451,
+        "payable": 142,
+        "breaks": 0,
+        "pcs": 28,
+        "roots_with_supplemental": 31,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 86.29075699718669,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 470066858,
+      "first": {
+        "lock": 21,
+        "control": "pc_book_warm",
+        "treatment": "pc_book_warm",
+        "control_completed_sims": 0,
+        "treatment_completed_sims": 0,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 470066858,
+        "locks": 512,
+        "generated": 402,
+        "payable": 126,
+        "breaks": 0,
+        "pcs": 10,
+        "roots_with_supplemental": 57,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 85.23281599991606,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 470066858,
+        "locks": 512,
+        "generated": 393,
+        "payable": 132,
+        "breaks": 0,
+        "pcs": 6,
+        "roots_with_supplemental": 68,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 88.15129800132127,
+        "supplemental": [
+          {
+            "lock": 29,
+            "keys": [
+              1,
+              3,
+              9,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "rows": 1,
+            "generated": 1,
+            "payable_growth": 1,
+            "completed_sims": 144
+          },
+          {
+            "lock": 194,
+            "keys": [
+              1,
+              3,
+              9,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "rows": 1,
+            "generated": 1,
+            "payable_growth": 1,
+            "completed_sims": 176
+          }
+        ]
+      }
+    },
+    {
+      "seed": 701979977,
+      "first": {
+        "lock": 30,
+        "control": "public_pc_finish",
+        "treatment": "anytime_mcts",
+        "control_completed_sims": 0,
+        "treatment_completed_sims": 160,
+        "root_supplemental_count": 0
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 701979977,
+        "locks": 512,
+        "generated": 446,
+        "payable": 143,
+        "breaks": 0,
+        "pcs": 32,
+        "roots_with_supplemental": 23,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 87.35796499968274,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 701979977,
+        "locks": 512,
+        "generated": 417,
+        "payable": 139,
+        "breaks": 0,
+        "pcs": 20,
+        "roots_with_supplemental": 37,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 85.1581150018319,
+        "supplemental": []
+      }
+    },
+    {
+      "seed": 500198114,
+      "first": {
+        "lock": 90,
+        "control": "anytime_mcts",
+        "treatment": "anytime_mcts",
+        "control_completed_sims": 160,
+        "treatment_completed_sims": 192,
+        "root_supplemental_count": 1
+      },
+      "first_uses_supplemental": false,
+      "control": {
+        "seed": 500198114,
+        "locks": 512,
+        "generated": 392,
+        "payable": 132,
+        "breaks": 0,
+        "pcs": 14,
+        "roots_with_supplemental": 44,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 84.86077499765088,
+        "supplemental": []
+      },
+      "treatment": {
+        "seed": 500198114,
+        "locks": 512,
+        "generated": 371,
+        "payable": 131,
+        "breaks": 0,
+        "pcs": 12,
+        "roots_with_supplemental": 32,
+        "completed": true,
+        "dead": false,
+        "censored": false,
+        "misses": 0,
+        "max_serialized_ms": 88.98353299809969,
+        "supplemental": [
+          {
+            "lock": 486,
+            "keys": [
+              6,
+              9,
+              7,
+              6,
+              10,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "rows": 1,
+            "generated": 1,
+            "payable_growth": 1,
+            "completed_sims": 96
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "control": {
+      "locks": 4096,
+      "generated": 3328,
+      "payable": 1078,
+      "pcs": 153,
+      "breaks": 0,
+      "misses": 0,
+      "dead": 0,
+      "completed": 8,
+      "censored": 0,
+      "roots_with_supplemental": 329,
+      "max_serialized_ms": 94.38099299950409,
+      "supplemental_count": 0,
+      "scheduled_app": 1.07568359375
+    },
+    "treatment": {
+      "locks": 4096,
+      "generated": 3317,
+      "payable": 1082,
+      "pcs": 148,
+      "breaks": 0,
+      "misses": 0,
+      "dead": 0,
+      "completed": 8,
+      "censored": 0,
+      "roots_with_supplemental": 328,
+      "max_serialized_ms": 94.27042600145796,
+      "supplemental_count": 3,
+      "scheduled_app": 1.073974609375
+    }
+  },
+  "paired_credit_gains": [
+    38,
+    3,
+    -2,
+    -8,
+    20,
+    -3,
+    -33,
+    -22
+  ],
+  "paired_seed_scheduled_app_95": [
+    -0.029052734375,
+    0.02734375
+  ]
+}

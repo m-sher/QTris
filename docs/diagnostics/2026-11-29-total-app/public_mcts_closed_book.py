@@ -1003,6 +1003,11 @@ def main():
     parser.add_argument("--search-pending-packets", action="store_true")
     parser.add_argument("--complete-root-t-spins", action="store_true")
     parser.add_argument(
+        "--paired-root-t-spins",
+        action="store_true",
+        help="Compare root T-spin completion with the same book on alternating seed pairs.",
+    )
+    parser.add_argument(
         "--visible-survival-library",
         type=Path,
         help="Prove a necessary six-lock B2B rescue over the known zero-garbage queue.",
@@ -1165,6 +1170,7 @@ def main():
             )
         )
         or args.sims < 0
+        or (args.paired_root_t_spins and (args.paired or args.complete_root_t_spins))
         or not 1 <= args.leaves <= 16
         or args.nodes < 1
         or not 10 <= args.cache_bits <= 24
@@ -1436,8 +1442,24 @@ def main():
         if args.paired
         else [(True, "episodes")]
     )
-    for enable_book, key in arms:
-        for seed in seeds:
+    if args.paired_root_t_spins:
+        arm_order = ("control_episodes", "episodes")
+        runs = [
+            (True, key, (seed,), key == "episodes")
+            for i, seed in enumerate(seeds)
+            for key in (tuple(reversed(arm_order)) if i % 2 else arm_order)
+        ]
+        result["paired_root_t_spins"] = {
+            "order": [[key, one_seed[0]] for _, key, one_seed, _ in runs],
+            "treatment": "episodes",
+        }
+    else:
+        runs = [
+            (enable, key, seeds, args.complete_root_t_spins) for enable, key in arms
+        ]
+    for enable_book, key, arm_seeds, complete_spins in runs:
+        fixed.searcher.cfg.complete_root_t_spins = complete_spins
+        for seed in arm_seeds:
             fallback = anytime_from_fixed(
                 fixed,
                 args.fallback_ms,
@@ -1477,6 +1499,8 @@ def main():
                         trace_pressure=bool(args.pressure_chance),
                     )
                 row.update(seed=seed, trajectory=trace, book=player.report(trace))
+                if args.paired_root_t_spins:
+                    row["complete_root_t_spins"] = complete_spins
                 result[key].append(row)
                 args.output.write_text(json.dumps(result, separators=(",", ":")) + "\n")
                 print(
