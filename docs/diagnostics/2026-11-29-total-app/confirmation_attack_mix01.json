@@ -1,0 +1,1098 @@
+{
+  "source_sha256": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+  "selected": {
+    "groups": {
+      "other spin": {
+        "clears": 1086,
+        "rows": 1266,
+        "attack": 1251,
+        "payable": 1069,
+        "combo_bonus": 0
+      },
+      "full T-spin": {
+        "clears": 792,
+        "rows": 1322,
+        "attack": 3436,
+        "payable": 788,
+        "combo_bonus": 0
+      },
+      "perfect clear": {
+        "clears": 307,
+        "rows": 615,
+        "attack": 1971,
+        "payable": 312,
+        "combo_bonus": 130
+      },
+      "quad": {
+        "clears": 12,
+        "rows": 48,
+        "attack": 60,
+        "payable": 12,
+        "combo_bonus": 0
+      },
+      "ordinary": {
+        "clears": 2,
+        "rows": 2,
+        "attack": 0,
+        "payable": 0,
+        "combo_bonus": 0
+      }
+    },
+    "games": [
+      {
+        "seed": 945928515,
+        "groups": {
+          "other spin": {
+            "clears": 71,
+            "rows": 81,
+            "attack": 80,
+            "payable": 72,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 51,
+            "rows": 82,
+            "attack": 215,
+            "payable": 50,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 18,
+            "rows": 36,
+            "attack": 119,
+            "payable": 17,
+            "combo_bonus": 11
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 109693629,
+        "groups": {
+          "other spin": {
+            "clears": 69,
+            "rows": 81,
+            "attack": 80,
+            "payable": 66,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 18,
+            "rows": 37,
+            "attack": 117,
+            "payable": 20,
+            "combo_bonus": 9
+          },
+          "full T-spin": {
+            "clears": 49,
+            "rows": 84,
+            "attack": 217,
+            "payable": 49,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 28
+      },
+      {
+        "seed": 1196208256,
+        "groups": {
+          "other spin": {
+            "clears": 65,
+            "rows": 73,
+            "attack": 72,
+            "payable": 62,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 21,
+            "rows": 46,
+            "attack": 135,
+            "payable": 23,
+            "combo_bonus": 9
+          },
+          "full T-spin": {
+            "clears": 48,
+            "rows": 81,
+            "attack": 210,
+            "payable": 48,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 1232709899,
+        "groups": {
+          "other spin": {
+            "clears": 71,
+            "rows": 80,
+            "attack": 79,
+            "payable": 72,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 38,
+            "rows": 62,
+            "attack": 162,
+            "payable": 37,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 27,
+            "rows": 54,
+            "attack": 176,
+            "payable": 26,
+            "combo_bonus": 14
+          },
+          "quad": {
+            "clears": 2,
+            "rows": 8,
+            "attack": 10,
+            "payable": 2,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 2028617752,
+        "groups": {
+          "other spin": {
+            "clears": 70,
+            "rows": 82,
+            "attack": 81,
+            "payable": 70,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 14,
+            "rows": 25,
+            "attack": 88,
+            "payable": 13,
+            "combo_bonus": 4
+          },
+          "full T-spin": {
+            "clears": 54,
+            "rows": 97,
+            "attack": 248,
+            "payable": 54,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 1617156585,
+        "groups": {
+          "ordinary": {
+            "clears": 2,
+            "rows": 2,
+            "attack": 0,
+            "payable": 0,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 10,
+            "rows": 22,
+            "attack": 60,
+            "payable": 8,
+            "combo_bonus": 1
+          },
+          "other spin": {
+            "clears": 64,
+            "rows": 74,
+            "attack": 74,
+            "payable": 66,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 58,
+            "rows": 104,
+            "attack": 266,
+            "payable": 57,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 28
+      },
+      {
+        "seed": 393347703,
+        "groups": {
+          "other spin": {
+            "clears": 70,
+            "rows": 84,
+            "attack": 83,
+            "payable": 68,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 52,
+            "rows": 87,
+            "attack": 226,
+            "payable": 54,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 15,
+            "rows": 27,
+            "attack": 97,
+            "payable": 14,
+            "combo_bonus": 7
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 28
+      },
+      {
+        "seed": 1399825370,
+        "groups": {
+          "other spin": {
+            "clears": 63,
+            "rows": 77,
+            "attack": 76,
+            "payable": 62,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 54,
+            "rows": 80,
+            "attack": 214,
+            "payable": 52,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 19,
+            "rows": 34,
+            "attack": 123,
+            "payable": 21,
+            "combo_bonus": 9
+          },
+          "quad": {
+            "clears": 3,
+            "rows": 12,
+            "attack": 15,
+            "payable": 3,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 739068403,
+        "groups": {
+          "other spin": {
+            "clears": 66,
+            "rows": 75,
+            "attack": 74,
+            "payable": 63,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 21,
+            "rows": 42,
+            "attack": 132,
+            "payable": 20,
+            "combo_bonus": 6
+          },
+          "full T-spin": {
+            "clears": 52,
+            "rows": 87,
+            "attack": 226,
+            "payable": 55,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 486539247,
+        "groups": {
+          "other spin": {
+            "clears": 61,
+            "rows": 74,
+            "attack": 73,
+            "payable": 62,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 57,
+            "rows": 93,
+            "attack": 243,
+            "payable": 56,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 16,
+            "rows": 33,
+            "attack": 104,
+            "payable": 15,
+            "combo_bonus": 8
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 674634441,
+        "groups": {
+          "other spin": {
+            "clears": 78,
+            "rows": 87,
+            "attack": 86,
+            "payable": 76,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 34,
+            "rows": 50,
+            "attack": 134,
+            "payable": 33,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 32,
+            "rows": 66,
+            "attack": 206,
+            "payable": 34,
+            "combo_bonus": 14
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 1745572020,
+        "groups": {
+          "other spin": {
+            "clears": 66,
+            "rows": 77,
+            "attack": 76,
+            "payable": 64,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 61,
+            "rows": 107,
+            "attack": 275,
+            "payable": 60,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 9,
+            "rows": 20,
+            "attack": 57,
+            "payable": 11,
+            "combo_bonus": 3
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 18202902,
+        "groups": {
+          "other spin": {
+            "clears": 70,
+            "rows": 83,
+            "attack": 82,
+            "payable": 68,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 37,
+            "rows": 56,
+            "attack": 149,
+            "payable": 36,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 32,
+            "rows": 65,
+            "attack": 205,
+            "payable": 34,
+            "combo_bonus": 13
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 433635639,
+        "groups": {
+          "other spin": {
+            "clears": 66,
+            "rows": 77,
+            "attack": 76,
+            "payable": 63,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 50,
+            "rows": 86,
+            "attack": 222,
+            "payable": 52,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 19,
+            "rows": 36,
+            "attack": 121,
+            "payable": 19,
+            "combo_bonus": 7
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 1679409549,
+        "groups": {
+          "other spin": {
+            "clears": 63,
+            "rows": 76,
+            "attack": 75,
+            "payable": 61,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 12,
+            "rows": 27,
+            "attack": 75,
+            "payable": 14,
+            "combo_bonus": 3
+          },
+          "full T-spin": {
+            "clears": 53,
+            "rows": 93,
+            "attack": 239,
+            "payable": 52,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 2,
+            "rows": 8,
+            "attack": 10,
+            "payable": 2,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 406558542,
+        "groups": {
+          "other spin": {
+            "clears": 73,
+            "rows": 85,
+            "attack": 84,
+            "payable": 74,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 44,
+            "rows": 73,
+            "attack": 190,
+            "payable": 43,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 24,
+            "rows": 45,
+            "attack": 156,
+            "payable": 23,
+            "combo_bonus": 12
+          }
+        },
+        "ending_cells": 18
+      }
+    ],
+    "ending_cells": 238
+  },
+  "paired_fit": {
+    "groups": {
+      "other spin": {
+        "clears": 1074,
+        "rows": 1258,
+        "attack": 1243,
+        "payable": 1057,
+        "combo_bonus": 0
+      },
+      "full T-spin": {
+        "clears": 757,
+        "rows": 1271,
+        "attack": 3299,
+        "payable": 753,
+        "combo_bonus": 0
+      },
+      "perfect clear": {
+        "clears": 333,
+        "rows": 649,
+        "attack": 2129,
+        "payable": 338,
+        "combo_bonus": 132
+      },
+      "quad": {
+        "clears": 17,
+        "rows": 68,
+        "attack": 85,
+        "payable": 17,
+        "combo_bonus": 0
+      },
+      "ordinary": {
+        "clears": 2,
+        "rows": 2,
+        "attack": 0,
+        "payable": 0,
+        "combo_bonus": 0
+      }
+    },
+    "games": [
+      {
+        "seed": 945928515,
+        "groups": {
+          "other spin": {
+            "clears": 59,
+            "rows": 70,
+            "attack": 69,
+            "payable": 60,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 54,
+            "rows": 94,
+            "attack": 242,
+            "payable": 53,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 17,
+            "rows": 35,
+            "attack": 109,
+            "payable": 16,
+            "combo_bonus": 7
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 109693629,
+        "groups": {
+          "other spin": {
+            "clears": 58,
+            "rows": 70,
+            "attack": 69,
+            "payable": 55,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 15,
+            "rows": 28,
+            "attack": 96,
+            "payable": 17,
+            "combo_bonus": 6
+          },
+          "full T-spin": {
+            "clears": 56,
+            "rows": 100,
+            "attack": 256,
+            "payable": 56,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 28
+      },
+      {
+        "seed": 1196208256,
+        "groups": {
+          "other spin": {
+            "clears": 68,
+            "rows": 78,
+            "attack": 77,
+            "payable": 65,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 25,
+            "rows": 45,
+            "attack": 164,
+            "payable": 27,
+            "combo_bonus": 14
+          },
+          "full T-spin": {
+            "clears": 40,
+            "rows": 72,
+            "attack": 184,
+            "payable": 40,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 2,
+            "rows": 8,
+            "attack": 10,
+            "payable": 2,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 1232709899,
+        "groups": {
+          "other spin": {
+            "clears": 65,
+            "rows": 79,
+            "attack": 78,
+            "payable": 66,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 53,
+            "rows": 86,
+            "attack": 225,
+            "payable": 52,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 18,
+            "rows": 35,
+            "attack": 115,
+            "payable": 17,
+            "combo_bonus": 7
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 2028617752,
+        "groups": {
+          "other spin": {
+            "clears": 70,
+            "rows": 79,
+            "attack": 78,
+            "payable": 70,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 28,
+            "rows": 58,
+            "attack": 175,
+            "payable": 27,
+            "combo_bonus": 7
+          },
+          "full T-spin": {
+            "clears": 38,
+            "rows": 62,
+            "attack": 162,
+            "payable": 38,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 1617156585,
+        "groups": {
+          "ordinary": {
+            "clears": 2,
+            "rows": 2,
+            "attack": 0,
+            "payable": 0,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 29,
+            "rows": 59,
+            "attack": 183,
+            "payable": 27,
+            "combo_bonus": 10
+          },
+          "other spin": {
+            "clears": 62,
+            "rows": 72,
+            "attack": 72,
+            "payable": 64,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 41,
+            "rows": 62,
+            "attack": 165,
+            "payable": 40,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 2,
+            "rows": 8,
+            "attack": 10,
+            "payable": 2,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 393347703,
+        "groups": {
+          "other spin": {
+            "clears": 73,
+            "rows": 87,
+            "attack": 86,
+            "payable": 71,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 48,
+            "rows": 79,
+            "attack": 206,
+            "payable": 50,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 22,
+            "rows": 38,
+            "attack": 142,
+            "payable": 21,
+            "combo_bonus": 10
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 1399825370,
+        "groups": {
+          "other spin": {
+            "clears": 68,
+            "rows": 75,
+            "attack": 74,
+            "payable": 67,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 54,
+            "rows": 98,
+            "attack": 250,
+            "payable": 52,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 16,
+            "rows": 30,
+            "attack": 102,
+            "payable": 18,
+            "combo_bonus": 6
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 739068403,
+        "groups": {
+          "other spin": {
+            "clears": 76,
+            "rows": 88,
+            "attack": 87,
+            "payable": 73,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 24,
+            "rows": 47,
+            "attack": 149,
+            "payable": 23,
+            "combo_bonus": 5
+          },
+          "full T-spin": {
+            "clears": 40,
+            "rows": 68,
+            "attack": 176,
+            "payable": 43,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 486539247,
+        "groups": {
+          "other spin": {
+            "clears": 65,
+            "rows": 80,
+            "attack": 79,
+            "payable": 66,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 49,
+            "rows": 82,
+            "attack": 213,
+            "payable": 48,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 16,
+            "rows": 30,
+            "attack": 102,
+            "payable": 15,
+            "combo_bonus": 6
+          },
+          "quad": {
+            "clears": 3,
+            "rows": 12,
+            "attack": 15,
+            "payable": 3,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 674634441,
+        "groups": {
+          "other spin": {
+            "clears": 69,
+            "rows": 81,
+            "attack": 80,
+            "payable": 67,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 48,
+            "rows": 81,
+            "attack": 210,
+            "payable": 47,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 19,
+            "rows": 39,
+            "attack": 123,
+            "payable": 21,
+            "combo_bonus": 9
+          }
+        },
+        "ending_cells": 38
+      },
+      {
+        "seed": 1745572020,
+        "groups": {
+          "other spin": {
+            "clears": 74,
+            "rows": 88,
+            "attack": 87,
+            "payable": 72,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 41,
+            "rows": 66,
+            "attack": 173,
+            "payable": 40,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 24,
+            "rows": 45,
+            "attack": 159,
+            "payable": 26,
+            "combo_bonus": 15
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 18202902,
+        "groups": {
+          "other spin": {
+            "clears": 64,
+            "rows": 73,
+            "attack": 72,
+            "payable": 62,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 50,
+            "rows": 74,
+            "attack": 198,
+            "payable": 49,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 26,
+            "rows": 53,
+            "attack": 166,
+            "payable": 28,
+            "combo_bonus": 10
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 8
+      },
+      {
+        "seed": 433635639,
+        "groups": {
+          "other spin": {
+            "clears": 72,
+            "rows": 84,
+            "attack": 83,
+            "payable": 69,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 56,
+            "rows": 94,
+            "attack": 244,
+            "payable": 58,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 1,
+            "rows": 4,
+            "attack": 5,
+            "payable": 1,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 10,
+            "rows": 20,
+            "attack": 63,
+            "payable": 10,
+            "combo_bonus": 3
+          }
+        },
+        "ending_cells": 28
+      },
+      {
+        "seed": 1679409549,
+        "groups": {
+          "other spin": {
+            "clears": 63,
+            "rows": 73,
+            "attack": 72,
+            "payable": 61,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 19,
+            "rows": 40,
+            "attack": 121,
+            "payable": 21,
+            "combo_bonus": 7
+          },
+          "full T-spin": {
+            "clears": 47,
+            "rows": 78,
+            "attack": 203,
+            "payable": 46,
+            "combo_bonus": 0
+          },
+          "quad": {
+            "clears": 3,
+            "rows": 12,
+            "attack": 15,
+            "payable": 3,
+            "combo_bonus": 0
+          }
+        },
+        "ending_cells": 18
+      },
+      {
+        "seed": 406558542,
+        "groups": {
+          "other spin": {
+            "clears": 68,
+            "rows": 81,
+            "attack": 80,
+            "payable": 69,
+            "combo_bonus": 0
+          },
+          "full T-spin": {
+            "clears": 42,
+            "rows": 75,
+            "attack": 192,
+            "payable": 41,
+            "combo_bonus": 0
+          },
+          "perfect clear": {
+            "clears": 25,
+            "rows": 47,
+            "attack": 160,
+            "payable": 24,
+            "combo_bonus": 10
+          }
+        },
+        "ending_cells": 18
+      }
+    ],
+    "ending_cells": 288
+  }
+}
