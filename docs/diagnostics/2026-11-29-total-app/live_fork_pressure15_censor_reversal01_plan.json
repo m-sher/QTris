@@ -1,0 +1,49 @@
+{
+  "seed_domain": "qtris-live-fork-pressure15-fresh-v1",
+  "cap": 192,
+  "seeds": [
+    115053949
+  ],
+  "order": [
+    [
+      "selected",
+      "paired_fit"
+    ]
+  ],
+  "checkpoints": {
+    "selected": {
+      "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+      "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+      "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+    },
+    "paired_fit": {
+      "ckpt-1.index": "cd456eddcc62204ea27e05acc3608487760e026ce70257acb95b5f91414d6004",
+      "ckpt-1.data-00000-of-00001": "910b8e18e97d5fa356ccbc7a7584fb21fe979aed2fbe01733aad72445519dfce",
+      "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+    }
+  },
+  "pressure": {
+    "chance": 0.15,
+    "law": "chance-0.15-uniform1to4-v1",
+    "reference_id": "e67e9dcfc32836218fffbe6ba9575b5228caef7a493ae87af3f8a3391d5981ba",
+    "single_packet_limit": 4,
+    "search_pending_packets": true
+  },
+  "disjoint_sources": {
+    "public_finish_retile_closed2649_pressure15_packets_rep08.json": "7a8128fb025010bffddc9dc16adf301eec0979625824d8e5ae79604445516f13",
+    "public_finish_retile_closed2649_pressure15_packets_dev08.json": "b2d591c917754df9e3037737c7419ff4a1c34d6c96810b5683dd03703786fd95",
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "public_finish_retile_closed2649_long512_08.json": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+    "public_finish_salvage_replication_08.json": "e038e23e7336bc39eef0e3fe759455c263e16d02735ee8865874cfe94c7dbacb",
+    "public_finish_salvage_long512_08.json": "1c762ff16dcb0171b01f89121b2664d889b36185e0191535c079f0daa846f716",
+    "sparse_projection_192_08.json": "033ed00545dfda9636bb19020f25f731904a3a2726b1994dab133c756c581ff9",
+    "sparse_projection_512_08.json": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+    "fork_projection_fresh512_08.json": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+    "live_fork_weighted_fresh512_08.json": "d8abd9480dfa5cbc52bca85c0dda387d2621db634fb39e8bf27d696e8a892d35",
+    "live_fork_pairs01.json": "022119b6ec66c0b0a92150e1a21698f47a891608f3c51e1e0b23071966deed65"
+  },
+  "challenge": "reversed_primary_censor",
+  "primary_sha256": "536854dc9d68b042ebbdc9b974a5ea12fedd212fa225189825996e56642d85b8",
+  "primary_plan_sha256": "056d33e1a9ea0d609bf1f6b3958f0b60af974d234f8b6ba727e8d134eb1cd42d"
+}

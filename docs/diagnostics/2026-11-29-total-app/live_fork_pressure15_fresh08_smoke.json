@@ -1,0 +1,9 @@
+{
+  "plan_sha256": "056d33e1a9ea0d609bf1f6b3958f0b60af974d234f8b6ba727e8d134eb1cd42d",
+  "pressure_events_checked": 1536,
+  "live_source_sha256": "7a8128fb025010bffddc9dc16adf301eec0979625824d8e5ae79604445516f13",
+  "archive_keys_checked": 192,
+  "live_path_keys_checked": 3,
+  "sampled_hole_hidden_until_push": true,
+  "changed_checkpoint_tensor": "model/score_top/kernel"
+}
