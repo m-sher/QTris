@@ -1,0 +1,162 @@
+{
+  "live_sha256": "1da678e58572277c3220e4ac9dde489476036b3ab1a9906e73eceeaf55c277d4",
+  "checked_locks": 1100,
+  "results": [
+    {
+      "round": 0,
+      "arm": "factual_first",
+      "final_lock": 133,
+      "stop_reason": "death",
+      "whole_generated": 57,
+      "whole_bank": 24,
+      "whole_payable": 0,
+      "breaks": 0,
+      "misses": 0,
+      "prescribed_max_ms": 0.9244939974450972,
+      "ordinary_max_ms": 80.73395099927438,
+      "alive_at_133": false,
+      "terminal_geometry": {
+        "height": 31,
+        "holes": 26
+      },
+      "terminal_options": {
+        "physical_choices": 4,
+        "surviving": 0
+      }
+    },
+    {
+      "round": 0,
+      "arm": "cash_first",
+      "final_lock": 256,
+      "stop_reason": "death",
+      "whole_generated": 172,
+      "whole_bank": 0,
+      "whole_payable": 0,
+      "breaks": 2,
+      "misses": 0,
+      "prescribed_max_ms": 0.8992439979920164,
+      "ordinary_max_ms": 83.5812339973927,
+      "alive_at_133": true,
+      "at_133": {
+        "bank": -1,
+        "height": 19,
+        "holes": 3,
+        "generated": 84
+      },
+      "terminal_geometry": {
+        "height": 30,
+        "holes": 27
+      },
+      "terminal_options": {
+        "physical_choices": 3,
+        "surviving": 0
+      }
+    },
+    {
+      "round": 0,
+      "arm": "public_h8_prefix",
+      "final_lock": 134,
+      "stop_reason": "death",
+      "whole_generated": 82,
+      "whole_bank": -1,
+      "whole_payable": 0,
+      "breaks": 1,
+      "misses": 0,
+      "prescribed_max_ms": 2.199394002673216,
+      "ordinary_max_ms": 0.46800800191704184,
+      "alive_at_133": true,
+      "at_133": {
+        "bank": -1,
+        "height": 27,
+        "holes": 27,
+        "generated": 82
+      },
+      "terminal_geometry": {
+        "height": 27,
+        "holes": 28
+      },
+      "terminal_options": {
+        "physical_choices": 8,
+        "surviving": 0
+      }
+    },
+    {
+      "round": 1,
+      "arm": "public_h8_prefix",
+      "final_lock": 134,
+      "stop_reason": "death",
+      "whole_generated": 82,
+      "whole_bank": -1,
+      "whole_payable": 0,
+      "breaks": 1,
+      "misses": 0,
+      "prescribed_max_ms": 2.119982997101033,
+      "ordinary_max_ms": 0.39825700150686316,
+      "alive_at_133": true,
+      "at_133": {
+        "bank": -1,
+        "height": 27,
+        "holes": 27,
+        "generated": 82
+      },
+      "terminal_geometry": {
+        "height": 27,
+        "holes": 28
+      },
+      "terminal_options": {
+        "physical_choices": 8,
+        "surviving": 0
+      }
+    },
+    {
+      "round": 1,
+      "arm": "cash_first",
+      "final_lock": 310,
+      "stop_reason": "death",
+      "whole_generated": 182,
+      "whole_bank": 31,
+      "whole_payable": 0,
+      "breaks": 1,
+      "misses": 0,
+      "prescribed_max_ms": 0.8512040003552102,
+      "ordinary_max_ms": 83.67215799808037,
+      "alive_at_133": true,
+      "at_133": {
+        "bank": -1,
+        "height": 19,
+        "holes": 3,
+        "generated": 84
+      },
+      "terminal_geometry": {
+        "height": 29,
+        "holes": 25
+      },
+      "terminal_options": {
+        "physical_choices": 8,
+        "surviving": 0
+      }
+    },
+    {
+      "round": 1,
+      "arm": "factual_first",
+      "final_lock": 133,
+      "stop_reason": "death",
+      "whole_generated": 57,
+      "whole_bank": 24,
+      "whole_payable": 0,
+      "breaks": 0,
+      "misses": 0,
+      "prescribed_max_ms": 0.9314849994552787,
+      "ordinary_max_ms": 82.56961500228499,
+      "alive_at_133": false,
+      "terminal_geometry": {
+        "height": 31,
+        "holes": 26
+      },
+      "terminal_options": {
+        "physical_choices": 4,
+        "surviving": 0
+      }
+    }
+  ]
+}
