@@ -1,0 +1,31 @@
+--- column_pc_repair_strict.c
++++ staggered_column_repair.c
+@@ -120 +120 @@
+-                          int ply, uint64_t deficit, uint32_t pool) {
++                          int ply, uint64_t deficit, uint32_t pool, int phase) {
+@@ -123,2 +123,6 @@
+-    if (pc_limit_reached(walk) ||
+-        pc_cached(walk, board, active, hold, draw, bank, combo, remaining, earned)) return;
++    // Phase 0 awaits a clear, 1 awaits a build, and 2 allows the final PC.
++    // The cache draw key also carries phase in the higher bits.
++    if ((phase == 0 && remaining < 3) || (phase == 1 && remaining < 2) ||
++        pc_limit_reached(walk) ||
++        pc_cached(walk, board, active, hold, draw + phase * 8, bank, combo,
++                  remaining, earned)) return;
+@@ -181,0 +186,4 @@
++        if (height > 4 || (height == 0 && remaining > 1)) continue;
++        int later_phase = phase;
++        if (lines && !phase) later_phase = 1;
++        if (!lines && phase == 1) later_phase = 2;
+@@ -195 +203 @@
+-            if (height == 0 && credit > walk->best_value) {
++            if (height == 0 && phase == 2 && credit > walk->best_value) {
+@@ -208 +216 @@
+-                          next_deficit, next_pool);
++                          next_deficit, next_pool, later_phase);
+@@ -261,0 +270 @@
++    int phase = depth == 6 && cells == 6;
+@@ -263 +272,2 @@
+-        column_search(&search, board, raw[0], hold, 1, bank, combo, cells, 0, 0, deficit, pool);
++        column_search(&search, board, raw[0], hold, 1, bank, combo, cells, 0, 0,
++                      deficit, pool, phase);
