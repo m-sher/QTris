@@ -3,6 +3,8 @@
     {
       "seed": 919737082,
       "lock": 37,
+      "slot": 27,
+      "inputs_sha256": "807940d8c7187ab13b08a81e55753747ed970b1a9dcbb2c86434660d4b3b329a",
       "chosen_keys": [
         1,
         5,
@@ -48,6 +50,8 @@
     {
       "seed": 1988729525,
       "lock": 134,
+      "slot": 26,
+      "inputs_sha256": "dfac37629fc29d0864739e1434b75833b5ce200200a9ff757fc34a5419b54c15",
       "chosen_keys": [
         1,
         9,
@@ -93,6 +97,8 @@
     {
       "seed": 1145745874,
       "lock": 37,
+      "slot": 20,
+      "inputs_sha256": "6f191fb42644b1b07fbc415bfd0b64be87451a19b9900a49ca0f3147e72b0cab",
       "chosen_keys": [
         4,
         6,
@@ -138,6 +144,8 @@
     {
       "seed": 262819406,
       "lock": 108,
+      "slot": 19,
+      "inputs_sha256": "bf1d627c63ba1281dc7c2123212fb0164220164efaf5ed9db686b5e950ef5a5f",
       "chosen_keys": [
         1,
         4,

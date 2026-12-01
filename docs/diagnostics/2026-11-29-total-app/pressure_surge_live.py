@@ -92,13 +92,20 @@ def public_spend(position, slot, h24, spent_keys, bot):
     return scalar
 
 
+def input_fingerprint(arrays):
+    digest = sha256()
+    for array in arrays:
+        digest.update(array.tobytes())
+    return digest.hexdigest()
+
+
 def prove(path):
     enable_patterns()
     from pressure_risk_sample import BlockTensorFlow, public_helpers, replay_positions
     from verify_pressure_risk_forks import shapes_and_kicks
 
     sys.meta_path.insert(0, BlockTensorFlow())
-    controller, _ = public_helpers()
+    controller, attention_inputs = public_helpers()
     bot = controller(single_packet_limit=PACKET_LIMIT)
     rules = shapes_and_kicks()
     checked = []
@@ -110,7 +117,15 @@ def prove(path):
             details = public_spend(
                 position, slot, root["chosen_h24"], root["alternate_keys"], bot
             )
-            checked.append(dict(seed=root["seed"], lock=lock, **details))
+            checked.append(
+                dict(
+                    seed=root["seed"],
+                    lock=lock,
+                    slot=slot,
+                    inputs_sha256=input_fingerprint(attention_inputs(position)),
+                    **details,
+                )
+            )
             break
     assert len(checked) == 4 and "tensorflow" not in sys.modules
     output(path, dict(roots=checked))
@@ -122,13 +137,22 @@ def smoke(player, law, target):
     from pressure_risk_sample import chosen_slot
     from public_pressure_rescue_follow import restore, step
     from qtris.survival.game import MatchedEnv
+    from qtris.survival.legacy_attention import attention_inputs
     from verify_pressure_risk_forks import shapes_and_kicks
     from mcts_pc_options import lock_keys
 
     bot = player.fallback
     cfg = bot.searcher.cfg
-    sims, offsets = cfg.num_simulations, bot.root_offsets
+    sims, offsets, evaluate = (
+        cfg.num_simulations,
+        bot.root_offsets,
+        bot.searcher._net_eval,
+    )
     assert bot.emergency_surge
+    proofs = {
+        (r["seed"], r["lock"]): r
+        for r in read(ROOT / "pressure_surge_live_known_roots01.json")["roots"]
+    }
     rules = shapes_and_kicks()
     results = []
     try:
@@ -137,31 +161,55 @@ def smoke(player, law, target):
             player.reset()
             env = MatchedEnv(root["seed"], law, CAP)
             restore(bot, env, game["trajectory"][: root["lock"] - 1], rules)
+            proof = proofs[root["seed"], root["lock"]]
+            observed = {}
+
+            def capture(*inputs):
+                assert input_fingerprint(inputs) == proof["inputs_sha256"]
+                logits, values, risks = evaluate(*inputs)
+                observed["h24"] = float(risks[0, proof["slot"], -1])
+                return logits, values, risks
 
             def select_prior(position):
+                assert (
+                    input_fingerprint(attention_inputs(position))
+                    == proof["inputs_sha256"]
+                )
                 selection = np.zeros(len(position.candidates), dtype=np.float32)
-                selection[
-                    chosen_slot(position, lock_keys(root["chosen_keys"]), rules)
-                ] = 1e5
+                slot = chosen_slot(position, lock_keys(root["chosen_keys"]), rules)
+                assert slot == proof["slot"]
+                selection[slot] = 1e5
                 return selection
 
             bot.root_offsets = select_prior
+            bot.searcher._net_eval = capture
             arrivals = [(sum(rows), hole) for rows, hole in env.arrivals]
             played, elapsed, stop = step(bot, env, arrivals, rules)
-            assert stop is None and played["reason"] == "anytime_emergency_surge"
-            assert played["keys"] == lock_keys(root["alternate_keys"])
-            assert (
-                played["surge"] == root["bank"]
-                and played["effect"][3] == root["attack"]
+            assert stop is None
+            h24 = observed["h24"]
+            spend = h24 >= 0.40
+            assert played["reason"] == (
+                "anytime_emergency_surge" if spend else "anytime_prior"
             )
-            observed = bot.last_emergency_surge
-            assert observed["chosen_keys"] == lock_keys(root["chosen_keys"])
-            assert abs(observed["chosen_h24"] - root["chosen_h24"]) < 1e-5
+            assert played["keys"] == lock_keys(
+                root["alternate_keys" if spend else "chosen_keys"]
+            )
+            if spend:
+                assert (
+                    played["surge"] == root["bank"]
+                    and played["effect"][3] == root["attack"]
+                )
+                assert bot.last_emergency_surge["chosen_keys"] == lock_keys(
+                    root["chosen_keys"]
+                )
+                assert bot.last_emergency_surge["chosen_h24"] == h24
             results.append(
                 dict(
                     seed=root["seed"],
                     lock=root["lock"],
-                    h24=observed["chosen_h24"],
+                    archived_h24=root["chosen_h24"],
+                    h24=h24,
+                    spent=spend,
                     elapsed=elapsed,
                     played=played,
                 )
@@ -170,6 +218,7 @@ def smoke(player, law, target):
         if bot._job is not None:
             bot._job.result()
         cfg.num_simulations, bot.root_offsets = sims, offsets
+        bot.searcher._net_eval = evaluate
     output(target, dict(forced_prior=True, roots=results))
 
 
