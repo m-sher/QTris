@@ -1,0 +1,812 @@
+{
+  "fit_eval_seed_intersection": [],
+  "evaluation_seeds": [
+    1975973,
+    915569661,
+    1961993348,
+    465936900,
+    1193463149,
+    1928213415,
+    1956974593,
+    404752516,
+    949150041,
+    710661980,
+    1988729525,
+    1145745874,
+    283525261,
+    1502492344,
+    487023596,
+    262819406
+  ],
+  "latest_data_sha256": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+  "label_manifest_sha256": "994e390099ba86f80660cf943fc6dc87c0a597045b9005432b5849025ef8610d",
+  "label_source_sha256": {
+    "docs/diagnostics/2026-11-29-total-app/public_finish_salvage_long512_08.json": "1c762ff16dcb0171b01f89121b2664d889b36185e0191535c079f0daa846f716",
+    "docs/diagnostics/2026-11-29-total-app/public_finish_salvage_replication_08.json": "e038e23e7336bc39eef0e3fe759455c263e16d02735ee8865874cfe94c7dbacb"
+  },
+  "matched_profile_differences": {
+    "newer": [],
+    "frozen": [
+      "visible_survival_library_sha256"
+    ]
+  },
+  "reports": {
+    "attention_fallback_dev08": "560b4b8b1460f261f847a8e4bd7d66d50f1e7fbd4da99d8960e76ad47414b7a9",
+    "attention_fallback_rep08": "3f2a9942ed1c709bacea640dc15e89677cd7157fb46b95c94b0933cd2467ba57",
+    "public_finish_retile_closed2649_dev08": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_rep08": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "public_finish_closed2649_visible_survival16": "90336e1d48fdc7a85940a9faa08a7a7239b09ffdc5e42d7f8153a5106a1f8a04"
+  },
+  "panels": {
+    "frozen": {
+      "dev08": {
+        "candidate": {
+          "locks": 1536,
+          "realized": 1324,
+          "payable": 404,
+          "app": 1.125,
+          "empty_returns": 89,
+          "peak_ms": 86.00928700070654
+        },
+        "parent": {
+          "locks": 1536,
+          "realized": 1297,
+          "payable": 396,
+          "app": 1.1022135416666667,
+          "empty_returns": 74,
+          "peak_ms": 89.04461400015862
+        },
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "delta_credits": 35,
+        "delta_app": 0.022786458333333332,
+        "paired_seed_app_95": [
+          0.001953125,
+          0.042317708333333336
+        ],
+        "games": [
+          {
+            "seed": 1975973,
+            "delta_credits": -3,
+            "first_physical_divergence": [
+              120,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 915569661,
+            "delta_credits": 9,
+            "first_physical_divergence": [
+              67,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1961993348,
+            "delta_credits": 4,
+            "first_physical_divergence": [
+              69,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 465936900,
+            "delta_credits": 7,
+            "first_physical_divergence": [
+              76,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1193463149,
+            "delta_credits": -5,
+            "first_physical_divergence": [
+              89,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1928213415,
+            "delta_credits": 11,
+            "first_physical_divergence": [
+              100,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1956974593,
+            "delta_credits": 10,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 404752516,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              66,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      },
+      "rep08": {
+        "candidate": {
+          "locks": 1536,
+          "realized": 1208,
+          "payable": 386,
+          "app": 1.0377604166666667,
+          "empty_returns": 51,
+          "peak_ms": 91.77726300003997
+        },
+        "parent": {
+          "locks": 1536,
+          "realized": 1242,
+          "payable": 404,
+          "app": 1.0716145833333333,
+          "empty_returns": 61,
+          "peak_ms": 88.78434200050833
+        },
+        "wins": 2,
+        "losses": 6,
+        "ties": 0,
+        "delta_credits": -52,
+        "delta_app": -0.033854166666666664,
+        "paired_seed_app_95": [
+          -0.053385416666666664,
+          -0.013020833333333334
+        ],
+        "games": [
+          {
+            "seed": 949150041,
+            "delta_credits": -10,
+            "first_physical_divergence": [
+              28,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 710661980,
+            "delta_credits": -15,
+            "first_physical_divergence": [
+              27,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1988729525,
+            "delta_credits": 1,
+            "first_physical_divergence": [
+              45,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1145745874,
+            "delta_credits": -6,
+            "first_physical_divergence": [
+              47,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 283525261,
+            "delta_credits": 3,
+            "first_physical_divergence": [
+              144,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1502492344,
+            "delta_credits": -6,
+            "first_physical_divergence": [
+              64,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 487023596,
+            "delta_credits": -9,
+            "first_physical_divergence": [
+              18,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 262819406,
+            "delta_credits": -10,
+            "first_physical_divergence": [
+              33,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      },
+      "pooled16": {
+        "candidate": {
+          "locks": 3072,
+          "realized": 2532,
+          "payable": 790,
+          "app": 1.0813802083333333,
+          "empty_returns": 140,
+          "peak_ms": 91.77726300003997
+        },
+        "parent": {
+          "locks": 3072,
+          "realized": 2539,
+          "payable": 800,
+          "app": 1.0869140625,
+          "empty_returns": 135,
+          "peak_ms": 89.04461400015862
+        },
+        "wins": 8,
+        "losses": 8,
+        "ties": 0,
+        "delta_credits": -17,
+        "delta_app": -0.005533854166666667,
+        "paired_seed_app_95": [
+          -0.025390625,
+          0.014322916666666666
+        ],
+        "games": [
+          {
+            "seed": 1975973,
+            "delta_credits": -3,
+            "first_physical_divergence": [
+              120,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 915569661,
+            "delta_credits": 9,
+            "first_physical_divergence": [
+              67,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1961993348,
+            "delta_credits": 4,
+            "first_physical_divergence": [
+              69,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 465936900,
+            "delta_credits": 7,
+            "first_physical_divergence": [
+              76,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1193463149,
+            "delta_credits": -5,
+            "first_physical_divergence": [
+              89,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1928213415,
+            "delta_credits": 11,
+            "first_physical_divergence": [
+              100,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1956974593,
+            "delta_credits": 10,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 404752516,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              66,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 949150041,
+            "delta_credits": -10,
+            "first_physical_divergence": [
+              28,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 710661980,
+            "delta_credits": -15,
+            "first_physical_divergence": [
+              27,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1988729525,
+            "delta_credits": 1,
+            "first_physical_divergence": [
+              45,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1145745874,
+            "delta_credits": -6,
+            "first_physical_divergence": [
+              47,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 283525261,
+            "delta_credits": 3,
+            "first_physical_divergence": [
+              144,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1502492344,
+            "delta_credits": -6,
+            "first_physical_divergence": [
+              64,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 487023596,
+            "delta_credits": -9,
+            "first_physical_divergence": [
+              18,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 262819406,
+            "delta_credits": -10,
+            "first_physical_divergence": [
+              33,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      }
+    },
+    "newer": {
+      "dev08": {
+        "candidate": {
+          "locks": 1536,
+          "realized": 1324,
+          "payable": 404,
+          "app": 1.125,
+          "empty_returns": 89,
+          "peak_ms": 86.00928700070654
+        },
+        "parent": {
+          "locks": 1536,
+          "realized": 1228,
+          "payable": 393,
+          "app": 1.0553385416666667,
+          "empty_returns": 77,
+          "peak_ms": 88.92513699902338
+        },
+        "wins": 5,
+        "losses": 3,
+        "ties": 0,
+        "delta_credits": 107,
+        "delta_app": 0.06966145833333333,
+        "paired_seed_app_95": [
+          0.005208333333333333,
+          0.14388020833333334
+        ],
+        "games": [
+          {
+            "seed": 1975973,
+            "delta_credits": -3,
+            "first_physical_divergence": [
+              29,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 915569661,
+            "delta_credits": 41,
+            "first_physical_divergence": [
+              67,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1961993348,
+            "delta_credits": -2,
+            "first_physical_divergence": [
+              52,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 465936900,
+            "delta_credits": 48,
+            "first_physical_divergence": [
+              76,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1193463149,
+            "delta_credits": -7,
+            "first_physical_divergence": [
+              89,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1928213415,
+            "delta_credits": 11,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 1956974593,
+            "delta_credits": 3,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 404752516,
+            "delta_credits": 16,
+            "first_physical_divergence": [
+              66,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      },
+      "rep08": {
+        "candidate": {
+          "locks": 1536,
+          "realized": 1208,
+          "payable": 386,
+          "app": 1.0377604166666667,
+          "empty_returns": 51,
+          "peak_ms": 91.77726300003997
+        },
+        "parent": {
+          "locks": 1536,
+          "realized": 1206,
+          "payable": 394,
+          "app": 1.0416666666666667,
+          "empty_returns": 45,
+          "peak_ms": 85.49921800113225
+        },
+        "wins": 4,
+        "losses": 3,
+        "ties": 1,
+        "delta_credits": -6,
+        "delta_app": -0.00390625,
+        "paired_seed_app_95": [
+          -0.034505208333333336,
+          0.024739583333333332
+        ],
+        "games": [
+          {
+            "seed": 949150041,
+            "delta_credits": -8,
+            "first_physical_divergence": [
+              28,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 710661980,
+            "delta_credits": -17,
+            "first_physical_divergence": [
+              27,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1988729525,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              37,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1145745874,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              47,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 283525261,
+            "delta_credits": 0,
+            "first_physical_divergence": [
+              147,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1502492344,
+            "delta_credits": 4,
+            "first_physical_divergence": [
+              51,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 487023596,
+            "delta_credits": -2,
+            "first_physical_divergence": [
+              18,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 262819406,
+            "delta_credits": 13,
+            "first_physical_divergence": [
+              33,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      },
+      "pooled16": {
+        "candidate": {
+          "locks": 3072,
+          "realized": 2532,
+          "payable": 790,
+          "app": 1.0813802083333333,
+          "empty_returns": 140,
+          "peak_ms": 91.77726300003997
+        },
+        "parent": {
+          "locks": 3072,
+          "realized": 2434,
+          "payable": 787,
+          "app": 1.0485026041666667,
+          "empty_returns": 122,
+          "peak_ms": 88.92513699902338
+        },
+        "wins": 9,
+        "losses": 6,
+        "ties": 1,
+        "delta_credits": 101,
+        "delta_app": 0.032877604166666664,
+        "paired_seed_app_95": [
+          -0.005533854166666667,
+          0.078125
+        ],
+        "games": [
+          {
+            "seed": 1975973,
+            "delta_credits": -3,
+            "first_physical_divergence": [
+              29,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 915569661,
+            "delta_credits": 41,
+            "first_physical_divergence": [
+              67,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1961993348,
+            "delta_credits": -2,
+            "first_physical_divergence": [
+              52,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 465936900,
+            "delta_credits": 48,
+            "first_physical_divergence": [
+              76,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1193463149,
+            "delta_credits": -7,
+            "first_physical_divergence": [
+              89,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1928213415,
+            "delta_credits": 11,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 1956974593,
+            "delta_credits": 3,
+            "first_physical_divergence": [
+              71,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 404752516,
+            "delta_credits": 16,
+            "first_physical_divergence": [
+              66,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 949150041,
+            "delta_credits": -8,
+            "first_physical_divergence": [
+              28,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 710661980,
+            "delta_credits": -17,
+            "first_physical_divergence": [
+              27,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1988729525,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              37,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1145745874,
+            "delta_credits": 2,
+            "first_physical_divergence": [
+              47,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 283525261,
+            "delta_credits": 0,
+            "first_physical_divergence": [
+              147,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 1502492344,
+            "delta_credits": 4,
+            "first_physical_divergence": [
+              51,
+              "pc_book_warm",
+              "pc_book_warm"
+            ]
+          },
+          {
+            "seed": 487023596,
+            "delta_credits": -2,
+            "first_physical_divergence": [
+              18,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          },
+          {
+            "seed": 262819406,
+            "delta_credits": 13,
+            "first_physical_divergence": [
+              33,
+              "anytime_mcts",
+              "anytime_mcts"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "galleries": [
+    {
+      "file": "src/qtris/demo/best_replays/3dc0b91150307b85926e7fac.json.gz",
+      "sha256": "f236382acbf3df22043bd42052bac7f325416c31b939423a3a7f92c567245ff0",
+      "app": 1.125,
+      "seed": 915569661,
+      "verified_frames": 193
+    },
+    {
+      "file": "src/qtris/demo/best_replays/f31b078aaf519f5877ad8fde.json.gz",
+      "sha256": "53680163e9a025b11dd231c47240356e1611f9b9e09bbb8d13e5fbd60b85b622",
+      "app": 1.0869140625,
+      "seed": 915569661,
+      "verified_frames": 193
+    }
+  ]
+}

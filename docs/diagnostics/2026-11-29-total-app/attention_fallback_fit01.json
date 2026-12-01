@@ -1,0 +1,67 @@
+{
+  "method": "last-piece-decoder-cross-attention",
+  "device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "source_sha256": {
+    "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+    "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+    "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+  },
+  "dataset_sha256": "ce39d841dfa5389107c8f59bbe6c6e848246b2493ecdadde24fd66a120b037c3",
+  "seed": 20261201,
+  "optimizer_steps": 128,
+  "batch": 16,
+  "learning_rate": 2e-05,
+  "validation_rows": 1024,
+  "validation_before": {
+    "roots": 1024,
+    "top_agreement": 0.6435546875,
+    "mean_top_reciprocal_rank": 0.7468339583272567,
+    "full_policy_top_verified": 0.6435546875,
+    "cross_entropy": 2.1905176639556885,
+    "brier": 0.7674680352210999,
+    "executed_choice_agreement": 0.6435546875
+  },
+  "validation_after": {
+    "roots": 1024,
+    "top_agreement": 0.6416015625,
+    "mean_top_reciprocal_rank": 0.746288078228328,
+    "full_policy_top_verified": 0.6416015625,
+    "cross_entropy": 2.1412296295166016,
+    "brier": 0.7549927830696106,
+    "executed_choice_agreement": 0.6416015625
+  },
+  "train_seeds": [
+    148935909,
+    266817941,
+    470066858,
+    620125470,
+    794761747,
+    937950368,
+    949909004,
+    1141325040,
+    1213156475,
+    1341181886,
+    1438986870,
+    1608695232,
+    1946235240,
+    1992980595
+  ],
+  "validation_seeds": [
+    500198114,
+    701979977
+  ],
+  "max_weight_changes": [
+    0.002026170492172241,
+    0.0019616782665252686,
+    0.002003483474254608,
+    3.6065466701984406e-07,
+    0.0023979395627975464,
+    0.0023693889379501343,
+    0.0025023072957992554,
+    0.0023971162736415863,
+    0.002252638339996338,
+    0.0024040043354034424
+  ],
+  "checkpoint": "/home/micha/python-files/Tetris/QTris/build/pc10-research/attention_fallback_candidate01/ckpt-1"
+}

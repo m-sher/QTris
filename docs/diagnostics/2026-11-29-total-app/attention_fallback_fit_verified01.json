@@ -1,0 +1,44 @@
+{
+  "model_tensors": 303,
+  "unchanged_tensors": 293,
+  "changed_tensors_max_abs_delta": {
+    "model/piece_decoder_layers/3/cross_attention/layernorm/beta": 0.0024040043354034424,
+    "model/piece_decoder_layers/3/cross_attention/layernorm/gamma": 0.002252638339996338,
+    "model/piece_decoder_layers/3/cross_attention/mha/_key_dense/bias": 3.6065466701984406e-07,
+    "model/piece_decoder_layers/3/cross_attention/mha/_key_dense/kernel": 0.002003483474254608,
+    "model/piece_decoder_layers/3/cross_attention/mha/_output_dense/bias": 0.0023971162736415863,
+    "model/piece_decoder_layers/3/cross_attention/mha/_output_dense/kernel": 0.0025023072957992554,
+    "model/piece_decoder_layers/3/cross_attention/mha/_query_dense/bias": 0.0019616782665252686,
+    "model/piece_decoder_layers/3/cross_attention/mha/_query_dense/kernel": 0.002026170492172241,
+    "model/piece_decoder_layers/3/cross_attention/mha/_value_dense/bias": 0.0023693889379501343,
+    "model/piece_decoder_layers/3/cross_attention/mha/_value_dense/kernel": 0.0023979395627975464
+  },
+  "sampled_train_rows_per_seed": {
+    "148935909": 85,
+    "266817941": 225,
+    "470066858": 223,
+    "620125470": 87,
+    "794761747": 73,
+    "937950368": 227,
+    "949909004": 90,
+    "1141325040": 90,
+    "1213156475": 87,
+    "1341181886": 81,
+    "1438986870": 236,
+    "1608695232": 222,
+    "1946235240": 89,
+    "1992980595": 233
+  },
+  "parent": {
+    "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+    "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+    "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+  },
+  "candidate": {
+    "ckpt-1.index": "a38d409a1d912b5e95baa22029387dd7ef06f05edd86a1143323fa3e17ec643d",
+    "ckpt-1.data-00000-of-00001": "f02e6390937621325c74f264a116c740265142c0ed9d0596520dc8648dc4d538",
+    "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+  },
+  "dataset_sha256": "ce39d841dfa5389107c8f59bbe6c6e848246b2493ecdadde24fd66a120b037c3",
+  "fit_sha256": "f28dbc9fa8a1ee2aefd5ca30ae0b9d8b9c6366c87d29e34803a7cd35020e0250"
+}
