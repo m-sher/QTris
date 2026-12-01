@@ -1,0 +1,336 @@
+{
+  "library_sha256": "8e0234a8ed2213c6a361e603e3bbf6d1a843466565a1a99165f862dddb278158",
+  "ms": 4,
+  "panels": {
+    "fork_projection_fresh512_08": {
+      "sha256": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+      "counts": {
+        "attempts": 43,
+        "deadline": 40,
+        "below_threshold": 148,
+        "improved": 2,
+        "different_handoff": 6,
+        "incomplete": 1
+      },
+      "changes": [
+        {
+          "seed": 684084007,
+          "lock": 270,
+          "entry": 270,
+          "length": 6,
+          "generated_gain": 3,
+          "bank_gain": 0,
+          "keys": [
+            [
+              10
+            ],
+            [
+              4,
+              7,
+              10
+            ],
+            [
+              5,
+              9,
+              4,
+              8,
+              10
+            ],
+            [
+              5,
+              2,
+              7,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "seed": 109279617,
+          "lock": 316,
+          "entry": 316,
+          "length": 5,
+          "generated_gain": 1,
+          "bank_gain": 0,
+          "keys": [
+            [
+              1,
+              4,
+              8,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              5,
+              2,
+              10
+            ],
+            [
+              7,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    "sparse_projection_192_08": {
+      "sha256": "033ed00545dfda9636bb19020f25f731904a3a2726b1994dab133c756c581ff9",
+      "counts": {
+        "attempts": 12,
+        "deadline": 9,
+        "below_threshold": 46
+      },
+      "changes": []
+    },
+    "sparse_projection_512_08": {
+      "sha256": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+      "counts": {
+        "attempts": 37,
+        "below_threshold": 125,
+        "deadline": 40,
+        "improved": 2
+      },
+      "changes": [
+        {
+          "seed": 1291355251,
+          "lock": 111,
+          "entry": 111,
+          "length": 5,
+          "generated_gain": 2,
+          "bank_gain": 1,
+          "keys": [
+            [
+              2,
+              2,
+              10
+            ],
+            [
+              10
+            ],
+            [
+              9,
+              5,
+              6,
+              6,
+              10
+            ],
+            [
+              1,
+              4,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              3,
+              10
+            ]
+          ]
+        },
+        {
+          "seed": 927604299,
+          "lock": 380,
+          "entry": 380,
+          "length": 6,
+          "generated_gain": 2,
+          "bank_gain": 1,
+          "keys": [
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              4,
+              10
+            ],
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              7,
+              5,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    "live_fork_weighted_fresh512_08": {
+      "sha256": "d8abd9480dfa5cbc52bca85c0dda387d2621db634fb39e8bf27d696e8a892d35",
+      "counts": {
+        "attempts": 46,
+        "different_handoff": 6,
+        "below_threshold": 151,
+        "deadline": 44,
+        "improved": 3,
+        "incomplete": 1
+      },
+      "changes": [
+        {
+          "seed": 791226076,
+          "lock": 286,
+          "entry": 285,
+          "length": 5,
+          "generated_gain": 1,
+          "bank_gain": 1,
+          "keys": [
+            [
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              4,
+              3,
+              10
+            ],
+            [
+              5,
+              2,
+              7,
+              10
+            ],
+            [
+              1,
+              6,
+              9,
+              6,
+              10
+            ],
+            [
+              1,
+              8,
+              10
+            ]
+          ]
+        },
+        {
+          "seed": 198468633,
+          "lock": 501,
+          "entry": 501,
+          "length": 5,
+          "generated_gain": 1,
+          "bank_gain": 1,
+          "keys": [
+            [
+              1,
+              7,
+              10
+            ],
+            [
+              1,
+              2,
+              2,
+              6,
+              10
+            ],
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              5,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              5,
+              2,
+              8,
+              10
+            ]
+          ]
+        },
+        {
+          "seed": 1753683135,
+          "lock": 286,
+          "entry": 285,
+          "length": 5,
+          "generated_gain": 0,
+          "bank_gain": 1,
+          "keys": [
+            [
+              4,
+              10
+            ],
+            [
+              3,
+              9,
+              2,
+              10
+            ],
+            [
+              3,
+              3,
+              6,
+              9,
+              7,
+              10
+            ],
+            [
+              1,
+              3,
+              3,
+              6,
+              9,
+              8,
+              10
+            ],
+            [
+              5,
+              2,
+              6,
+              10
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

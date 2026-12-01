@@ -1,0 +1,564 @@
+{
+  "finisher": {
+    "source_sha256": "b095cee9df7f1b2e347ac53c9da586e4fdd9bf514c1cf785d72fba6359ab109f",
+    "counts": {
+      "attempts": 138,
+      "deadline": 133,
+      "below_threshold": 470,
+      "improved": 7,
+      "different_handoff": 12,
+      "incomplete": 2
+    },
+    "observed": {
+      "games": 32,
+      "locks": 13445,
+      "generated": 10872,
+      "payable": 3492,
+      "deaths": 1,
+      "censored": 0,
+      "breaks": 0,
+      "forfeited": 24
+    },
+    "stitched": {
+      "games": 32,
+      "locks": 13445,
+      "generated": 10882,
+      "payable": 3497,
+      "deaths": 1,
+      "censored": 0,
+      "breaks": 0,
+      "forfeited": 24
+    },
+    "audit_games": [
+      {
+        "seed": 684084007,
+        "source": "fork_projection_fresh512_08",
+        "locked": 6,
+        "changed_keys": 4,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 432,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 435,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 109279617,
+        "source": "fork_projection_fresh512_08",
+        "locked": 5,
+        "changed_keys": 3,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 430,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 431,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1291355251,
+        "source": "sparse_projection_512_08",
+        "locked": 5,
+        "changed_keys": 2,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 412,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 414,
+          "payable": 136,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 927604299,
+        "source": "sparse_projection_512_08",
+        "locked": 6,
+        "changed_keys": 2,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 396,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 398,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 791226076,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 5,
+        "changed_keys": 4,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 429,
+          "payable": 139,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 430,
+          "payable": 140,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 198468633,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 5,
+        "changed_keys": 3,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 411,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 412,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1753683135,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 5,
+        "changed_keys": 1,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 435,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 435,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 626294333,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 0,
+        "changed_keys": 0,
+        "before": {
+          "games": 1,
+          "locks": 133,
+          "generated": 57,
+          "payable": 0,
+          "deaths": 1,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 24
+        },
+        "after": {
+          "games": 1,
+          "locks": 133,
+          "generated": 57,
+          "payable": 0,
+          "deaths": 1,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 24
+        }
+      }
+    ]
+  },
+  "book_and_finisher": {
+    "source_sha256": "55feefa613209919542c3c4ce9099a6d9d8f3c0b6256b872fe9460cafb262363",
+    "counts": {
+      "attempts": 436,
+      "deadline": 593,
+      "finisher_queries": 622,
+      "below_threshold": 1475,
+      "book_queries": 1473,
+      "improved": 12,
+      "different_handoff": 15,
+      "incomplete": 2
+    },
+    "observed": {
+      "games": 32,
+      "locks": 13445,
+      "generated": 10872,
+      "payable": 3492,
+      "deaths": 1,
+      "censored": 0,
+      "breaks": 0,
+      "forfeited": 24
+    },
+    "stitched": {
+      "games": 32,
+      "locks": 13445,
+      "generated": 10891,
+      "payable": 3499,
+      "deaths": 1,
+      "censored": 0,
+      "breaks": 0,
+      "forfeited": 24
+    },
+    "audit_games": [
+      {
+        "seed": 684084007,
+        "source": "fork_projection_fresh512_08",
+        "locked": 6,
+        "changed_keys": 4,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 432,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 435,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 109279617,
+        "source": "fork_projection_fresh512_08",
+        "locked": 5,
+        "changed_keys": 3,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 430,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 431,
+          "payable": 138,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 892722732,
+        "source": "fork_projection_fresh512_08",
+        "locked": 11,
+        "changed_keys": 10,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 430,
+          "payable": 131,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 434,
+          "payable": 132,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1017309017,
+        "source": "sparse_projection_192_08",
+        "locked": 5,
+        "changed_keys": 3,
+        "before": {
+          "games": 1,
+          "locks": 192,
+          "generated": 152,
+          "payable": 48,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 192,
+          "generated": 154,
+          "payable": 49,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1556728509,
+        "source": "sparse_projection_192_08",
+        "locked": 6,
+        "changed_keys": 5,
+        "before": {
+          "games": 1,
+          "locks": 192,
+          "generated": 157,
+          "payable": 47,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 192,
+          "generated": 158,
+          "payable": 47,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1291355251,
+        "source": "sparse_projection_512_08",
+        "locked": 5,
+        "changed_keys": 2,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 412,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 414,
+          "payable": 136,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 927604299,
+        "source": "sparse_projection_512_08",
+        "locked": 6,
+        "changed_keys": 2,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 396,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 398,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 791226076,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 5,
+        "changed_keys": 4,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 429,
+          "payable": 139,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 430,
+          "payable": 140,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 198468633,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 5,
+        "changed_keys": 3,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 411,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 412,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 1753683135,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 10,
+        "changed_keys": 4,
+        "before": {
+          "games": 1,
+          "locks": 512,
+          "generated": 435,
+          "payable": 134,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        },
+        "after": {
+          "games": 1,
+          "locks": 512,
+          "generated": 437,
+          "payable": 135,
+          "deaths": 0,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 0
+        }
+      },
+      {
+        "seed": 626294333,
+        "source": "live_fork_weighted_fresh512_08",
+        "locked": 0,
+        "changed_keys": 0,
+        "before": {
+          "games": 1,
+          "locks": 133,
+          "generated": 57,
+          "payable": 0,
+          "deaths": 1,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 24
+        },
+        "after": {
+          "games": 1,
+          "locks": 133,
+          "generated": 57,
+          "payable": 0,
+          "deaths": 1,
+          "censored": 0,
+          "breaks": 0,
+          "forfeited": 24
+        }
+      }
+    ]
+  }
+}
