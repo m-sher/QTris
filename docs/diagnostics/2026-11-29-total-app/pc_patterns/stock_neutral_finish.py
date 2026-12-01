@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import ctypes
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -15,8 +16,9 @@ from recurrent35 import stock
 from retro_retile_closure import digest
 
 
-def bind(path):
-    fn = ctypes.CDLL(str(path.resolve())).stock_neutral_finish
+def bind(path, horizon=6):
+    lib = ctypes.CDLL(str(path.resolve()))
+    fn = lib.stock_neutral_finish if horizon == 6 else lib.stock_neutral_finish_horizon
 
     def ar(kind, n):
         return np.ctypeslib.ndpointer(dtype=kind, ndim=n, flags="C_CONTIGUOUS")
@@ -32,21 +34,31 @@ def bind(path):
         ar(np.int8, 2),
     ]
     fn.restype = ctypes.c_int
-    return fn
+    if horizon == 6:
+        return fn
+    if not 7 <= horizon <= 14:
+        raise ValueError("Expected a seven- to fourteen-lock extended search")
+    fn.argtypes = [ctypes.c_int, *fn.argtypes]
+    bound = partial(fn, horizon)
+    bound.horizon = horizon
+    return bound
 
 
 def step(fn, before, raw, rows, need, end_hold, cap):
+    horizon = getattr(fn, "horizon", 6)
+    if len(raw) < horizon:
+        raise ValueError("Insufficient pieces for the requested horizon")
     _, board, b, c, pieces, _ = before
     hand = pieces[1]
     assert tuple(raw[:6]) == (pieces[0], *pieces[2:])
-    keys = np.zeros((6, 15), np.int8)
-    holds = np.zeros(6, np.int32)
-    boards = np.zeros((6, 40), np.uint16)
-    effects = np.zeros((6, 5), np.int32)
+    keys = np.zeros((horizon, 15), np.int8)
+    holds = np.zeros(horizon, np.int32)
+    boards = np.zeros((horizon, 40), np.uint16)
+    effects = np.zeros((horizon, 5), np.int32)
     stats = np.zeros(2, np.int32)
     st = fn(
         np.asarray(board, np.uint16),
-        np.array(raw[:6], np.int32),
+        np.array(raw[:horizon], np.int32),
         hand,
         b,
         c,

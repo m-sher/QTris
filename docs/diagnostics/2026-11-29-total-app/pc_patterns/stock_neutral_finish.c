@@ -1,12 +1,12 @@
 #include <limits.h>
 #include "../../../../tetrisenv/TetrisEnv/b2b_search.c"
 
-enum { FinishLocks=6, FinishPaths=SURVIVAL_LOCK_CAPACITY+BOARD_COLS, NoScore=-1000 };
+enum { MaxFinishLocks=14, FinishPaths=SURVIVAL_LOCK_CAPACITY+BOARD_COLS, NoScore=-1000 };
 typedef struct {
     const int *raw;
-    int required_hold, cap, nodes;
-    /* A six-lock suffix of at most 24 rows begins at the recorded combo. */
-    int bonus[FinishLocks+1][8][25][FinishLocks+1];
+    int required_hold, cap, nodes, horizon;
+    /* The scored suffix begins at the recorded combo. */
+    int bonus[MaxFinishLocks+1][8][25][MaxFinishLocks+1];
     int start_combo;
     uint16_t *boards;
     int *effects, *holds;
@@ -15,7 +15,8 @@ typedef struct {
 } FinishSearch;
 
 static int optimistic_credit(FinishSearch *s, int ply, int hand, int rows, int run) {
-    if (ply==FinishLocks) return !rows && (!s->required_hold || hand==s->required_hold) ? 0 : NoScore;
+    if (ply==s->horizon)
+        return !rows && (!s->required_hold || hand==s->required_hold) ? 0 : NoScore;
     /* The run counts prior consecutive clears. If no build has yet occurred,
        its actual length also includes the combo at the opening of the suffix. */
     int *cached=&s->bonus[ply][hand][rows][run];
@@ -41,7 +42,7 @@ static bool finish_play(FinishSearch *s, int ply, const uint16_t *board, int han
                         int bank, int combo, int rows, int need, int run) {
     int upper=optimistic_credit(s,ply,hand,rows,run);
     if (upper<0 || upper<need) return false;
-    if (ply==FinishLocks) return true;
+    if (ply==s->horizon) return true;
     for (int swap=0;swap<2;++swap) {
         int kind=swap ? hand : s->raw[ply], after_hand=swap ? s->raw[ply] : hand;
         if (swap && hand==kind && hand==s->raw[ply]) continue;
@@ -74,23 +75,33 @@ static bool finish_play(FinishSearch *s, int ply, const uint16_t *board, int han
     return false;
 }
 
-int stock_neutral_finish(const uint16_t *board,const int *raw,int hand,int bank,
-                         int combo,int rows,int need,int end_hand,int cap,int *stats,
-                         uint16_t *boards,int *effects,int *holds,int8_t *keys) {
-    if (rows<0 || rows>24 || bank<4 || hand<1 || hand>7 || end_hand<0 || end_hand>7) return -1;
+int stock_neutral_finish_horizon(int horizon, const uint16_t *board, const int *raw,
+                                 int hand, int bank, int combo, int rows, int need,
+                                 int end_hand, int cap, int *stats, uint16_t *boards,
+                                 int *effects, int *holds, int8_t *keys) {
+    if (horizon<1 || horizon>MaxFinishLocks || rows<0 || rows>24 || bank<4 ||
+        hand<1 || hand>7 || end_hand<0 || end_hand>7) return -1;
     if (!b2b_initialized) b2b_init_pieces();
-    FinishSearch s={.raw=raw,.start_combo=combo,.required_hold=end_hand,.cap=cap,
+    FinishSearch s={.horizon=horizon,.raw=raw,.start_combo=combo,
+                    .required_hold=end_hand,.cap=cap,
                     .boards=boards,.effects=effects,.holds=holds,.keys=keys};
-    for (int i=0;i<=FinishLocks;++i)
+    for (int i=0;i<=horizon;++i)
         for (int h=0;h<8;++h)
             for (int r=0;r<=24;++r)
-                for (int c=0;c<=FinishLocks;++c) s.bonus[i][h][r][c]=INT_MIN;
+                for (int c=0;c<=horizon;++c) s.bonus[i][h][r][c]=INT_MIN;
     stats[1]=optimistic_credit(&s,0,hand,rows,0);
     if (stats[1]<need) return -2;
-    s.paths=malloc(FinishLocks*sizeof(*s.paths));
+    s.paths=malloc(horizon*sizeof(*s.paths));
     if (!s.paths) return -1;
-    memset(keys,11,FinishLocks*LOCK_MAX_KEYS);
+    memset(keys,11,horizon*LOCK_MAX_KEYS);
     bool ok=finish_play(&s,0,board,hand,bank,combo,rows,need,0);
     free(s.paths); stats[0]=s.nodes;
     return ok ? 1 : s.nodes>=cap ? 2 : 0;
+}
+
+int stock_neutral_finish(const uint16_t *board,const int *raw,int hand,int bank,
+                         int combo,int rows,int need,int end_hand,int cap,int *stats,
+                         uint16_t *boards,int *effects,int *holds,int8_t *keys) {
+    return stock_neutral_finish_horizon(6,board,raw,hand,bank,combo,rows,need,
+                                        end_hand,cap,stats,boards,effects,holds,keys);
 }
