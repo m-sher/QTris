@@ -30,6 +30,36 @@ policy has its own timed receipt.
 [Independent CPU preflight](departure_contingency_forks48_smoke01.json) ·
 [Bounded policy](pc_patterns/departure-contingency.md)
 
+## Results
+
+All 23 pairs survived through 48 locks. Each arm played 1,104 locks
+with zero B2B breaks and zero deadline or no-key censors. The worst
+decision took 89.09 ms through key serialization. Independent replay
+checked all 6,678 historical and 2,208 continuation keys.
+
+| Horizon | Factual generated | Proposed generated | Factual payable bank | Proposed payable bank | Credit change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 24 | 396 | 391 | 981 | 978 | −8 |
+| 32 | 554 | 547 | 1,035 | 1,032 | −10 |
+| 48 | 852 | 809 | 1,130 | 1,123 | −50 |
+
+The eight proposed branches with a matching certificate completed
+their twelve-credit cycle and gained 19 credits by H48. On the other
+15 reveals the hybrid resumed immediately from the proposed first
+placement. Those continuations lost 69 credits. H48 credit changes
+by root were −9, +7, +4, −13, −32 and −7 in plan order. Giving equal
+weight to public roots or to physical seeds gives −1.86 or −1.69
+credits per world, respectively. The arms made 32 and 26 perfect clears.
+
+The offline choice improves the chance of closing the immediate cycle
+on these sampled roots. A later payoff from the original fourth move
+can outweigh the additional completed cycles when several possible
+reveals lack a route. The comparison shows a gain on the covered
+reveals and exposes the cost of changing the first placement on the
+uncovered ones. Production defaults remain unchanged.
+[Played forks](departure_contingency_forks48_01.json) ·
+[Independent ledger](departure_contingency_forks48_verified01.json)
+
 ## Reproduction
 
 ```sh
