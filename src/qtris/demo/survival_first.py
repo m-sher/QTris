@@ -42,12 +42,17 @@ def main(args):
                 single_packet_limit=4 if law.chance and not law.traces else None,
             )
             if args.pc10_planner:
-                from qtris.survival.live_pc10 import open_live_pc10
+                if args.pc10_planner == "wildcard197-guarded":
+                    from qtris.survival.live_wildcard197 import (
+                        open_live_wildcard197 as open_pc10,
+                    )
+                else:
+                    from qtris.survival.live_pc10 import open_live_pc10 as open_pc10
 
-                controller = open_live_pc10(
+                    profile["planner"] = args.pc10_planner
+                controller = open_pc10(
                     args.checkpoint,
                     cap=args.max_game_steps,
-                    planner=args.pc10_planner,
                     known_zero_garbage=not law.chance and not law.traces,
                     **profile,
                 )
