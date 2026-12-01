@@ -57,6 +57,14 @@ uv run demo --mode 1v1 --opponent checkpoints/placement_pretrained_policy
 Run any command with `--help` for the full flag surface (MCTS knobs, garbage schedule,
 garbage traces, etc.).
 
+The selected live public MCTS checkpoint is available at `checkpoints/latest`.
+
+```bash
+uv run demo --controller public-mcts --pc10-planner closed2649 --checkpoint checkpoints/latest
+```
+
+To change this selection, use the publisher documented in the [checkpoint repository](checkpoints/README.md).
+
 Both demos load the checkpoint's critic heads and saved search profile, disable Dirichlet
 noise, and choose moves greedily. Copy the checkpoint's `.objective.json` sidecar (or its
 directory's `objective.json`) with its weights. Search defaults come from that profile;
