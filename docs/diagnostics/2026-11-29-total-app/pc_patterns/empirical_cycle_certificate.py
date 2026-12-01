@@ -48,6 +48,10 @@ class Transition:
     def credit(self):
         return self.effect[3] + payable(self.effect[0]) - payable(self.bank)
 
+    @property
+    def perfect_clear(self):
+        return bool(self.effect[2] and not any(self.after))
+
 
 def inputs():
     short = json.loads(
@@ -64,7 +68,7 @@ def inputs():
         yield D / f"public_finish_retile_closed2649_{cohort}.json", None, identity
 
 
-def transitions(sources, environment, rules):
+def transitions(sources, environment, rules, *, include_empty=False):
     rows, cohorts = [], []
     seen = set()
     for path, arm, expected in sources:
@@ -101,8 +105,7 @@ def transitions(sources, environment, rules):
                     bank >= 4
                     and effect[0] >= bank
                     and not effect[-1]
-                    and any(before)
-                    and any(after)
+                    and (include_empty or any(before) and any(after))
                 ):
                     if (
                         sum(x.bit_count() for x in after)
@@ -159,7 +162,8 @@ def key(board, combo, held, mode):
     return min(original, mirrored)
 
 
-def graph(rows, mode):
+def graph(rows, mode, pc_penalty=0):
+    penalty = Fraction(pc_penalty)
     nodes = {}
     edges = []
     for r in rows:
@@ -169,7 +173,7 @@ def graph(rows, mode):
             (
                 nodes.setdefault(tail, len(nodes)),
                 nodes.setdefault(head, len(nodes)),
-                r.credit,
+                r.credit * penalty.denominator - r.perfect_clear * penalty.numerator,
             )
         )
     return len(nodes), edges
@@ -294,8 +298,8 @@ def tight_cycle(n, edges, rate, p):
     return path[visited[root] :][::-1]
 
 
-def certify(rows, mode):
-    n, edges = graph(rows, mode)
+def certify(rows, mode, pc_penalty=0):
+    n, edges = graph(rows, mode, pc_penalty)
     out, rev = adjacency(n, edges, range(len(edges)))
     groups, labels = components(out, rev)
     local = {}
@@ -322,9 +326,9 @@ def certify(rows, mode):
     )
 
 
-def verify(rows, mode, proof):
+def verify(rows, mode, proof, pc_penalty=0):
     """Check a supplied certificate directly against every recorded edge."""
-    n, edges = graph(rows, mode)
+    n, edges = graph(rows, mode, pc_penalty)
     if (n, len(edges)) != (proof["nodes"], proof["edges"]):
         raise ValueError("Certificate addresses a different graph")
     if "rate" not in proof:
@@ -376,14 +380,20 @@ def mirror_move(engine, row, before, after, pieces, rules):
     return None
 
 
-def route(rows, indices, engine, environment, rules):
+def route(rows, indices, engine, environment, rules, *, match_state=False):
     witness = [rows[i] for i in indices]
     current = witness[0].before
+    combo, held = witness[0].combo, witness[0].pieces_before[1]
     steps = []
     for r in witness:
-        reflected = r.before != current
-        if reflected and board_mirror(r.before) != current:
+        reflected = r.before != current or (match_state and r.pieces_before[1] != held)
+        if reflected and (
+            board_mirror(r.before) != current
+            or (match_state and MIRROR_PIECE[r.pieces_before[1]] != held)
+        ):
             raise ValueError("Witness joins different 40-row boards")
+        if match_state and r.combo != combo:
+            raise ValueError("Witness joins different combo states")
         after = board_mirror(r.after) if reflected else r.after
         before_pieces, after_pieces = r.pieces_before, r.pieces_after
         keys = r.keys
@@ -431,9 +441,20 @@ def route(rows, indices, engine, environment, rules):
             )
         )
         current = after
+        combo, held = r.effect[1], after_pieces[1]
     if current not in (witness[0].before, board_mirror(witness[0].before)):
         raise ValueError("Witness does not close its geometric orbit")
     closes = current == witness[0].before
+    if match_state:
+        closes &= held == witness[0].pieces_before[1]
+        if combo != witness[0].combo or (
+            not closes
+            and (
+                current != board_mirror(witness[0].before)
+                or held != MIRROR_PIECE[witness[0].pieces_before[1]]
+            )
+        ):
+            raise ValueError("Witness does not close its combo and reserve orbit")
     for i, (a, b) in enumerate(zip(steps, steps[1:] + steps[:1], strict=True)):
         queued = b["pieces_before"]
         if not closes and i == len(steps) - 1:
