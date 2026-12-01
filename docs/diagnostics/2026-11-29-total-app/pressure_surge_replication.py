@@ -11,6 +11,7 @@ from unittest.mock import patch
 import numpy as np
 
 from pressure_risk_calibration import (
+    CHECKPOINT,
     FIELDS,
     HORIZONS,
     fingerprint,
@@ -278,11 +279,95 @@ def freeze_worlds(bundle, cohort_path, output):
         output,
         dict(
             domain=WORLD_DOMAIN,
+            tails=cohort["tails"],
             source_sha256=fingerprint(bundle),
             cohort_sha256=fingerprint(cohort_path),
             worlds=worlds,
         ),
     )
+
+
+def read_worlds(bundle, cohort_path, worlds_path):
+    source, cohort, plan = (
+        json.loads(path.read_bytes()) for path in (bundle, cohort_path, worlds_path)
+    )
+    assert plan["domain"] == cohort["world_domain"] == WORLD_DOMAIN
+    assert plan["source_sha256"] == cohort["source_sha256"] == fingerprint(bundle)
+    assert plan["cohort_sha256"] == fingerprint(cohort_path)
+    assert plan["tails"] == cohort["tails"] == 8
+    assert all(
+        fingerprint(CHECKPOINT / name) == digest
+        for name, digest in source["checkpoints"]["selected"].items()
+    )
+    expected = [
+        (root["seed"], root["lock"], trial, root["horizon"])
+        for root in cohort["roots"]
+        for trial in range(plan["tails"])
+    ]
+    worlds = plan["worlds"]
+    assert [
+        tuple(row[k] for k in ("seed", "lock", "trial", "scheduled")) for row in worlds
+    ] == expected
+    assert all(not row["pending_world"] for row in worlds)
+    assert len({tuple(row["draws"]) for row in worlds}) == len(worlds)
+    return (
+        source,
+        cohort,
+        {(row["seed"], row["lock"], row["trial"]): row for row in worlds},
+    )
+
+
+def run_games(bundle, cohort_path, worlds_path, output):
+    import pressure_risk_forks as live
+
+    _, cohort, _ = read_worlds(bundle, cohort_path, worlds_path)
+    argv = [
+        sys.argv[0],
+        str(bundle),
+        str(cohort_path),
+        str(output),
+        "--tails",
+        str(cohort["tails"]),
+    ]
+    with patch.object(live, "DOMAIN", WORLD_DOMAIN), patch.object(sys, "argv", argv):
+        live.main()
+
+
+def verify_games(bundle, cohort_path, worlds_path, raw_path, sample, curves, output):
+    import verify_pressure_risk_forks as audit
+
+    source, cohort, worlds = read_worlds(bundle, cohort_path, worlds_path)
+    receipt = json.loads(raw_path.read_bytes())
+    assert receipt["cohort_sha256"] == fingerprint(cohort_path)
+    for row in receipt["rows"]:
+        expected = worlds[row["seed"], row["lock"], row["trial"]]
+        assert all(
+            row[k] == expected[k]
+            for k in ("scheduled", "draws", "arrivals", "pending_world")
+        )
+    with patch.object(audit, "DOMAIN", WORLD_DOMAIN):
+        result = audit.verify(source, cohort, receipt, allow_partial=False)
+    result["spend_screen"] = audit.verify_spend_screen(source, cohort, sample, curves)
+    with np.load(curves, allow_pickle=False) as forecast:
+        checked = [
+            dict(seed=site["seed"], lock=site["lock"], chosen_h24=float(risk))
+            for site, risk in zip(
+                ledger(sample)["rows"], forecast["curves"][:, -1], strict=True
+            )
+        ]
+    assert checked == cohort["checked"]
+    assert [site for site in checked if site["chosen_h24"] >= 0.40] == [
+        {field: site[field] for field in ("seed", "lock", "chosen_h24")}
+        for site in cohort["sites"]
+    ]
+    result.update(
+        source_sha256=fingerprint(bundle),
+        cohort_sha256=fingerprint(cohort_path),
+        worlds_sha256=fingerprint(worlds_path),
+        receipt_sha256=fingerprint(raw_path),
+    )
+    assert "tensorflow" not in sys.modules
+    write(output, result)
 
 
 def main():
@@ -292,6 +377,8 @@ def main():
         ("prepare", ("source_dir", "bundle", "sample")),
         ("score", ("sample", "curves", "cohort")),
         ("worlds", ("bundle", "cohort", "output")),
+        ("run", ("bundle", "cohort", "worlds", "output")),
+        ("verify", ("bundle", "cohort", "worlds", "raw", "sample", "curves", "output")),
     ):
         sub = commands.add_parser(name)
         for field in fields:
@@ -309,8 +396,20 @@ def main():
         if args.curves.exists() or args.cohort.exists():
             parser.error("Expected fresh scored output paths")
         score(args.sample, args.curves, args.cohort)
-    else:
+    elif args.mode == "worlds":
         freeze_worlds(args.bundle, args.cohort, args.output)
+    elif args.mode == "run":
+        run_games(args.bundle, args.cohort, args.worlds, args.output)
+    else:
+        verify_games(
+            args.bundle,
+            args.cohort,
+            args.worlds,
+            args.raw,
+            args.sample,
+            args.curves,
+            args.output,
+        )
 
 
 if __name__ == "__main__":
