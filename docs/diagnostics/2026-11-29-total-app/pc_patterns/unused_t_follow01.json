@@ -1,0 +1,1888 @@
+[
+  {
+    "file": "public_finish_retile_closed2649_dev08.json",
+    "sha256": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "arm": "episodes",
+    "totals": {
+      "mature_fallback": 755,
+      "played_T": 105,
+      "T_clear_spin_2": 98,
+      "nonclear_T": 6,
+      "immediate_full": 0,
+      "can_defer": 5,
+      "full_after_deferring_occupied_T": 1,
+      "stock_gain": 1,
+      "same_stock_hold_gain": 0,
+      "T_clear_spin_1": 1
+    },
+    "nonclears": [
+      {
+        "seed": 1975973,
+        "lock": 116,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 1975973,
+        "lock": 125,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": [
+          {
+            "keys": [
+              [
+                1,
+                2,
+                10
+              ],
+              [
+                1,
+                3,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                1,
+                2,
+                10
+              ],
+              [
+                1,
+                3,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          }
+        ]
+      },
+      {
+        "seed": 1975973,
+        "lock": 172,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 465936900,
+        "lock": 190,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1956974593,
+        "lock": 116,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 404752516,
+        "lock": 187,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      }
+    ]
+  },
+  {
+    "file": "public_finish_retile_closed2649_rep08.json",
+    "sha256": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "arm": "episodes",
+    "totals": {
+      "mature_fallback": 839,
+      "played_T": 116,
+      "T_clear_spin_2": 105,
+      "nonclear_T": 11,
+      "immediate_full": 0,
+      "can_defer": 11,
+      "full_after_deferring_occupied_T": 0,
+      "stock_gain": 0,
+      "same_stock_hold_gain": 0
+    },
+    "nonclears": [
+      {
+        "seed": 949150041,
+        "lock": 52,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 949150041,
+        "lock": 165,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1988729525,
+        "lock": 57,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1988729525,
+        "lock": 87,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 1988729525,
+        "lock": 111,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": []
+      },
+      {
+        "seed": 1145745874,
+        "lock": 81,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1145745874,
+        "lock": 95,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 283525261,
+        "lock": 148,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 28,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 75,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 91,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      }
+    ]
+  },
+  {
+    "file": "public_finish_retile_closed2649_long512_08.json",
+    "sha256": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+    "arm": "episodes",
+    "totals": {
+      "mature_fallback": 2529,
+      "played_T": 353,
+      "T_clear_spin_2": 313,
+      "nonclear_T": 30,
+      "immediate_full": 0,
+      "can_defer": 30,
+      "full_after_deferring_occupied_T": 0,
+      "stock_gain": 0,
+      "same_stock_hold_gain": 0,
+      "T_clear_spin_1": 10
+    },
+    "nonclears": [
+      {
+        "seed": 937950368,
+        "lock": 130,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 1608695232,
+        "lock": 110,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1608695232,
+        "lock": 227,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1608695232,
+        "lock": 415,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1608695232,
+        "lock": 465,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1438986870,
+        "lock": 149,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1438986870,
+        "lock": 264,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1438986870,
+        "lock": 428,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": []
+      },
+      {
+        "seed": 266817941,
+        "lock": 126,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 266817941,
+        "lock": 221,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 266817941,
+        "lock": 317,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 266817941,
+        "lock": 365,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1992980595,
+        "lock": 76,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 1992980595,
+        "lock": 357,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": []
+      },
+      {
+        "seed": 1992980595,
+        "lock": 407,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 1992980595,
+        "lock": 488,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 30,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 39,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 136,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 228,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 272,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": []
+      },
+      {
+        "seed": 470066858,
+        "lock": 345,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 701979977,
+        "lock": 25,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 701979977,
+        "lock": 398,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 115,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 162,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 300,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 312,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 341,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 500198114,
+        "lock": 369,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      }
+    ]
+  },
+  {
+    "file": "fork_projection_dev08.json",
+    "sha256": "1d0b9a114db2b69f24d8c4f89564108a1b1dbc8acc8c2f4caa222b1bbdeee219",
+    "arm": "episodes",
+    "totals": {
+      "mature_fallback": 664,
+      "played_T": 91,
+      "T_clear_spin_2": 77,
+      "T_clear_spin_1": 2,
+      "nonclear_T": 12,
+      "immediate_full": 0,
+      "can_defer": 12,
+      "full_after_deferring_occupied_T": 1,
+      "stock_gain": 1,
+      "same_stock_hold_gain": 0
+    },
+    "nonclears": [
+      {
+        "seed": 915569661,
+        "lock": 74,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 915569661,
+        "lock": 100,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": []
+      },
+      {
+        "seed": 915569661,
+        "lock": 106,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 915569661,
+        "lock": 119,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1961993348,
+        "lock": 179,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 465936900,
+        "lock": 90,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1193463149,
+        "lock": 53,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1956974593,
+        "lock": 91,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": []
+      },
+      {
+        "seed": 1956974593,
+        "lock": 105,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1956974593,
+        "lock": 167,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 404752516,
+        "lock": 53,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": [
+          {
+            "keys": [
+              [
+                9,
+                6,
+                7,
+                10
+              ],
+              [
+                1,
+                3,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                9,
+                6,
+                7,
+                10
+              ],
+              [
+                1,
+                3,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          }
+        ]
+      },
+      {
+        "seed": 404752516,
+        "lock": 132,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      }
+    ]
+  },
+  {
+    "file": "fork_projection_rep08.json",
+    "sha256": "eed896ce87493cc8fa4e74b214b526baa5fee0dcfa77d57faf25b5a348aa4e2d",
+    "arm": "episodes",
+    "totals": {
+      "mature_fallback": 758,
+      "played_T": 108,
+      "T_clear_spin_2": 83,
+      "nonclear_T": 22,
+      "immediate_full": 0,
+      "can_defer": 19,
+      "full_after_deferring_occupied_T": 1,
+      "stock_gain": 1,
+      "same_stock_hold_gain": 0,
+      "T_clear_spin_1": 3
+    },
+    "nonclears": [
+      {
+        "seed": 949150041,
+        "lock": 102,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 949150041,
+        "lock": 115,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 949150041,
+        "lock": 119,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 949150041,
+        "lock": 165,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 710661980,
+        "lock": 44,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 710661980,
+        "lock": 102,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 710661980,
+        "lock": 120,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 710661980,
+        "lock": 151,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1988729525,
+        "lock": 46,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": []
+      },
+      {
+        "seed": 1988729525,
+        "lock": 146,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1145745874,
+        "lock": 57,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1145745874,
+        "lock": 155,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1145745874,
+        "lock": 175,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 283525261,
+        "lock": 146,
+        "direct": 0,
+        "deferrals": 39,
+        "routes": []
+      },
+      {
+        "seed": 283525261,
+        "lock": 159,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1502492344,
+        "lock": 180,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 27,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 78,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 120,
+        "direct": 0,
+        "deferrals": 19,
+        "routes": []
+      },
+      {
+        "seed": 487023596,
+        "lock": 130,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 262819406,
+        "lock": 25,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 262819406,
+        "lock": 162,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": [
+          {
+            "keys": [
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                9,
+                2,
+                7,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                9,
+                2,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "fork_projection_fresh512_08.json",
+    "sha256": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+    "arm": "selected",
+    "totals": {
+      "mature_fallback": 2493,
+      "played_T": 353,
+      "T_clear_spin_2": 316,
+      "nonclear_T": 31,
+      "immediate_full": 0,
+      "can_defer": 29,
+      "full_after_deferring_occupied_T": 2,
+      "stock_gain": 2,
+      "same_stock_hold_gain": 0,
+      "T_clear_spin_1": 6
+    },
+    "nonclears": [
+      {
+        "seed": 1551507708,
+        "lock": 203,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 207,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 239,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 386,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 509,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": [
+          {
+            "keys": [
+              [
+                10
+              ],
+              [
+                1,
+                4,
+                9,
+                3,
+                9,
+                3,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                10
+              ],
+              [
+                1,
+                4,
+                9,
+                3,
+                9,
+                3,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                4,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              5
+            ],
+            "bank_change": 1,
+            "credit_gain": 6,
+            "extra_rows": 2,
+            "stock_adjusted_gain": 0,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                4,
+                6,
+                10
+              ],
+              [
+                1,
+                2,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          }
+        ]
+      },
+      {
+        "seed": 40627515,
+        "lock": 254,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 285,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 288,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 359,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 373,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 496,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 684084007,
+        "lock": 75,
+        "direct": 0,
+        "deferrals": 20,
+        "routes": []
+      },
+      {
+        "seed": 684084007,
+        "lock": 311,
+        "direct": 0,
+        "deferrals": 38,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 89,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 114,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 183,
+        "direct": 0,
+        "deferrals": 8,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 192,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 76,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 168,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": [
+          {
+            "keys": [
+              [
+                3,
+                8,
+                10
+              ],
+              [
+                1,
+                5,
+                7,
+                9,
+                7,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                3,
+                8,
+                10
+              ],
+              [
+                1,
+                5,
+                2,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          }
+        ]
+      },
+      {
+        "seed": 2079749076,
+        "lock": 300,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 354,
+        "direct": 0,
+        "deferrals": 8,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 140,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 167,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 260,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 151,
+        "direct": 0,
+        "deferrals": 20,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 205,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 365,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 130,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 394,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 430,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 492,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": []
+      }
+    ]
+  },
+  {
+    "file": "fork_projection_fresh512_08.json",
+    "sha256": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+    "arm": "paired_fit",
+    "totals": {
+      "mature_fallback": 2648,
+      "played_T": 370,
+      "T_clear_spin_2": 321,
+      "nonclear_T": 45,
+      "immediate_full": 0,
+      "can_defer": 42,
+      "full_after_deferring_occupied_T": 5,
+      "stock_gain": 5,
+      "same_stock_hold_gain": 0,
+      "T_clear_spin_1": 4
+    },
+    "nonclears": [
+      {
+        "seed": 1551507708,
+        "lock": 62,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 190,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 281,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": [
+          {
+            "keys": [
+              [
+                3,
+                10
+              ],
+              [
+                1,
+                2,
+                2,
+                6,
+                9,
+                7,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                1,
+                7,
+                9,
+                7,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                3,
+                10
+              ],
+              [
+                1,
+                7,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                7,
+                9,
+                7,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                6,
+                10
+              ],
+              [
+                1,
+                7,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          }
+        ]
+      },
+      {
+        "seed": 1551507708,
+        "lock": 294,
+        "direct": 0,
+        "deferrals": 36,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 371,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1551507708,
+        "lock": 444,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 30,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 49,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 294,
+        "direct": 0,
+        "deferrals": 19,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 347,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 372,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 40627515,
+        "lock": 427,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 684084007,
+        "lock": 75,
+        "direct": 0,
+        "deferrals": 20,
+        "routes": []
+      },
+      {
+        "seed": 684084007,
+        "lock": 256,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 92,
+        "direct": 0,
+        "deferrals": 35,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 99,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 262,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 436,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1912957612,
+        "lock": 488,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 112,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 177,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 320,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": [
+          {
+            "keys": [
+              [
+                2,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                2,
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          }
+        ]
+      },
+      {
+        "seed": 2079749076,
+        "lock": 337,
+        "direct": 0,
+        "deferrals": 19,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 353,
+        "direct": 0,
+        "deferrals": 0,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 394,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 2079749076,
+        "lock": 503,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 136,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 145,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 191,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 262,
+        "direct": 0,
+        "deferrals": 18,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 298,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 314,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 1160623388,
+        "lock": 427,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 57,
+        "direct": 0,
+        "deferrals": 9,
+        "routes": [
+          {
+            "keys": [
+              [
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                10
+              ],
+              [
+                1,
+                3,
+                3,
+                6,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          }
+        ]
+      },
+      {
+        "seed": 109279617,
+        "lock": 151,
+        "direct": 0,
+        "deferrals": 20,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 207,
+        "direct": 0,
+        "deferrals": 15,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 251,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 109279617,
+        "lock": 278,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": [
+          {
+            "keys": [
+              [
+                3,
+                10
+              ],
+              [
+                1,
+                5,
+                9,
+                2,
+                7,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          },
+          {
+            "keys": [
+              [
+                3,
+                10
+              ],
+              [
+                1,
+                5,
+                9,
+                2,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": false
+          }
+        ]
+      },
+      {
+        "seed": 892722732,
+        "lock": 172,
+        "direct": 0,
+        "deferrals": 33,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 324,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 339,
+        "direct": 0,
+        "deferrals": 32,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 357,
+        "direct": 0,
+        "deferrals": 34,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 383,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": []
+      },
+      {
+        "seed": 892722732,
+        "lock": 425,
+        "direct": 0,
+        "deferrals": 16,
+        "routes": [
+          {
+            "keys": [
+              [
+                5,
+                2,
+                10
+              ],
+              [
+                1,
+                6,
+                9,
+                6,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          },
+          {
+            "keys": [
+              [
+                5,
+                2,
+                10
+              ],
+              [
+                1,
+                3,
+                7,
+                9,
+                8,
+                10
+              ]
+            ],
+            "generated": [
+              0,
+              3
+            ],
+            "bank_change": 1,
+            "credit_gain": 4,
+            "extra_rows": 1,
+            "stock_adjusted_gain": 1,
+            "same_hold": true
+          }
+        ]
+      },
+      {
+        "seed": 892722732,
+        "lock": 449,
+        "direct": 0,
+        "deferrals": 17,
+        "routes": []
+      }
+    ]
+  }
+]
