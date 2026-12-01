@@ -81,14 +81,50 @@ CPU preflight checked 34,650 historical locks and 554 forced locks
 across 110 arms. It verified the public root before installing the future,
 checked that installation did not change the observation, and replayed
 all 74 matching certificates to an empty board with the certified
-credit. These checks establish admission and immediate cycle credit.
-H48 survivorship, timing, realized attack and payable bank require the
-separate live run. The cohort selects for oracle opportunity and
-supports conditional comparisons at those roots. A from-reset win rate,
-an online selection latency and downstream performance remain unmeasured.
+credit.
 [Frozen plan](../departure_universal_forks48_plan01.json) ·
 [CPU preflight](../departure_universal_forks48_smoke01.json) ·
 [Earlier H48 study](../departure-contingency-forks.md)
+
+## Live H48 returns
+
+All 55 pairs reached H48 with 2,640 locks per arm and zero deaths,
+B2B breaks, deadline misses or no-key stops. Independent replay checked
+34,650 historical locks and all 5,280 continuation locks. The 95th
+percentile decision through key serialization was 82.44 ms in the
+factual arm and 82.45 ms in the proposed arm. The overall maximum
+was 94.26 ms.
+
+| Horizon | Factual realized | Proposed realized | Factual payable bank | Proposed payable bank | Combined gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 24 | 1,009 | 1,103 | 4,964 | 4,981 | +111 |
+| 32 | 1,406 | 1,538 | 5,094 | 5,118 | +156 |
+| 48 | 2,183 | 2,377 | 5,345 | 5,385 | +234 |
+
+The starting bank is shared within each pair. The H48 difference is
+194 realized attack and 40 payable bank, or 4.25 credits per world.
+Giving each public root equal weight yields +4.82 credits. Averaging
+roots within each physical seed and then giving the nine seeds equal
+weight yields +4.77. Thirteen of 16 roots and seven of nine seeds had
+positive average changes. Leaving out one seed at a time gives seed
+means ranging from +3.74 to +5.68 credits.
+
+The 36 reveals for which only the proposed move has a certificate
+account for +231 credits at H48. The 19 both-certified reveals account
+for +3. The common typed paths account for +191 credits across 42
+worlds, and the three roots with different saved typed paths account
+for +43 across 13 worlds. Play realized all 19 factual and 55 proposed
+certified twelve-credit cycles. Perfect clears increased from 131 to
+171, including 99 to 116 from the eighth continuation lock onward.
+
+This measures what the twelve-credit choice did at preselected roots
+with a verified continuation for every reveal. The forced placements
+used certificates prepared offline. The timing measures live admission
+and downstream play. From-reset coverage, timed certificate discovery
+and whole-game effects require a separate test.
+[Played forks](../departure_universal_forks48_01.json) ·
+[Independent replay ledger](../departure_universal_forks48_verified01.json) ·
+[Matched arithmetic](../departure_universal_forks48_summary01.json)
 
 ## Reproduction
 
@@ -115,4 +151,11 @@ uv run --no-sync python "$D/departure_contingency_forks.py" prepare "$S" \
   "$P/partial_root_certificates_all01.json.gz" "$R/plan.json"
 uv run --no-sync python "$D/departure_contingency_forks.py" smoke "$S" \
   "$P/partial_root_certificates_all01.json.gz" "$R/plan.json" "$R/smoke.json"
+taskset -c 0-7 env CUDA_VISIBLE_DEVICES=0 TF_NUM_INTRAOP_THREADS=1 \
+  TF_NUM_INTEROP_THREADS=1 uv run --no-sync python "$D/departure_contingency_forks.py" run "$S" \
+  "$P/partial_root_certificates_all01.json.gz" "$R/plan.json" "$R/live.json"
+taskset -c 13 uv run --no-sync python "$D/departure_contingency_forks.py" verify "$S" \
+  "$P/partial_root_certificates_all01.json.gz" "$R/plan.json" "$R/live.json" "$R/verified.json"
+uv run --no-sync python "$D/summarize_departure_forks.py" \
+  "$R/plan.json" "$R/live.json" "$R/verified.json" "$R/summary.json"
 ```

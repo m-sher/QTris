@@ -1,0 +1,1185 @@
+{
+  "plan_sha256": "9cfcdd222ddb2ce59c143cc76e437aaa257cc4d950bb4b90ec23615f0bab6b13",
+  "raw_sha256": "7845bb9f4984a859b29783fce616eb99ddc03a1803c2ee26dd398c40e51e2124",
+  "verified_sha256": "1e5770c3aca611c87f651e858b5fefb11317892eb9ad1bc85f591c5824290d8c",
+  "groups": {
+    "all": {
+      "roots": 16,
+      "seeds": 9,
+      "pairs": 55,
+      "by_arm": {
+        "factual": {
+          "counts": {
+            "historical_keys": 17325,
+            "continuation_keys": 2640,
+            "perfect_clears": 131,
+            "breaks": 0,
+            "followed_certificates": 19,
+            "offered_certificates": 19,
+            "perfect_clears_after_7": 99,
+            "target_cycles_at_7": 19
+          },
+          "stops": {
+            "horizon": 55
+          },
+          "all_timing_ms": {
+            "attempts": 2640,
+            "p50": 65.8435629993619,
+            "p95": 82.43975289769878,
+            "max": 89.87706100015203,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 55,
+            "p50": 2.409998996881768,
+            "p95": 3.4387694991892204,
+            "max": 4.906382004264742,
+            "beyond_100ms": 0
+          }
+        },
+        "proposed": {
+          "counts": {
+            "historical_keys": 17325,
+            "continuation_keys": 2640,
+            "perfect_clears": 171,
+            "breaks": 0,
+            "followed_certificates": 55,
+            "offered_certificates": 55,
+            "perfect_clears_after_7": 116,
+            "target_cycles_at_7": 55
+          },
+          "stops": {
+            "horizon": 55
+          },
+          "all_timing_ms": {
+            "attempts": 2640,
+            "p50": 3.2349434950447176,
+            "p95": 82.4521584498143,
+            "max": 94.25966699927812,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 55,
+            "p50": 2.4117469947668724,
+            "p95": 3.4657696043723263,
+            "max": 3.9423440030077472,
+            "beyond_100ms": 0
+          }
+        }
+      },
+      "endpoints": {
+        "24": {
+          "resolved_pairs": 55,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 1320,
+              "realized": 1009,
+              "payable_bank": 4964
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 1320,
+              "realized": 1103,
+              "payable_bank": 4981
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 111,
+          "mean_complete_root_gain": "151/60",
+          "complete_root_gain": {
+            "0": "3/5",
+            "1": "7",
+            "2": "11/4",
+            "3": "2",
+            "4": "1",
+            "5": "2/3",
+            "6": "0",
+            "7": "-11/2",
+            "8": "6",
+            "9": "11/3",
+            "10": "11/2",
+            "11": "5/2",
+            "12": "1",
+            "13": "16/3",
+            "14": "7/2",
+            "15": "17/4"
+          },
+          "mean_complete_seed_gain": "4469/1620",
+          "complete_seed_gain": {
+            "945928515": "-49/20",
+            "109693629": "7",
+            "1196208256": "149/36",
+            "674634441": "11/9",
+            "406558542": "0",
+            "2028617752": "4",
+            "393347703": "19/6",
+            "1745572020": "7/2",
+            "18202902": "17/4"
+          },
+          "leave_one_seed_out": [
+            "3209/1440",
+            "491/144"
+          ]
+        },
+        "32": {
+          "resolved_pairs": 55,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 1760,
+              "realized": 1406,
+              "payable_bank": 5094
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 1760,
+              "realized": 1538,
+              "payable_bank": 5118
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 156,
+          "mean_complete_root_gain": "313/96",
+          "complete_root_gain": {
+            "0": "4",
+            "1": "7",
+            "2": "5/4",
+            "3": "8/3",
+            "4": "1",
+            "5": "-3",
+            "6": "-1/2",
+            "7": "-11/2",
+            "8": "7",
+            "9": "25/3",
+            "10": "17/2",
+            "11": "29/6",
+            "12": "11/6",
+            "13": "10",
+            "14": "3/2",
+            "15": "13/4"
+          },
+          "mean_complete_seed_gain": "173/54",
+          "complete_seed_gain": {
+            "945928515": "-3/4",
+            "109693629": "7",
+            "1196208256": "199/36",
+            "674634441": "2/9",
+            "406558542": "-1/2",
+            "2028617752": "20/3",
+            "393347703": "71/12",
+            "1745572020": "3/2",
+            "18202902": "13/4"
+          },
+          "leave_one_seed_out": [
+            "131/48",
+            "355/96"
+          ]
+        },
+        "48": {
+          "resolved_pairs": 55,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 2640,
+              "realized": 2183,
+              "payable_bank": 5345
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 55,
+              "died": 0,
+              "played": 2640,
+              "realized": 2377,
+              "payable_bank": 5385
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 234,
+          "mean_complete_root_gain": "771/160",
+          "complete_root_gain": {
+            "0": "18/5",
+            "1": "13",
+            "2": "13/4",
+            "3": "7/3",
+            "4": "5/2",
+            "5": "-11/3",
+            "6": "11/2",
+            "7": "-8",
+            "8": "12",
+            "9": "9",
+            "10": "33/2",
+            "11": "13/3",
+            "12": "5",
+            "13": "13",
+            "14": "-5/2",
+            "15": "5/4"
+          },
+          "mean_complete_seed_gain": "7729/1620",
+          "complete_seed_gain": {
+            "945928515": "-11/5",
+            "109693629": "13",
+            "1196208256": "97/12",
+            "674634441": "7/18",
+            "406558542": "11/2",
+            "2028617752": "125/12",
+            "393347703": "9",
+            "1745572020": "-5/2",
+            "18202902": "5/4"
+          },
+          "leave_one_seed_out": [
+            "5389/1440",
+            "8179/1440"
+          ]
+        }
+      }
+    },
+    "both": {
+      "roots": 11,
+      "seeds": 8,
+      "pairs": 19,
+      "by_arm": {
+        "factual": {
+          "counts": {
+            "historical_keys": 5622,
+            "continuation_keys": 912,
+            "perfect_clears": 57,
+            "breaks": 0,
+            "followed_certificates": 19,
+            "offered_certificates": 19,
+            "perfect_clears_after_7": 38,
+            "target_cycles_at_7": 19
+          },
+          "stops": {
+            "horizon": 19
+          },
+          "all_timing_ms": {
+            "attempts": 912,
+            "p50": 3.174964000209002,
+            "p95": 82.09391290038184,
+            "max": 89.14980400004424,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 19,
+            "p50": 2.3783109936630353,
+            "p95": 3.3111557982920203,
+            "max": 3.4617959972820245,
+            "beyond_100ms": 0
+          }
+        },
+        "proposed": {
+          "counts": {
+            "historical_keys": 5622,
+            "continuation_keys": 912,
+            "perfect_clears": 54,
+            "breaks": 0,
+            "followed_certificates": 19,
+            "offered_certificates": 19,
+            "perfect_clears_after_7": 35,
+            "target_cycles_at_7": 19
+          },
+          "stops": {
+            "horizon": 19
+          },
+          "all_timing_ms": {
+            "attempts": 912,
+            "p50": 3.528215500409715,
+            "p95": 82.50384060083888,
+            "max": 88.87171200331068,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 19,
+            "p50": 2.2949769991100766,
+            "p95": 3.3294502980425023,
+            "max": 3.9423440030077472,
+            "beyond_100ms": 0
+          }
+        }
+      },
+      "endpoints": {
+        "24": {
+          "resolved_pairs": 19,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 456,
+              "realized": 383,
+              "payable_bank": 1620
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 456,
+              "realized": 367,
+              "payable_bank": 1621
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": -15,
+          "mean_complete_root_gain": "-5/33",
+          "complete_root_gain": {
+            "0": "-5/3",
+            "2": "0",
+            "3": "1/2",
+            "5": "-7/2",
+            "6": "-2",
+            "7": "-1",
+            "10": "2",
+            "11": "1",
+            "12": "-1",
+            "14": "0",
+            "15": "4"
+          },
+          "mean_complete_seed_gain": "-1/24",
+          "complete_seed_gain": {
+            "945928515": "-4/3",
+            "1196208256": "0",
+            "674634441": "-3/2",
+            "406558542": "-2",
+            "2028617752": "3/2",
+            "393347703": "-1",
+            "1745572020": "0",
+            "18202902": "4"
+          },
+          "leave_one_seed_out": [
+            "-13/21",
+            "5/21"
+          ]
+        },
+        "32": {
+          "resolved_pairs": 19,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 608,
+              "realized": 533,
+              "payable_bank": 1668
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 608,
+              "realized": 515,
+              "payable_bank": 1667
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": -19,
+          "mean_complete_root_gain": "-11/12",
+          "complete_root_gain": {
+            "0": "8/3",
+            "2": "-2",
+            "3": "1/2",
+            "5": "-8",
+            "6": "-11/4",
+            "7": "1",
+            "10": "0",
+            "11": "5",
+            "12": "3/2",
+            "14": "-6",
+            "15": "-2"
+          },
+          "mean_complete_seed_gain": "-4/3",
+          "complete_seed_gain": {
+            "945928515": "11/6",
+            "1196208256": "-2",
+            "674634441": "-15/4",
+            "406558542": "-11/4",
+            "2028617752": "5/2",
+            "393347703": "3/2",
+            "1745572020": "-6",
+            "18202902": "-2"
+          },
+          "leave_one_seed_out": [
+            "-79/42",
+            "-2/3"
+          ]
+        },
+        "48": {
+          "resolved_pairs": 19,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 912,
+              "realized": 810,
+              "payable_bank": 1757
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 19,
+              "died": 0,
+              "played": 912,
+              "realized": 812,
+              "payable_bank": 1758
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 3,
+          "mean_complete_root_gain": "-6/11",
+          "complete_root_gain": {
+            "0": "3",
+            "2": "1",
+            "3": "1/2",
+            "5": "-23/2",
+            "6": "1",
+            "7": "-10",
+            "10": "8",
+            "11": "5",
+            "12": "11",
+            "14": "-14",
+            "15": "0"
+          },
+          "mean_complete_seed_gain": "-7/16",
+          "complete_seed_gain": {
+            "945928515": "-7/2",
+            "1196208256": "1",
+            "674634441": "-11/2",
+            "406558542": "1",
+            "2028617752": "13/2",
+            "393347703": "11",
+            "1745572020": "-14",
+            "18202902": "0"
+          },
+          "leave_one_seed_out": [
+            "-29/14",
+            "3/2"
+          ]
+        }
+      }
+    },
+    "split_paths": {
+      "roots": 3,
+      "seeds": 3,
+      "pairs": 13,
+      "by_arm": {
+        "factual": {
+          "counts": {
+            "historical_keys": 3029,
+            "continuation_keys": 624,
+            "perfect_clears": 43,
+            "breaks": 0,
+            "followed_certificates": 6,
+            "offered_certificates": 6,
+            "perfect_clears_after_7": 33,
+            "target_cycles_at_7": 6
+          },
+          "stops": {
+            "horizon": 13
+          },
+          "all_timing_ms": {
+            "attempts": 624,
+            "p50": 3.170979500282556,
+            "p95": 82.24874129846285,
+            "max": 89.14980400004424,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 13,
+            "p50": 1.937843997438904,
+            "p95": 3.005524199397769,
+            "max": 3.0524399990099482,
+            "beyond_100ms": 0
+          }
+        },
+        "proposed": {
+          "counts": {
+            "historical_keys": 3029,
+            "continuation_keys": 624,
+            "perfect_clears": 50,
+            "breaks": 0,
+            "followed_certificates": 13,
+            "offered_certificates": 13,
+            "perfect_clears_after_7": 37,
+            "target_cycles_at_7": 13
+          },
+          "stops": {
+            "horizon": 13
+          },
+          "all_timing_ms": {
+            "attempts": 624,
+            "p50": 2.9497089999495074,
+            "p95": 81.79855455055076,
+            "max": 88.4435640036827,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 13,
+            "p50": 1.942827999300789,
+            "p95": 3.044167801272124,
+            "max": 3.0607799999415874,
+            "beyond_100ms": 0
+          }
+        }
+      },
+      "endpoints": {
+        "24": {
+          "resolved_pairs": 13,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 312,
+              "realized": 243,
+              "payable_bank": 907
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 312,
+              "realized": 250,
+              "payable_bank": 916
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 16,
+          "mean_complete_root_gain": "17/10",
+          "complete_root_gain": {
+            "0": "3/5",
+            "12": "1",
+            "14": "7/2"
+          },
+          "mean_complete_seed_gain": "17/10",
+          "complete_seed_gain": {
+            "945928515": "3/5",
+            "393347703": "1",
+            "1745572020": "7/2"
+          },
+          "leave_one_seed_out": [
+            "4/5",
+            "9/4"
+          ]
+        },
+        "32": {
+          "resolved_pairs": 13,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 416,
+              "realized": 350,
+              "payable_bank": 939
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 416,
+              "realized": 375,
+              "payable_bank": 948
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 34,
+          "mean_complete_root_gain": "22/9",
+          "complete_root_gain": {
+            "0": "4",
+            "12": "11/6",
+            "14": "3/2"
+          },
+          "mean_complete_seed_gain": "22/9",
+          "complete_seed_gain": {
+            "945928515": "4",
+            "393347703": "11/6",
+            "1745572020": "3/2"
+          },
+          "leave_one_seed_out": [
+            "5/3",
+            "35/12"
+          ]
+        },
+        "48": {
+          "resolved_pairs": 13,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 624,
+              "realized": 565,
+              "payable_bank": 1002
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 13,
+              "died": 0,
+              "played": 624,
+              "realized": 596,
+              "payable_bank": 1014
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 43,
+          "mean_complete_root_gain": "61/30",
+          "complete_root_gain": {
+            "0": "18/5",
+            "12": "5",
+            "14": "-5/2"
+          },
+          "mean_complete_seed_gain": "61/30",
+          "complete_seed_gain": {
+            "945928515": "18/5",
+            "393347703": "5",
+            "1745572020": "-5/2"
+          },
+          "leave_one_seed_out": [
+            "11/20",
+            "43/10"
+          ]
+        }
+      }
+    },
+    "proposed_only": {
+      "roots": 16,
+      "seeds": 9,
+      "pairs": 36,
+      "by_arm": {
+        "factual": {
+          "counts": {
+            "historical_keys": 11703,
+            "continuation_keys": 1728,
+            "perfect_clears": 74,
+            "breaks": 0,
+            "followed_certificates": 0,
+            "offered_certificates": 0,
+            "perfect_clears_after_7": 61,
+            "target_cycles_at_7": 0
+          },
+          "stops": {
+            "horizon": 36
+          },
+          "all_timing_ms": {
+            "attempts": 1728,
+            "p50": 78.36481799677131,
+            "p95": 82.55313245426805,
+            "max": 89.87706100015203,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 36,
+            "p50": 2.438080497086048,
+            "p95": 3.445605998422252,
+            "max": 4.906382004264742,
+            "beyond_100ms": 0
+          }
+        },
+        "proposed": {
+          "counts": {
+            "historical_keys": 11703,
+            "continuation_keys": 1728,
+            "perfect_clears": 117,
+            "breaks": 0,
+            "followed_certificates": 36,
+            "offered_certificates": 36,
+            "perfect_clears_after_7": 81,
+            "target_cycles_at_7": 36
+          },
+          "stops": {
+            "horizon": 36
+          },
+          "all_timing_ms": {
+            "attempts": 1728,
+            "p50": 3.153192999889143,
+            "p95": 82.39156765084772,
+            "max": 94.25966699927812,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 36,
+            "p50": 2.42070699823671,
+            "p95": 3.46394200460054,
+            "max": 3.6056649987585843,
+            "beyond_100ms": 0
+          }
+        }
+      },
+      "endpoints": {
+        "24": {
+          "resolved_pairs": 36,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 864,
+              "realized": 626,
+              "payable_bank": 3344
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 864,
+              "realized": 736,
+              "payable_bank": 3360
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 126,
+          "mean_complete_root_gain": "319/80",
+          "complete_root_gain": {
+            "0": "4",
+            "1": "7",
+            "2": "11/3",
+            "3": "5",
+            "4": "1",
+            "5": "9",
+            "6": "4",
+            "7": "-10",
+            "8": "6",
+            "9": "11/3",
+            "10": "9",
+            "11": "14/5",
+            "12": "2",
+            "13": "16/3",
+            "14": "7",
+            "15": "13/3"
+          },
+          "mean_complete_seed_gain": "3451/810",
+          "complete_seed_gain": {
+            "945928515": "-3",
+            "109693629": "7",
+            "1196208256": "40/9",
+            "674634441": "5",
+            "406558542": "4",
+            "2028617752": "59/10",
+            "393347703": "11/3",
+            "1745572020": "7",
+            "18202902": "13/3"
+          },
+          "leave_one_seed_out": [
+            "2821/720",
+            "3721/720"
+          ]
+        },
+        "32": {
+          "resolved_pairs": 36,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 1152,
+              "realized": 873,
+              "payable_bank": 3426
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 1152,
+              "realized": 1023,
+              "payable_bank": 3451
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 175,
+          "mean_complete_root_gain": "641/120",
+          "complete_root_gain": {
+            "0": "6",
+            "1": "7",
+            "2": "7/3",
+            "3": "7",
+            "4": "1",
+            "5": "7",
+            "6": "4",
+            "7": "-12",
+            "8": "7",
+            "9": "25/3",
+            "10": "17",
+            "11": "24/5",
+            "12": "2",
+            "13": "10",
+            "14": "9",
+            "15": "5"
+          },
+          "mean_complete_seed_gain": "4481/810",
+          "complete_seed_gain": {
+            "945928515": "-3",
+            "109693629": "7",
+            "1196208256": "53/9",
+            "674634441": "5",
+            "406558542": "4",
+            "2028617752": "109/10",
+            "393347703": "6",
+            "1745572020": "9",
+            "18202902": "5"
+          },
+          "leave_one_seed_out": [
+            "175/36",
+            "4751/720"
+          ]
+        },
+        "48": {
+          "resolved_pairs": 36,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 1728,
+              "realized": 1373,
+              "payable_bank": 3588
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 36,
+              "died": 0,
+              "played": 1728,
+              "realized": 1565,
+              "payable_bank": 3627
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 231,
+          "mean_complete_root_gain": "3791/480",
+          "complete_root_gain": {
+            "0": "9/2",
+            "1": "13",
+            "2": "4",
+            "3": "6",
+            "4": "5/2",
+            "5": "12",
+            "6": "29/2",
+            "7": "-6",
+            "8": "12",
+            "9": "9",
+            "10": "25",
+            "11": "21/5",
+            "12": "2",
+            "13": "13",
+            "14": "9",
+            "15": "5/3"
+          },
+          "mean_complete_seed_gain": "4481/540",
+          "complete_seed_gain": {
+            "945928515": "-3/4",
+            "109693629": "13",
+            "1196208256": "25/3",
+            "674634441": "41/6",
+            "406558542": "29/2",
+            "2028617752": "73/5",
+            "393347703": "15/2",
+            "1745572020": "9",
+            "18202902": "5/3"
+          },
+          "leave_one_seed_out": [
+            "721/96",
+            "2263/240"
+          ]
+        }
+      }
+    },
+    "common_typed_path": {
+      "roots": 13,
+      "seeds": 8,
+      "pairs": 42,
+      "by_arm": {
+        "factual": {
+          "counts": {
+            "historical_keys": 14296,
+            "continuation_keys": 2016,
+            "perfect_clears": 88,
+            "breaks": 0,
+            "followed_certificates": 13,
+            "offered_certificates": 13,
+            "perfect_clears_after_7": 66,
+            "target_cycles_at_7": 13
+          },
+          "stops": {
+            "horizon": 42
+          },
+          "all_timing_ms": {
+            "attempts": 2016,
+            "p50": 78.21557350325747,
+            "p95": 82.49194275231275,
+            "max": 89.87706100015203,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 42,
+            "p50": 2.532480502850376,
+            "p95": 3.4601512474182528,
+            "max": 4.906382004264742,
+            "beyond_100ms": 0
+          }
+        },
+        "proposed": {
+          "counts": {
+            "historical_keys": 14296,
+            "continuation_keys": 2016,
+            "perfect_clears": 121,
+            "breaks": 0,
+            "followed_certificates": 42,
+            "offered_certificates": 42,
+            "perfect_clears_after_7": 79,
+            "target_cycles_at_7": 42
+          },
+          "stops": {
+            "horizon": 42
+          },
+          "all_timing_ms": {
+            "attempts": 2016,
+            "p50": 3.396537995286053,
+            "p95": 82.56085400171287,
+            "max": 94.25966699927812,
+            "beyond_100ms": 0
+          },
+          "forced_first_ms": {
+            "attempts": 42,
+            "p50": 2.579531501396559,
+            "p95": 3.4895284014055505,
+            "max": 3.9423440030077472,
+            "beyond_100ms": 0
+          }
+        }
+      },
+      "endpoints": {
+        "24": {
+          "resolved_pairs": 42,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 1008,
+              "realized": 766,
+              "payable_bank": 4057
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 1008,
+              "realized": 853,
+              "payable_bank": 4065
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 95,
+          "mean_complete_root_gain": "211/78",
+          "complete_root_gain": {
+            "1": "7",
+            "2": "11/4",
+            "3": "2",
+            "4": "1",
+            "5": "2/3",
+            "6": "0",
+            "7": "-11/2",
+            "8": "6",
+            "9": "11/3",
+            "10": "11/2",
+            "11": "5/2",
+            "13": "16/3",
+            "15": "17/4"
+          },
+          "mean_complete_seed_gain": "23/9",
+          "complete_seed_gain": {
+            "109693629": "7",
+            "1196208256": "149/36",
+            "674634441": "11/9",
+            "406558542": "0",
+            "945928515": "-11/2",
+            "2028617752": "4",
+            "393347703": "16/3",
+            "18202902": "17/4"
+          },
+          "leave_one_seed_out": [
+            "121/63",
+            "467/126"
+          ]
+        },
+        "32": {
+          "resolved_pairs": 42,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 1344,
+              "realized": 1056,
+              "payable_bank": 4155
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 1344,
+              "realized": 1163,
+              "payable_bank": 4170
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 122,
+          "mean_complete_root_gain": "269/78",
+          "complete_root_gain": {
+            "1": "7",
+            "2": "5/4",
+            "3": "8/3",
+            "4": "1",
+            "5": "-3",
+            "6": "-1/2",
+            "7": "-11/2",
+            "8": "7",
+            "9": "25/3",
+            "10": "17/2",
+            "11": "29/6",
+            "13": "10",
+            "15": "13/4"
+          },
+          "mean_complete_seed_gain": "10/3",
+          "complete_seed_gain": {
+            "109693629": "7",
+            "1196208256": "199/36",
+            "674634441": "2/9",
+            "406558542": "-1/2",
+            "945928515": "-11/2",
+            "2028617752": "20/3",
+            "393347703": "10",
+            "18202902": "13/4"
+          },
+          "leave_one_seed_out": [
+            "50/21",
+            "193/42"
+          ]
+        },
+        "48": {
+          "resolved_pairs": 42,
+          "censored_pairs": 0,
+          "arms": {
+            "factual": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 2016,
+              "realized": 1618,
+              "payable_bank": 4343
+            },
+            "proposed": {
+              "unresolved": 0,
+              "survived": 42,
+              "died": 0,
+              "played": 2016,
+              "realized": 1781,
+              "payable_bank": 4371
+            }
+          },
+          "sole_survivor": {
+            "factual": 0,
+            "proposed": 0
+          },
+          "gain": 191,
+          "mean_complete_root_gain": "71/13",
+          "complete_root_gain": {
+            "1": "13",
+            "2": "13/4",
+            "3": "7/3",
+            "4": "5/2",
+            "5": "-11/3",
+            "6": "11/2",
+            "7": "-8",
+            "8": "12",
+            "9": "9",
+            "10": "33/2",
+            "11": "13/3",
+            "13": "13",
+            "15": "5/4"
+          },
+          "mean_complete_seed_gain": "1571/288",
+          "complete_seed_gain": {
+            "109693629": "13",
+            "1196208256": "97/12",
+            "674634441": "7/18",
+            "406558542": "11/2",
+            "945928515": "-8",
+            "2028617752": "125/12",
+            "393347703": "13",
+            "18202902": "5/4"
+          },
+          "leave_one_seed_out": [
+            "1103/252",
+            "1859/252"
+          ]
+        }
+      }
+    }
+  }
+}
