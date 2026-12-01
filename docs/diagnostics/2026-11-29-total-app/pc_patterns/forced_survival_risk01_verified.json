@@ -1,0 +1,100 @@
+{
+  "parity_moves": 7307,
+  "reference_control_worlds": [
+    {
+      "seed": 1975973,
+      "lock": 69,
+      "draws": [
+        5,
+        7
+      ],
+      "status": 0,
+      "nodes": 18
+    },
+    {
+      "seed": 1975973,
+      "lock": 138,
+      "draws": [
+        1,
+        5
+      ],
+      "status": 0,
+      "nodes": 182
+    },
+    {
+      "seed": 1975973,
+      "lock": 144,
+      "draws": [
+        1,
+        2
+      ],
+      "status": 0,
+      "nodes": 12671
+    },
+    {
+      "seed": 1975973,
+      "lock": 150,
+      "draws": [
+        1,
+        2
+      ],
+      "status": 1,
+      "nodes": 0
+    },
+    {
+      "seed": 465936900,
+      "lock": 180,
+      "draws": [
+        1,
+        4
+      ],
+      "status": 0,
+      "nodes": 52
+    },
+    {
+      "seed": 465936900,
+      "lock": 186,
+      "draws": [
+        4,
+        2
+      ],
+      "status": 1,
+      "nodes": 1059087
+    },
+    {
+      "seed": 465936900,
+      "lock": 187,
+      "draws": [
+        2,
+        4
+      ],
+      "status": 1,
+      "nodes": 4672
+    }
+  ],
+  "raw_activations": [
+    {
+      "seed": 465936900,
+      "lock": 187,
+      "locks_to_cap": 6,
+      "cap_allows_h8": false,
+      "original_reason": "visible_survival_rescue",
+      "original_first_effect": [
+        -1,
+        0,
+        3,
+        41,
+        0
+      ],
+      "same_first_keys": true,
+      "cap_preserving_result": {
+        "status": 1,
+        "nodes": 4689,
+        "ms": 6.233284999325406
+      },
+      "factual_preserves_to_cap": false,
+      "timed_trials_activated": 3
+    }
+  ],
+  "source_sha256": "7d894f3e37d40e65ccd025c29fa27196fd6e9e58d9e2af6bbca2f338cc178999"
+}
