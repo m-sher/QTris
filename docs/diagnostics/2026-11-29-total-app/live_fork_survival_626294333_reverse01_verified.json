@@ -1,0 +1,39 @@
+{
+  "source_sha256": "1126f01bc10ac5a329bbc86dae64711a01b9b45e6b7d8e91d203e34dc18b7044",
+  "selected": {
+    "locks": 174,
+    "generated": 82,
+    "resolved_payable": 0,
+    "censored": 0,
+    "deaths": 1,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 0,
+    "total_app": 0.47126436781609193,
+    "perfect_clears": 2
+  },
+  "paired_fit": {
+    "locks": 512,
+    "generated": 389,
+    "resolved_payable": 131,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 3,
+    "total_app": 1.015625,
+    "perfect_clears": 7
+  },
+  "pairs": [
+    {
+      "seed": 626294333,
+      "gain": 438
+    }
+  ],
+  "resolved_pairs": 1,
+  "delta_scheduled_app": 0.85546875,
+  "paired_seed_95": [
+    0.85546875,
+    0.85546875
+  ]
+}
