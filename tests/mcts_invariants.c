@@ -384,7 +384,57 @@ static void enclosed_hole_cutoff(void) {
     }
 }
 
+static void complete_root_t_spin_without_replacing_legacy_slots(void) {
+    MConfig cfg = {.board_height = MBH, .queue_size = 5, .max_holes = 50,
+                   .max_len = LOCK_MAX_KEYS, .risk_gate = 1};
+    MNode root = {.st = {.active = PIECE_O, .hold = PIECE_T, .b2b = 6, .combo = 0,
+                        .queue = {PIECE_I, PIECE_T, PIECE_L, PIECE_J, PIECE_S},
+                        .qlen = 5}};
+    root.st.board[37] = 655;
+    root.st.board[38] = 911;
+    root.st.board[39] = 1007;
+    MRisk risk = {0};
+    root.risk = &risk;
+    const int wanted[] = {1, 1, 4, 37, SPIN_T_MINI};
+    b2b_init_pieces();
+    assert(mcts_enumerate(&root, &cfg));
+    int legacy_count = root.n_legal;
+    for (int i = 0; i < legacy_count; i++)
+        assert(memcmp(root.desc[root.legal[i]], wanted, sizeof(wanted)) != 0);
+    int legacy_slots[MCAP], legacy_descriptors[MCAP][5];
+    memcpy(legacy_slots, root.legal, sizeof(legacy_slots));
+    memcpy(legacy_descriptors, root.desc, sizeof(legacy_descriptors));
+    mcts_complete_root_t_spins(&root, &cfg);
+    assert(memcmp(root.legal, legacy_slots, legacy_count * sizeof(*legacy_slots)) == 0);
+    for (int i = 0; i < legacy_count; i++) {
+        int slot = root.legal[i];
+        assert(memcmp(root.desc[slot], legacy_descriptors[slot], sizeof(wanted)) == 0);
+    }
+    int recovered = -1;
+    for (int i = legacy_count; i < root.n_legal; i++) {
+        int slot = root.legal[i];
+        if (memcmp(root.desc[slot], wanted, sizeof(wanted)) == 0) recovered = slot;
+    }
+    assert(recovered >= MBRANCH && recovered < MCAP);
+    assert(!root.risk->breaks[recovered] && !root.risk->immediate_death[recovered]);
+    uint8_t eligible[MCAP];
+    mcts_gate(&root, &cfg, eligible);
+    assert(eligible[recovered]);
+    MState after = root.st;
+    bool dead, plain;
+    int clears;
+    float credit;
+    float attack = mcts_apply_step(&after, &cfg, root.desc[recovered],
+                                   &dead, &credit, &plain, &clears, NULL);
+    assert(!dead && clears == 1 && attack == 1 && after.b2b == 7 && after.combo == 1);
+    assert(mcts_total_attack(attack, root.st.b2b, after.b2b, dead) == 2);
+    int completed_count = root.n_legal;
+    mcts_complete_root_t_spins(&root, &cfg);
+    assert(root.n_legal == completed_count);
+}
+
 int main(void) {
+    complete_root_t_spin_without_replacing_legacy_slots();
     root_halving_preserves_admission_and_committed_visits();
     enclosed_hole_cutoff();
     total_attack_ledger();
