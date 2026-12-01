@@ -21,6 +21,47 @@ causal test of the emergency spend.
 [192-lock results](pressure-surge-live.md) ·
 [Frozen long plan](pressure_surge_live512_plan01.json)
 
+## Results
+
+| Measure | Selected control | Opt-in |
+| --- | ---: | ---: |
+| Survived / died / censored | 4 / 4 / 0 | 4 / 4 / 0 |
+| Played / scheduled locks | 3,536 / 4,096 | 3,375 / 4,096 |
+| Generated attack | 3,736 | 3,554 |
+| Payable terminal bank | 341 | 368 |
+| Bank forfeited at death | 256 | 222 |
+| Credit per played lock | 1.15300 | 1.16207 |
+| Credit per scheduled lock | 0.99536 | 0.95752 |
+| Breaks / realized surge attack | 5 / 411 | 10 / 351 |
+| Emergency-rule activations | 0 | 4 |
+| Serialized p95 / maximum | 82.73 / 87.65 ms | 82.75 / 88.67 ms |
+
+The scalar ledger checked every one of the 6,911 played keys and 2,890
+shared arrivals. Both arms missed zero deadlines. The opt-in arm
+played 161 fewer locks and finished with 155 fewer credits, while the
+same number of games survived. Every pair had diverged on an ordinary
+placement before any intervention. The four safely played emergency
+spends and their eventual games were:
+
+| Seed / lock | Chosen H24 | Best safe keep height | Spend height | Holes, chosen → spend | Bank released | First generated attack | Game outcome |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 59770223 / 127 | 0.50854 | 22 | 19 | 16 → 16 | 36 | 39 | Death at 149 |
+| 1495475689 / 265 | 0.53489 | 21 | 19 | 21 → 13 | 67 | 69 | Survived 512 |
+| 882063992 / 127 | 0.44670 | 20 | 18 | 15 → 15 | 32 | 34 | Survived 512 |
+| 1360519013 / 333 | 0.41587 | 26 | 24 | 15 → 13 | 95 | 97 | Death at 391 |
+
+The first physical divergences at those seeds were locks 30, 61, 33
+and 37. From-reset outcomes measure the whole timed policies. They leave
+the spending effect at any identical starting position unresolved.
+
+Seed `1401139080` established the 512-lock individual record for this
+pressure law with 495 generated attack plus 157 payable bank in 512
+locks, or 1.27344 APP. This replay had zero breaks and zero emergency
+spends. Separate 192-lock records continue to apply to that horizon.
+[Played panel](pressure_surge_live512_08.json) ·
+[Independent keys](pressure_surge_live512_08_verified.json) ·
+[Individual pressure replay](../../../src/qtris/demo/best_replays/06418d8f80435cca2f3b2857.json.gz)
+
 ## Reproduction
 
 ```sh
