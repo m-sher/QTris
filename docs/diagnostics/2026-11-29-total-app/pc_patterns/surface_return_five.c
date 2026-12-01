@@ -5,7 +5,7 @@
 typedef struct {
     ColumnSearch columns;
     const uint16_t* target;
-    int start_bank, start_hold, end_hold, end_bank, end_combo;
+    int start_bank, start_hold, end_hold, end_bank, end_combo, cut;
     int64_t best_credit[2], best_attack[2], vertical_rejects;
     ColumnLock witness[2][COLUMN_REPAIR_LOCKS];
 } SurfaceReturn;
@@ -69,6 +69,9 @@ static void surface_search(SurfaceReturn* ctx, const uint16_t* board, int hold,
             if (pc_limit_reached(walk)) return;
             ++walk->nodes;
             const LockPath* lock = &paths[i];
+            // Prevent a placement from adding cells to any buried row.
+            if (lock->landing_row + B2B_PIECES[kind].orientations[lock->rotation].max_row >= ctx->cut)
+                continue;
             uint64_t footprint = columns->vector[kind][lock->rotation] <<
                                  (COLUMN_WORD_BITS * lock->norm_col);
             if (!columns_fit(deficit, footprint)) { ++columns->rejected; continue; }
@@ -129,13 +132,15 @@ static void surface_search(SurfaceReturn* ctx, const uint16_t* board, int hold,
 static int surface_solve(const uint16_t* board, const uint16_t* target, const int32_t* raw,
                           int hold, int bank, int combo, double seconds, int64_t max_nodes,
                           int64_t* stats, int8_t* keys, int32_t* effects, uint16_t* boards,
-                          int8_t* holds, int depth, int end_hold, int end_bank, int end_combo) {
+                          int8_t* holds, int depth, int end_hold, int end_bank, int end_combo,
+                          int cut) {
     int cells = volume(board);
     int removed = cells + 4 * depth - volume(target);
     if (depth < 1 || depth > COLUMN_REPAIR_LOCKS || removed < 0 || removed % BOARD_COLS ||
         removed / BOARD_COLS > 4 * depth || (!end_hold && (!cells || cells != volume(target))) || hold < 1 || hold > 7 || bank < 4 ||
         bank > INT32_MAX - depth || combo < -1 || combo > 100 ||
-        seconds <= 0 || max_nodes < 1) return -1;
+        seconds <= 0 || max_nodes < 1 || cut < 1 || cut > BOARD_ROWS ||
+        memcmp(board + cut, target + cut, (BOARD_ROWS - cut) * sizeof(*board))) return -1;
     for (int i = 0; i < depth; ++i) if (raw[i] < 1 || raw[i] > 7) return -1;
     for (int i = 0; i < BOARD_ROWS; ++i)
         if ((board[i] | target[i]) & ~1023 || board[i] == 1023 || target[i] == 1023) return -1;
@@ -146,7 +151,7 @@ static int surface_solve(const uint16_t* board, const uint16_t* target, const in
         .columns.walk = {.pieces = raw, .depth = depth, .max_holes = end_hold ? BOARD_ROWS * BOARD_COLS : 50,
                          .max_nodes = max_nodes, .stop = stop},
         .target = target, .start_bank = bank, .start_hold = hold,
-        .end_hold = end_hold, .end_bank = end_bank, .end_combo = end_combo,
+        .end_hold = end_hold, .end_bank = end_bank, .end_combo = end_combo, .cut = cut,
         .best_credit = {-1, -1},
     };
     ColumnSearch* columns = &ctx.columns;
@@ -193,7 +198,15 @@ int surface_return_five_c(const uint16_t* board, const uint16_t* target, const i
                           int64_t* stats, int8_t* keys, int32_t* effects, uint16_t* boards,
                           int8_t* holds) {
     return surface_solve(board, target, raw, hold, bank, combo, seconds, max_nodes,
-                         stats, keys, effects, boards, holds, RETURN_LOCKS, 0, 0, 0);
+                         stats, keys, effects, boards, holds, RETURN_LOCKS, 0, 0, 0, BOARD_ROWS);
+}
+
+int surface_return_above_cut_c(const uint16_t* board, const uint16_t* target, const int32_t* raw,
+                              int hold, int bank, int combo, double seconds, int64_t max_nodes,
+                              int64_t* stats, int8_t* keys, int32_t* effects, uint16_t* boards,
+                              int8_t* holds, int cut) {
+    return surface_solve(board, target, raw, hold, bank, combo, seconds, max_nodes,
+                         stats, keys, effects, boards, holds, RETURN_LOCKS, 0, 0, 0, cut);
 }
 
 int surface_endpoint_c(const uint16_t* board, const uint16_t* target, const int32_t* raw,
@@ -202,5 +215,6 @@ int surface_endpoint_c(const uint16_t* board, const uint16_t* target, const int3
                        int8_t* holds, int depth, int end_hold, int end_bank, int end_combo) {
     if (end_hold < 1 || end_hold > 7) return -1;
     return surface_solve(board, target, raw, hold, bank, combo, seconds, max_nodes,
-                         stats, keys, effects, boards, holds, depth, end_hold, end_bank, end_combo);
+                         stats, keys, effects, boards, holds, depth, end_hold, end_bank, end_combo,
+                         BOARD_ROWS);
 }

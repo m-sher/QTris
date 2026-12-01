@@ -24,15 +24,21 @@ REFLECT = tuple(int(f"{row:010b}"[::-1], 2) for row in range(1024))
 
 
 class SurfaceReturns:
-    def __init__(self, library_path, endpoint=False):
+    def __init__(self, library_path, endpoint=False, above_cut=False):
         library = ctypes.CDLL(str(library_path.resolve()))
 
         def array(dtype, dim):
             return np.ctypeslib.ndpointer(dtype=dtype, ndim=dim, flags="C_CONTIGUOUS")
 
-        self.solve = (
-            library.surface_endpoint_c if endpoint else library.surface_return_five_c
-        )
+        if above_cut and endpoint:
+            raise ValueError("The cut constraint is available for five-lock returns")
+        self.above_cut = above_cut
+        if above_cut:
+            self.solve = library.surface_return_above_cut_c
+        elif endpoint:
+            self.solve = library.surface_endpoint_c
+        else:
+            self.solve = library.surface_return_five_c
         self.solve.argtypes = [
             array(np.uint16, 1),
             array(np.uint16, 1),
@@ -50,12 +56,25 @@ class SurfaceReturns:
         ]
         if endpoint:
             self.solve.argtypes += [ctypes.c_int] * 4
+        elif above_cut:
+            self.solve.argtypes.append(ctypes.c_int)
         self.solve.restype = ctypes.c_int
 
     def query(
-        self, board, target, pieces, bank, combo, args, deadline=None, endpoint=()
+        self,
+        board,
+        target,
+        pieces,
+        bank,
+        combo,
+        args,
+        deadline=None,
+        endpoint=(),
+        cut=None,
     ):
         depth = endpoint[0] if endpoint else LOCKS
+        if (cut is not None) != self.above_cut:
+            raise ValueError("The query cut must agree with the native entry point")
         began = perf_counter()
         active, hold, *preview = pieces
         draws = (active, *preview[: depth - 1])
@@ -84,7 +103,7 @@ class SurfaceReturns:
             effects,
             boards,
             holds,
-            *endpoint,
+            *(endpoint if cut is None else (cut,)),
         )
         elapsed = 1000 * (perf_counter() - began)
         if status not in (0, 1, 2):
