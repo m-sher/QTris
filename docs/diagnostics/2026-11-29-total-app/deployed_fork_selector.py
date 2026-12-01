@@ -20,6 +20,10 @@ from visible_survival_audit import height, holes, place
 
 DOMAIN = "qtris-deployed-fork-selector-v1"
 CHECKPOINT = Path("checkpoints/survival_sold_pc18_distill_01")
+PROJECTION = Path("checkpoints/survival_fork_projection_01")
+TOP_DOMAIN = "qtris-deployed-fork-top-matched-v1"
+TOP_BANDS = ((2, 224), (257, 481))
+TOP_PER_BAND = 6
 BANDS = ((1, 96), (97, 161))
 HORIZON = 32
 ARM = "selected"
@@ -35,11 +39,14 @@ def save(path, value):
         out.write("\n")
 
 
-def sample(source, source_sha):
-    if source["cap"] != 192 or source["arms"][ARM] != "sham":
-        raise ValueError("Expected the selected arm of the sparse 192-lock panel")
+def sample(source, source_sha, *, matched_top=False):
+    cap = 512 if matched_top else 192
+    if source["cap"] != cap or source["arms"][ARM] != "sham":
+        raise ValueError(f"Expected the selected arm of the sparse {cap}-lock panel")
     if [game["seed"] for game in source[ARM]] != source["seeds"]:
         raise ValueError("Panel games differ from registered seeds")
+    domain = TOP_DOMAIN if matched_top else DOMAIN
+    bounds = TOP_BANDS if matched_top else BANDS
     seeds = []
     for game in source[ARM]:
         eligible = []
@@ -61,17 +68,34 @@ def sample(source, source_sha):
         bands = [
             sorted(
                 (lock for lock in eligible if low <= lock <= high),
-                key=lambda lock: digest(f"{DOMAIN}/{game['seed']}/{lock}".encode()),
+                key=lambda lock: digest(f"{domain}/{game['seed']}/{lock}".encode()),
             )
-            for low, high in BANDS
+            for low, high in bounds
         ]
-        seeds.append(dict(seed=game["seed"], eligible=len(eligible), bands=bands))
-    return dict(
-        source_sha256=source_sha, arm=ARM, horizon=HORIZON, domain=DOMAIN, seeds=seeds
+        group = dict(seed=game["seed"], eligible=len(eligible), bands=bands)
+        if matched_top:
+            group.update(
+                band_eligible=list(map(len, bands)),
+                bands=[band[:TOP_PER_BAND] for band in bands],
+            )
+        seeds.append(group)
+    plan = dict(
+        source_sha256=source_sha, arm=ARM, horizon=HORIZON, domain=domain, seeds=seeds
     )
+    if matched_top:
+        ordered = sorted(
+            source["seeds"], key=lambda seed: digest(f"{domain}/split/{seed}".encode())
+        )
+        midpoint = len(ordered) // 2
+        plan.update(
+            bounds=[list(bound) for bound in bounds],
+            screen_per_band=TOP_PER_BAND,
+            split=dict(discovery=ordered[:midpoint], confirmation=ordered[midpoint:]),
+        )
+    return plan
 
 
-def classes(bot, position, archived_sims):
+def classes(bot, position, archived_sims, *, matched_top=False):
     import tensorflow as tf
 
     from qtris.data.placement_features import MCTS_CANDIDATE_CAPACITY
@@ -128,6 +152,7 @@ def classes(bot, position, archived_sims):
     if result["dead"]:
         return {}, 0
     vectors = {}
+    ranked = []
     (slot_to_action,) = mapped
     for slot, index in slot_to_action.items():
         if not result["gate_mask"][slot] or result["break_mask"][slot]:
@@ -146,9 +171,25 @@ def classes(bot, position, archived_sims):
             native_gate=True,
             native_bank_break=False,
         )
+        if matched_top and candidate["visits"] > 0 and result["pi"][slot] > 0:
+            ranked.append((key, candidate))
         previous = vectors.get(key)
         if previous is None or candidate["visits"] > previous["visits"]:
             vectors[key] = candidate
+    if matched_top:
+        if not ranked:
+            return {}, result["completed_simulations"]
+        key, winner = min(
+            ranked,
+            key=lambda item: (
+                -item[1]["visits"],
+                -item[1]["prior_logit"],
+                _action_order(position.candidates[item[1]["index"]]),
+            ),
+        )
+        return {key: {**winner, "admitted_classes": len(vectors)}}, result[
+            "completed_simulations"
+        ]
     return vectors, result["completed_simulations"]
 
 
@@ -386,6 +427,195 @@ def select(source, plan, checkpoint, device, limit):
     )
 
 
+def top_pair(bots, position, actual, sims, rules, order):
+    from qtris.survival.public_mcts import placement_key, public_world_seeds
+
+    view = position.observation
+    pieces = view.pieces
+    board = tuple(map(int, position.features.board @ COLUMNS))
+    keys = tuple(k for k in actual["keys"] if k != 11)
+    swap = keys[0] == 1
+    pose, _ = landing(board, pieces[int(swap)], keys[swap:], rules)
+    factual = placement_key(pieces, (int(swap), *pose), bots["selected"].footprints)
+    stats = dict(
+        public_world=public_world_seeds(position, 1)[0].hex(),
+        factual_class=factual,
+        order=order,
+        searches={},
+    )
+    winners = {}
+    for name in order:
+        bot = bots["selected" if name == "selected_repeat" else name]
+        vectors, completed = classes(bot, position, sims, matched_top=True)
+        ((key, info),) = vectors.items() if vectors else [(None, None)]
+        winners[name] = key
+        stats["searches"][name] = dict(
+            completed_sims=completed, winner=key, native=info
+        )
+
+    if any(
+        s["completed_sims"] != sims or s["winner"] is None
+        for s in stats["searches"].values()
+    ):
+        return None, dict(**stats, reason="incomplete_or_unadmitted_top_choice")
+    if winners["selected"] != winners["selected_repeat"]:
+        return None, dict(**stats, reason="selected_top_not_reproducible")
+    if winners["selected"] != factual:
+        return None, dict(**stats, reason="selected_top_differs_from_factual")
+    if winners["alternate"] == factual:
+        return None, dict(**stats, reason="same_top_class")
+
+    actions = {}
+    for arm, name in (("actual", "selected"), ("alternative", "alternate")):
+        native = stats["searches"][name]["native"]
+        candidate = position.candidates[native["index"]]
+        action = action_record(board, pieces, view.b2b, view.combo, candidate, rules)
+        actions[arm] = dict(**action, native=native)
+    factual_event = actions["actual"]
+    if (
+        factual_event["board"],
+        factual_event["effect"],
+        factual_event["pieces_after_known"],
+    ) != (actual["board"], actual["effect"], actual["pieces_after"][:6]):
+        raise ValueError(
+            "Reproduced factual class differs from the archived key effects"
+        )
+    factual_event["keys"] = actual["keys"]
+    if physical_effect(factual_event) == physical_effect(actions["alternative"]):
+        return None, dict(**stats, reason="equivalent_afterstate")
+    return dict(
+        public=dict(
+            board=list(board),
+            pieces=list(pieces),
+            bank=view.b2b,
+            combo=view.combo,
+            pending=0,
+            remainder=position.bag_remainders[0],
+        ),
+        actions=actions,
+    ), stats
+
+
+def screen(source, plan, device):
+    from distill_preview import checkpoint_fingerprint
+    from qtris.survival.game import MatchedEnv, PressureLaw
+    from qtris.survival.public_mcts import PublicMCTSController
+    from qtris.training.attack_risk import resolve_checkpoint
+    from visible_survival_follow import restore
+
+    paths = {"selected": CHECKPOINT, "alternate": PROJECTION}
+    fingerprints = {
+        name: checkpoint_fingerprint(resolve_checkpoint(path.resolve()))
+        for name, path in paths.items()
+    }
+    if any(
+        fingerprints[name] != source["checkpoints"][str(path)]
+        for name, path in paths.items()
+    ):
+        raise ValueError("Matched policies must use the archived checkpoint bytes")
+    bots = {
+        name: PublicMCTSController(path, 256, 16, device)
+        for name, path in paths.items()
+    }
+    for bot in bots.values():
+        bot.searcher.cfg.total_attack_credit = True
+        bot.searcher.cfg.pc_prior_bonus = 0.0
+    selected, alternate = bots.values()
+    if (
+        selected.searcher.cfg != alternate.searcher.cfg
+        or selected.return_scale != alternate.return_scale
+    ):
+        raise ValueError("Matched policies require identical search settings")
+
+    rules = shapes_and_kicks()
+    roots, trials = [], []
+    for group, episode in zip(plan["seeds"], source[ARM], strict=True):
+        seed = group["seed"]
+        sampling = {
+            lock: (band, rank)
+            for band, locks in enumerate(group["bands"], 1)
+            for rank, lock in enumerate(locks, 1)
+        }
+        trace = episode["trajectory"]
+        raw = tuple(map(PIECES.index, seed_draws(seed, source["cap"] + 9)))
+        selected.reset()
+        game = MatchedEnv(seed, PressureLaw(), source["cap"])
+        successes = {}
+        restored = cursor = 0
+        for lock in sorted(sampling):
+            prefix = trace[restored : lock - 1]
+            restore(selected, game, prefix, rules)
+            cursor += len(prefix) + sum(
+                e["keys"][0] == 1 and not e["pieces_before"][1] for e in prefix
+            )
+            restored = lock - 1
+            position = selected.collect(game.public())
+            shown = (position.observation.pieces[0], *position.observation.pieces[2:])
+            if shown != raw[cursor : cursor + 6] or position.bag_remainders != (
+                revealed(0, raw[: cursor + 6]),
+            ):
+                raise ValueError("Restored prefix disagrees with the public bag")
+            sims = episode["completed_simulations_by_decision"][lock - 1]
+            band, rank = sampling[lock]
+            order = (
+                ("selected", "alternate")
+                if (rank + band) % 2
+                else ("alternate", "selected")
+            )
+            pair, stats = top_pair(
+                bots,
+                position,
+                trace[lock - 1],
+                sims,
+                rules,
+                (*order, "selected_repeat"),
+            )
+            trial = dict(
+                seed=seed, lock=lock, band=band, rank=rank, archived_sims=sims, **stats
+            )
+            trials.append(trial)
+            if pair is None:
+                continue
+            for event in pair["actions"].values():
+                certify(game, event, pair["public"], raw, cursor, rules)
+            successes[band, rank] = dict(
+                seed=seed, lock=lock, archived_sims=sims, **pair
+            )
+
+        for band in range(1, len(TOP_BANDS) + 1):
+            ranked = sorted(rank for b, rank in successes if b == band)
+            if ranked:
+                roots.append(successes[band, ranked[0]])
+        print(
+            seed,
+            len(sampling),
+            len(successes),
+            sum(root["seed"] == seed for root in roots),
+            flush=True,
+        )
+
+    return dict(
+        source_sha256=plan["source_sha256"],
+        arm=ARM,
+        horizon=HORIZON,
+        split=plan["split"],
+        roots=roots,
+        trials=trials,
+        excluded=dict(Counter(row["reason"] for row in trials if "reason" in row)),
+        eligible=sum(group["eligible"] for group in plan["seeds"]),
+        screened=len(trials),
+        matching_disagreements=sum("reason" not in row for row in trials),
+        profile=dict(
+            fingerprints=fingerprints,
+            device=device,
+            simulations="archived",
+            leaves=16,
+            c_puct=selected.searcher.cfg.c_puct,
+            gamma=selected.searcher.cfg.gamma,
+        ),
+    )
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -394,10 +624,11 @@ def main():
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     parser.add_argument("--device", default="/CPU:0")
     parser.add_argument("--reserve", type=int, default=5)
+    parser.add_argument("--matched-top", action="store_true")
     args = parser.parse_args()
     payload = args.source.read_bytes()
     source = json.loads(payload)
-    plan = sample(source, digest(payload))
+    plan = sample(source, digest(payload), matched_top=args.matched_top)
     receipt = args.source.with_name(args.source.stem + "_verified.json")
     if json.loads(receipt.read_bytes())["source_sha256"] != plan["source_sha256"]:
         raise ValueError("The selected source is missing its independent key audit")
@@ -414,9 +645,14 @@ def main():
         return
     if args.reserve < 1 or json.loads(args.plan.read_bytes()) != plan:
         raise ValueError("Expected the frozen, prescoring input and a positive reserve")
-    candidates = select(source, plan, args.checkpoint, args.device, args.reserve)
+    candidates = (
+        screen(source, plan, args.device)
+        if args.matched_top
+        else select(source, plan, args.checkpoint, args.device, args.reserve)
+    )
     candidates["plan_sha256"] = digest(args.plan.read_bytes())
-    candidates["reserve"] = args.reserve
+    if not args.matched_top:
+        candidates["reserve"] = args.reserve
     save(args.candidates, candidates)
 
 
