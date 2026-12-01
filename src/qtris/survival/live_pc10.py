@@ -207,10 +207,15 @@ def open_live_pc10(
     single_packet_limit=None,
     planner="reference",
     known_zero_garbage=False,
+    protect_high_stack=False,
 ):
     """Use the measured hybrid profile with an optional real episode cap."""
     if known_zero_garbage and single_packet_limit is not None:
         raise ValueError("A zero-garbage game cannot have incoming packets")
+    if protect_high_stack and (not known_zero_garbage or planner != "closed2649"):
+        raise ValueError(
+            "High-stack protection requires known zero garbage and closed2649"
+        )
     diagnostics = require_checkout()
     hybrid, packed, library, openings = _load_planner(diagnostics, planner)
     visible_survival = None
@@ -258,6 +263,7 @@ def open_live_pc10(
         warm_credit_target=12,
         anytime_book=planner == "closed2649",
         visible_survival_library=visible_survival,
+        protect_high_stack=protect_high_stack,
     )
     player = hybrid(fallback, packed, library, options, openings)
     try:

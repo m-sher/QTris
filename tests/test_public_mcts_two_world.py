@@ -42,6 +42,7 @@ def public_mcts_modules(monkeypatch):
             _BUDGET=0.100,
             _OUTPUT_RESERVE=0.003,
             _action_order=lambda candidate: candidate.keys,
+            _fallback_order=lambda candidate: candidate.keys,
             Controller=Controller,
             Decision=namedtuple(
                 "Decision", "candidate reason elapsed coverage missed matched attempted"
@@ -329,5 +330,49 @@ def test_focused_worker_admits_one_native_slot_per_public_class(
         assert decision.candidate is state.candidates[1]
         assert decision.reason == "anytime_mcts"
         assert player.last_completed_simulations == 8
+    finally:
+        player.close()
+
+
+def test_public_exclusion_applies_to_prior_and_exact_fallback(public_mcts_modules):
+    _, anytime = public_mcts_modules
+
+    class Searcher:
+        cfg = SimpleNamespace(num_simulations=0)
+
+        def _net_eval(self, *_inputs):
+            logits = np.zeros((1, 128), dtype=np.float32)
+            logits[0, 0] = 100
+            return logits, np.zeros(1, dtype=np.float32), None
+
+    player = anytime.AnytimePublicMCTSController(
+        Searcher(),
+        1,
+        None,
+        None,
+        device="/CPU:0",
+    )
+    try:
+        state = position()
+        blocked = (state.candidates[0].keys,)
+        start = perf_counter()
+        prior = player.decide_from_position(
+            state,
+            started=start,
+            deadline=start + 0.09,
+            excluded_keys=blocked,
+        )
+        assert prior.reason == "anytime_prior"
+        assert prior.candidate is state.candidates[1]
+        fallback = player.decide_from_position(
+            state,
+            started=start,
+            deadline=start,
+            excluded_keys=blocked,
+        )
+        assert fallback.reason == "keep"
+        assert fallback.candidate is state.candidates[1]
+        baseline = player.decide_from_position(state, started=start, deadline=start)
+        assert baseline.candidate is state.candidates[0]
     finally:
         player.close()
