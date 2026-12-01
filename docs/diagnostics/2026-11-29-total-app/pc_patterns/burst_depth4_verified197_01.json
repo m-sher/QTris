@@ -1,0 +1,17 @@
+{
+  "catalog_sha256": "468f09541eca8812048dcc2ef0e92d06265322b69cc88170249ee8feb804f0bb",
+  "confirmation_sha256": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+  "development_seeds": 24,
+  "confirmation_seeds": 16,
+  "development_core_keys": 931,
+  "scalar": {
+    "hold_compatible": 208695,
+    "prefix_records": 5142,
+    "suffix_records": 203553,
+    "anchors_with_suffix": 389
+  },
+  "core": {
+    "active": 300,
+    "occupied_hold": 300
+  }
+}
