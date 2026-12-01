@@ -53,6 +53,7 @@ spends and their eventual games were:
 The first physical divergences at those seeds were locks 30, 61, 33
 and 37. From-reset outcomes measure the whole timed policies. They leave
 the spending effect at any identical starting position unresolved.
+[Matched continuations at all four activations](pressure-surge-activated.md)
 
 Seed `1401139080` established the 512-lock individual record for this
 pressure law with 495 generated attack plus 157 payable bank in 512
