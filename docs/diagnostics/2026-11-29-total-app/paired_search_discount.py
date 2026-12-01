@@ -16,13 +16,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("references", type=Path, nargs="+")
-    parser.add_argument("--parameter", choices=("gamma", "c_puct"), default="gamma")
-    args = parser.parse_args()
-    arms = (
-        [("gamma_097", 0.97), ("gamma_100", 1.0)]
-        if args.parameter == "gamma"
-        else [("puct_15", 1.5), ("puct_30", 3.0)]
+    parser.add_argument(
+        "--parameter", choices=("gamma", "c_puct", "fpu"), default="gamma"
     )
+    args = parser.parse_args()
+    arms = {
+        "gamma": [("gamma_097", 0.97), ("gamma_100", 1.0)],
+        "c_puct": [("puct_15", 1.5), ("puct_30", 3.0)],
+        "fpu": [("fpu_04", 0.4), ("fpu_0", 0.0)],
+    }[args.parameter]
     if args.output.exists():
         parser.error("Choose a fresh output")
     reports = [json.loads(p.read_bytes()) for p in args.references]
