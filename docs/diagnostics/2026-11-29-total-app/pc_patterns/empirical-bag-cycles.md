@@ -62,6 +62,34 @@ and unrecorded routes. These counts measure maintaining the maximum
 cycle pattern from the specified boundary. They do not estimate the
 probability that a live player can earn 1.2 APP.
 
+## Coverage on recorded games held out of the repertoire
+
+The scan checked every optimal recurrent state, including states outside
+the example periods. It used all 13,445 actual selected-arm locks on 32
+seeds disjoint from the 24 repertoire seeds. The denominator includes 133
+played locks from the one game that ended in death. At each mature lock,
+the match required all 40 rows, the held piece, combo and the observed
+bag phase. The graph then used only the active piece and five public
+previews. An alternative required a different afterstate or scoring
+effect, with the resulting hold included in the comparison.
+
+| Optimal recurrent graph | Matching states | Measure | 1 draw | 2 draws | 3 draws | 4 draws | 5 draws | 6 draws |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recorded orientations | 64 | Any supported first action | 19 | 7 | 2 | 1 | 0 | 0 |
+| Recorded orientations | 64 | Supported alternative to the played action | 4 | 0 | 0 | 0 | 0 | 0 |
+| Including reflections | 112 | Any supported first action | 51 | 18 | 5 | 1 | 0 | 0 |
+| Including reflections | 112 | Supported alternative to the played action | 21 | 3 | 0 | 0 | 0 | 0 |
+
+The integer optimality certificate gives 213 recurrent nodes and 223
+edges in recorded orientation, and 476 nodes and 588 edges with
+reflections. All 171 distinct mirrored source actions used by the latter
+had exact native keys and independent movement and scoring checks. An
+independent scan replayed all selected keys and obtained the same counts
+using the reset seed only to check the public bag ledger. Neither graph
+supported even one five-draw continuation. The transfer result applies
+to exact peak play on this frozen repertoire.
+[Coverage receipt](empirical_peak_coverage01.json)
+
 ## Reproduction
 
 From the repository root, with the project environment and SciPy 1.17.1,
@@ -73,6 +101,8 @@ periods and the two finite 512-lock witnesses.
 P=docs/diagnostics/2026-11-29-total-app/pc_patterns
 uv run --with 'scipy==1.17.1' python "$P/empirical_bag_cycles.py" \
   "$P/empirical_bag_cycles_supply01.json.gz" --verify
+uv run --with 'scipy==1.17.1' python "$P/empirical_peak_coverage.py" \
+  "$P/empirical_bag_cycles_supply01.json.gz" /tmp/qtris-empirical-peak-coverage.json
 ```
 
 [Machine-readable witnesses and certificates](empirical_bag_cycles_supply01.json.gz)

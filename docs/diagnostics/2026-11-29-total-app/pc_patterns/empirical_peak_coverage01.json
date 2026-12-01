@@ -1,0 +1,229 @@
+{
+  "cycle_sha256": "068e653ae2c149186b5c1acdf745aaedca837a000fd400fdbc08811e11770a54",
+  "certificates": {
+    "as_played": {
+      "recurrent_nodes": 213,
+      "recurrent_edges": 223,
+      "mirrored_actions_verified": 0
+    },
+    "with_reflections": {
+      "recurrent_nodes": 476,
+      "recurrent_edges": 588,
+      "mirrored_actions_verified": 171
+    }
+  },
+  "panels": {
+    "fork_projection_fresh512_08": {
+      "sha256": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+      "seeds": [
+        1551507708,
+        40627515,
+        684084007,
+        1912957612,
+        2079749076,
+        1160623388,
+        109279617,
+        892722732
+      ],
+      "graphs": {
+        "as_played": {
+          "counts": {
+            "alternative_1": 1,
+            "alternative_2": 0,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 4096,
+            "state": 17,
+            "supported_1": 5,
+            "supported_2": 2,
+            "supported_3": 0,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        },
+        "with_reflections": {
+          "counts": {
+            "alternative_1": 6,
+            "alternative_2": 1,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 4096,
+            "state": 29,
+            "supported_1": 14,
+            "supported_2": 7,
+            "supported_3": 2,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        }
+      }
+    },
+    "sparse_projection_192_08": {
+      "sha256": "033ed00545dfda9636bb19020f25f731904a3a2726b1994dab133c756c581ff9",
+      "seeds": [
+        305331097,
+        597256912,
+        1317894130,
+        1017309017,
+        1556728509,
+        729872747,
+        1220934197,
+        2007231871
+      ],
+      "graphs": {
+        "as_played": {
+          "counts": {
+            "alternative_1": 0,
+            "alternative_2": 0,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 1536,
+            "state": 0,
+            "supported_1": 0,
+            "supported_2": 0,
+            "supported_3": 0,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        },
+        "with_reflections": {
+          "counts": {
+            "alternative_1": 1,
+            "alternative_2": 0,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 1536,
+            "state": 7,
+            "supported_1": 3,
+            "supported_2": 1,
+            "supported_3": 0,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        }
+      }
+    },
+    "sparse_projection_512_08": {
+      "sha256": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+      "seeds": [
+        406502221,
+        826873563,
+        1291355251,
+        927604299,
+        1663830140,
+        16135813,
+        2106476123,
+        1148299355
+      ],
+      "graphs": {
+        "as_played": {
+          "counts": {
+            "alternative_1": 0,
+            "alternative_2": 0,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 4096,
+            "state": 28,
+            "supported_1": 7,
+            "supported_2": 3,
+            "supported_3": 2,
+            "supported_4": 1,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        },
+        "with_reflections": {
+          "counts": {
+            "alternative_1": 7,
+            "alternative_2": 1,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 4096,
+            "state": 46,
+            "supported_1": 18,
+            "supported_2": 4,
+            "supported_3": 2,
+            "supported_4": 1,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        }
+      }
+    },
+    "live_fork_weighted_fresh512_08": {
+      "sha256": "d8abd9480dfa5cbc52bca85c0dda387d2621db634fb39e8bf27d696e8a892d35",
+      "seeds": [
+        791226076,
+        1745832058,
+        1352000169,
+        1107729893,
+        198468633,
+        2107159438,
+        1753683135,
+        626294333
+      ],
+      "graphs": {
+        "as_played": {
+          "counts": {
+            "alternative_1": 3,
+            "alternative_2": 0,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 3717,
+            "state": 19,
+            "supported_1": 7,
+            "supported_2": 2,
+            "supported_3": 0,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        },
+        "with_reflections": {
+          "counts": {
+            "alternative_1": 7,
+            "alternative_2": 1,
+            "alternative_3": 0,
+            "alternative_4": 0,
+            "alternative_5": 0,
+            "alternative_6": 0,
+            "locks": 3717,
+            "state": 30,
+            "supported_1": 16,
+            "supported_2": 6,
+            "supported_3": 1,
+            "supported_4": 0,
+            "supported_5": 0,
+            "supported_6": 0
+          },
+          "alternative_prefixes": []
+        }
+      }
+    }
+  }
+}
