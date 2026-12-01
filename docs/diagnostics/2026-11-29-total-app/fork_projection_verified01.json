@@ -1,0 +1,442 @@
+{
+  "reports": [
+    {
+      "file": "fork_projection_dev08.json",
+      "sha256": "1d0b9a114db2b69f24d8c4f89564108a1b1dbc8acc8c2f4caa222b1bbdeee219",
+      "totals": {
+        "locks": 1536,
+        "generated": 1260,
+        "payable": 398,
+        "productive": 1259,
+        "combo_uplift": 40,
+        "breaks": 0,
+        "deaths": 0,
+        "misses": 0,
+        "total_app": 1.0794270833333333
+      },
+      "returns_to_empty": {
+        "first": {
+          "segments": 8,
+          "locks": 80,
+          "generated": 65,
+          "bank_change": 0
+        },
+        "10": {
+          "segments": 59,
+          "locks": 590,
+          "generated": 558,
+          "bank_change": 172
+        },
+        "30": {
+          "segments": 1,
+          "locks": 30,
+          "generated": 22,
+          "bank_change": 7
+        },
+        "80": {
+          "segments": 3,
+          "locks": 240,
+          "generated": 185,
+          "bank_change": 66
+        },
+        "unfinished": {
+          "segments": 8,
+          "locks": 151,
+          "generated": 93,
+          "bank_change": 34
+        },
+        "40": {
+          "segments": 1,
+          "locks": 40,
+          "generated": 28,
+          "bank_change": 11
+        },
+        "45": {
+          "segments": 4,
+          "locks": 180,
+          "generated": 128,
+          "bank_change": 48
+        },
+        "15": {
+          "segments": 2,
+          "locks": 30,
+          "generated": 26,
+          "bank_change": 9
+        },
+        "55": {
+          "segments": 1,
+          "locks": 55,
+          "generated": 48,
+          "bank_change": 15
+        },
+        "50": {
+          "segments": 1,
+          "locks": 50,
+          "generated": 38,
+          "bank_change": 13
+        },
+        "20": {
+          "segments": 1,
+          "locks": 20,
+          "generated": 18,
+          "bank_change": 5
+        },
+        "35": {
+          "segments": 2,
+          "locks": 70,
+          "generated": 51,
+          "bank_change": 18
+        }
+      },
+      "games": [
+        {
+          "seed": 1975973,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 118,
+            "predicted_reveal": 73
+          },
+          "generated": 154,
+          "payable": 51,
+          "productive": 154,
+          "combo_uplift": 5,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 915569661,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 120,
+            "predicted_reveal": 71
+          },
+          "generated": 135,
+          "payable": 45,
+          "productive": 135,
+          "combo_uplift": 1,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1961993348,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "predicted_reveal": 78,
+            "changed_reveal": 113
+          },
+          "generated": 169,
+          "payable": 50,
+          "productive": 169,
+          "combo_uplift": 4,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 465936900,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 122,
+            "predicted_reveal": 69
+          },
+          "generated": 161,
+          "payable": 50,
+          "productive": 161,
+          "combo_uplift": 6,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1193463149,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 127,
+            "predicted_reveal": 64
+          },
+          "generated": 150,
+          "payable": 48,
+          "productive": 150,
+          "combo_uplift": 3,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1928213415,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 125,
+            "predicted_reveal": 66
+          },
+          "generated": 178,
+          "payable": 50,
+          "productive": 178,
+          "combo_uplift": 7,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1956974593,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 119,
+            "predicted_reveal": 72
+          },
+          "generated": 167,
+          "payable": 54,
+          "productive": 167,
+          "combo_uplift": 9,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 404752516,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 125,
+            "predicted_reveal": 66
+          },
+          "generated": 146,
+          "payable": 50,
+          "productive": 145,
+          "combo_uplift": 5,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        }
+      ]
+    },
+    {
+      "file": "fork_projection_rep08.json",
+      "sha256": "eed896ce87493cc8fa4e74b214b526baa5fee0dcfa77d57faf25b5a348aa4e2d",
+      "totals": {
+        "locks": 1536,
+        "generated": 1236,
+        "payable": 402,
+        "productive": 1236,
+        "combo_uplift": 36,
+        "breaks": 0,
+        "deaths": 0,
+        "misses": 0,
+        "total_app": 1.06640625
+      },
+      "returns_to_empty": {
+        "unfinished": {
+          "segments": 8,
+          "locks": 271,
+          "generated": 173,
+          "bank_change": 63
+        },
+        "first": {
+          "segments": 7,
+          "locks": 120,
+          "generated": 95,
+          "bank_change": 16
+        },
+        "10": {
+          "segments": 47,
+          "locks": 470,
+          "generated": 467,
+          "bank_change": 144
+        },
+        "35": {
+          "segments": 2,
+          "locks": 70,
+          "generated": 49,
+          "bank_change": 16
+        },
+        "75": {
+          "segments": 1,
+          "locks": 75,
+          "generated": 53,
+          "bank_change": 21
+        },
+        "15": {
+          "segments": 1,
+          "locks": 15,
+          "generated": 12,
+          "bank_change": 4
+        },
+        "40": {
+          "segments": 2,
+          "locks": 80,
+          "generated": 60,
+          "bank_change": 21
+        },
+        "30": {
+          "segments": 3,
+          "locks": 90,
+          "generated": 63,
+          "bank_change": 27
+        },
+        "25": {
+          "segments": 3,
+          "locks": 75,
+          "generated": 56,
+          "bank_change": 22
+        },
+        "60": {
+          "segments": 2,
+          "locks": 120,
+          "generated": 90,
+          "bank_change": 31
+        },
+        "45": {
+          "segments": 1,
+          "locks": 45,
+          "generated": 36,
+          "bank_change": 12
+        },
+        "105": {
+          "segments": 1,
+          "locks": 105,
+          "generated": 82,
+          "bank_change": 25
+        }
+      },
+      "games": [
+        {
+          "seed": 949150041,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "predicted_reveal": 76,
+            "changed_reveal": 115
+          },
+          "generated": 137,
+          "payable": 49,
+          "productive": 137,
+          "combo_uplift": 0,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 710661980,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 118,
+            "predicted_reveal": 73
+          },
+          "generated": 152,
+          "payable": 51,
+          "productive": 152,
+          "combo_uplift": 2,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1988729525,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "predicted_reveal": 73,
+            "changed_reveal": 118
+          },
+          "generated": 157,
+          "payable": 51,
+          "productive": 157,
+          "combo_uplift": 6,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1145745874,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 117,
+            "predicted_reveal": 74
+          },
+          "generated": 156,
+          "payable": 48,
+          "productive": 156,
+          "combo_uplift": 3,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 283525261,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 116,
+            "predicted_reveal": 75
+          },
+          "generated": 162,
+          "payable": 51,
+          "productive": 162,
+          "combo_uplift": 9,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 1502492344,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 118,
+            "predicted_reveal": 73
+          },
+          "generated": 160,
+          "payable": 51,
+          "productive": 160,
+          "combo_uplift": 3,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 487023596,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 128,
+            "predicted_reveal": 63
+          },
+          "generated": 146,
+          "payable": 47,
+          "productive": 146,
+          "combo_uplift": 1,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        },
+        {
+          "seed": 262819406,
+          "locks": 192,
+          "forecast": {
+            "updates": 191,
+            "changed_reveal": 130,
+            "predicted_reveal": 61
+          },
+          "generated": 166,
+          "payable": 54,
+          "productive": 166,
+          "combo_uplift": 12,
+          "breaks": 0,
+          "deaths": 0,
+          "misses": 0
+        }
+      ]
+    }
+  ]
+}

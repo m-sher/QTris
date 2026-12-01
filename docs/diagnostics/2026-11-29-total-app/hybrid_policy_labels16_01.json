@@ -1,0 +1,234 @@
+{
+  "format": "qtris-public-mcts-trace-labels-v1",
+  "sources": [
+    {
+      "path": "docs/diagnostics/2026-11-29-total-app/public_finish_salvage_long512_08.json",
+      "sha256": "1c762ff16dcb0171b01f89121b2664d889b36185e0191535c079f0daa846f716",
+      "profile": {
+        "checkpoint": "checkpoints/survival_sold_pc18_distill_01",
+        "checkpoint_sha256": {
+          "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+          "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+          "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+        },
+        "sims": 256,
+        "leaves": 16,
+        "device": "GPU",
+        "determinization": null,
+        "enforce_deadline": true,
+        "total_attack_credit": true,
+        "anytime": true,
+        "search_budget_ms": null,
+        "controller": "public closed-book PC10 with anytime QTris MCTS fallback",
+        "book_sha256": "7864c92c7f43285b83fa465a6502facfe9124d8a87499fdecb25b7bc50e9b9a2",
+        "overlay_sha256": "2a6f3ed88c2946215a54b876412761c3155c6ac88126afd603a32894d8b1a587",
+        "opening_table_sha256": "37509dd7e3f5ba360fa7c7cd7e8528944d4c11d5554f322130875a2d62e79676",
+        "repair_library_sha256": "68f56b195fbf77dd9b37dc75c7a99912ad3e10a53af87e14c7dd203b787bfb60",
+        "salvage_library_sha256": "f626782bc7e8ee6b50016a7b8b0f29f9cc7e67d4fe7146a27d1c5f9b4963060a",
+        "fallback_finish": true,
+        "prefetch_forced_exit": true,
+        "fallback_ms": 88.0,
+        "planner_ms": 82,
+        "decision_ms": 94,
+        "pc_prior_bonus": 0.0,
+        "warm_credit_target": 12,
+        "worlds": null,
+        "root_halving_candidates": null,
+        "hybrid_leaf_value_sha256": null,
+        "static_pc_leaf": null,
+        "target_repair": null
+      },
+      "coverage": {
+        "sampled_roots": 4096,
+        "exact_key": 4096,
+        "legal_candidate_slots": 200686,
+        "admitted_classes": 194161,
+        "forced_keep": 0,
+        "single_or_no_keep": 0,
+        "unverified_search_selection": 1,
+        "selected_not_admissible_or_unmapped": 0,
+        "one_hot_policy_rows": 4095
+      },
+      "episode_seeds": [
+        266817941,
+        470066858,
+        500198114,
+        701979977,
+        937950368,
+        1438986870,
+        1608695232,
+        1992980595
+      ]
+    },
+    {
+      "path": "docs/diagnostics/2026-11-29-total-app/public_finish_salvage_replication_08.json",
+      "sha256": "e038e23e7336bc39eef0e3fe759455c263e16d02735ee8865874cfe94c7dbacb",
+      "profile": {
+        "checkpoint": "checkpoints/survival_sold_pc18_distill_01",
+        "checkpoint_sha256": {
+          "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+          "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+          "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+        },
+        "sims": 256,
+        "leaves": 16,
+        "device": "GPU",
+        "determinization": null,
+        "enforce_deadline": true,
+        "total_attack_credit": true,
+        "anytime": true,
+        "search_budget_ms": null,
+        "controller": "public closed-book PC10 with anytime QTris MCTS fallback",
+        "book_sha256": "7864c92c7f43285b83fa465a6502facfe9124d8a87499fdecb25b7bc50e9b9a2",
+        "overlay_sha256": "2a6f3ed88c2946215a54b876412761c3155c6ac88126afd603a32894d8b1a587",
+        "opening_table_sha256": "37509dd7e3f5ba360fa7c7cd7e8528944d4c11d5554f322130875a2d62e79676",
+        "repair_library_sha256": "68f56b195fbf77dd9b37dc75c7a99912ad3e10a53af87e14c7dd203b787bfb60",
+        "salvage_library_sha256": "f626782bc7e8ee6b50016a7b8b0f29f9cc7e67d4fe7146a27d1c5f9b4963060a",
+        "fallback_finish": true,
+        "prefetch_forced_exit": true,
+        "fallback_ms": 88.0,
+        "planner_ms": 82,
+        "decision_ms": 94,
+        "pc_prior_bonus": 0.0,
+        "warm_credit_target": 12,
+        "worlds": null,
+        "root_halving_candidates": null,
+        "hybrid_leaf_value_sha256": null,
+        "static_pc_leaf": null,
+        "target_repair": null
+      },
+      "coverage": {
+        "sampled_roots": 1536,
+        "exact_key": 1536,
+        "legal_candidate_slots": 75273,
+        "admitted_classes": 72859,
+        "forced_keep": 0,
+        "single_or_no_keep": 0,
+        "unverified_search_selection": 0,
+        "selected_not_admissible_or_unmapped": 0,
+        "one_hot_policy_rows": 1536
+      },
+      "episode_seeds": [
+        148935909,
+        620125470,
+        794761747,
+        949909004,
+        1141325040,
+        1213156475,
+        1341181886,
+        1946235240
+      ]
+    }
+  ],
+  "include_hybrid": true,
+  "reserved_seeds": [
+    1975973,
+    111650951,
+    142711992,
+    175187614,
+    262819406,
+    264105543,
+    283525261,
+    404752516,
+    465936900,
+    487023596,
+    710661980,
+    713490333,
+    915569661,
+    949150041,
+    1022328764,
+    1145745874,
+    1193463149,
+    1502492344,
+    1598700229,
+    1928213415,
+    1956974593,
+    1961993348,
+    1988729525,
+    2087594791
+  ],
+  "horizons": [
+    16,
+    48,
+    96
+  ],
+  "gamma": 0.99,
+  "split_codes": {
+    "diagnostic": 0,
+    "train": 1,
+    "validation": 2
+  },
+  "target": "root-inclusive discounted generated attack plus per-lock net payable change; death forfeits payable",
+  "value_censoring": "resolved at a complete horizon or actual death; incomplete cap or interruption masked",
+  "splits": {
+    "diagnostic": {
+      "seeds": [],
+      "rows": 0,
+      "selected_policy_rows": 0,
+      "visit_policy_rows": 0,
+      "resolved_value_rows": [
+        0,
+        0,
+        0
+      ],
+      "resolved_search_only_value_rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    "train": {
+      "seeds": [
+        148935909,
+        266817941,
+        470066858,
+        620125470,
+        794761747,
+        937950368,
+        949909004,
+        1141325040,
+        1213156475,
+        1341181886,
+        1438986870,
+        1608695232,
+        1946235240,
+        1992980595
+      ],
+      "rows": 4608,
+      "selected_policy_rows": 4607,
+      "visit_policy_rows": 0,
+      "resolved_value_rows": [
+        4398,
+        3950,
+        3278
+      ],
+      "resolved_search_only_value_rows": [
+        2183,
+        1076,
+        311
+      ]
+    },
+    "validation": {
+      "seeds": [
+        500198114,
+        701979977
+      ],
+      "rows": 1024,
+      "selected_policy_rows": 1024,
+      "visit_policy_rows": 0,
+      "resolved_value_rows": [
+        994,
+        930,
+        834
+      ],
+      "resolved_search_only_value_rows": [
+        638,
+        415,
+        284
+      ]
+    }
+  },
+  "comparisons": [],
+  "usage": "learned prior and value. Exact gameplay gates and held-out evaluation are separate",
+  "sha256": "ce39d841dfa5389107c8f59bbe6c6e848246b2493ecdadde24fd66a120b037c3"
+}
