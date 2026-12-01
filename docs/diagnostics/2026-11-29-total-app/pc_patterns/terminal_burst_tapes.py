@@ -38,22 +38,30 @@ def selected_entries(game, first_only):
     return game["entries"][:1] if first_only else game["entries"]
 
 
-def queried_words(atlas, cohort, first_only):
-    lengths = {len(s) for s in atlas["targets"]}
+def needed_suffix_words(lengths, positions):
     words = defaultdict(set)
-    for games in cohort["arms"].values():
-        for game in games:
-            for root in selected_entries(game, first_only):
-                raw = tuple(root["raw"])
-                for n in lengths:
-                    pos = len(raw) - n
-                    if pos < 0:
-                        continue
-                    for hand in {root["hold"], *raw[:pos]}:
-                        for word, _, _ in suffix_plays(raw[pos:], hand):
-                            for k in range(1, n + 1):
-                                words[k].add(word[-k:])
+    for raw, reserve in positions:
+        for n in lengths:
+            pos = len(raw) - n
+            if pos < 0:
+                continue
+            for hand in {reserve, *raw[:pos]}:
+                for word, _, _ in suffix_plays(raw[pos:], hand):
+                    for k in range(1, n + 1):
+                        words[k].add(word[-k:])
     return words
+
+
+def queried_words(atlas, cohort, first_only):
+    return needed_suffix_words(
+        {len(s) for s in atlas["targets"]},
+        (
+            (tuple(root["raw"]), root["hold"])
+            for games in cohort["arms"].values()
+            for game in games
+            for root in selected_entries(game, first_only)
+        ),
+    )
 
 
 def build_index(atlas, wanted=None):
@@ -90,18 +98,33 @@ def build_index(atlas, wanted=None):
     return groups, counts
 
 
-def solve(index, helper, word, hold, origin=0):
+def solve(
+    index,
+    helper,
+    word,
+    hold,
+    origin=0,
+    *,
+    desired_hold=None,
+    incoming_combo=-1,
+    desired_combo=None,
+):
     best = None
     best_value = 12
     for n, words in index.items():
         pos = len(word) - n
         if pos < 0:
             continue
+        ending_combo = n - 1 if pos else incoming_combo + n
+        if desired_combo is not None and ending_combo != desired_combo:
+            continue
         available = stock((hold, *word[:pos]))
         for pre_hand in sorted({hold, *word[:pos]}):
             inv = available - unit(pre_hand)
             options = suffix_plays(word[pos:], pre_hand)
             for suffix, swaps, end_hold in options:
+                if desired_hold is not None and end_hold != desired_hold:
+                    continue
                 for value, target, path, seq in words.get(suffix, ()):
                     if value <= best_value:
                         break
