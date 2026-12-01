@@ -1,0 +1,3811 @@
+{
+  "source_sha256": "f71c36eb00d9e3fb6ee6d3c3b81a3d8b5527765eb2efc8734be49e52ff1cf319",
+  "cases": [
+    {
+      "seed": 465936900,
+      "lock": 173,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.5069140012637945,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            9,
+            3,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 173,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.5157029997208156,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 163,
+        "payable": 0,
+        "keys": [
+          [
+            9,
+            3,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 163,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 173,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.461733998847194,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 163,
+        "payable": 0,
+        "keys": [
+          [
+            9,
+            3,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 163,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 174,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.348681999341352,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            6,
+            5,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            9,
+            7,
+            7,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            8,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 174,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 5.877411000255961,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            5,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 174,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.9864870013843756,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            5,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 165,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            6,
+            9,
+            8,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 175,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.483634000076563,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            2,
+            2,
+            6,
+            9,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            9,
+            7,
+            7,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 175,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.49236399961228,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            2,
+            6,
+            9,
+            7,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 175,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.8596790000156034,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            2,
+            6,
+            9,
+            7,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 176,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 2.986356999826967,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 176,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.7464880006155,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 176,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.7310980005713645,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 177,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.4683129997574724,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            9,
+            8,
+            6,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 177,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.38465200002247,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 163,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 177,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.315670999654685,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 178,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.071228000408155,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            9,
+            8,
+            6,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            9,
+            8,
+            6,
+            6,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 178,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.011836000951007,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            5,
+            2,
+            6,
+            9,
+            8,
+            6,
+            6,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 178,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.2500409997737734,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 2,
+        "generated": 164,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 179,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 4.004273001555703,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            3,
+            3,
+            8,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            7,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 118,
+        "payable": 39,
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            9,
+            8,
+            6,
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 179,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 5.228240999713307,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            3,
+            8,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ],
+          [
+            5,
+            2,
+            6,
+            9,
+            8,
+            6,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 179,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 5.497946000105003,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            3,
+            8,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            9,
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 180,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.0604879993916256,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            7,
+            3,
+            7,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            7,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 180,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.5709160001715645,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 161,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 161,
+        "payable": 0,
+        "keys": [
+          [
+            10
+          ],
+          [
+            1,
+            2,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 180,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.2334600000467617,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 161,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            2,
+            7,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 181,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 12,
+      "ms": 3.569185999367619,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            5,
+            6,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            1,
+            2,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            7,
+            3,
+            7,
+            10
+          ],
+          [
+            8,
+            7,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 181,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.9966509993973887,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            5,
+            6,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 156,
+        "payable": 0,
+        "keys": [
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            5,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 181,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 4.055673000038951,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            5,
+            6,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 161,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            7,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 182,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 13,
+      "ms": 3.4765590007737046,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            2,
+            7,
+            5,
+            8,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            5,
+            7,
+            10
+          ],
+          [
+            1,
+            7,
+            3,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            2,
+            6,
+            7,
+            10
+          ],
+          [
+            1,
+            2,
+            8,
+            7,
+            8,
+            4,
+            7,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 182,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.79822800096008,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            5,
+            8,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 182,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.8592000000789994,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            2,
+            7,
+            5,
+            8,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 183,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 15,
+      "ms": 2.8775449991371715,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            3,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            8,
+            7,
+            10
+          ],
+          [
+            7,
+            7,
+            6,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            5,
+            7,
+            10
+          ],
+          [
+            1,
+            7,
+            6,
+            4,
+            10
+          ],
+          [
+            7,
+            6,
+            8,
+            8,
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 183,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.327821999846492,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 157,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 183,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 3.314431000035256,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 160,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 184,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 1421,
+      "ms": 154.35994200015557,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            7,
+            6,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            8,
+            7,
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            6,
+            2,
+            10
+          ],
+          [
+            5,
+            8,
+            6,
+            8,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            6,
+            3,
+            10
+          ],
+          [
+            6,
+            6,
+            4,
+            7,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            6,
+            4,
+            6,
+            6,
+            6,
+            5,
+            10
+          ],
+          [
+            8,
+            3,
+            7,
+            7,
+            10
+          ],
+          [
+            6,
+            9,
+            6,
+            8,
+            4,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 184,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.3901380011229776,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            5,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            10
+          ],
+          [
+            4,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            4,
+            7,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 184,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 4.3275269999867305,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            2,
+            7,
+            10
+          ],
+          [
+            1,
+            5,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 185,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 1176,
+      "ms": 110.25238900037948,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            7,
+            6,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            8,
+            7,
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            6,
+            2,
+            10
+          ],
+          [
+            5,
+            8,
+            6,
+            8,
+            6,
+            10
+          ],
+          [
+            3,
+            8,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            7,
+            6,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            8,
+            7,
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            6,
+            2,
+            10
+          ],
+          [
+            5,
+            8,
+            6,
+            8,
+            6,
+            10
+          ],
+          [
+            3,
+            8,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 185,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 3.098028000749764,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            5,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            10
+          ],
+          [
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 185,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 2.8710249989671865,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            3,
+            8,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            5,
+            10
+          ],
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            3,
+            3,
+            10
+          ],
+          [
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 186,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 136,
+      "ms": 18.452890999469673,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            1,
+            6,
+            7,
+            8,
+            8,
+            2,
+            6,
+            6,
+            5,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            7,
+            7,
+            10
+          ],
+          [
+            5,
+            6,
+            6,
+            7,
+            4,
+            6,
+            10
+          ],
+          [
+            5,
+            7,
+            7,
+            4,
+            8,
+            10
+          ],
+          [
+            3,
+            6,
+            10
+          ],
+          [
+            8,
+            6,
+            8,
+            6,
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 0,
+        "generated": 117,
+        "payable": 38,
+        "keys": [
+          [
+            7,
+            6,
+            10
+          ],
+          [
+            1,
+            3,
+            7,
+            8,
+            7,
+            4,
+            10
+          ],
+          [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            8,
+            3,
+            10
+          ],
+          [
+            5,
+            7,
+            8,
+            6,
+            4,
+            10
+          ],
+          [
+            3,
+            8,
+            6,
+            10
+          ],
+          [
+            3,
+            8,
+            6,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 186,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 12,
+      "ms": 2.965456000310951,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            7,
+            8,
+            8,
+            2,
+            6,
+            6,
+            5,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            9,
+            3,
+            7,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 157,
+        "payable": 0,
+        "keys": [
+          [
+            3,
+            6,
+            10
+          ],
+          [
+            1,
+            6,
+            7,
+            8,
+            8,
+            4,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            7,
+            7,
+            10
+          ],
+          [
+            7,
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 186,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 12,
+      "ms": 2.7297230008116458,
+      "factual_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            7,
+            8,
+            8,
+            2,
+            6,
+            6,
+            5,
+            10
+          ],
+          [
+            1,
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            9,
+            3,
+            7,
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 162,
+        "payable": 0,
+        "keys": [
+          [
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            1,
+            4,
+            7,
+            10
+          ],
+          [
+            3,
+            3,
+            6,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 187,
+      "horizon": 6,
+      "preserve": true,
+      "nodes": 518,
+      "ms": 56.425638000291656,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 187,
+      "horizon": 6,
+      "preserve": "first",
+      "nodes": 518,
+      "ms": 51.87100399962219,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 187,
+      "horizon": 6,
+      "preserve": false,
+      "nodes": 501,
+      "ms": 40.58137500032899,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "witness",
+        "breaks": 1,
+        "generated": 158,
+        "payable": 0,
+        "keys": [
+          [
+            1,
+            6,
+            4,
+            7,
+            7,
+            2,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            6,
+            4,
+            10
+          ],
+          [
+            9,
+            3,
+            7,
+            10
+          ],
+          [
+            10
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 188,
+      "horizon": 5,
+      "preserve": true,
+      "nodes": 495,
+      "ms": 40.47254600118322,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 188,
+      "horizon": 5,
+      "preserve": "first",
+      "nodes": 495,
+      "ms": 37.11788600048749,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 188,
+      "horizon": 5,
+      "preserve": false,
+      "nodes": 495,
+      "ms": 36.75113999997848,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 189,
+      "horizon": 4,
+      "preserve": true,
+      "nodes": 67,
+      "ms": 5.127860000357032,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 189,
+      "horizon": 4,
+      "preserve": "first",
+      "nodes": 67,
+      "ms": 4.688611999881687,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 189,
+      "horizon": 4,
+      "preserve": false,
+      "nodes": 67,
+      "ms": 5.216831001234823,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 190,
+      "horizon": 3,
+      "preserve": true,
+      "nodes": 66,
+      "ms": 6.334813999274047,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 190,
+      "horizon": 3,
+      "preserve": "first",
+      "nodes": 66,
+      "ms": 8.103584999844315,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 190,
+      "horizon": 3,
+      "preserve": false,
+      "nodes": 66,
+      "ms": 7.004539000263321,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 191,
+      "horizon": 2,
+      "preserve": true,
+      "nodes": 3,
+      "ms": 0.2324739998584846,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 191,
+      "horizon": 2,
+      "preserve": "first",
+      "nodes": 3,
+      "ms": 0.3487049998511793,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 191,
+      "horizon": 2,
+      "preserve": false,
+      "nodes": 3,
+      "ms": 0.24835400108713657,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 192,
+      "horizon": 1,
+      "preserve": true,
+      "nodes": 2,
+      "ms": 0.3287250001449138,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 192,
+      "horizon": 1,
+      "preserve": "first",
+      "nodes": 2,
+      "ms": 0.11319199984427541,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    },
+    {
+      "seed": 465936900,
+      "lock": 192,
+      "horizon": 1,
+      "preserve": false,
+      "nodes": 2,
+      "ms": 0.14627199925598688,
+      "factual_first": {
+        "status": "no_path"
+      },
+      "free_first": {
+        "status": "no_path"
+      }
+    }
+  ]
+}

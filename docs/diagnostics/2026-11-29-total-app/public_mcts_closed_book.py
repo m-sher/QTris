@@ -239,6 +239,7 @@ class ClosedBookMCTS:
         self.pc5 = None
         self.salvage_factory = salvage_factory
         self.salvage = None
+        self.warm_surplus = None
         self.entry_utility = None
         self.hint_packed = hint_packed
         self.hint_planner = None
@@ -247,7 +248,7 @@ class ClosedBookMCTS:
 
     def close(self):
         self._salvage_context.close()
-        self.salvage = self.entry_utility = self.hint_planner = None
+        self.warm_surplus = self.salvage = self.entry_utility = self.hint_planner = None
         if self.planner is not None:
             self.planner.close()
             self.planner = None
@@ -260,6 +261,14 @@ class ClosedBookMCTS:
             if getattr(self.args, "anytime_book", False):
                 planner = NativeAnytime
             self.planner = planner(self.library, self.packed, self.args.cache_bits)
+        if self.packed is not None and getattr(self.args, "warm_surplus_library", None):
+            self.warm_surplus = self._salvage_context.enter_context(
+                NativeAnytime(
+                    load_library(self.args.warm_surplus_library),
+                    self.packed,
+                    self.args.cache_bits,
+                )
+            )
         if self.hint_packed is not None:
             self.hint_planner = self._salvage_context.enter_context(
                 NativePublic(self.library, self.hint_packed, self.args.cache_bits)
@@ -287,6 +296,15 @@ class ClosedBookMCTS:
         finish_solver = self.finish_solver or self.repair
         if finish_solver is not None and getattr(self.args, "fallback_finish", False):
             self.finish = FallbackFinish(finish_solver)
+        self.visible_survival = None
+        if getattr(self.args, "visible_survival_library", None):
+            from qtris.survival.visible_rescue import VisibleSurvival
+
+            self.visible_survival = VisibleSurvival(
+                self.args.visible_survival_library,
+                self.fallback.max_holes,
+                cap=self.args.steps,
+            )
         self.reasons = []
         self.full_leaf_turns = []
         self.counts = Counter()
@@ -495,7 +513,14 @@ class ClosedBookMCTS:
         )
         options = dict(deadline=search_end, nodes=self.args.nodes)
         context = (states, visible, remainder, hold, bank, combo)
-        if entry and bank >= 4 and self.entry_utility is not None:
+        if self.warm_surplus is not None and (
+            (entry and bank >= 4) or (not entry and self.attempt.mature)
+        ):
+            action, forecast = self.warm_surplus.decide(
+                *context, target + 20, **options
+            )
+            forecast["source"] = "completion_surplus"
+        elif entry and bank >= 4 and self.entry_utility is not None:
             action, forecast = self.entry_utility.decide(*context, **options)
             forecast["source"] = "stopping_utility_entry"
         else:
@@ -646,7 +671,8 @@ class ClosedBookMCTS:
         if (
             attempt is None
             and target
-            and forecast["source"] != "stopping_utility_entry"
+            and forecast["source"]
+            not in ("stopping_utility_entry", "completion_surplus")
             and not forecast["target_suffixes"]
         ):
             self._release("no_warm_target")
@@ -759,7 +785,9 @@ class ClosedBookMCTS:
             self.attempt is not None or not position.observation.board.any()
         )
         deadline = min(absolute, started + self.args.planner_ms / 1000)
-        if self.pc5 is not None:
+        if self.visible_survival is not None:
+            choice = self.visible_survival.decide(position, lock, deadline)
+        if choice is None and self.pc5 is not None:
             choice = self.pc5.follow(position, deadline, exact_action, board_word)
         if choice is None and book_checked:
             choice = self._plan(position, lock, deadline)
@@ -898,6 +926,8 @@ class ClosedBookMCTS:
         )
         if self.pc5 is not None:
             result["certified_pc5"] = self.pc5.report(trace)
+        if self.visible_survival is not None:
+            result["visible_survival_queries"] = self.visible_survival.events
         if getattr(self.args, "full_leaf_worlds", None):
             result["full_leaf_turns"] = self.full_leaf_turns
         if getattr(self.args, "target_repair", False):
@@ -971,6 +1001,16 @@ def main():
         help="Probability of one incoming 1–4-row event per lock.",
     )
     parser.add_argument("--search-pending-packets", action="store_true")
+    parser.add_argument(
+        "--visible-survival-library",
+        type=Path,
+        help="Prove a necessary six-lock B2B rescue over the known zero-garbage queue.",
+    )
+    parser.add_argument(
+        "--warm-surplus-library",
+        type=Path,
+        help="Use the completed-cycle surplus objective on mature entries and continuations.",
+    )
     parser.add_argument(
         "--couple-public-bags",
         action="store_true",
@@ -1130,9 +1170,18 @@ def main():
         or not 0 < args.planner_ms < args.decision_ms <= 97
         or not 0 < args.fallback_ms <= args.decision_ms
         or (
+            args.warm_surplus_library
+            and (
+                not args.anytime_book
+                or args.warm_credit_target != 12
+                or args.warm_entry_bonus is not None
+            )
+        )
+        or (
             args.couple_public_bags
             and (args.worlds != 1 or args.full_leaf_worlds or args.pressure_chance)
         )
+        or (args.visible_survival_library and args.pressure_chance)
         or not 0 <= args.pressure_chance <= 1
         or args.search_pending_packets
         and not args.pressure_chance
@@ -1298,6 +1347,12 @@ def main():
         episodes=[],
         control_episodes=[],
     )
+    if args.visible_survival_library:
+        result["visible_survival_library_sha256"] = digest(
+            args.visible_survival_library
+        )
+    if args.warm_surplus_library:
+        result["warm_surplus_library_sha256"] = digest(args.warm_surplus_library)
     if args.couple_public_bags:
         result["coupled_public_bag_sha256"] = digest(
             Path(__file__).with_name("public_bag_coupling.py")
