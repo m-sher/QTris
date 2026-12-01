@@ -1,0 +1,18 @@
+--- column_pc_repair_strict.c
++++ column_pc_repair_strict.c
+@@ -1,4 +1,6 @@
+ #include "../../../../tetrisenv/TetrisEnv/b2b_search.c"
++
++#include "column_terminal_index.h"
+ 
+ #define COLUMN_REPAIR_LOCKS 7
+ #define COLUMN_PROFILE_GROUPS 5
+@@ -122,6 +124,8 @@
+     int remaining = walk->depth - ply;
+     if (pc_limit_reached(walk) ||
+         pc_cached(walk, board, active, hold, draw, bank, combo, remaining, earned)) return;
++    if (bank >= 0 && !terminal_possible(board, active, hold, cells, remaining,
++                                         walk->pieces + draw)) return;
+     LockPath* locks[2] = {
+         walk->locks + 2 * ply * COLUMN_LOCK_CAPACITY,
+         walk->locks + (2 * ply + 1) * COLUMN_LOCK_CAPACITY,

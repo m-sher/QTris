@@ -1,0 +1,17 @@
+--- reverse_pc.cpp
++++ reverse_pc.cpp
+@@ -241,7 +241,13 @@
+                     Key parent = expanded ^ p->cells;
+                     if (!parent) continue;
+                     int gain = warm_credit(parent, successor, *p, pattern.clears, options.optimistic_t_kicks);
+-                    if (gain < 0) continue;
++                    if (!p->floor && !(parent & (p->cells >> cols))) continue;
++                    if (gain < 0 && p->piece != t_piece) continue;
++                    bool gap = false;
++                    for (Key blocks = parent; blocks; blocks >>= cols)
++                        gap |= (blocks & full) == 0;
++                    if (gap) continue;
++                    gain = std::max(0, gain);
+                     ++transitions;
+                     if (!options.require_full_t || depth < options.depth) {
+                         add_predecessor(current[parent], entry, gain, p->piece);

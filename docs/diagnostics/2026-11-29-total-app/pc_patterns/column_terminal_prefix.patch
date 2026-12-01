@@ -1,0 +1,20 @@
+--- folded.c
++++ folded.c
+@@ -1,6 +1,7 @@
+ #include "b2b_search.c"
+ 
+ #include "column_terminal_folded.h"
++#include "column_terminal_prefix.h"
+ 
+ #define COLUMN_REPAIR_LOCKS 7
+ #define COLUMN_PROFILE_GROUPS 5
+@@ -135,6 +136,9 @@
+     for (int swap = 0; swap < 2; ++swap) {
+         if (swap && (!kinds[1] || active == hold ||
+                      (!hold && search->supply == walk->depth))) continue;
++        if (remaining == 4 && bank >= 0 && hold &&
++            !terminal_prefix_possible(board, kinds[swap], swap ? active : hold,
++                                      walk->pieces + draw, cells)) continue;
+         count[swap] = survival_lock_paths(board, kinds[swap], swap, locks[swap]);
+         if (count[swap] < 0) {
+             walk->limit = -1;
