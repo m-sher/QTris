@@ -1,0 +1,8 @@
+{
+  "witnesses_in_atlas": 125,
+  "represented_target_boards": 18,
+  "full_rank_roots": 32,
+  "public_path_checked_locks": 9343,
+  "public_sha256": "2d6a6209938ea7037c9ae2c3a219f0e69ac2fa5c7329bd9958b649c0580f8ded",
+  "atlas_sha256": "30e7a7c7fe43c2c44e8a17b51d82e6e06cd62bfd86a563d2c2161395cdce451a"
+}
