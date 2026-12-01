@@ -1,0 +1,286 @@
+{
+  "raw_sha256": "6d2b0829aaf944dbe168fc075c7fc7dc1a016ce137b139c43f7351321243d5ae",
+  "arms": {
+    "guarded": {
+      "totals": {
+        "locks": 3882,
+        "generated": 3293,
+        "resolved_payable": 956,
+        "censored": 0,
+        "deaths": 1,
+        "breaks": 1,
+        "misses": 0,
+        "combo_uplift": 98,
+        "total_app": 1.0945388974755281,
+        "perfect_clears": 180
+      },
+      "max_ms": 94.17426500294823,
+      "book_cycles": 131,
+      "wild_queries": {},
+      "wild_certificates": [
+        {
+          "seed": 539818809,
+          "witnesses": []
+        },
+        {
+          "seed": 1042520129,
+          "witnesses": []
+        },
+        {
+          "seed": 1423891983,
+          "witnesses": []
+        },
+        {
+          "seed": 1756567816,
+          "witnesses": []
+        },
+        {
+          "seed": 815603409,
+          "witnesses": []
+        },
+        {
+          "seed": 1153409287,
+          "witnesses": []
+        },
+        {
+          "seed": 1217294773,
+          "witnesses": []
+        },
+        {
+          "seed": 1800957732,
+          "witnesses": []
+        }
+      ]
+    },
+    "guarded_h7": {
+      "totals": {
+        "locks": 3886,
+        "generated": 3130,
+        "resolved_payable": 954,
+        "censored": 0,
+        "deaths": 1,
+        "breaks": 0,
+        "misses": 0,
+        "combo_uplift": 69,
+        "total_app": 1.0509521358723624,
+        "perfect_clears": 136
+      },
+      "max_ms": 94.33549900131766,
+      "book_cycles": 101,
+      "wild_queries": {
+        "no_completion": 49,
+        "deadline": 7,
+        "below_threshold": 4,
+        "completed": 5
+      },
+      "wild_certificates": [
+        {
+          "seed": 539818809,
+          "witnesses": []
+        },
+        {
+          "seed": 1042520129,
+          "witnesses": []
+        },
+        {
+          "seed": 1423891983,
+          "witnesses": []
+        },
+        {
+          "seed": 1756567816,
+          "witnesses": []
+        },
+        {
+          "seed": 815603409,
+          "witnesses": [
+            {
+              "lock": 54,
+              "credit": 13,
+              "final": 1,
+              "same_type": false
+            },
+            {
+              "lock": 94,
+              "credit": 12,
+              "final": 7,
+              "same_type": false
+            },
+            {
+              "lock": 439,
+              "credit": 12,
+              "final": 2,
+              "same_type": false
+            }
+          ]
+        },
+        {
+          "seed": 1153409287,
+          "witnesses": []
+        },
+        {
+          "seed": 1217294773,
+          "witnesses": []
+        },
+        {
+          "seed": 1800957732,
+          "witnesses": [
+            {
+              "lock": 349,
+              "credit": 12,
+              "final": 4,
+              "same_type": false
+            },
+            {
+              "lock": 389,
+              "credit": 12,
+              "final": 2,
+              "same_type": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "seed": 539818809,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -39,
+      "first_difference": [
+        232,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 1042520129,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -25,
+      "first_difference": [
+        37,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 1423891983,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -31,
+      "first_difference": [
+        315,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 1756567816,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 4,
+      "first_difference": [
+        245,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 815603409,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": 22,
+      "first_difference": [
+        54,
+        "pc_book_warm",
+        "pc_book_warm"
+      ],
+      "first_h7": 54
+    },
+    {
+      "seed": 1153409287,
+      "outcomes": [
+        "death",
+        "death"
+      ],
+      "gain": -68,
+      "first_difference": [
+        24,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 1217294773,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -4,
+      "first_difference": [
+        63,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": null
+    },
+    {
+      "seed": 1800957732,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "gain": -24,
+      "first_difference": [
+        67,
+        "anytime_mcts",
+        "anytime_mcts"
+      ],
+      "first_h7": 349
+    }
+  ],
+  "paired": {
+    "outcomes": {
+      "complete/complete": 7,
+      "death/death": 1
+    },
+    "resolved": {
+      "pairs": 8,
+      "delta_credit": -165,
+      "delta_scheduled_app": -0.040283203125,
+      "paired_seed_95": [
+        -0.075927734375,
+        -0.00537109375
+      ]
+    },
+    "jointly_completed": {
+      "pairs": 7,
+      "delta_credit": -97,
+      "delta_scheduled_app": -0.027064732142857144,
+      "paired_seed_95": [
+        -0.054408482142857144,
+        0.0030691964285714285
+      ]
+    },
+    "censored_pairs": 0,
+    "exact_survival_sign_p": 1.0,
+    "selected_only_complete": 0,
+    "fit_only_complete": 0
+  }
+}

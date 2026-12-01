@@ -53,3 +53,37 @@ replayed 55-pair H48 intervention evidence. Every arm will run to the
 original cap, death or controller stop.
 [Frozen plan](live_warm_h7_512_08_plan.json) ·
 [Independent H48 evidence](departure_universal_forks48_verified01.json)
+
+## Live results
+
+Both arms completed seven of eight games. Seed 1153409287 died at lock
+298 with guarded and lock 302 with H7. Guarded broke B2B once on that
+seed. H7 had no break and forfeited its 67-credit bank at death. A second
+score comparison restricted to both arms surviving keeps seven pairs.
+
+| Arm | Locks played | Generated | Terminal payable | APP per lock played | Book cycles | Ordinary finishes | B2B breaks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Guarded | 3,882 | 3,293 | 956 | 1.09454 | 131 | 49 | 1 |
+| Guarded + H7 | 3,886 | 3,130 | 954 | 1.05095 | 101 | 35 | 0 |
+
+H7 lost 165 total credits across eight pairs, or 0.04028 per scheduled
+lock (paired seed bootstrap 95% interval −0.07593 to −0.00537). Among
+the seven jointly completed games it lost 97, or 0.02706 per scheduled
+lock (−0.05441 to +0.00307). The real core and scalar scorer verified
+all 7,768 lock records and the final hold branch on every certificate.
+Neither arm had a controller stop or a missed 100 ms deadline. Maximum
+decision times were 94.17 and 94.34 ms, respectively.
+
+Five of 65 queries completed certificates across two seeds. Seven
+expired inside the H7 reserve, four were below its score gate, and 49
+found no completion. Median query time was 15.63 ms and maximum 38.15 ms.
+Seed 815603409 first diverged at its actual first certificate (lock 54).
+Both arms cleared to empty on lock 60 with the same bank gain and
+different reserves. H7 earned one extra attack across those seven
+locks and finished the game 22 credits ahead. The other seven pairs
+first diverged in ordinary timed MCTS before any certificate. This
+panel measures the full controller under the same wall-clock deadline.
+It cannot attribute the overall credit loss to playing the certificates.
+Neither arm set a qualifying gallery record. The opt-in remains
+experimental. [Live traces](live_warm_h7_512_08.json.gz) ·
+[Independent replay and paired scores](live_warm_h7_512_08_verified.json)
