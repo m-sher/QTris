@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import runpy
@@ -73,13 +74,23 @@ def test_public_mcts_cli_rejects_unsupported_play(monkeypatch, capsys, extra):
 
 @pytest.mark.parametrize(
     "extra,cap",
-    [([], 512), (["--pc10-planner"], None), (["--pc10-planner", "closed2649"], None)],
+    [
+        ([], 512),
+        (["--pc10-planner"], None),
+        (["--pc10-planner", "closed2649"], None),
+        (["--pc10-planner", "wildcard197-guarded"], None),
+    ],
 )
 def test_public_demo_accepts_simulated_garbage(monkeypatch, extra, cap):
-    from qtris.survival import live_pc10
+    from qtris.survival import live_pc10, live_wildcard197
 
     opened = []
+    monkeypatch.setattr(os, "environ", dict(os.environ))
+    monkeypatch.delenv("TF_NUM_INTRAOP_THREADS", raising=False)
     monkeypatch.setattr(live_pc10, "require_checkout", lambda: Path("required"))
+    monkeypatch.setattr(
+        live_wildcard197, "require_wildcard_checkout", lambda: Path("required")
+    )
     monkeypatch.setitem(
         sys.modules, "qtris.demo.survival_first", SimpleNamespace(main=opened.append)
     )
@@ -99,6 +110,8 @@ def test_public_demo_accepts_simulated_garbage(monkeypatch, extra, cap):
     )
     main()
     assert (opened[0].garbage_chance, opened[0].max_game_steps) == (0.15, cap)
+    threads = "1" if "wildcard197-guarded" in extra else "2"
+    assert os.environ["TF_NUM_INTRAOP_THREADS"] == threads
 
 
 def test_default_demo_cli_keeps_original_garbage(monkeypatch):
@@ -206,6 +219,95 @@ def test_pc10_native_cache_rebuilds_for_new_source(monkeypatch, tmp_path):
     )
 
 
+def test_wildcard_native_cache_publishes_once_per_source(monkeypatch, tmp_path):
+    from qtris.survival import live_wildcard197 as profile
+
+    source = tmp_path / "source"
+    source.write_text("first")
+    monkeypatch.setattr(profile, "_native_sources", lambda _: (source,))
+    builds = []
+
+    def build(diagnostics, temporary, output):
+        assert diagnostics == tmp_path
+        assert output.parent == temporary
+        builds.append(source.read_text())
+        for name in profile._NATIVE_FILES:
+            (output / name).write_text(builds[-1])
+
+    monkeypatch.setattr(profile, "_build_native", build)
+    cache = tmp_path / "cache"
+    with ThreadPoolExecutor(2) as workers:
+        args = [(tmp_path, cache)] * 2
+        a, b = workers.map(lambda pair: profile._native_cache(*pair), args)
+    assert a == b and builds == ["first"]
+    assert {p.name for p in a.iterdir()} == set(profile._NATIVE_FILES)
+    (a / "compact3").unlink()
+    assert profile._native_cache(tmp_path, cache) == a
+    assert (a / "compact3").read_text() == "first"
+    source.write_text("second")
+    newer = profile._native_cache(tmp_path, cache)
+    assert newer != a and builds == ["first", "first", "second"]
+    assert (a / "indexed.so").read_text() == "first"
+    assert (newer / "indexed.so").read_text() == "second"
+
+
+@pytest.mark.parametrize("packet_limit,zero", [(None, True), (4, False)])
+def test_wildcard_profile_reuses_live_fallback_and_injects_guard(
+    monkeypatch, packet_limit, zero
+):
+    from qtris.survival import live_wildcard197 as profile
+
+    calls = []
+    checked, book, library, openings, finisher, fallback = (object() for _ in range(6))
+    player = SimpleNamespace(
+        reset=lambda: calls.append("reset"),
+        close=lambda: calls.append("close"),
+    )
+    options = object()
+
+    @contextmanager
+    def host(checkpoint, **actual):
+        assert checkpoint == Path("checkpoints/latest")
+        assert actual == dict(
+            planner="closed2649",
+            cpuct=1.5,
+            known_zero_garbage=zero,
+            single_packet_limit=packet_limit,
+            cap=12,
+        )
+        calls.append("host")
+        yield SimpleNamespace(fallback=fallback, args=options)
+        calls.append("host_close")
+
+    def open_book(actual_fallback, graph, native, args, table, *, finish_solver):
+        assert (actual_fallback, graph, native, args, table, finish_solver) == (
+            fallback,
+            book,
+            library,
+            options,
+            openings,
+            finisher,
+        )
+        return player
+
+    monkeypatch.setattr(profile, "require_wildcard_checkout", lambda: checked)
+    monkeypatch.setattr(profile, "_native_cache", lambda *_: Path("fixture"))
+    monkeypatch.setattr(
+        profile,
+        "_load_profile",
+        lambda *_: (open_book, book, library, openings, finisher),
+    )
+    monkeypatch.setattr(profile.live_pc10, "open_live_pc10", host)
+    with profile.open_live_wildcard197(
+        Path("checkpoints/latest"),
+        cap=12,
+        known_zero_garbage=zero,
+        single_packet_limit=packet_limit,
+    ) as actual:
+        assert actual is player
+    assert calls == ["host", "reset", "close", "host_close"]
+
+
 @pytest.mark.parametrize(
     "planner,packet_limit,search_pending,known_zero,visible_rescue",
     [
@@ -251,12 +353,18 @@ def test_live_pc10_open_preserves_measured_profile_and_resets(
         return fixed
 
     def make_fallback(
-        actual, search_budget_ms, *, single_packet_limit, search_pending_packets
+        actual,
+        search_budget_ms,
+        *,
+        single_packet_limit,
+        search_pending_packets,
+        emergency_surge,
     ):
         assert (
             single_packet_limit == packet_limit
             and search_pending_packets == search_pending
         )
+        assert not emergency_surge
         assert actual is fixed and cfg.total_attack_credit and cfg.pc_prior_bonus == 0
         calls.append(search_budget_ms)
         return fallback

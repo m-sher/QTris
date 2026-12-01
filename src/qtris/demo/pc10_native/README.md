@@ -2,6 +2,28 @@
 
 `column_pc_repair.x86_64-linux-gnu.so.gz` contains the strict repair ELF used by the evaluated closed2649 controller. It targets Linux x86-64 and depends on the system C, math, and OpenMP runtime libraries.
 
+## Guarded wildcard197 demo
+
+```sh
+uv run demo --controller public-mcts --pc10-planner wildcard197-guarded --checkpoint checkpoints/latest
+```
+
+The profile uses the indexed wildcard197 book and the guarded ordinary
+finisher. Its first launch requires GCC, G++ and `patch`, and generates
+about 610 MB of native tables under `build/pc10/wildcard197-guarded`.
+The demo uses the available TensorFlow device. Add
+`--garbage-chance 0.15` to play with uniform 1–4-row incoming packets.
+The paired performance measurements concern clean games. The maintained
+guard bypasses the index on an uncleared full row. It matched the
+evaluated guard's status, credit, keys and search visits on 268 legal
+six-lock queries.
+[Matched clean evaluation](../../../../docs/diagnostics/2026-11-29-total-app/live-terminal-finisher.md)
+
+Headless CLI smoke tests played 12 locks each on clean GPU, clean CPU
+and 15% pressure GPU. Maximum serialized decision times were 78.40,
+66.38 and 82.88 ms, respectively. The pressure smoke searched and
+played both observed queued locks.
+
 | File | SHA-256 |
 |---|---|
 | Gzip archive | `f4f68c14e2d0905f5a620cf79ded4418691ff2732e5983f5c873a09169d58e0e` |
