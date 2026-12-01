@@ -3227,6 +3227,7 @@ typedef struct {
     float pc_prior_bonus;
     float risk_threshold;
     int root_halving;
+    bool complete_root_t_spins;
 } MConfig;
 
 typedef struct {
@@ -3483,6 +3484,64 @@ static bool mcts_enumerate(MNode* node, const MConfig* cfg) {
         }
     }
     return node->n_legal > 0;
+}
+
+static void mcts_complete_root_t_spins(MNode* root, const MConfig* cfg) {
+    int swap = root->st.active != PIECE_T;
+    int held = root->st.hold != PIECE_N ? root->st.hold : root->st.queue[0];
+    if (swap && held != PIECE_T) return;
+
+    bool could_clear = false;
+    for (int row = 0; row < cfg->board_height; row++) {
+        if (__builtin_popcount(root->st.board[row]) >= 7) {
+            could_clear = true;
+            break;
+        }
+    }
+    if (!could_clear) return;
+
+    int first = swap * MBRANCH;
+    int end = first + MBRANCH;
+    int slot = first;
+    for (int i = 0; i < root->n_legal; i++) {
+        int used = root->legal[i];
+        if (used >= first && used < end) slot++;
+    }
+    if (slot == end) return;
+
+    LockPath paths[SURVIVAL_LOCK_CAPACITY];
+    int count = enumerate_bounded_lock_paths_c(
+        root->st.board, cfg->board_height, PIECE_T, SPAWN_ROW, 3, swap, false,
+        cfg->max_len, SURVIVAL_LOCK_CAPACITY, paths);
+    for (int i = 0; i < count && slot < end; i++) {
+        const LockPath* path = &paths[i];
+        if (path->spin == SPIN_NONE) continue;
+        int desc[] = {swap, path->rotation, path->norm_col, path->landing_row, path->spin};
+        bool found = false;
+        for (int old = first; old < slot; old++) {
+            if (memcmp(root->desc[old], desc, sizeof(desc)) == 0) {
+                found = true;
+                break;
+            }
+        }
+        if (found) continue;
+
+        MState after = root->st;
+        bool dead, plain;
+        int clears, pc_rows;
+        float credit;
+        float attack = mcts_apply_step(&after, cfg, desc, &dead, &credit, &plain,
+                                       &clears, &pc_rows);
+        if (dead || !clears || after.b2b <= root->st.b2b) continue;
+        root->risk->breaks[slot] = false;
+        root->risk->immediate_death[slot] = false;
+        if (cfg->pc_prior_bonus && pc_rows) {
+            root->risk->pc_surplus[slot] = fmaxf(0.0f,
+                mcts_total_attack(attack, root->st.b2b, after.b2b, false) - 2.0f * pc_rows);
+        }
+        memcpy(root->desc[slot], desc, sizeof(desc));
+        root->legal[root->n_legal++] = slot++;
+    }
 }
 
 // --- build the net-input request row for a node ---
@@ -4147,7 +4206,9 @@ int mcts_collect_roots(void* h, float* boards, int64_t* pieces, float* bcg,
     for (int i = 0; i < e->num_trees; i++) {
         MTree* t = &e->trees[i];
         if (t->root == NULL) { t->dead = true; continue; }
-        if (!mcts_enumerate(t->root, cfg)) { t->dead = true; t->alive = false; }
+        mcts_enumerate(t->root, cfg);
+        if (cfg->complete_root_t_spins) mcts_complete_root_t_spins(t->root, cfg);
+        if (!t->root->n_legal) { t->dead = true; t->alive = false; }
         else { t->alive = true; }
     }
     int nv = 0;
@@ -4299,6 +4360,14 @@ int mcts_set_pc_prior_bonus(void* h, float bonus) {
     MConfig* cfg = &((MEngine*)h)->cfg;
     if (!isfinite(bonus) || bonus < 0.0f || (bonus > 0.0f && !cfg->risk_gate)) return 0;
     cfg->pc_prior_bonus = bonus;
+    return 1;
+}
+
+int mcts_set_complete_root_t_spins(void* h) {
+    MConfig* cfg = &((MEngine*)h)->cfg;
+    if (!cfg->risk_gate || cfg->four_wide || cfg->max_len != LOCK_MAX_KEYS ||
+        cfg->board_height != MBH) return 0;
+    cfg->complete_root_t_spins = true;
     return 1;
 }
 

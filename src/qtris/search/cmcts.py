@@ -199,6 +199,7 @@ class CMCTS:
         row_cost=0.0,
         pc_prior_bonus=0.0,
         root_halving_candidates=0,
+        complete_root_t_spins=False,
     ):
         root_halving_candidates = index(root_halving_candidates)
         if root_halving_candidates and (
@@ -294,6 +295,21 @@ class CMCTS:
         ):
             self.destroy()
             raise ValueError("invalid native PC prior bonus")
+        if complete_root_t_spins:
+            try:
+                configure_spins = self.lib.mcts_set_complete_root_t_spins
+            except AttributeError:
+                self.destroy()
+                raise RuntimeError(
+                    "Root T-spin completion needs a rebuilt tetrisenv"
+                ) from None
+            configure_spins.argtypes = [ctypes.c_void_p]
+            configure_spins.restype = ctypes.c_int
+            if not configure_spins(self.h):
+                self.destroy()
+                raise ValueError(
+                    "Root T-spin completion needs standard risk-gated search"
+                )
         if root_halving_candidates:
             try:
                 configure = self.lib.mcts_set_root_halving

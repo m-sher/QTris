@@ -186,6 +186,7 @@ class PlacementMCTS:
             row_cost=self.cfg.row_cost,
             pc_prior_bonus=self.cfg.pc_prior_bonus,
             root_halving_candidates=focused,
+            complete_root_t_spins=getattr(self.cfg, "complete_root_t_spins", False),
         )
         try:
             for i, env in enumerate(real_envs):
