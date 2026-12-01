@@ -9,6 +9,7 @@ import numpy as np
 import tensorflow as tf
 
 from qtris.data.placement_features import MCTS_CANDIDATE_CAPACITY, MODEL_ROWS
+from qtris.search.cmcts import RISK_HORIZON
 from .controller import (
     _BUDGET,
     _OUTPUT_RESERVE,
@@ -17,6 +18,7 @@ from .controller import (
     Controller,
     Decision,
 )
+from .emergency_surge import surge_choice, surge_root
 from .legacy_attention import attention_inputs
 from .public_mcts import known_uniform_packets
 
@@ -42,6 +44,12 @@ class RoundTiming:
         self.finalization_seconds = max(
             0.003, self.finalization_seconds * 0.92, 1.25 * elapsed + 0.001
         )
+
+
+@dataclass(frozen=True)
+class _RootRisk:
+    ready: float
+    h24: tuple[float, ...]
 
 
 def _batch_root(placement_key, public, admitted, root_slots, scores, values, risks):
@@ -113,9 +121,14 @@ class AnytimePublicMCTSController(Controller):
         full_leaf_worlds=False,
         single_packet_limit=None,
         search_pending_packets=False,
+        emergency_surge=False,
     ):
         super().__init__(single_packet_limit=single_packet_limit)
         self.search_pending_packets = search_pending_packets
+        if emergency_surge and single_packet_limit != 4:
+            raise ValueError("Emergency surge requires the uniform 1–4-row law")
+        self.emergency_surge = emergency_surge
+        self.last_emergency_surge = None
         if not 0 < search_budget_ms <= 100:
             raise ValueError("Search budget must be in (0, 100] milliseconds")
         self.search_budget = min(search_budget_ms / 1000, _BUDGET - _OUTPUT_RESERVE)
@@ -189,7 +202,18 @@ class AnytimePublicMCTSController(Controller):
                 return -float(scores[i]), _action_order(position.candidates[i])
 
             prior = min(candidates, key=order)
-            updates.put((perf_counter(), prior, 0))
+            ready = perf_counter()
+            if (
+                self.emergency_surge
+                and ready < deadline
+                and surge_root(position)
+                and risks is not None
+                and risks.shape == (1, MCTS_CANDIDATE_CAPACITY, RISK_HORIZON)
+            ):
+                updates.put(
+                    _RootRisk(ready, tuple(risks[0, : len(position.candidates), -1]))
+                )
+            updates.put((ready, prior, 0))
             if (
                 not self.searcher.cfg.num_simulations
                 or not np.isfinite(values).all()
@@ -336,6 +360,7 @@ class AnytimePublicMCTSController(Controller):
         self.last_completed_simulations = 0
         self.last_round_budget_limited = False
         self.last_full_leaf_search = None
+        self.last_emergency_surge = None
         if self.full_leaf_worlds:
             self.last_full_leaf_search = dict(
                 cutoff_ms=1000 * (deadline - started),
@@ -392,11 +417,17 @@ class AnytimePublicMCTSController(Controller):
                     if timing is not None:
                         timing.mark("worker_wait_end")
                     prior, searched = None, None
+                    root_risk = None
                     while True:
                         try:
-                            at, index, simulations, *world_counts = updates.get_nowait()
+                            update = updates.get_nowait()
                         except Empty:
                             break
+                        if isinstance(update, _RootRisk):
+                            if update.ready <= deadline:
+                                root_risk = update.h24
+                            continue
+                        at, index, simulations, *world_counts = update
                         if world_counts:
                             self.last_full_leaf_search["rounds"].append(
                                 dict(
@@ -428,6 +459,21 @@ class AnytimePublicMCTSController(Controller):
                         )
                     else:
                         reason = "anytime_exact_fallback"
+                    index = searched if searched is not None else prior
+                    if (
+                        self.emergency_surge
+                        and root_risk is not None
+                        and index is not None
+                    ):
+                        h24 = float(root_risk[index])
+                        alternate = surge_choice(
+                            position, choice, h24, self._holes.count_holes, deadline
+                        )
+                        if alternate is not None:
+                            self.last_emergency_surge = dict(
+                                chosen_keys=choice.keys, chosen_h24=h24, source=reason
+                            )
+                            choice, reason = alternate, "anytime_emergency_surge"
         if choice is not None:
             self.commit(position, choice)
         if self.full_leaf_worlds:

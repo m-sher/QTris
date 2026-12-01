@@ -209,10 +209,15 @@ def open_live_pc10(
     known_zero_garbage=False,
     protect_high_stack=False,
     polish_finish=False,
+    emergency_surge=False,
 ):
     """Use the measured hybrid profile with an optional real episode cap."""
     if known_zero_garbage and single_packet_limit is not None:
         raise ValueError("A zero-garbage game cannot have incoming packets")
+    if emergency_surge and (planner != "closed2649" or single_packet_limit != 4):
+        raise ValueError(
+            "Emergency surge requires closed2649 and uniform 1–4-row pressure"
+        )
     if protect_high_stack and (not known_zero_garbage or planner != "closed2649"):
         raise ValueError(
             "High-stack protection requires known zero garbage and closed2649"
@@ -252,6 +257,7 @@ def open_live_pc10(
         search_budget_ms=88.0 if search_budget_ms is None else search_budget_ms,
         single_packet_limit=single_packet_limit,
         search_pending_packets=planner == "closed2649" and single_packet_limit == 4,
+        emergency_surge=emergency_surge,
     )
     options = SimpleNamespace(
         steps=cap,

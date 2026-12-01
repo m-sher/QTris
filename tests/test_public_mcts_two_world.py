@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from enum import IntEnum
 from importlib import import_module
 import sys
-from threading import local
+from threading import Event, local
 from time import perf_counter
 from types import SimpleNamespace
 
@@ -375,4 +375,132 @@ def test_public_exclusion_applies_to_prior_and_exact_fallback(public_mcts_module
         baseline = player.decide_from_position(state, started=start, deadline=start)
         assert baseline.candidate is state.candidates[0]
     finally:
+        player.close()
+
+
+def surge_position():
+    state = position()
+    state.pending_packets = ()
+    for index, action in enumerate(state.candidates):
+        action.pre_push_board = np.zeros((40, 10), dtype=bool)
+        action.pre_push_board[-(22 if index < 2 else 20) :, 0] = True
+        action.breaks = index == 2
+        action.b2b_bounds = (4, 4) if index < 2 else (-1, -1)
+        action.attack_bounds = (0, 0) if index < 2 else (6, 6)
+    return state
+
+
+def test_emergency_surge_checks_all_safe_keeps_and_the_output_deadline(monkeypatch):
+    from qtris.survival import emergency_surge
+
+    state = surge_position()
+    chosen, keep, spend = state.candidates
+    clock = SimpleNamespace(now=0.0)
+    monkeypatch.setattr(emergency_surge, "perf_counter", lambda: clock.now)
+
+    def holes(_board):
+        return 0
+
+    select = emergency_surge.surge_choice
+    assert select(state, chosen, 0.3999, holes, 0.003) is None
+    assert select(state, chosen, 0.4, holes, 0.003) is spend
+    keep.pre_push_board[-22, 0] = False
+    state.candidates = chosen, spend, keep
+    assert select(state, chosen, 0.8, holes, 0.003) is None
+    keep.possibly_dies = True
+    assert select(state, chosen, 0.8, holes, 0.003) is spend
+    tied_spend = SimpleNamespace(**vars(spend))
+    tied_spend.keys = (1, 10)
+    state.candidates = chosen, spend, keep, tied_spend
+    assert select(state, chosen, 0.8, holes, 0.003) is tied_spend
+    state.candidates = chosen, spend, keep
+    spend.attack_bounds = (6, 7)
+    assert select(state, chosen, 0.8, holes, 0.003) is None
+    spend.attack_bounds = (6, 6)
+    state.pending_packets = None
+    assert select(state, chosen, 0.8, holes, 0.003) is None
+    state.pending_packets = ()
+    state.features.known[0, 0] = False
+    assert select(state, chosen, 0.8, holes, 0.003) is None
+    state.features.known[0, 0] = True
+
+    def slow_holes(board):
+        clock.now += 0.001
+        return holes(board)
+
+    assert select(state, chosen, 0.8, slow_holes, 0.003) is None
+
+
+def test_emergency_surge_uses_current_prior_only_and_commits_once(public_mcts_modules):
+    _, anytime = public_mcts_modules
+    timed_out = Event()
+
+    class Searcher:
+        cfg = SimpleNamespace(num_simulations=0)
+        last_stats = {"round_budget_stopped": False}
+
+        def _net_eval(self, root, *_):
+            logits = np.zeros((1, 128), dtype=np.float32)
+            risk = np.full((1, 128, 24), 0.8, dtype=np.float32)
+            if isinstance(root, SimpleNamespace):
+                logits[0, root.preferred] = 1
+                risk[0, 1] = 0.1
+                if root.blocked:
+                    timed_out.wait(1)
+            return logits, np.zeros(1, dtype=np.float32), risk
+
+        def search(self, *_args, root_evaluator, on_round, **_kwargs):
+            legal = np.zeros((1, 128), dtype=bool)
+            legal[0, :2] = True
+            descriptors = np.full((1, 128, 5), -1, dtype=np.int32)
+            descriptors[0, :2] = [[0, 0, col, 38, 0] for col in range(2)]
+            root_evaluator((legal,), descriptors)
+            visits = np.zeros((1, 128), dtype=np.int32)
+            visits[0, 1] = 1
+            on_round((visits, visits, descriptors, np.zeros(1), None), np.array([1]))
+
+    player = anytime.AnytimePublicMCTSController(
+        Searcher(),
+        1,
+        lambda *_: None,
+        lambda _pieces, desc: desc,
+        device="/CPU:0",
+        single_packet_limit=4,
+        emergency_surge=True,
+    )
+    player._holes = SimpleNamespace(count_holes=lambda _: 0)
+    committed = []
+    player.commit = lambda p, c: committed.append((p, c))
+
+    def play(preferred, *, blocked=False, budget=0.09):
+        state = surge_position()
+        state.preferred, state.blocked = preferred, blocked
+        start = perf_counter()
+        decision = player.decide_from_position(
+            state, started=start, deadline=start + budget
+        )
+        assert committed[-1] == (state, decision.candidate)
+        return decision
+
+    try:
+        assert play(0).reason == "anytime_emergency_surge"
+        assert player.last_emergency_surge["chosen_keys"] == (0, 10)
+        assert play(0, blocked=True, budget=0.015).reason == "anytime_exact_fallback"
+        assert play(0).reason == "anytime_worker_busy"
+        timed_out.set()
+        player._job.result()
+        assert play(1).reason == "anytime_prior"
+        assert player.last_emergency_surge is None
+        player.searcher.cfg.num_simulations = 1
+        assert play(0).reason == "anytime_mcts"
+        assert player.last_emergency_surge is None
+        assert [candidate.keys for _, candidate in committed] == [
+            (2, 10),
+            (0, 10),
+            (0, 10),
+            (1, 10),
+            (1, 10),
+        ]
+    finally:
+        timed_out.set()
         player.close()
