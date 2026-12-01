@@ -1,0 +1,67 @@
+{
+  "source_sha256": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+  "selected": {
+    "locks": 4096,
+    "generated": 3346,
+    "resolved_payable": 1081,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 57,
+    "total_app": 1.080810546875,
+    "perfect_clears": 143
+  },
+  "sparse": {
+    "locks": 4096,
+    "generated": 3344,
+    "resolved_payable": 1096,
+    "censored": 0,
+    "deaths": 0,
+    "breaks": 0,
+    "misses": 0,
+    "combo_uplift": 65,
+    "total_app": 1.083984375,
+    "perfect_clears": 144
+  },
+  "pairs": [
+    {
+      "seed": 406502221,
+      "gain": 6
+    },
+    {
+      "seed": 826873563,
+      "gain": -24
+    },
+    {
+      "seed": 1291355251,
+      "gain": -9
+    },
+    {
+      "seed": 927604299,
+      "gain": 31
+    },
+    {
+      "seed": 1663830140,
+      "gain": 19
+    },
+    {
+      "seed": 16135813,
+      "gain": -8
+    },
+    {
+      "seed": 2106476123,
+      "gain": -14
+    },
+    {
+      "seed": 1148299355,
+      "gain": 12
+    }
+  ],
+  "resolved_pairs": 8,
+  "delta_scheduled_app": 0.003173828125,
+  "paired_seed_95": [
+    -0.019775390625,
+    0.02685546875
+  ]
+}
