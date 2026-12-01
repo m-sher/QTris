@@ -32,6 +32,7 @@ from public_pressure_verify import (
     occupies_spawn_or_height,
     pressure_environment,
 )
+from retro_reentry import load_rollout
 
 
 DOMAIN = "qtris-prospective-hazard-contrasts-v1"
@@ -233,6 +234,7 @@ def hard_admission(root, state, raw, packets, rules):
     signatures = set()
     for arm in ARMS:
         keys = tuple(lock_keys(root[f"{arm}_keys"]))
+        spend = arm == "alternate" and root.get("intervention") == "spend"
         for hole in range(10):
             # Only the surviving oldest packet can push on this lock.
             unknown = State(
@@ -243,8 +245,17 @@ def hard_admission(root, state, raw, packets, rules):
                 state.combo,
                 tuple((n, hole) for n in packets),
             )
-            after, effect, _, locked, _ = apply(unknown, raw, keys, (0, 0), rules)
-            assert not effect[4] and after.bank >= state.bank
+            after, effect, ledger, locked, _ = apply(unknown, raw, keys, (0, 0), rules)
+            assert not effect[4]
+            if spend:
+                assert not packets and state.bank >= 4
+                assert ledger["broke"] and after.bank == -1
+                assert (
+                    ledger["surge"] == payable(state.bank)
+                    and effect[3] >= ledger["surge"]
+                )
+            else:
+                assert after.bank >= state.bank
         signatures.add((locked, after.held, tuple(effect[:4])))
     assert len(signatures) == 2
 
@@ -288,10 +299,14 @@ def replay_arm(row, root, game, overall, cap, environment, rules):
         == factual["pressure"]["pending_before"]
     )
     assert [(n, col, 1) for n, col in state.packets] == list(env._garbage_queue)
-    assert (
-        root["chosen_h24"] >= 0.20
-        and root["chosen_h24"] - root["alternate_h24"] >= 0.05
-    )
+    spend = root.get("intervention") == "spend"
+    if spend:
+        assert root["chosen_h24"] >= 0.40 and not public.packets
+    else:
+        assert (
+            root["chosen_h24"] >= 0.20
+            and root["chosen_h24"] - root["alternate_h24"] >= 0.05
+        )
     hard_admission(root, state, raw, public.packets, rules)
 
     draws, remainder, arrivals, packets = independent_world(
@@ -343,6 +358,13 @@ def replay_arm(row, root, game, overall, cap, environment, rules):
             surge=receipt["surge"],
             perfect_clears=empty,
         )
+        if spend and offset == 0 and row["arm"] == "alternate":
+            assert (
+                receipt["surge"] == root["bank"]
+                and event["effect"][3] == root["attack"]
+            )
+        if spend:
+            counts["further_breaks"] += int(offset > 0 and receipt["broke"])
         assert not env._episode_ended or offset == len(steps) - 1
 
     stop = row["stop"]
@@ -443,7 +465,7 @@ def verify(source, cohort, receipt, allow_partial):
     assert cohort["source_sha256"] == receipt["source_sha256"]
     assert (
         receipt["domain"] == DOMAIN
-        and receipt["tails"] == 4
+        and receipt["tails"] == cohort.get("tails", 4)
         and receipt["horizon"] == 48
     )
     expected = [
@@ -560,17 +582,128 @@ def verify(source, cohort, receipt, allow_partial):
     )
 
 
+def height(board):
+    return next((40 - i for i, row in enumerate(board) if row), 0)
+
+
+def verify_spend_screen(source, cohort, sample, curves):
+    from pressure_risk_calibration import ledger
+
+    meta = ledger(sample)
+    assert meta["source_sha256"] == cohort["source_sha256"]
+    assert meta["tensor_sha256"] == cohort["sample_sha256"]
+    assert sha256(curves.read_bytes()).hexdigest() == cohort["curves_sha256"]
+    with np.load(curves, allow_pickle=False) as archive:
+        forecasts = archive["curves"][:, -1]
+        assert str(archive["tensor_sha256"]) == meta["tensor_sha256"]
+        assert (
+            str(archive["ledger_sha256"])
+            == sha256(sample.with_suffix(".json").read_bytes()).hexdigest()
+        )
+    row_index = {
+        (row["seed"], row["lock"]): i
+        for i, row in enumerate(meta["rows"])
+        if row["arm"] == "selected"
+    }
+    source_games = {g["seed"]: g for g in source["selected"]}
+    rules, engine = shapes_and_kicks(), load_rollout()
+    ranked, audited = {}, []
+    for site in cohort["sites"]:
+        seed, lock = site["seed"], site["lock"]
+        before, event = source_games[seed]["trajectory"][lock - 2 : lock]
+        board, pieces = tuple(before["board"]), event["pieces_before"]
+        bank, combo = before["effect"][:2]
+        planned = site["public"]
+        assert list(board) == planned["board"] and pieces == planned["pieces"]
+        assert [bank, combo] == [planned["bank"], planned["combo"]] and bank >= 4
+        assert event["keys"] == site["chosen_keys"]
+        assert event["decision_reason"] in ("anytime_mcts", "anytime_prior")
+        assert (
+            event["pressure"]["pending_before"] == planned["pending"] == 0
+            and not planned["packets"]
+        )
+        scheduled = source["cap"] - lock + 1
+        assert scheduled >= 32 and site["horizon"] == (48 if scheduled >= 48 else 32)
+        assert float(forecasts[row_index[seed, lock]]) == site["chosen_h24"] >= 0.40
+
+        before_state = State(board, 0, pieces[1], bank, combo, ())
+        draws = [pieces[0], *pieces[2:]]
+        shapes = {}
+        for arm in ARMS:
+            nxt, effects, receipt, _, _ = apply(
+                before_state,
+                draws,
+                tuple(lock_keys(site[f"{arm}_keys"])),
+                (0, 0),
+                rules,
+            )
+            shapes[arm] = height(nxt.board), holes(nxt.board)
+            assert (
+                shapes[arm] == (site[f"{arm}_height"], site[f"{arm}_holes"])
+                and not effects[4]
+            )
+            if arm == "alternate":
+                assert receipt["surge"] == site["bank"] == bank
+                assert receipt["broke"] and effects[3] == site["attack"]
+            else:
+                assert nxt.bank >= bank
+
+        batch = engine.enumerate([board], [pieces], [bank], [combo])
+        keeps, spends = [], []
+        for i in range(batch.offsets[0], batch.offsets[1]):
+            after_bank, _, _, _, dead = map(int, batch.effects[i])
+            if dead:
+                continue
+            after = tuple(map(int, batch.boards[i]))
+            if after_bank >= bank:
+                keeps.append(height(after))
+            else:
+                spends.append((height(after), holes(after)))
+        lowest = min(keeps)
+        accepted = [
+            outcome
+            for outcome in spends
+            if outcome[0] <= lowest - 2 and outcome[1] <= shapes["chosen"][1]
+        ]
+        assert (
+            lowest == site["min_keep_height"] and min(accepted) == shapes["alternate"]
+        )
+        ranking = sha256(f"qtris-paid-room-v1/{seed}/{lock}".encode()).hexdigest()
+        assert ranking == site["ranking"] and site["intervention"] == "spend"
+        if seed not in ranked or ranked[seed]["ranking"] > ranking:
+            ranked[seed] = site
+        audited.append(
+            dict(
+                seed=seed,
+                lock=lock,
+                native_preserving=len(keeps),
+                native_spends=len(spends),
+            )
+        )
+    assert list(ranked.values()) == cohort["roots"]
+    assert len(audited) == cohort["counts"]["two_rows_below_all_keeps"]
+    return audited
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("source", "cohort", "receipt", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--allow-partial", action="store_true")
+    parser.add_argument("--sample", type=Path)
+    parser.add_argument("--curves", type=Path)
     args = parser.parse_args()
     payloads = [path.read_bytes() for path in (args.source, args.cohort, args.receipt)]
     source, cohort, receipt = map(json.loads, payloads)
     hashes = [sha256(data).hexdigest() for data in payloads]
     assert (receipt["source_sha256"], receipt["cohort_sha256"]) == tuple(hashes[:2])
     result = verify(source, cohort, receipt, args.allow_partial)
+    if any(root.get("intervention") == "spend" for root in cohort["roots"]):
+        if not (args.sample and args.curves):
+            parser.error("Verify a spend screen with the frozen --sample and --curves")
+        result["spend_screen"] = verify_spend_screen(
+            source, cohort, args.sample, args.curves
+        )
     result.update(
         source_sha256=hashes[0], cohort_sha256=hashes[1], receipt_sha256=hashes[2]
     )

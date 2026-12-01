@@ -41,10 +41,11 @@ def world(seed, lock, trial, prefix, pieces, n, capacity):
 
 
 class ForcedFirst:
-    def __init__(self, player, keys):
+    def __init__(self, player, keys, *, spend=False):
         from mcts_pc_options import lock_keys
 
         self.player = player
+        self.spend = spend
         self.keys = tuple(lock_keys(keys))
 
     def decide(self, obs):
@@ -54,10 +55,12 @@ class ForcedFirst:
             return self.player.decide(obs)
         position = self.player.fallback.collect(obs)
         matches = [c for c in position.candidates if c.keys == self.keys]
-        if len(matches) != 1 or not matches[0].is_keep or matches[0].possibly_dies:
-            raise ValueError(
-                "Frozen first keys lack exact public, surviving, preserving admission"
-            )
+        if (
+            len(matches) != 1
+            or matches[0].possibly_dies
+            or not (matches[0].breaks if self.spend else matches[0].is_keep)
+        ):
+            raise ValueError("Frozen keys fail public survival or bank requirements")
         self.player.fallback.commit(position, matches[0])
         self.player.reasons.append("forced_hazard_comparison")
         self.player.last_completed_simulations = 0
@@ -108,7 +111,11 @@ def one_arm(player, source, root, trial, arm, horizon, rules, law):
     import numpy as np
 
     assert all(np.array_equal(public[k], game.public()[k]) for k in public)
-    runner = ForcedFirst(player, root[arm + "_keys"])
+    runner = ForcedFirst(
+        player,
+        root[arm + "_keys"],
+        spend=arm == "alternate" and root.get("intervention") == "spend",
+    )
     steps = []
     reason = None
     times = []

@@ -1,0 +1,1203 @@
+{
+  "pairs": [
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 0,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 0,
+      "locks_gained": -11,
+      "delta_credit": -2,
+      "arms": {
+        "chosen": {
+          "locks": 25,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 82.62173699768027,
+          "censored": false,
+          "attack": 12,
+          "breaks": 2,
+          "incoming": 18,
+          "pushed": 10,
+          "cancelled": 8,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 2
+        },
+        "alternate": {
+          "locks": 14,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 82.92403999803355,
+          "censored": false,
+          "attack": 10,
+          "breaks": 2,
+          "incoming": 7,
+          "pushed": 6,
+          "cancelled": 1,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 24,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 14,
+            "realized_attack": 10,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 25,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 14,
+            "realized_attack": 10,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 25,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 14,
+            "realized_attack": 10,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 1,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 1,
+      "locks_gained": 41,
+      "delta_credit": 55,
+      "arms": {
+        "chosen": {
+          "locks": 7,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 81.11115700012306,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 4,
+          "pushed": 4,
+          "cancelled": 0,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 48,
+          "prefix": 36,
+          "stop": "horizon",
+          "scheduled": 48,
+          "cashable": 8,
+          "ending_bank": 8,
+          "terminal_pending": 0,
+          "max_ms": 83.42020800046157,
+          "censored": false,
+          "attack": 52,
+          "breaks": 2,
+          "incoming": 13,
+          "pushed": 10,
+          "cancelled": 3,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 24,
+            "realized_attack": 26,
+            "ending_bank": 1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 32,
+            "realized_attack": 36,
+            "ending_bank": 3,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 48,
+            "realized_attack": 52,
+            "ending_bank": 8,
+            "payable_bank": 8
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 2,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 0,
+      "locks_gained": 12,
+      "delta_credit": 6,
+      "arms": {
+        "chosen": {
+          "locks": 7,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 81.84885900118388,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 0,
+          "pushed": 0,
+          "cancelled": 0,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 19,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": 1,
+          "terminal_pending": 0,
+          "max_ms": 82.75119400059339,
+          "censored": false,
+          "attack": 11,
+          "breaks": 1,
+          "incoming": 0,
+          "pushed": 0,
+          "cancelled": 0,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 0
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 19,
+            "realized_attack": 11,
+            "ending_bank": 1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 19,
+            "realized_attack": 11,
+            "ending_bank": 1,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 19,
+            "realized_attack": 11,
+            "ending_bank": 1,
+            "payable_bank": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 3,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 0,
+      "locks_gained": 2,
+      "delta_credit": 3,
+      "arms": {
+        "chosen": {
+          "locks": 4,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 2,
+          "max_ms": 82.17758599857916,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 7,
+          "pushed": 1,
+          "cancelled": 4,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 6,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": 0,
+          "terminal_pending": 3,
+          "max_ms": 81.79242100231932,
+          "censored": false,
+          "attack": 8,
+          "breaks": 1,
+          "incoming": 8,
+          "pushed": 3,
+          "cancelled": 2,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 0
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 4,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 8,
+            "ending_bank": 0,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 4,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 8,
+            "ending_bank": 0,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 4,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 8,
+            "ending_bank": 0,
+            "payable_bank": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 4,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 1,
+      "locks_gained": 43,
+      "delta_credit": 44,
+      "arms": {
+        "chosen": {
+          "locks": 5,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 80.8549840003252,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 3,
+          "pushed": 0,
+          "cancelled": 3,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 48,
+          "prefix": 36,
+          "stop": "horizon",
+          "scheduled": 48,
+          "cashable": 4,
+          "ending_bank": 4,
+          "terminal_pending": 0,
+          "max_ms": 83.10458999767434,
+          "censored": false,
+          "attack": 45,
+          "breaks": 3,
+          "incoming": 28,
+          "pushed": 7,
+          "cancelled": 21,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 2
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 5,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 24,
+            "realized_attack": 20,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 5,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 32,
+            "realized_attack": 32,
+            "ending_bank": 1,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 5,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 48,
+            "realized_attack": 45,
+            "ending_bank": 4,
+            "payable_bank": 4
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 5,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 0,
+      "locks_gained": 9,
+      "delta_credit": 6,
+      "arms": {
+        "chosen": {
+          "locks": 12,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 82.84954400005518,
+          "censored": false,
+          "attack": 6,
+          "breaks": 2,
+          "incoming": 1,
+          "pushed": 0,
+          "cancelled": 1,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 2
+        },
+        "alternate": {
+          "locks": 21,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 5,
+          "max_ms": 82.551195002452,
+          "censored": false,
+          "attack": 12,
+          "breaks": 2,
+          "incoming": 13,
+          "pushed": 6,
+          "cancelled": 2,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 12,
+            "realized_attack": 6,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 21,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 12,
+            "realized_attack": 6,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 21,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 12,
+            "realized_attack": 6,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 21,
+            "realized_attack": 12,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 6,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 1,
+      "locks_gained": 42,
+      "delta_credit": 51,
+      "arms": {
+        "chosen": {
+          "locks": 6,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": 0,
+          "terminal_pending": 0,
+          "max_ms": 82.24118399812141,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 5,
+          "pushed": 2,
+          "cancelled": 3,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 48,
+          "prefix": 36,
+          "stop": "horizon",
+          "scheduled": 48,
+          "cashable": 11,
+          "ending_bank": 11,
+          "terminal_pending": 0,
+          "max_ms": 83.01868599664886,
+          "censored": false,
+          "attack": 45,
+          "breaks": 2,
+          "incoming": 11,
+          "pushed": 8,
+          "cancelled": 3,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 5,
+            "ending_bank": 0,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 24,
+            "realized_attack": 29,
+            "ending_bank": 5,
+            "payable_bank": 5
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 5,
+            "ending_bank": 0,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 32,
+            "realized_attack": 29,
+            "ending_bank": 5,
+            "payable_bank": 5
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 6,
+            "realized_attack": 5,
+            "ending_bank": 0,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 48,
+            "realized_attack": 45,
+            "ending_bank": 11,
+            "payable_bank": 11
+          }
+        }
+      }
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "trial": 7,
+      "split": "confirmation",
+      "resolved": true,
+      "saved": 0,
+      "locks_gained": 21,
+      "delta_credit": 19,
+      "arms": {
+        "chosen": {
+          "locks": 7,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 0,
+          "max_ms": 81.08402699872386,
+          "censored": false,
+          "attack": 5,
+          "breaks": 1,
+          "incoming": 1,
+          "pushed": 0,
+          "cancelled": 1,
+          "surge": 4,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        },
+        "alternate": {
+          "locks": 28,
+          "prefix": 36,
+          "stop": "death",
+          "scheduled": 48,
+          "cashable": 0,
+          "ending_bank": -1,
+          "terminal_pending": 1,
+          "max_ms": 83.09300200198777,
+          "censored": false,
+          "attack": 24,
+          "breaks": 2,
+          "incoming": 7,
+          "pushed": 2,
+          "cancelled": 4,
+          "surge": 8,
+          "perfect_clears": 0,
+          "further_breaks": 1
+        }
+      },
+      "endpoints": {
+        "24": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": false,
+            "survival": true,
+            "locks": 24,
+            "realized_attack": 24,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "32": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 28,
+            "realized_attack": 24,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        },
+        "48": {
+          "chosen": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 7,
+            "realized_attack": 5,
+            "ending_bank": -1,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "scheduled": true,
+            "resolved": true,
+            "death": true,
+            "survival": false,
+            "locks": 28,
+            "realized_attack": 24,
+            "ending_bank": -1,
+            "payable_bank": 0
+          }
+        }
+      }
+    }
+  ],
+  "checked": {
+    "played": 305,
+    "prefix": 576,
+    "arms": 16
+  },
+  "completed": true,
+  "aggregate": {
+    "24": {
+      "scheduled": 8,
+      "excluded_short_schedule": 0,
+      "resolved": 8,
+      "censored": 0,
+      "arms": {
+        "chosen": {
+          "death": 7,
+          "survival": 1,
+          "locks": 72,
+          "realized_attack": 48,
+          "payable_bank": 0
+        },
+        "alternate": {
+          "death": 4,
+          "survival": 4,
+          "locks": 156,
+          "realized_attack": 140,
+          "payable_bank": 5
+        }
+      },
+      "chosen_only_survived": 1,
+      "alternate_only_survived": 4
+    },
+    "32": {
+      "scheduled": 8,
+      "excluded_short_schedule": 0,
+      "resolved": 8,
+      "censored": 0,
+      "arms": {
+        "chosen": {
+          "death": 8,
+          "survival": 0,
+          "locks": 73,
+          "realized_attack": 48,
+          "payable_bank": 0
+        },
+        "alternate": {
+          "death": 5,
+          "survival": 3,
+          "locks": 184,
+          "realized_attack": 162,
+          "payable_bank": 5
+        }
+      },
+      "chosen_only_survived": 0,
+      "alternate_only_survived": 3
+    },
+    "48": {
+      "scheduled": 8,
+      "excluded_short_schedule": 0,
+      "resolved": 8,
+      "censored": 0,
+      "arms": {
+        "chosen": {
+          "death": 8,
+          "survival": 0,
+          "locks": 73,
+          "realized_attack": 48,
+          "payable_bank": 0
+        },
+        "alternate": {
+          "death": 5,
+          "survival": 3,
+          "locks": 232,
+          "realized_attack": 207,
+          "payable_bank": 23
+        }
+      },
+      "chosen_only_survived": 0,
+      "alternate_only_survived": 3
+    }
+  },
+  "by_seed": {
+    "919737082": {
+      "24": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 7,
+            "survival": 1,
+            "locks": 72,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 4,
+            "survival": 4,
+            "locks": 156,
+            "realized_attack": 140,
+            "payable_bank": 5
+          }
+        },
+        "chosen_only_survived": 1,
+        "alternate_only_survived": 4
+      },
+      "32": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 8,
+            "survival": 0,
+            "locks": 73,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 5,
+            "survival": 3,
+            "locks": 184,
+            "realized_attack": 162,
+            "payable_bank": 5
+          }
+        },
+        "chosen_only_survived": 0,
+        "alternate_only_survived": 3
+      },
+      "48": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 8,
+            "survival": 0,
+            "locks": 73,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 5,
+            "survival": 3,
+            "locks": 232,
+            "realized_attack": 207,
+            "payable_bank": 23
+          }
+        },
+        "chosen_only_survived": 0,
+        "alternate_only_survived": 3
+      }
+    }
+  },
+  "by_split": {
+    "confirmation": {
+      "24": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 7,
+            "survival": 1,
+            "locks": 72,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 4,
+            "survival": 4,
+            "locks": 156,
+            "realized_attack": 140,
+            "payable_bank": 5
+          }
+        },
+        "chosen_only_survived": 1,
+        "alternate_only_survived": 4
+      },
+      "32": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 8,
+            "survival": 0,
+            "locks": 73,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 5,
+            "survival": 3,
+            "locks": 184,
+            "realized_attack": 162,
+            "payable_bank": 5
+          }
+        },
+        "chosen_only_survived": 0,
+        "alternate_only_survived": 3
+      },
+      "48": {
+        "scheduled": 8,
+        "excluded_short_schedule": 0,
+        "resolved": 8,
+        "censored": 0,
+        "arms": {
+          "chosen": {
+            "death": 8,
+            "survival": 0,
+            "locks": 73,
+            "realized_attack": 48,
+            "payable_bank": 0
+          },
+          "alternate": {
+            "death": 5,
+            "survival": 3,
+            "locks": 232,
+            "realized_attack": 207,
+            "payable_bank": 23
+          }
+        },
+        "chosen_only_survived": 0,
+        "alternate_only_survived": 3
+      }
+    }
+  },
+  "spend_screen": [
+    {
+      "seed": 919737082,
+      "lock": 35,
+      "native_preserving": 15,
+      "native_spends": 2
+    },
+    {
+      "seed": 919737082,
+      "lock": 36,
+      "native_preserving": 7,
+      "native_spends": 2
+    },
+    {
+      "seed": 919737082,
+      "lock": 37,
+      "native_preserving": 5,
+      "native_spends": 2
+    }
+  ],
+  "source_sha256": "536854dc9d68b042ebbdc9b974a5ea12fedd212fa225189825996e56642d85b8",
+  "cohort_sha256": "f983cce197fe111a32d2530b8035a4c7c6c241bc8a2fa7ca5c0e2342a460fae0",
+  "receipt_sha256": "45af9826dcbf3a491835d2d3ac1470d3798becaa5665b07d39cc1e27f106c6ec"
+}
