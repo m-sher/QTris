@@ -1,0 +1,74 @@
+{
+  "tape_sha256": "f8c6ae61ba342bd4cab63340804b2ec75acb0703d04db20ee8951c96a66afab3",
+  "finish_sha256": "2eab703e6684b6ef631e85f0f3164d8fe9d73918a130e9b0e75fa1a3dabe0f3d",
+  "sources": {
+    "public_finish_retile_closed2649_dev08.json": {
+      "episodes": {
+        "public_witnesses": 9,
+        "public_keys": 43,
+        "public_prefix_keys": 737,
+        "offers": 9,
+        "ordinary": 1,
+        "factual_nonempty": 0,
+        "positive_matching_endpoints": 0,
+        "local_credits_ending_once": 0
+      }
+    },
+    "public_finish_retile_closed2649_rep08.json": {
+      "episodes": {
+        "public_witnesses": 5,
+        "public_keys": 20,
+        "public_prefix_keys": 605,
+        "offers": 5,
+        "ordinary": 0,
+        "factual_nonempty": 0,
+        "positive_matching_endpoints": 0,
+        "local_credits_ending_once": 0
+      }
+    },
+    "public_finish_retile_closed2649_long512_08.json": {
+      "episodes": {
+        "public_witnesses": 68,
+        "public_keys": 322,
+        "public_prefix_keys": 18293,
+        "offers": 47,
+        "ordinary": 1,
+        "factual_nonempty": 3,
+        "positive_matching_endpoints": 0,
+        "local_credits_ending_once": 0
+      }
+    },
+    "live_fork_survival_confirm512_16.json": {
+      "selected": {
+        "public_witnesses": 59,
+        "public_keys": 276,
+        "public_prefix_keys": 17994,
+        "offers": 58,
+        "ordinary": 0,
+        "factual_nonempty": 1,
+        "positive_matching_endpoints": 0,
+        "local_credits_ending_once": 0,
+        "empty_starts": 282,
+        "any_hindsight_route": 88,
+        "tape_witnesses": 133,
+        "tape_keys": 1330,
+        "tape_prefix_keys": 37265
+      },
+      "paired_fit": {
+        "public_witnesses": 51,
+        "public_keys": 235,
+        "public_prefix_keys": 15305,
+        "offers": 46,
+        "ordinary": 2,
+        "factual_nonempty": 2,
+        "positive_matching_endpoints": 2,
+        "local_credits_ending_once": 6,
+        "empty_starts": 315,
+        "any_hindsight_route": 88,
+        "tape_witnesses": 133,
+        "tape_keys": 1330,
+        "tape_prefix_keys": 35270
+      }
+    }
+  }
+}
