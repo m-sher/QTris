@@ -1,0 +1,136 @@
+{
+  "live_single_burst_union_cpu31_01.json": {
+    "sha256": "6b78c426edf40999d54f6e7f3b4576f144aa842fc2b7a6544b1c2ac279f61da4",
+    "arms": {
+      "closed_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 12,
+        "target12": 9,
+        "generated": 125,
+        "payable": 36,
+        "keys": 143,
+        "max_ms": 80.46716800163267
+      },
+      "full_ordinary_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 10,
+        "target12": 9,
+        "generated": 115,
+        "payable": 37,
+        "keys": 143,
+        "max_ms": 80.89584299887065
+      },
+      "full_indexed_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 10,
+        "target12": 9,
+        "generated": 112,
+        "payable": 35,
+        "keys": 137,
+        "max_ms": 78.87963400207809
+      },
+      "full_ordinary_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 11,
+        "target12": 10,
+        "generated": 117,
+        "payable": 34,
+        "keys": 124,
+        "max_ms": 78.4858169972722
+      },
+      "full_indexed_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 10,
+        "target12": 9,
+        "generated": 112,
+        "payable": 33,
+        "keys": 124,
+        "max_ms": 78.46573600181728
+      },
+      "closed_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 10,
+        "target12": 9,
+        "generated": 110,
+        "payable": 35,
+        "keys": 130,
+        "max_ms": 80.97669100243365
+      }
+    },
+    "key_count": 801,
+    "core_keys": 2293
+  },
+  "live_single_burst_union_cpu31_clean_01.json": {
+    "sha256": "63fbd79a6e39bed9313c4d222b0ab76eb9c3e6c368576742aa65fbd02e10324d",
+    "arms": {
+      "closed_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 12,
+        "target12": 9,
+        "generated": 125,
+        "payable": 36,
+        "keys": 143,
+        "max_ms": 78.57392100049765
+      },
+      "full_ordinary_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 10,
+        "target12": 8,
+        "generated": 115,
+        "payable": 36,
+        "keys": 143,
+        "max_ms": 78.8429050007835
+      },
+      "full_indexed_first": {
+        "roots": 16,
+        "initial_admission": 16,
+        "completions": 10,
+        "target12": 8,
+        "generated": 115,
+        "payable": 36,
+        "keys": 143,
+        "max_ms": 79.1031139997358
+      },
+      "full_ordinary_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 10,
+        "target12": 9,
+        "generated": 112,
+        "payable": 33,
+        "keys": 123,
+        "max_ms": 78.49789200190571
+      },
+      "full_indexed_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 10,
+        "target12": 9,
+        "generated": 112,
+        "payable": 33,
+        "keys": 124,
+        "max_ms": 78.51821599979303
+      },
+      "closed_midgame": {
+        "roots": 15,
+        "initial_admission": 15,
+        "completions": 10,
+        "target12": 9,
+        "generated": 110,
+        "payable": 35,
+        "keys": 130,
+        "max_ms": 78.41445299709449
+      }
+    },
+    "key_count": 806,
+    "core_keys": 2292
+  }
+}

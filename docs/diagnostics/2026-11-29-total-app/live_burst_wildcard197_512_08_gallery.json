@@ -1,0 +1,11 @@
+{
+  "arm": "expanded",
+  "seed": 1115583158,
+  "cohort": {
+    "generated": 3348,
+    "payable": 1084,
+    "locks": 4096
+  },
+  "app": 1.08203125,
+  "path": "src/qtris/demo/best_replays/4a110d599945e61a0685fb3d.json.gz"
+}

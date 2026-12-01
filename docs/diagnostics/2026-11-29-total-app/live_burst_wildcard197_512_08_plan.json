@@ -1,0 +1,128 @@
+{
+  "domain": "qtris-combined-burst-indexed-heldout-v1",
+  "candidate": "wildcard197",
+  "cap": 512,
+  "seeds": [
+    1121420310,
+    1758298802,
+    1661828467,
+    1597787223,
+    1115583158,
+    859157581,
+    200372217,
+    773622058
+  ],
+  "order": [
+    [
+      "closed",
+      "expanded"
+    ],
+    [
+      "expanded",
+      "closed"
+    ],
+    [
+      "closed",
+      "expanded"
+    ],
+    [
+      "expanded",
+      "closed"
+    ],
+    [
+      "closed",
+      "expanded"
+    ],
+    [
+      "expanded",
+      "closed"
+    ],
+    [
+      "closed",
+      "expanded"
+    ],
+    [
+      "expanded",
+      "closed"
+    ]
+  ],
+  "excluded_seed_count": 120,
+  "denied": {
+    "deployed_top_matched_candidates01.json": "2cede59236ca89be46b097340574c9861750782b7178ff1102456929024b9c04",
+    "fork_action_labels01.json": "0d948d3866dc7202a9a1eb4cc8b6d73f623315249228a8b7b4e016d58dd22d96",
+    "fork_projection_fresh512_08.json": "9f684f702664eacc4d6a1874b9a75dc02cb3ceca12922e25f7a571fdb9d9c739",
+    "live_fork_pairs01.json": "022119b6ec66c0b0a92150e1a21698f47a891608f3c51e1e0b23071966deed65",
+    "live_fork_pressure15_fresh08_plan.json": "056d33e1a9ea0d609bf1f6b3958f0b60af974d234f8b6ba727e8d134eb1cd42d",
+    "live_fork_survival_1975973_selected_first01.json": "b14ea415449ea9a981b7b621f9eb1430d73b2bd07ef0f24743cabfacfb45577e",
+    "live_fork_survival_1975973_weighted_first01.json": "7f6a71aa93bc77dd9bd2a1289aaad73f066b0d40e2c97d549d8e6731cdb7641f",
+    "live_fork_survival_626294333_original01.json": "cb22075fd77dced43bd11f21d779aa8524239b4e7b842bf978b5c409eefdbf78",
+    "live_fork_survival_626294333_reverse01.json": "1126f01bc10ac5a329bbc86dae64711a01b9b45e6b7d8e91d203e34dc18b7044",
+    "live_fork_survival_confirm512_16.json": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+    "live_fork_survival_confirm512_16_plan.json": "6b693e3d82a91a751b7a34f6b28f6792a157730252b29c93d002bc4f8e76bb55",
+    "live_fork_weighted_fresh512_08.json": "d8abd9480dfa5cbc52bca85c0dda387d2621db634fb39e8bf27d696e8a892d35",
+    "paired_search_discount16.json": "388bf34d023de7afd867b8f381695779b79f3558f7e6e5468841c4b9ebb52039",
+    "paired_search_fpu16.json": "7c66448981176f6ad4a7d9f8ae17216699ced2e70f52a64820a9b872d2f7213b",
+    "paired_search_holes16.json": "1d74fed0ff1a06fb91d74e74818c95f18ecbbd556fd792d7d7cd2f8b4de45961",
+    "paired_search_puct16.json": "7310723ae5bbdffe5aab10818b62fd514fd97330963130a66a4966ed676cb816",
+    "public_finish_boundary_retile1500_long512_08.json": "8d24ff19fb5201cc82a673c0a3bdd7911635964e6a2e3c94b53e341cd2bb28f9",
+    "public_finish_retile_closed2649_dev08.json": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "public_finish_retile_closed2649_long512_08.json": "f2708fc4d69f9b8d3dc12ca940e9d31fa3c074675740941de34b44e97befcbe2",
+    "public_finish_retile_closed2649_pressure15_packets_dev08.json": "b2d591c917754df9e3037737c7419ff4a1c34d6c96810b5683dd03703786fd95",
+    "public_finish_retile_closed2649_pressure15_packets_rep08.json": "7a8128fb025010bffddc9dc16adf301eec0979625824d8e5ae79604445516f13",
+    "public_finish_retile_closed2649_rep08.json": "a189104574f493b4b32855c5d39dd48e6b612c408156e9f6102358e1ae7bf7e7",
+    "public_finish_retile_closed2649_root_spins_paired_long512_08.json": "07c6b2a553928d558f31cb75e5cdae4ac1098aa4ee546203ee0cd991420d3186",
+    "public_finish_salvage_long512_08.json": "1c762ff16dcb0171b01f89121b2664d889b36185e0191535c079f0daa846f716",
+    "public_finish_salvage_replication_08.json": "e038e23e7336bc39eef0e3fe759455c263e16d02735ee8865874cfe94c7dbacb",
+    "sparse_projection_192_08.json": "033ed00545dfda9636bb19020f25f731904a3a2726b1994dab133c756c581ff9",
+    "sparse_projection_512_08.json": "e250a6fc8486e586ff4dedff670134d7ba30fbca25c84aabb23e553c3cf9d5e1",
+    "live_finish_polish512_08_plan.json": "9ac729a514941c6060ab473597ef32e641cfe9a226a45069e3d58484c78862f1",
+    "live_fork_pressure15_censor_reversal01_plan.json": "3cd05543c359f7ccba999cd11cce5c14b6f51b8ab60c6716173db138b3c6d0e8",
+    "live_tsd_union512_08_plan.json": "9ab04f8d185cb25579034e667de3da219835033ad444443d80bee3aaa21744e7",
+    "pressure_surge_live192_plan01.json": "1a813ff7f7914580647273488c470b7d74516f665ae672ab53bc70b4bcd3d1f7",
+    "pressure_surge_live512_plan01.json": "f5a0947bcae0091705f4164d461561a01f9508ff0f40c31989d1fcd4649565e9"
+  },
+  "inputs": {
+    "docs/diagnostics/2026-11-29-total-app/live_burst_trial.py": "6cc9405671ff186897dc0f475bfdeb0d8a5a2c518f6ac8fb392530de4f55953a",
+    "docs/diagnostics/2026-11-29-total-app/burst_depth4_indexed31.json": "ceb19899aaa855b14ee0d6bdb1cfebc97fc05be04e2aa0420b623b33789367c8",
+    "docs/diagnostics/2026-11-29-total-app/live_single_burst_union.py": "15caab996c13b3b10e42e53a656d97bcad1ab409e1e2fef538397ca5153979f1",
+    "docs/diagnostics/2026-11-29-total-app/burst_depth4_anytime_pilot.py": "64c478a6c2e8b0afec703324333781a8cdc6b10ed65ecf5a0917943667bd5858",
+    "docs/diagnostics/2026-11-29-total-app/verify_burst_depth4_indexed.py": "23f97c31a27262021ea55d9b08f8a43ce9e555929123546e6eaa2a19e8fab725",
+    "docs/diagnostics/2026-11-29-total-app/live_tsd_union.py": "3d6573d12c96ad008a9e141638362ef8d3e25bc518f56782748dc1aa7c848f9a",
+    "docs/diagnostics/2026-11-29-total-app/public_mcts_closed_book.py": "d3c79a70db317dbd876a83a0f7a1be13ae115cb63f80d161741a8b6b5179659b",
+    "src/qtris/survival/live_pc10.py": "dda20f51a1a3ac02fe79dd2e36cec9c83455b0e0eaf85587eb89deb8308579bc",
+    "src/qtris/survival/public_mcts.py": "57737beb8dfcf703d63c992d4bcc19c0348d4934724429a095067a627959adce",
+    "src/qtris/survival/public_mcts_anytime.py": "e156597b4f5ea04de66a810ed74bad06be425387761f2e4b8bdef973fcb6a1c2",
+    "src/qtris/survival/game.py": "918cee8b95a1570555c7712878e5cd2af484a871769f70ea1cd658645d4550d2",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_capture192_book.json": "7864c92c7f43285b83fa465a6502facfe9124d8a87499fdecb25b7bc50e9b9a2",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_closure_full01.json.gz": "2a6f3ed88c2946215a54b876412761c3155c6ac88126afd603a32894d8b1a587",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_retile_closed2649_01.json.gz": "8776ffd823149419976bc9acb85d9dd3d630ed864dcb055a01efbea9a5cb7916",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_public_reset5040_01.json.gz": "37509dd7e3f5ba360fa7c7cd7e8528944d4c11d5554f322130875a2d62e79676",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_utility_native.cpp": "25c17fbff30ed84dc7d15b0f3201774c6e325b86b25a83ac8647be81e68d93af",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_bellman_anytime.cpp": "eeaf6d4fb2658faca38d2247b98000a065085f38b0ddf74e3e6a493f417ecbd5",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_bellman_native_v2.cpp": "73268af79d843b5fa1e0a20b9493d16098bac2b456c25b881e523bde5dfe9e67",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/retro_indexed_inventory.patch": "96e3f17e782436bd0b3c1cefcc65c0814a03264c32e68286f08652eebc9495fc",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/single_burst_public.py": "7b6ff04f3588f99ebc1e7b7519f7705857cd95740d605e4ce8ebf3c58abf2874",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/terminal_tsd_pc2_prefix_atlas01.json.gz": "30e7a7c7fe43c2c44e8a17b51d82e6e06cd62bfd86a563d2c2161395cdce451a",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/burst_discovery_overlay01.json.gz": "c70557fc96f33ebde8fe45e325e43a7e72c629ad1fb8869a35eacff58d4eeb4c",
+    "docs/diagnostics/2026-11-29-total-app/pc_patterns/burst_depth4_catalog197_01.json.gz": "468f09541eca8812048dcc2ef0e92d06265322b69cc88170249ee8feb804f0bb"
+  },
+  "cpu_receipt": "docs/diagnostics/2026-11-29-total-app/burst_depth4_indexed31.json",
+  "indexed_sha256": "5f527f35c281b8727aa88fce48ec82048218408243a28ae002aa3a6a108528ea",
+  "checkpoint": "checkpoints/survival_sold_pc18_distill_01",
+  "fingerprints": {
+    ".data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+    ".index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+    ".objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+  },
+  "profile": {
+    "planner": "closed2649",
+    "pressure": 0,
+    "target": 12,
+    "sims": 256,
+    "leaves": 16,
+    "cpuct": 1.5,
+    "fallback_ms": 88,
+    "planner_ms": 82,
+    "overall_ms": 100
+  }
+}
