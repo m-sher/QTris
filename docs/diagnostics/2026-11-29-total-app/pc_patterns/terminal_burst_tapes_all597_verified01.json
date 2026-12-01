@@ -1,0 +1,4224 @@
+{
+  "hashes": {
+    "atlas": "251a215a34efb4cc10658cb9ce490ac48aa009fe813c0d686d2ec591962980ce",
+    "cohort": "f8c6ae61ba342bd4cab63340804b2ec75acb0703d04db20ee8951c96a66afab3",
+    "source": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+    "pilot": "bb8cc3ecc5ab6a2dbe9272a780da7f36f802babdad0d36396b8498d629892338"
+  },
+  "atlas_edge_counts": {
+    "1": 7,
+    "2": 97,
+    "1,1": 184,
+    "1,2": 3757,
+    "2,1": 330,
+    "2,2": 3150,
+    "3,1": 12,
+    "1,1,1": 8570,
+    "1,1,2": 195956,
+    "1,2,1": 19882,
+    "2,1,1": 9380,
+    "1,1,1,1": 445008
+  },
+  "arms": {
+    "selected": {
+      "counts": {
+        "roots": 282,
+        "earlier_family": 88,
+        "bursts": 193,
+        "new_vs_earlier_family": 108,
+        "above_13": 161,
+        "beat_factual": 146,
+        "positive_same_handoff": 18,
+        "core_keys_including_prefix": 54485,
+        "earlier_only": 3
+      },
+      "witnesses": [
+        {
+          "seed": 945928515,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 226,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 266,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 276,
+          "credit": 13,
+          "credit_actual": 0,
+          "same_handoff": false,
+          "factual_cells": 40,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 331,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 341,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 351,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 411,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 421,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 431,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 441,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 451,
+          "credit": 18,
+          "credit_actual": 18,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 461,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 3
+        },
+        {
+          "seed": 109693629,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 156,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 166,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 176,
+          "credit": 18,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 186,
+          "credit": 13,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 221,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 231,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 306,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 316,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 326,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 426,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 436,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 446,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 456,
+          "credit": 14,
+          "credit_actual": 3,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 491,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 51,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 61,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 71,
+          "credit": 18,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 176,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 196,
+          "credit": 13,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 326,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 346,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 356,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 366,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 376,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1196208256,
+          "lock": 491,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 501,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 41,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 106,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 126,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 136,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 246,
+          "credit": 15,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 306,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 326,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 376,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 386,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 396,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 426,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 436,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 491,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 111,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 121,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 141,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 166,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 176,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 436,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 466,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 136,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 176,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 186,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 196,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 206,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 91,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 393347703,
+          "lock": 191,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 201,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 211,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 3
+        },
+        {
+          "seed": 393347703,
+          "lock": 231,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 393347703,
+          "lock": 241,
+          "credit": 18,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 281,
+          "credit": 13,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1399825370,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1399825370,
+          "lock": 221,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1399825370,
+          "lock": 231,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 326,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 336,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1399825370,
+          "lock": 356,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 436,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1399825370,
+          "lock": 446,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 466,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 476,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1399825370,
+          "lock": 486,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 106,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 121,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 131,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 141,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 161,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 176,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 306,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 316,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 346,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 416,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 486539247,
+          "lock": 76,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 291,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 301,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 341,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 486539247,
+          "lock": 351,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 486539247,
+          "lock": 371,
+          "credit": 18,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 416,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 426,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 436,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 41,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 156,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 166,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 176,
+          "credit": 18,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 186,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 196,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 216,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 226,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 236,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 246,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 261,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 271,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 311,
+          "credit": 15,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 331,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 341,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 351,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 361,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 401,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 436,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 471,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 481,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1745572020,
+          "lock": 371,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 436,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 456,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1745572020,
+          "lock": 466,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 41,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 51,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 61,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 71,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 131,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 141,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 151,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 161,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 181,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 191,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 201,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 211,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 251,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 301,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 311,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 396,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 406,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 3
+        },
+        {
+          "seed": 18202902,
+          "lock": 476,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 486,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 496,
+          "credit": 13,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 216,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 236,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 246,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 433635639,
+          "lock": 256,
+          "credit": 16,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 356,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 366,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 376,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 386,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 411,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 433635639,
+          "lock": 456,
+          "credit": 18,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 476,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 486,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 496,
+          "credit": 13,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 21,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 346,
+          "credit": 14,
+          "credit_actual": 5,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 391,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 496,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 21,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 76,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 146,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 156,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 166,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 176,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 211,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 261,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 271,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 401,
+          "credit": 18,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 421,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 461,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 471,
+          "credit": 18,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 481,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 491,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        }
+      ]
+    },
+    "paired_fit": {
+      "counts": {
+        "roots": 315,
+        "earlier_family": 88,
+        "bursts": 224,
+        "new_vs_earlier_family": 139,
+        "above_13": 191,
+        "beat_factual": 176,
+        "positive_same_handoff": 15,
+        "core_keys_including_prefix": 60575,
+        "earlier_only": 3
+      },
+      "witnesses": [
+        {
+          "seed": 945928515,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 111,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 121,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 226,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 296,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 346,
+          "credit": 18,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 421,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 945928515,
+          "lock": 431,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 441,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 945928515,
+          "lock": 451,
+          "credit": 18,
+          "credit_actual": 18,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 945928515,
+          "lock": 461,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 3
+        },
+        {
+          "seed": 109693629,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 81,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 91,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 101,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 121,
+          "credit": 13,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 191,
+          "credit": 16,
+          "credit_actual": 15,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 201,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 109693629,
+          "lock": 326,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 109693629,
+          "lock": 401,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 109693629,
+          "lock": 411,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1196208256,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 51,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 61,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 71,
+          "credit": 18,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 111,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 121,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 211,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 231,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 266,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1196208256,
+          "lock": 276,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1196208256,
+          "lock": 331,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 341,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 351,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1196208256,
+          "lock": 376,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1196208256,
+          "lock": 466,
+          "credit": 13,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 126,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 136,
+          "credit": 14,
+          "credit_actual": 7,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 161,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 171,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 201,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 211,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 221,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 266,
+          "credit": 13,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 1,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 306,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1232709899,
+          "lock": 326,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1232709899,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1232709899,
+          "lock": 381,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 46,
+          "credit": 16,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 56,
+          "credit": 14,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 86,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 96,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 106,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 116,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 126,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 211,
+          "credit": 13,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 231,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 301,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 321,
+          "credit": 18,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 361,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 371,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 381,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 401,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 411,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 421,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 2028617752,
+          "lock": 431,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 2028617752,
+          "lock": 441,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 451,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 2028617752,
+          "lock": 461,
+          "credit": 13,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 146,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 176,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 186,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 196,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 206,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 251,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 271,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 281,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 291,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 301,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 311,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 351,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 361,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 371,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1617156585,
+          "lock": 396,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1617156585,
+          "lock": 406,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1617156585,
+          "lock": 416,
+          "credit": 18,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 121,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 131,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 141,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 151,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 191,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 201,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 211,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 3
+        },
+        {
+          "seed": 393347703,
+          "lock": 231,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 393347703,
+          "lock": 241,
+          "credit": 18,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 281,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 381,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 391,
+          "credit": 13,
+          "credit_actual": 10,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 393347703,
+          "lock": 401,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 393347703,
+          "lock": 476,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1399825370,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1399825370,
+          "lock": 281,
+          "credit": 18,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 336,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1399825370,
+          "lock": 356,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 446,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 466,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1399825370,
+          "lock": 476,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1399825370,
+          "lock": 486,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 41,
+          "credit": 13,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 56,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 66,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 126,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 146,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 186,
+          "credit": 18,
+          "credit_actual": 16,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 196,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 206,
+          "credit": 18,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 311,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 321,
+          "credit": 13,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 331,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 739068403,
+          "lock": 366,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 416,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 739068403,
+          "lock": 426,
+          "credit": 14,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 739068403,
+          "lock": 476,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 56,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 486539247,
+          "lock": 66,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 381,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 391,
+          "credit": 14,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 401,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 486539247,
+          "lock": 421,
+          "credit": 14,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 431,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 486539247,
+          "lock": 441,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 486539247,
+          "lock": 451,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 41,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 141,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 151,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 161,
+          "credit": 18,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 276,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 286,
+          "credit": 14,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 331,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 674634441,
+          "lock": 341,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 351,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 361,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 674634441,
+          "lock": 451,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 674634441,
+          "lock": 496,
+          "credit": 14,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 21,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 5,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1745572020,
+          "lock": 106,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1745572020,
+          "lock": 116,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 126,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 136,
+          "credit": 18,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 246,
+          "credit": 14,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 276,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 286,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 296,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 316,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1745572020,
+          "lock": 326,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1745572020,
+          "lock": 376,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 386,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1745572020,
+          "lock": 396,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 31,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 41,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 51,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 61,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 71,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 131,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 141,
+          "credit": 14,
+          "credit_actual": 10,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 151,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 161,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 181,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 191,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 201,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 211,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 281,
+          "credit": 16,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 291,
+          "credit": 13,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 336,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 18202902,
+          "lock": 456,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 466,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 476,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 18202902,
+          "lock": 486,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 18202902,
+          "lock": 496,
+          "credit": 13,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 306,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 316,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 356,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 366,
+          "credit": 13,
+          "credit_actual": 11,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 1,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 376,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 433635639,
+          "lock": 386,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 433635639,
+          "lock": 411,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 433635639,
+          "lock": 441,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 21,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 31,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 251,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 311,
+          "credit": 14,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 321,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 331,
+          "credit": 16,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 411,
+          "credit": 14,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1679409549,
+          "lock": 451,
+          "credit": 13,
+          "credit_actual": 9,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 1679409549,
+          "lock": 461,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 1679409549,
+          "lock": 471,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 1679409549,
+          "lock": 481,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 21,
+          "credit": 14,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 66,
+          "credit": 16,
+          "credit_actual": 6,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 81,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 91,
+          "credit": 16,
+          "credit_actual": 2,
+          "same_handoff": false,
+          "factual_cells": 30,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 136,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 151,
+          "credit": 18,
+          "credit_actual": 15,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 161,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 181,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 191,
+          "credit": 13,
+          "credit_actual": 12,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 211,
+          "credit": 16,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 331,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 371,
+          "credit": 16,
+          "credit_actual": 4,
+          "same_handoff": false,
+          "factual_cells": 20,
+          "end_combo": 3,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 391,
+          "credit": 14,
+          "credit_actual": 14,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 401,
+          "credit": 18,
+          "credit_actual": 13,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 421,
+          "credit": 14,
+          "credit_actual": 8,
+          "same_handoff": false,
+          "factual_cells": 10,
+          "end_combo": 2,
+          "incoming_combo": 1
+        },
+        {
+          "seed": 406558542,
+          "lock": 436,
+          "credit": 16,
+          "credit_actual": 12,
+          "same_handoff": false,
+          "factual_cells": 0,
+          "end_combo": 3,
+          "incoming_combo": 0
+        },
+        {
+          "seed": 406558542,
+          "lock": 446,
+          "credit": 13,
+          "credit_actual": 13,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        },
+        {
+          "seed": 406558542,
+          "lock": 456,
+          "credit": 16,
+          "credit_actual": 16,
+          "same_handoff": true,
+          "factual_cells": 0,
+          "end_combo": 2,
+          "incoming_combo": 2
+        }
+      ]
+    }
+  }
+}

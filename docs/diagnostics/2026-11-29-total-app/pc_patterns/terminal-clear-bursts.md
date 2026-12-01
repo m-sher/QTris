@@ -2,8 +2,8 @@
 
 A wider terminal-clear family raises actual-tape hindsight coverage
 from 7 to 21 of the first 32 mature empty seam observations. Eighteen
-bursts beat the recorded ten-lock return. Only three positive windows
-return to the same board, held piece, draw cursor and combo. The two
+bursts beat the recorded ten-lock return. Three retained positive
+witnesses return to the same board, held piece, draw cursor and combo. The two
 arms share 16 reset seeds and include 20 distinct seed, lock and supply
 combinations.
 
@@ -47,3 +47,28 @@ hindsight opportunity on those tapes. They do not establish a public
 opening policy, repeated burst rate, or controller timing.
 [Compiled atlas](terminal_clear_bursts01.json.gz) · [First-seam results](terminal_burst_tapes_first32_01.json) ·
 [Physical verification](terminal_burst_tapes_first32_verified01.json)
+
+## All eligible seams in the held-out panel
+
+The full scan includes the first-seam pilot. It used the same frozen
+original reset tapes and audited any earlier T-spin-only support separately.
+
+| Arm | Mature empty seams | Earlier family | Any burst ≥13 | Burst >13 | Beats recorded credit | Positive equal handoff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Selected | 282 | 88 | 193 | 161 | 146 | 18 |
+| Paired-fit | 315 | 88 | 224 | 191 | 176 | 15 |
+
+The broader burst family finds 108 new selected and 139 new paired-fit
+seams. Each arm also has three earlier-family-only seams that require
+a no-clear lock between the two clears. Among the burst witnesses, 13
+selected and 18 paired-fit seams earn 18 credits.
+
+The core verified 115,060 keys, including repeated real source prefixes
+and all 4,170 replacement keys. Every retained positive equal-handoff
+window is disjoint within its game. Replacing them and replaying whole
+games verifies another 11,264 keys. Both arms gain 36 generated attack and
+lose 2 payable bank through their game ends, across 10 selected and 12
+paired-fit game arms. This handoff result concerns the one retained
+best-ranked witness per seam. It still chooses from the full known tape.
+[All-seam receipt](terminal_burst_tapes_all597_01.json) ·
+[All-seam verification](terminal_burst_tapes_all597_verified01.json)
