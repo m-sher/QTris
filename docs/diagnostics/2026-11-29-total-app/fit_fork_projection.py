@@ -18,6 +18,8 @@ def main():
     p = ArgumentParser(description=__doc__)
     for n in ("pairs", "dataset", "parent", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument("--credit-weighted", action="store_true")
+    p.add_argument("--balance-origins", action="store_true")
     a = p.parse_args()
     if a.out.exists() or not tf.config.list_physical_devices("GPU"):
         p.error("A fresh output and a GPU are required")
@@ -39,6 +41,23 @@ def main():
     mean = np.array([v.mean() for v in delta])
     train = np.flatnonzero([r["seed"] in evidence["train_seeds"] for r in rows])
     valid = np.flatnonzero([r["seed"] in evidence["validation_seeds"] for r in rows])
+    pools = [train]
+    if a.balance_origins:
+        origins = sorted({rows[i]["origin"] for i in train})
+        if len(origins) != 2:
+            raise ValueError("Expected legacy and deployed-controller training pairs")
+        pools = [
+            np.array([i for i in train if rows[i]["origin"] == source])
+            for source in origins
+        ]
+    weights = np.ones(len(rows), dtype=np.float32)
+    if a.credit_weighted:
+        # Weight each tail by the credits lost by choosing its lower-return move.
+        positive = np.array([np.maximum(v, 0).mean() for v in delta])
+        negative = np.array([np.maximum(-v, 0).mean() for v in delta])
+        weights = (positive + negative + 0.5).astype(np.float32)
+        votes = ((positive + 0.25) / weights).astype(np.float32)
+        weights /= np.mean([weights[pool].mean() for pool in pools])
     seeds = raw["group"][ix]
     assert set(seeds[train]).isdisjoint(seeds[valid]) and len(train) + len(
         valid
@@ -77,6 +96,7 @@ def main():
         pair_r = tf.constant(masks == ra[:, None])
         admitted = tf.constant(masks >= 0)
         targets = tf.constant(votes)
+        sample_weights = tf.constant(weights)
         opt = tf.keras.optimizers.Adam(0.002, clipnorm=1.0)
 
         def margins(x, left, right):
@@ -96,7 +116,8 @@ def main():
                 m = margins(x, tf.gather(pair_l, b), tf.gather(pair_r, b))
                 loss = (
                     tf.reduce_mean(
-                        tf.nn.sigmoid_cross_entropy_with_logits(
+                        tf.gather(sample_weights, b)
+                        * tf.nn.sigmoid_cross_entropy_with_logits(
                             labels=tf.gather(targets, b), logits=m
                         )
                     )
@@ -106,9 +127,10 @@ def main():
             return loss
 
         def assess():
-            m = margins(
-                tf.squeeze(net.score_top(features), axis=-1), pair_l, pair_r
-            ).numpy()
+            logits = tf.squeeze(net.score_top(features), axis=-1)
+            m = margins(logits, pair_l, pair_r).numpy()
+            best_slot = np.argmax(np.where(masks >= 0, logits.numpy(), -np.inf), axis=1)
+            top_classes = masks[np.arange(len(rows)), best_slot]
 
             def summarize(b):
                 return dict(
@@ -120,13 +142,29 @@ def main():
                     favors_left=int(sum(m[b] > 0)),
                 )
 
-            return dict(
-                train=summarize(train), validation=summarize(valid), margins=m.tolist()
+            out = dict(
+                train=summarize(train),
+                validation=summarize(valid),
+                margins=m.tolist(),
+                top_classes=top_classes.tolist(),
             )
+            origins = {r.get("origin") for r in rows} - {None}
+            if origins:
+                out["held_out_by_source"] = {}
+                for origin in sorted(origins):
+                    subset = np.array(
+                        [i for i in valid if rows[i]["origin"] == origin], dtype=int
+                    )
+                    if len(subset):
+                        out["held_out_by_source"][origin] = summarize(subset)
+            return out
 
         before = assess()
         for _ in range(96):
-            b = rng.choice(train, 16, replace=False)
+            size = 16 // len(pools)
+            b = np.concatenate(
+                [rng.choice(pool, size, replace=len(pool) < size) for pool in pools]
+            )
             loss = update(tf.constant(b))
         assert "GPU:0" in loss.device and np.isfinite(float(loss))
         after = assess()
@@ -152,6 +190,8 @@ def main():
             source_sha256=checkpoint_fingerprint(prefix),
             labels_sha256=sha256(a.pairs.read_bytes()).hexdigest(),
             gpu=loss.device,
+            credit_weighted=a.credit_weighted,
+            balanced_training_sources=a.balance_origins,
             optimizer_steps=96,
             learning_rate=0.002,
             batch=16,

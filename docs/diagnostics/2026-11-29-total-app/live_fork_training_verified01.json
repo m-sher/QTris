@@ -1,0 +1,86 @@
+{
+  "dataset_sha256": "a500d5f058dd1b4955daa889fd62fc03dcbb61121d17b59d9de78917db36b96a",
+  "labels_sha256": "022119b6ec66c0b0a92150e1a21698f47a891608f3c51e1e0b23071966deed65",
+  "parent": {
+    "ckpt-1.index": "fc89c4ffe2054b2e175aa81321f4080c066482ffd5628f8d9b49de40a1928a78",
+    "ckpt-1.data-00000-of-00001": "63e96fcded2861f6bfa951101eb3dfc2358106df29e35cffcb4942631abc8bca",
+    "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+  },
+  "training_config": {
+    "gpu": "/job:localhost/replica:0/task:0/device:GPU:0",
+    "optimizer_steps": 96,
+    "batch": 16,
+    "learning_rate": 0.002,
+    "seed": 20261202,
+    "balanced_training_sources": true
+  },
+  "source_counts": {
+    "fork_action_labels01.json": {
+      "train": 94,
+      "validation": 29
+    },
+    "deployed_fork_live32_01.json": {
+      "train": 12,
+      "validation": 4
+    },
+    "hybrid_recovery_forks_fresh32_01.json": {
+      "validation": 6
+    }
+  },
+  "train_seeds": [
+    266817941,
+    305331097,
+    500198114,
+    701979977,
+    729872747,
+    937950368,
+    1017309017,
+    1317894130,
+    1438986870,
+    1556728509,
+    1608695232,
+    2007231871
+  ],
+  "validation_seeds": [
+    40627515,
+    470066858,
+    597256912,
+    684084007,
+    892722732,
+    1220934197,
+    1551507708,
+    1912957612,
+    1992980595,
+    2079749076
+  ],
+  "models": {
+    "vote": {
+      "checkpoint": {
+        "ckpt-1.index": "015d137cd2f55755fa62fe0e2ca8430915f94878c7f5c93e78c54a8eb41992e8",
+        "ckpt-1.data-00000-of-00001": "806e4c637aebfc15d9620d539bfd340837ca0a4b6fd9e651af783758bfb5ce6a",
+        "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+      },
+      "fit_sha256": "a019398b9c5cdabcf4306c51e6580428c7f6c21661661c0fceab5a908aca7877",
+      "model_tensors": 303,
+      "unchanged_tensors": 302,
+      "changed_tensor": "model/score_top/kernel",
+      "changed_entries": 55,
+      "total_entries": 64,
+      "max_abs_change": 0.1573408842086792
+    },
+    "weighted": {
+      "checkpoint": {
+        "ckpt-1.index": "cd456eddcc62204ea27e05acc3608487760e026ce70257acb95b5f91414d6004",
+        "ckpt-1.data-00000-of-00001": "910b8e18e97d5fa356ccbc7a7584fb21fe979aed2fbe01733aad72445519dfce",
+        "ckpt-1.objective.json": "4d9a7a2c61e8ed10e6388a2a7896c2d377704449c98eb79dc60861596c32bcac"
+      },
+      "fit_sha256": "5a255102fc2a151a52ee379f8a61ef587962a4dd0c0f72d420a5cb58c4f86913",
+      "model_tensors": 303,
+      "unchanged_tensors": 302,
+      "changed_tensor": "model/score_top/kernel",
+      "changed_entries": 55,
+      "total_entries": 64,
+      "max_abs_change": 0.14761114120483398
+    }
+  }
+}

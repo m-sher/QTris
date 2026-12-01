@@ -1,0 +1,172 @@
+{
+  "labels_sha256": "022119b6ec66c0b0a92150e1a21698f47a891608f3c51e1e0b23071966deed65",
+  "models": {
+    "vote": {
+      "tensor_change": {
+        "model/score_top/kernel": {
+          "count": 55,
+          "max_abs": 0.1573408842086792
+        }
+      },
+      "fit_sha256": "a019398b9c5cdabcf4306c51e6580428c7f6c21661661c0fceab5a908aca7877",
+      "subsets": {
+        "deployed_fork_live32_01.json/fit": {
+          "rows": 12,
+          "pair_decisions_changed": 1,
+          "prior_winners_changed": 1,
+          "pair_contains_prior_winner": 7,
+          "credits_vs_parent_per_root": -0.0625,
+          "credits_vs_parent_per_seed": -0.0625,
+          "per_seed": {
+            "305331097": -0.375,
+            "729872747": 0.0,
+            "1017309017": 0.0,
+            "1317894130": 0.0,
+            "1556728509": 0.0,
+            "2007231871": 0.0
+          }
+        },
+        "deployed_fork_live32_01.json/held": {
+          "rows": 4,
+          "pair_decisions_changed": 0,
+          "prior_winners_changed": 0,
+          "pair_contains_prior_winner": 2,
+          "credits_vs_parent_per_root": 0.0,
+          "credits_vs_parent_per_seed": 0.0,
+          "per_seed": {
+            "597256912": 0.0,
+            "1220934197": 0.0
+          }
+        },
+        "fork_action_labels01.json/fit": {
+          "rows": 94,
+          "pair_decisions_changed": 7,
+          "prior_winners_changed": 16,
+          "pair_contains_prior_winner": 70,
+          "credits_vs_parent_per_root": 0.0851063829787234,
+          "credits_vs_parent_per_seed": 0.10014880952380951,
+          "per_seed": {
+            "937950368": 0.03125,
+            "1608695232": 0.0,
+            "1438986870": 0.14583333333333334,
+            "266817941": 0.48333333333333334,
+            "701979977": 0.0,
+            "500198114": -0.05952380952380952
+          }
+        },
+        "fork_action_labels01.json/held": {
+          "rows": 29,
+          "pair_decisions_changed": 1,
+          "prior_winners_changed": 2,
+          "pair_contains_prior_winner": 24,
+          "credits_vs_parent_per_root": 0.0603448275862069,
+          "credits_vs_parent_per_seed": 0.0546875,
+          "per_seed": {
+            "1992980595": 0.0,
+            "470066858": 0.109375
+          }
+        },
+        "hybrid_recovery_forks_fresh32_01.json/held": {
+          "rows": 6,
+          "pair_decisions_changed": 0,
+          "prior_winners_changed": 0,
+          "pair_contains_prior_winner": 4,
+          "credits_vs_parent_per_root": 0.0,
+          "credits_vs_parent_per_seed": 0.0,
+          "per_seed": {
+            "40627515": 0.0,
+            "684084007": 0.0,
+            "892722732": 0.0,
+            "1551507708": 0.0,
+            "1912957612": 0.0,
+            "2079749076": 0.0
+          }
+        }
+      }
+    },
+    "weighted": {
+      "tensor_change": {
+        "model/score_top/kernel": {
+          "count": 55,
+          "max_abs": 0.14761114120483398
+        }
+      },
+      "fit_sha256": "5a255102fc2a151a52ee379f8a61ef587962a4dd0c0f72d420a5cb58c4f86913",
+      "subsets": {
+        "deployed_fork_live32_01.json/fit": {
+          "rows": 12,
+          "pair_decisions_changed": 1,
+          "prior_winners_changed": 2,
+          "pair_contains_prior_winner": 8,
+          "credits_vs_parent_per_root": -0.0625,
+          "credits_vs_parent_per_seed": -0.0625,
+          "per_seed": {
+            "305331097": -0.375,
+            "729872747": 0.0,
+            "1017309017": 0.0,
+            "1317894130": 0.0,
+            "1556728509": 0.0,
+            "2007231871": 0.0
+          }
+        },
+        "deployed_fork_live32_01.json/held": {
+          "rows": 4,
+          "pair_decisions_changed": 0,
+          "prior_winners_changed": 0,
+          "pair_contains_prior_winner": 2,
+          "credits_vs_parent_per_root": 0.0,
+          "credits_vs_parent_per_seed": 0.0,
+          "per_seed": {
+            "597256912": 0.0,
+            "1220934197": 0.0
+          }
+        },
+        "fork_action_labels01.json/fit": {
+          "rows": 94,
+          "pair_decisions_changed": 11,
+          "prior_winners_changed": 17,
+          "pair_contains_prior_winner": 73,
+          "credits_vs_parent_per_root": 0.1622340425531915,
+          "credits_vs_parent_per_seed": 0.18550234487734485,
+          "per_seed": {
+            "937950368": 0.03125,
+            "1608695232": 0.0,
+            "1438986870": 0.5625,
+            "266817941": 0.45,
+            "701979977": 0.045454545454545456,
+            "500198114": 0.023809523809523808
+          }
+        },
+        "fork_action_labels01.json/held": {
+          "rows": 29,
+          "pair_decisions_changed": 2,
+          "prior_winners_changed": 7,
+          "pair_contains_prior_winner": 20,
+          "credits_vs_parent_per_root": -0.1336206896551724,
+          "credits_vs_parent_per_seed": -0.16165865384615385,
+          "per_seed": {
+            "1992980595": -0.4326923076923077,
+            "470066858": 0.109375
+          }
+        },
+        "hybrid_recovery_forks_fresh32_01.json/held": {
+          "rows": 6,
+          "pair_decisions_changed": 0,
+          "prior_winners_changed": 1,
+          "pair_contains_prior_winner": 3,
+          "credits_vs_parent_per_root": 0.0,
+          "credits_vs_parent_per_seed": 0.0,
+          "per_seed": {
+            "40627515": 0.0,
+            "684084007": 0.0,
+            "892722732": 0.0,
+            "1551507708": 0.0,
+            "1912957612": 0.0,
+            "2079749076": 0.0
+          }
+        }
+      }
+    }
+  },
+  "initial_max_margin_difference": 0.0032796859741210938
+}

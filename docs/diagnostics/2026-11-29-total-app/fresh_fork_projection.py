@@ -21,7 +21,10 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--count", type=int, default=8)
     p.add_argument("--cap", type=int, default=512)
+    p.add_argument("--seed-offset", type=int, default=0)
     a = p.parse_args()
+    if a.seed_offset < 0 or a.count < 1 or a.cap < 1:
+        p.error("Use positive count and cap, and a nonnegative seed offset")
     if a.output.exists():
         p.error("Choose a fresh output")
     parent = Path("checkpoints/survival_sold_pc18_distill_01")
@@ -32,7 +35,7 @@ def main():
         )
         % 2147483646
         + 1
-        for i in range(a.count)
+        for i in range(a.seed_offset, a.seed_offset + a.count)
     ]
     study = Path(__file__).resolve().parent
     historical = set()
@@ -44,6 +47,15 @@ def main():
         "public_finish_salvage_long512_08",
     ]:
         historical.update(json.loads((study / (name + ".json")).read_bytes())["seeds"])
+    if a.seed_offset:
+        for name in (
+            "fork_projection_fresh512_08",
+            "sparse_projection_192_08",
+            "sparse_projection_512_08",
+        ):
+            historical.update(
+                json.loads((study / (name + ".json")).read_bytes())["seeds"]
+            )
     assert len(seeds) == len(set(seeds)) and not set(seeds) & historical
     pfx = resolve_checkpoint(a.candidate.resolve())
     adjusted, _, scale = load_placement_checkpoint(pfx)
