@@ -6,7 +6,8 @@ lawful burst supply together. Across 4,870 archived mature starts,
 the transformed and guided catalogs yielded 455 exact static
 inventory classes. Every corresponding native search exhausted.
 One guided geometry passed the reset inventory bound. Its setup
-exhausted on all 95 sampled seeds that could also feed its burst.
+exhausted across every lawful draw order in that class, including
+all 95 sampled seeds that could also feed its burst.
 
 ## Public state and material
 
@@ -69,8 +70,11 @@ The single variance-guide reset class requires 15 no-clear locks,
 deterministically sampled genuine reset seeds, 4,800 had the required
 setup inventory and 95 also supported the required burst word.
 Native setup search exhausted all 95 orders in 948 expanded states
-total. The other lawful orders in that one abstract class remain
-outside the named-seed measurement.
+total. A separate exact native search allowed every raw draw from
+the two full bags and last partial bag. It included two-draw
+empty-hold actions and checked the board, hold, piece counts, and
+ending phase. It exhausted the class after 289 expanded states.
+The Python and C static-cover checks produced identical results.
 
 The connected-component results explain why changing the piece word
 alone did little for the original miner. The guided catalog fixes that
@@ -83,7 +87,9 @@ order and legal reach under the displayed stream.
 [Transformed geometry input](single_t_transformed_arming01.json.gz) ·
 [Inventory screen](single_t_triple_inventory.py) ·
 [Mature joint search](single_t_triple_joint.py) ·
-[Seeded reset search](single_t_triple_reset.py)
+[Seeded reset search](single_t_triple_reset.py) ·
+[All-order reset search](single_t_reset_joint_order.py) ·
+[Reset order receipt](single_t_reset_joint_order01.json)
 
 ```sh
 D=docs/diagnostics/2026-11-29-total-app
