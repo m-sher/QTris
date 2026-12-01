@@ -1,0 +1,2460 @@
+{
+  "inputs": {
+    "control": "039b9a3b9a4c6c0a0edefdfdb7a0995af4a8d26dd004d87516d182a9361cbe29",
+    "completion": "ed1f28ca97bbe01e57c740c99d3bdbb6307e35cd916deedc352b5aeac54ccf33",
+    "surplus": "f71c36eb00d9e3fb6ee6d3c3b81a3d8b5527765eb2efc8734be49e52ff1cf319",
+    "book": "7864c92c7f43285b83fa465a6502facfe9124d8a87499fdecb25b7bc50e9b9a2",
+    "closure": "2a6f3ed88c2946215a54b876412761c3155c6ac88126afd603a32894d8b1a587",
+    "overlay": "8776ffd823149419976bc9acb85d9dd3d630ed864dcb055a01efbea9a5cb7916",
+    "opening": "37509dd7e3f5ba360fa7c7cd7e8528944d4c11d5554f322130875a2d62e79676",
+    "library": "f0271d2fda2b6808641d721341fed828784a1504d423d6b3ff09e8c41d66f8e5"
+  },
+  "totals": {
+    "control": {
+      "generated": 1297,
+      "terminal_payable": 396,
+      "forfeited_bank": 0,
+      "locks": 1536,
+      "perfect_clears": 74,
+      "combo_uplift": 39,
+      "deaths": 0,
+      "breaks": 0,
+      "misses": 0,
+      "warm_attempts": 60,
+      "warm_completed": 46,
+      "partial_entries": 12,
+      "partial_follow": 0,
+      "book_query_deadlines": 12,
+      "verified_locks": 1536,
+      "credits": 1693,
+      "scheduled_app": 1.1022135416666667,
+      "maximum_serialized_ms": 89.04461400015862
+    },
+    "completion": {
+      "generated": 1230,
+      "terminal_payable": 390,
+      "forfeited_bank": 0,
+      "locks": 1536,
+      "perfect_clears": 83,
+      "combo_uplift": 32,
+      "deaths": 0,
+      "breaks": 0,
+      "misses": 0,
+      "warm_attempts": 67,
+      "warm_completed": 55,
+      "partial_entries": 3,
+      "partial_follow": 0,
+      "book_query_deadlines": 3,
+      "verified_locks": 1536,
+      "credits": 1620,
+      "scheduled_app": 1.0546875,
+      "maximum_serialized_ms": 88.47799400064105
+    },
+    "surplus": {
+      "generated": 1215,
+      "terminal_payable": 344,
+      "forfeited_bank": 38,
+      "locks": 1536,
+      "perfect_clears": 69,
+      "combo_uplift": 36,
+      "deaths": 1,
+      "breaks": 0,
+      "misses": 0,
+      "warm_attempts": 55,
+      "warm_completed": 39,
+      "partial_entries": 13,
+      "partial_follow": 0,
+      "book_query_deadlines": 13,
+      "verified_locks": 1536,
+      "credits": 1559,
+      "scheduled_app": 1.0149739583333333,
+      "maximum_serialized_ms": 88.51626700015913
+    }
+  },
+  "comparisons": {
+    "completion": {
+      "credit_delta": -73,
+      "seed_deltas": [
+        5,
+        -38,
+        9,
+        -6,
+        0,
+        -20,
+        -21,
+        -2
+      ],
+      "paired_scheduled_app_95": [
+        -0.103515625,
+        0.0026041666666666665
+      ]
+    },
+    "surplus": {
+      "credit_delta": -134,
+      "seed_deltas": [
+        -8,
+        -33,
+        -3,
+        -92,
+        -4,
+        -7,
+        14,
+        -1
+      ],
+      "paired_scheduled_app_95": [
+        -0.212890625,
+        0.001953125
+      ]
+    }
+  },
+  "rows": {
+    "control": [
+      {
+        "seed": 1975973,
+        "locks": 192,
+        "realized": 149,
+        "payable": 50,
+        "app": 1.0364583333333333,
+        "terminal_bank": 50,
+        "perfect_clears": 7,
+        "holds": 88,
+        "setup_followed_by_clear_streak": 3,
+        "combo_uplift": 3,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 78.1460979997064,
+          "p95": 82.45031270016625,
+          "p99": 83.17554128871052,
+          "max": 84.88750600008643
+        },
+        "entries": 7,
+        "warm_entries": 6,
+        "follow_queries": 61,
+        "partial_entries": 2,
+        "partial_follow": 0,
+        "attempts": 8,
+        "complete": 6,
+        "salvaged": 4,
+        "finishes": 1,
+        "book_query_deadlines": 2,
+        "generated": 149,
+        "terminal_payable": 50,
+        "forfeited_bank": 0,
+        "warm_completed": 4,
+        "warm_attempts": 6,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 67,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "124367",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          },
+          "expanded": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          }
+        }
+      },
+      {
+        "seed": 915569661,
+        "locks": 192,
+        "realized": 181,
+        "payable": 49,
+        "app": 1.1979166666666667,
+        "terminal_bank": 49,
+        "perfect_clears": 14,
+        "holds": 64,
+        "setup_followed_by_clear_streak": 5,
+        "combo_uplift": 5,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.491633499834279,
+          "p95": 81.82201780045943,
+          "p99": 82.7541513198048,
+          "max": 83.59529600056703
+        },
+        "entries": 13,
+        "warm_entries": 11,
+        "follow_queries": 115,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 14,
+        "complete": 12,
+        "salvaged": 5,
+        "finishes": 2,
+        "book_query_deadlines": 1,
+        "generated": 181,
+        "terminal_payable": 49,
+        "forfeited_bank": 0,
+        "warm_completed": 9,
+        "warm_attempts": 11,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 127,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "234657",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          }
+        }
+      },
+      {
+        "seed": 1961993348,
+        "locks": 192,
+        "realized": 154,
+        "payable": 50,
+        "app": 1.0625,
+        "terminal_bank": 50,
+        "perfect_clears": 4,
+        "holds": 85,
+        "setup_followed_by_clear_streak": 2,
+        "combo_uplift": 2,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.04125100048986,
+          "p95": 82.70427360066606,
+          "p99": 83.36419744071463,
+          "max": 83.85830899896973
+        },
+        "entries": 4,
+        "warm_entries": 3,
+        "follow_queries": 33,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 5,
+        "complete": 3,
+        "salvaged": 0,
+        "finishes": 1,
+        "book_query_deadlines": 0,
+        "generated": 154,
+        "terminal_payable": 50,
+        "forfeited_bank": 0,
+        "warm_completed": 1,
+        "warm_attempts": 3,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 36,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "672514",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          },
+          "expanded": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          }
+        }
+      },
+      {
+        "seed": 465936900,
+        "locks": 192,
+        "realized": 158,
+        "payable": 51,
+        "app": 1.0885416666666667,
+        "terminal_bank": 51,
+        "perfect_clears": 13,
+        "holds": 80,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 9,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.673686999718484,
+          "p95": 81.61006560003443,
+          "p99": 82.71720324000853,
+          "max": 86.28464399953373
+        },
+        "entries": 12,
+        "warm_entries": 11,
+        "follow_queries": 105,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 13,
+        "complete": 11,
+        "salvaged": 0,
+        "finishes": 2,
+        "book_query_deadlines": 1,
+        "generated": 158,
+        "terminal_payable": 51,
+        "forfeited_bank": 0,
+        "warm_completed": 9,
+        "warm_attempts": 11,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 116,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "527643",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          }
+        }
+      },
+      {
+        "seed": 1193463149,
+        "locks": 192,
+        "realized": 159,
+        "payable": 47,
+        "app": 1.0729166666666667,
+        "terminal_bank": 47,
+        "perfect_clears": 7,
+        "holds": 74,
+        "setup_followed_by_clear_streak": 4,
+        "combo_uplift": 4,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 77.86293849949288,
+          "p95": 82.40304539976933,
+          "p99": 82.7791534989592,
+          "max": 82.93897799921979
+        },
+        "entries": 7,
+        "warm_entries": 5,
+        "follow_queries": 55,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 8,
+        "complete": 6,
+        "salvaged": 0,
+        "finishes": 1,
+        "book_query_deadlines": 1,
+        "generated": 159,
+        "terminal_payable": 47,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 5,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 60,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "176432",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          },
+          "expanded": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          }
+        }
+      },
+      {
+        "seed": 1928213415,
+        "locks": 192,
+        "realized": 173,
+        "payable": 53,
+        "app": 1.1770833333333333,
+        "terminal_bank": 53,
+        "perfect_clears": 12,
+        "holds": 76,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.8815449997855467,
+          "p95": 81.8220055502934,
+          "p99": 84.24483345954286,
+          "max": 89.04461400015862
+        },
+        "entries": 12,
+        "warm_entries": 11,
+        "follow_queries": 101,
+        "partial_entries": 4,
+        "partial_follow": 0,
+        "attempts": 13,
+        "complete": 10,
+        "salvaged": 5,
+        "finishes": 2,
+        "book_query_deadlines": 4,
+        "generated": 173,
+        "terminal_payable": 53,
+        "forfeited_bank": 0,
+        "warm_completed": 8,
+        "warm_attempts": 11,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 111,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "342751",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          }
+        }
+      },
+      {
+        "seed": 1956974593,
+        "locks": 192,
+        "realized": 170,
+        "payable": 48,
+        "app": 1.1354166666666667,
+        "terminal_bank": 48,
+        "perfect_clears": 9,
+        "holds": 80,
+        "setup_followed_by_clear_streak": 6,
+        "combo_uplift": 6,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 66.09176749952894,
+          "p95": 82.36839099981808,
+          "p99": 83.5329160706533,
+          "max": 87.79940299973532
+        },
+        "entries": 9,
+        "warm_entries": 8,
+        "follow_queries": 85,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 10,
+        "complete": 9,
+        "salvaged": 5,
+        "finishes": 0,
+        "book_query_deadlines": 1,
+        "generated": 170,
+        "terminal_payable": 48,
+        "forfeited_bank": 0,
+        "warm_completed": 7,
+        "warm_attempts": 8,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 94,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "625314",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          }
+        }
+      },
+      {
+        "seed": 404752516,
+        "locks": 192,
+        "realized": 153,
+        "payable": 48,
+        "app": 1.046875,
+        "terminal_bank": 48,
+        "perfect_clears": 8,
+        "holds": 86,
+        "setup_followed_by_clear_streak": 3,
+        "combo_uplift": 3,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 77.90995399955136,
+          "p95": 82.3994237003717,
+          "p99": 83.34077497047474,
+          "max": 83.55757900062599
+        },
+        "entries": 7,
+        "warm_entries": 5,
+        "follow_queries": 62,
+        "partial_entries": 2,
+        "partial_follow": 0,
+        "attempts": 8,
+        "complete": 7,
+        "salvaged": 4,
+        "finishes": 1,
+        "book_query_deadlines": 2,
+        "generated": 153,
+        "terminal_payable": 48,
+        "forfeited_bank": 0,
+        "warm_completed": 5,
+        "warm_attempts": 5,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 68,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": null,
+        "common_opening": {
+          "queue": "764531",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          }
+        }
+      }
+    ],
+    "completion": [
+      {
+        "seed": 1975973,
+        "locks": 192,
+        "realized": 155,
+        "payable": 49,
+        "app": 1.0625,
+        "terminal_bank": 49,
+        "perfect_clears": 6,
+        "holds": 86,
+        "setup_followed_by_clear_streak": 1,
+        "combo_uplift": 1,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.37689449954632,
+          "p95": 82.58756114955759,
+          "p99": 83.51378216961167,
+          "max": 88.47799400064105
+        },
+        "entries": 5,
+        "warm_entries": 4,
+        "follow_queries": 38,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 6,
+        "complete": 3,
+        "salvaged": 0,
+        "finishes": 3,
+        "book_query_deadlines": 1,
+        "generated": 155,
+        "terminal_payable": 49,
+        "forfeited_bank": 0,
+        "warm_completed": 1,
+        "warm_attempts": 4,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 41,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 21,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 5,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 103,
+              "completed_suffixes": 110,
+              "keys": [
+                5,
+                6,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 137,
+              "completed_suffixes": 137,
+              "keys": [
+                5,
+                7,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "124367",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          },
+          "expanded": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          }
+        }
+      },
+      {
+        "seed": 915569661,
+        "locks": 192,
+        "realized": 145,
+        "payable": 47,
+        "app": 1.0,
+        "terminal_bank": 47,
+        "perfect_clears": 5,
+        "holds": 80,
+        "setup_followed_by_clear_streak": 2,
+        "combo_uplift": 1,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.64755000011792,
+          "p95": 82.74992805017973,
+          "p99": 82.895117059943,
+          "max": 83.21219000026758
+        },
+        "entries": 5,
+        "warm_entries": 3,
+        "follow_queries": 48,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 6,
+        "complete": 5,
+        "salvaged": 0,
+        "finishes": 0,
+        "book_query_deadlines": 0,
+        "generated": 145,
+        "terminal_payable": 47,
+        "forfeited_bank": 0,
+        "warm_completed": 2,
+        "warm_attempts": 3,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 53,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 32,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 6,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 15,
+              "completed_suffixes": 21,
+              "keys": [
+                4,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 24,
+              "completed_suffixes": 24,
+              "keys": [
+                1,
+                4,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "234657",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          }
+        }
+      },
+      {
+        "seed": 1961993348,
+        "locks": 192,
+        "realized": 162,
+        "payable": 51,
+        "app": 1.109375,
+        "terminal_bank": 51,
+        "perfect_clears": 16,
+        "holds": 94,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 2.83129400031612,
+          "p95": 81.91762220003511,
+          "p99": 82.4814806190443,
+          "max": 83.451539001544
+        },
+        "entries": 15,
+        "warm_entries": 14,
+        "follow_queries": 138,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 16,
+        "complete": 15,
+        "salvaged": 0,
+        "finishes": 1,
+        "book_query_deadlines": 1,
+        "generated": 162,
+        "terminal_payable": 51,
+        "forfeited_bank": 0,
+        "warm_completed": 13,
+        "warm_attempts": 14,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 153,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 21,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 5,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 61,
+              "completed_suffixes": 63,
+              "keys": [
+                6,
+                4,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 108,
+              "completed_suffixes": 108,
+              "keys": [
+                1,
+                4,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "672514",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          },
+          "expanded": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          }
+        }
+      },
+      {
+        "seed": 465936900,
+        "locks": 192,
+        "realized": 154,
+        "payable": 49,
+        "app": 1.0572916666666667,
+        "terminal_bank": 49,
+        "perfect_clears": 14,
+        "holds": 79,
+        "setup_followed_by_clear_streak": 5,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.0065860009926837,
+          "p95": 81.6809904494221,
+          "p99": 83.16894521956783,
+          "max": 85.73329899991222
+        },
+        "entries": 13,
+        "warm_entries": 12,
+        "follow_queries": 115,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 14,
+        "complete": 12,
+        "salvaged": 0,
+        "finishes": 2,
+        "book_query_deadlines": 0,
+        "generated": 154,
+        "terminal_payable": 49,
+        "forfeited_bank": 0,
+        "warm_completed": 10,
+        "warm_attempts": 12,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 127,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 32,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 7,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 17,
+              "completed_suffixes": 17,
+              "keys": [
+                2,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 20,
+              "completed_suffixes": 20,
+              "keys": [
+                1,
+                4,
+                6,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "527643",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          }
+        }
+      },
+      {
+        "seed": 1193463149,
+        "locks": 192,
+        "realized": 157,
+        "payable": 49,
+        "app": 1.0729166666666667,
+        "terminal_bank": 49,
+        "perfect_clears": 14,
+        "holds": 98,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 2.9150050004318473,
+          "p95": 81.42453949922128,
+          "p99": 82.79459216109899,
+          "max": 83.13235000059649
+        },
+        "entries": 13,
+        "warm_entries": 11,
+        "follow_queries": 115,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 14,
+        "complete": 13,
+        "salvaged": 0,
+        "finishes": 1,
+        "book_query_deadlines": 0,
+        "generated": 157,
+        "terminal_payable": 49,
+        "forfeited_bank": 0,
+        "warm_completed": 10,
+        "warm_attempts": 11,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 127,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 32,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 6,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 10,
+              "completed_suffixes": 12,
+              "keys": [
+                3,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 21,
+              "completed_suffixes": 21,
+              "keys": [
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "176432",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          },
+          "expanded": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          }
+        }
+      },
+      {
+        "seed": 1928213415,
+        "locks": 192,
+        "realized": 158,
+        "payable": 48,
+        "app": 1.0729166666666667,
+        "terminal_bank": 48,
+        "perfect_clears": 15,
+        "holds": 74,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 2.7311219992043334,
+          "p95": 81.93402445058382,
+          "p99": 82.9332255506597,
+          "max": 83.28402699953585
+        },
+        "entries": 15,
+        "warm_entries": 14,
+        "follow_queries": 137,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 16,
+        "complete": 15,
+        "salvaged": 0,
+        "finishes": 0,
+        "book_query_deadlines": 0,
+        "generated": 158,
+        "terminal_payable": 48,
+        "forfeited_bank": 0,
+        "warm_completed": 13,
+        "warm_attempts": 14,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 152,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 33,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 8,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 6,
+              "completed_suffixes": 6,
+              "keys": [
+                1,
+                3,
+                3,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": false,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 6,
+              "completed_suffixes": 6,
+              "keys": [
+                1,
+                7,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "342751",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          }
+        }
+      },
+      {
+        "seed": 1956974593,
+        "locks": 192,
+        "realized": 147,
+        "payable": 50,
+        "app": 1.0260416666666667,
+        "terminal_bank": 50,
+        "perfect_clears": 7,
+        "holds": 79,
+        "setup_followed_by_clear_streak": 2,
+        "combo_uplift": 2,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 78.60435200018401,
+          "p95": 82.71283765034241,
+          "p99": 86.26688737056611,
+          "max": 87.13919900037581
+        },
+        "entries": 7,
+        "warm_entries": 6,
+        "follow_queries": 57,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 8,
+        "complete": 5,
+        "salvaged": 1,
+        "finishes": 2,
+        "book_query_deadlines": 0,
+        "generated": 147,
+        "terminal_payable": 50,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 6,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 62,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 21,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 4,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 99,
+              "completed_suffixes": 103,
+              "keys": [
+                1,
+                4,
+                3,
+                10
+              ]
+            },
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 150,
+              "completed_suffixes": 150,
+              "keys": [
+                1,
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "625314",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          }
+        }
+      },
+      {
+        "seed": 404752516,
+        "locks": 192,
+        "realized": 152,
+        "payable": 47,
+        "app": 1.0364583333333333,
+        "terminal_bank": 47,
+        "perfect_clears": 6,
+        "holds": 83,
+        "setup_followed_by_clear_streak": 0,
+        "combo_uplift": 0,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.1081370007305,
+          "p95": 82.4793944002522,
+          "p99": 83.20029969128882,
+          "max": 84.841077999954
+        },
+        "entries": 5,
+        "warm_entries": 3,
+        "follow_queries": 44,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 6,
+        "complete": 5,
+        "salvaged": 4,
+        "finishes": 1,
+        "book_query_deadlines": 1,
+        "generated": 152,
+        "terminal_payable": 47,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 3,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 48,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 117,
+          "before_reason": "anytime_mcts",
+          "after_reason": "anytime_mcts",
+          "before_bank": 27,
+          "paired_query": [
+            {},
+            {}
+          ]
+        },
+        "common_opening": {
+          "queue": "764531",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          }
+        }
+      }
+    ],
+    "surplus": [
+      {
+        "seed": 1975973,
+        "locks": 192,
+        "realized": 142,
+        "payable": 49,
+        "app": 0.9947916666666666,
+        "terminal_bank": 49,
+        "perfect_clears": 4,
+        "holds": 87,
+        "setup_followed_by_clear_streak": 2,
+        "combo_uplift": 2,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.44716349993541,
+          "p95": 82.8431383505631,
+          "p99": 83.43561723972016,
+          "max": 87.76865800064115
+        },
+        "entries": 1,
+        "warm_entries": 3,
+        "follow_queries": 18,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 5,
+        "complete": 2,
+        "salvaged": 9,
+        "finishes": 2,
+        "book_query_deadlines": 1,
+        "generated": 142,
+        "terminal_payable": 49,
+        "forfeited_bank": 0,
+        "warm_completed": 0,
+        "warm_attempts": 3,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 31,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 29,
+          "before_reason": "anytime_mcts",
+          "after_reason": "anytime_mcts",
+          "before_bank": 7,
+          "paired_query": [
+            {},
+            {}
+          ]
+        },
+        "common_opening": {
+          "queue": "124367",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          },
+          "expanded": {
+            "keys": [
+              1,
+              6,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              3,
+              1,
+              1
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4397
+          }
+        }
+      },
+      {
+        "seed": 915569661,
+        "locks": 192,
+        "realized": 151,
+        "payable": 46,
+        "app": 1.0260416666666667,
+        "terminal_bank": 46,
+        "perfect_clears": 8,
+        "holds": 92,
+        "setup_followed_by_clear_streak": 2,
+        "combo_uplift": 5,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 78.42098849960166,
+          "p95": 82.66269379992082,
+          "p99": 83.0300056107626,
+          "max": 88.51626700015913
+        },
+        "entries": 2,
+        "warm_entries": 6,
+        "follow_queries": 27,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 9,
+        "complete": 6,
+        "salvaged": 0,
+        "finishes": 2,
+        "book_query_deadlines": 0,
+        "generated": 151,
+        "terminal_payable": 46,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 6,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 70,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 41,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 8,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 48,
+              "completed_suffixes": 60,
+              "keys": [
+                1,
+                6,
+                4,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 24,
+              "completed_suffixes": 72,
+              "keys": [
+                1,
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "234657",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              512,
+              896
+            ],
+            "completed_worlds": 490,
+            "successful_credit": 4094
+          }
+        }
+      },
+      {
+        "seed": 1961993348,
+        "locks": 192,
+        "realized": 149,
+        "payable": 52,
+        "app": 1.046875,
+        "terminal_bank": 52,
+        "perfect_clears": 7,
+        "holds": 87,
+        "setup_followed_by_clear_streak": 3,
+        "combo_uplift": 3,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.37035899976763,
+          "p95": 82.4379002002388,
+          "p99": 82.95503910012485,
+          "max": 83.42905800054723
+        },
+        "entries": 1,
+        "warm_entries": 5,
+        "follow_queries": 18,
+        "partial_entries": 0,
+        "partial_follow": 0,
+        "attempts": 7,
+        "complete": 5,
+        "salvaged": 0,
+        "finishes": 2,
+        "book_query_deadlines": 0,
+        "generated": 149,
+        "terminal_payable": 52,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 5,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 56,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 21,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 5,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 61,
+              "completed_suffixes": 63,
+              "keys": [
+                6,
+                4,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 56,
+              "completed_suffixes": 69,
+              "keys": [
+                4,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "672514",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          },
+          "expanded": {
+            "keys": [
+              4,
+              10
+            ],
+            "uses_hold": false,
+            "after_board": [
+              2,
+              7
+            ],
+            "completed_worlds": 489,
+            "successful_credit": 4174
+          }
+        }
+      },
+      {
+        "seed": 465936900,
+        "locks": 192,
+        "realized": 117,
+        "payable": 0,
+        "app": 0.609375,
+        "terminal_bank": 38,
+        "perfect_clears": 11,
+        "holds": 67,
+        "setup_followed_by_clear_streak": 5,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 1,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 4.018929999801912,
+          "p95": 82.26624175058532,
+          "p99": 83.37718852006219,
+          "max": 87.77795599962701
+        },
+        "entries": 1,
+        "warm_entries": 10,
+        "follow_queries": 18,
+        "partial_entries": 1,
+        "partial_follow": 0,
+        "attempts": 12,
+        "complete": 10,
+        "salvaged": 0,
+        "finishes": 1,
+        "book_query_deadlines": 1,
+        "generated": 117,
+        "terminal_payable": 0,
+        "forfeited_bank": 38,
+        "warm_completed": 8,
+        "warm_attempts": 10,
+        "verified_locks": 192,
+        "final_decision": "forced_loss",
+        "admitted_book_edges": 106,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 31,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 7,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 88,
+              "completed_suffixes": 92,
+              "keys": [
+                1,
+                4,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 82,
+              "completed_suffixes": 94,
+              "keys": [
+                1,
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "527643",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 544,
+            "successful_credit": 4652
+          }
+        }
+      },
+      {
+        "seed": 1193463149,
+        "locks": 192,
+        "realized": 154,
+        "payable": 48,
+        "app": 1.0520833333333333,
+        "terminal_bank": 48,
+        "perfect_clears": 9,
+        "holds": 92,
+        "setup_followed_by_clear_streak": 5,
+        "combo_uplift": 5,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 71.37506900016888,
+          "p95": 82.58491344913637,
+          "p99": 82.90417764970698,
+          "max": 88.40863600016746
+        },
+        "entries": 2,
+        "warm_entries": 7,
+        "follow_queries": 22,
+        "partial_entries": 2,
+        "partial_follow": 0,
+        "attempts": 10,
+        "complete": 8,
+        "salvaged": 5,
+        "finishes": 1,
+        "book_query_deadlines": 2,
+        "generated": 154,
+        "terminal_payable": 48,
+        "forfeited_bank": 0,
+        "warm_completed": 5,
+        "warm_attempts": 7,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 81,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 31,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 6,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 64,
+              "completed_suffixes": 69,
+              "keys": [
+                1,
+                4,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 52,
+              "completed_suffixes": 89,
+              "keys": [
+                1,
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "176432",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          },
+          "expanded": {
+            "keys": [
+              1,
+              2,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              12,
+              24
+            ],
+            "completed_worlds": 414,
+            "successful_credit": 2968
+          }
+        }
+      },
+      {
+        "seed": 1928213415,
+        "locks": 192,
+        "realized": 168,
+        "payable": 51,
+        "app": 1.140625,
+        "terminal_bank": 51,
+        "perfect_clears": 12,
+        "holds": 76,
+        "setup_followed_by_clear_streak": 6,
+        "combo_uplift": 6,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.2494059996679425,
+          "p95": 82.05164800046987,
+          "p99": 82.46213394002552,
+          "max": 82.90449000014632
+        },
+        "entries": 1,
+        "warm_entries": 11,
+        "follow_queries": 18,
+        "partial_entries": 3,
+        "partial_follow": 0,
+        "attempts": 13,
+        "complete": 11,
+        "salvaged": 9,
+        "finishes": 1,
+        "book_query_deadlines": 3,
+        "generated": 168,
+        "terminal_payable": 51,
+        "forfeited_bank": 0,
+        "warm_completed": 9,
+        "warm_attempts": 11,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 118,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 91,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 25,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 118,
+              "completed_suffixes": 138,
+              "keys": [
+                6,
+                5,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 110,
+              "completed_suffixes": 136,
+              "keys": [
+                1,
+                4,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "342751",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              3,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              6,
+              6
+            ],
+            "completed_worlds": 508,
+            "successful_credit": 4263
+          }
+        }
+      },
+      {
+        "seed": 1956974593,
+        "locks": 192,
+        "realized": 181,
+        "payable": 51,
+        "app": 1.2083333333333333,
+        "terminal_bank": 51,
+        "perfect_clears": 12,
+        "holds": 80,
+        "setup_followed_by_clear_streak": 7,
+        "combo_uplift": 7,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 3.7484629992832197,
+          "p95": 82.26451665013883,
+          "p99": 83.18592593897847,
+          "max": 87.08662800017919
+        },
+        "entries": 1,
+        "warm_entries": 10,
+        "follow_queries": 18,
+        "partial_entries": 4,
+        "partial_follow": 0,
+        "attempts": 12,
+        "complete": 10,
+        "salvaged": 5,
+        "finishes": 2,
+        "book_query_deadlines": 4,
+        "generated": 181,
+        "terminal_payable": 51,
+        "forfeited_bank": 0,
+        "warm_completed": 8,
+        "warm_attempts": 10,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 108,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 21,
+          "before_reason": "pc_book_warm",
+          "after_reason": "pc_book_warm",
+          "before_bank": 4,
+          "paired_query": [
+            {
+              "source": "native",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 99,
+              "completed_suffixes": 103,
+              "keys": [
+                1,
+                4,
+                3,
+                10
+              ]
+            },
+            {
+              "source": "completion_surplus",
+              "entering": true,
+              "mature": true,
+              "stopped": null,
+              "partial": false,
+              "target_suffixes": 87,
+              "completed_suffixes": 111,
+              "keys": [
+                1,
+                5,
+                10
+              ]
+            }
+          ]
+        },
+        "common_opening": {
+          "queue": "625314",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          },
+          "expanded": {
+            "keys": [
+              1,
+              4,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              1,
+              7
+            ],
+            "completed_worlds": 542,
+            "successful_credit": 4558
+          }
+        }
+      },
+      {
+        "seed": 404752516,
+        "locks": 192,
+        "realized": 153,
+        "payable": 47,
+        "app": 1.0416666666666667,
+        "terminal_bank": 47,
+        "perfect_clears": 6,
+        "holds": 83,
+        "setup_followed_by_clear_streak": 1,
+        "combo_uplift": 1,
+        "misses": 0,
+        "deaths": 0,
+        "breaks": 0,
+        "latency_ms": {
+          "median": 79.34640849998686,
+          "p95": 82.64415240009839,
+          "p99": 83.06636640047145,
+          "max": 83.2086430000345
+        },
+        "entries": 2,
+        "warm_entries": 3,
+        "follow_queries": 17,
+        "partial_entries": 2,
+        "partial_follow": 0,
+        "attempts": 6,
+        "complete": 5,
+        "salvaged": 4,
+        "finishes": 1,
+        "book_query_deadlines": 2,
+        "generated": 153,
+        "terminal_payable": 47,
+        "forfeited_bank": 0,
+        "warm_completed": 3,
+        "warm_attempts": 3,
+        "verified_locks": 192,
+        "final_decision": "anytime_mcts",
+        "admitted_book_edges": 48,
+        "overlay_effects_played": 0,
+        "overlay_effects_at_entry": 0,
+        "overlay_effects_following": 0,
+        "starts_outside_original": 0,
+        "first_change": {
+          "lock": 117,
+          "before_reason": "anytime_mcts",
+          "after_reason": "anytime_mcts",
+          "before_bank": 27,
+          "paired_query": [
+            {},
+            {}
+          ]
+        },
+        "common_opening": {
+          "queue": "764531",
+          "physical_changed": false,
+          "worlds": 840,
+          "original": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          },
+          "expanded": {
+            "keys": [
+              1,
+              5,
+              10
+            ],
+            "uses_hold": true,
+            "after_board": [
+              256,
+              896
+            ],
+            "completed_worlds": 453,
+            "successful_credit": 3689
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+--- a/retro_bellman_native_v2.cpp
++++ b/retro_bellman_native_v2.cpp
+@@ -41,0 +42 @@
++    int premium = 0;
+@@ -43,0 +45,21 @@
++// The residual starts at 32 and falls with earned credit. The exposed
++// target is still 12; the extra 20 retain surplus already earned on a path.
++constexpr int ExtraResidual = 20;
++constexpr int MaxPremium = 22;
++constexpr int EmptyBonus = 2;
++
++void finish_exact(Result& result, int residual) {
++    result.profitable = result.completed && result.credit + ExtraResidual >= residual;
++    result.premium = result.completed
++        ? std::max(0, MaxPremium - std::max(0, residual - result.credit))
++        : 0;
++}
++
++int utility(const Result& result) {
++    return EmptyBonus * result.completed + result.premium;
++}
++
++bool cannot_improve(const Result& partial, int missing, const Result& best) {
++    return utility(partial) + missing * (EmptyBonus + MaxPremium) < utility(best);
++}
++
+@@ -240,2 +262,3 @@
+-        auto left = std::tie(candidate.profitable, candidate.completed, candidate.credit);
+-        auto right = std::tie(saved.profitable, saved.completed, saved.credit);
++        if (utility(candidate) != utility(saved)) return utility(candidate) > utility(saved);
++        auto left = std::tie(candidate.completed, candidate.credit, candidate.profitable);
++        auto right = std::tie(saved.completed, saved.credit, saved.profitable);
+@@ -278 +301,5 @@
+-        if (!left) return Result{1, target <= 0, 0, 0, 0, -1};
++        if (!left) {
++            Result terminal{1, 0, 0, 0, 0, -1};
++            finish_exact(terminal, target);
++            return terminal;
++        }
+@@ -302 +329 @@
+-                if (exact && result.credit < target) result.profitable = 0;
++                if (exact) finish_exact(result, target);
+@@ -340,0 +368 @@
++                    candidate.premium += child.premium;
+@@ -345,4 +373 @@
+-                    int optimistic_targets = candidate.profitable + pending;
+-                    dominated = optimistic_targets < best.profitable ||
+-                        (optimistic_targets == best.profitable &&
+-                         candidate.completed + pending < best.completed);
++                    dominated = cannot_improve(candidate, pending, best);
+@@ -365 +390 @@
+-        if (exact && best.credit < target) best.profitable = 0;
++        if (exact) finish_exact(best, target);
+--- a/retro_bellman_anytime.cpp
++++ b/retro_bellman_anytime.cpp
+@@ -45 +45 @@
+-        out[2] = target == 0;
++        out[2] = target <= ExtraResidual;
+@@ -114,0 +115 @@
++                    candidate.premium += child.premium;
+@@ -119,4 +120 @@
+-                    int optimistic = candidate.profitable + pending;
+-                    if (pending && (optimistic < best.profitable ||
+-                        (optimistic == best.profitable &&
+-                         candidate.completed + pending < best.completed))) break;
++                    if (pending && cannot_improve(candidate, pending, best)) break;
+@@ -139 +137 @@
+-    if (exact && best.credit < target) best.profitable = 0;
++    if (exact) finish_exact(best, target);
