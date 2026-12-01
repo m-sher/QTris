@@ -1,0 +1,19 @@
+--- column_pc_repair.c
++++ column_pc_wild_index.c
+@@ -2,0 +3,2 @@
++#include "column_terminal_wild.h"
++
+@@ -124,0 +127,9 @@
++    bool indexed = bank >= 0 && hold && (!search->wildcard_final || terminal_wild_ready);
++    if (indexed && remaining <= 3) {
++        int32_t tail[2] = {0};
++        terminal_visible_tail(tail, remaining - 1, walk->pieces, search->supply, draw);
++        if (!terminal_possible(board, active, hold, cells, remaining, tail)) return;
++    }
++    int32_t upcoming[3] = {0};
++    if (indexed && remaining == 4)
++        terminal_visible_tail(upcoming, 3, walk->pieces, search->supply, draw);
+@@ -133,0 +145,3 @@
++        if (indexed && remaining == 4 &&
++            !terminal_prefix_possible(board, kinds[swap], swap ? active : hold,
++                                      upcoming, cells)) continue;
