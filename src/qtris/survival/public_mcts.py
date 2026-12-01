@@ -312,6 +312,7 @@ def anytime_from_fixed(
     full_leaf_worlds=False,
     single_packet_limit=None,
     search_pending_packets=False,
+    emergency_surge=False,
 ):
     """Keep the warmed model and replace the fixed search with a deadline worker."""
     from .public_mcts_anytime import AnytimePublicMCTSController
@@ -364,6 +365,7 @@ def anytime_from_fixed(
         full_leaf_worlds=full_leaf_worlds,
         single_packet_limit=single_packet_limit,
         search_pending_packets=search_pending_packets,
+        emergency_surge=emergency_surge,
     )
 
 
