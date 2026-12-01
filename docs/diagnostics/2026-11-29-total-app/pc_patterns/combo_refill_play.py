@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-from chain_audit import PIECES, seed_draws, shapes_and_kicks
+from chain_audit import PIECES, score, seed_draws, shapes_and_kicks
 from combo_refill_motif import GOAL, board_height, compact, full
 from known_book_keycheck import core
 from mcts_pc_options import ledger, lock_keys, public_roots
@@ -178,17 +178,22 @@ def supply_matches(word, raw, hold):
     )
 
 
-def burst(engine, start, raw, hold, bank, combo, known):
+def burst(
+    engine, start, raw, hold, bank, combo, known, goal=GOAL, *, carry_combo=False
+):
     """Use only the shown active, held and upcoming pieces to prove the full burst."""
     for word, steps in known:
-        if not supply_matches(word, raw[:MOTIF_LENGTH], hold):
+        if not supply_matches(word, raw[: len(goal)], hold):
             continue
         branch = [(hold, bank, combo, ())]
         board = start
         for j, (piece, expected) in enumerate(zip(word, steps, strict=True)):
-            lines, spin, _ = GOAL[j]
+            lines, spin, attack = goal[j]
             next_states = {}
             for held, b, c, prefix in branch:
+                expected_attack = (
+                    score(lines, spin, False, b, c)[0][2] if carry_combo else attack
+                )
                 visible = (*raw[j:6], *((1,) * j))
                 batch = engine.enumerate(
                     [board], [piece_queue(visible, held)], [b], [c]
@@ -199,7 +204,8 @@ def burst(engine, start, raw, hold, bank, combo, known):
                     (moved == piece)
                     & (batch.moves[:, 4] == spin)
                     & np.all(
-                        batch.effects == [b + 1, c + 1, lines, GOAL[j][2], 0], axis=1
+                        batch.effects == [b + 1, c + 1, lines, expected_attack, 0],
+                        axis=1,
                     )
                     & np.all(batch.boards == after, axis=1)
                 )
@@ -584,11 +590,11 @@ def joint_arming(args):
     )
 
 
-def stock_refill(engine, state, suffix):
+def stock_refill(engine, state, suffix, locks=10):
     board, hold = state["board"], state["hold"]
     bank, combo = state["effect"][:2]
     route = []
-    for i in range(10):
+    for i in range(locks):
         obs = piece_queue(suffix[i : i + 6], hold)
         batch = engine.enumerate([board], [obs], [bank], [combo])
         keep = np.flatnonzero(np.all(batch.effects == [bank, -1, 0, 0, 0], axis=1))

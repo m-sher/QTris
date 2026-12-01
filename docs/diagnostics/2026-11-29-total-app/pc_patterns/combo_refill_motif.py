@@ -129,8 +129,8 @@ def endpoints(source):
     return list(catalog.values())
 
 
-def native_layer(engine, frontier, depth):
-    lines, spin, attack = GOAL[depth]
+def native_layer(engine, frontier, depth, goal=GOAL, guide=None):
+    lines, spin, attack = goal[depth]
     before_bank, before_combo = 4 + depth, depth - 1
     options = defaultdict(dict)
     for suffix in frontier:
@@ -138,9 +138,13 @@ def native_layer(engine, frontier, depth):
         for prior, piece in candidates(after, lines, spin):
             options[prior, piece].setdefault(after, []).append(suffix)
     stats = Counter(proposed=len(options))
+    if guide is not None:
+        options = guide.prepare(options)
+        stats["guided_proposals"] = len(options)
     order = sorted(
         options,
         key=lambda key: (
+            guide.proposal_rank(key) if guide is not None else (),
             board_height(key[0]),
             ordinal("reverse-minis-v1", depth, *key),
         ),
@@ -190,6 +194,7 @@ def native_layer(engine, frontier, depth):
     ranked = sorted(
         plans,
         key=lambda k: (
+            guide.plan_rank(k) if guide is not None else (),
             board_height(k[0]),
             ordinal("charged-combo-beam-v1", depth, k[0], k[1]),
         ),
@@ -215,8 +220,9 @@ def mine(args):
     frontier = endpoints(source)
     used = list(frontier)
     metrics = []
-    for depth in range(4, -1, -1):
-        frontier, stats = native_layer(engine, frontier, depth)
+    goal = ((1, 3, 1),) * 5 + ((3, 2, 14),) if args.single_t_triple else GOAL
+    for depth in range(len(goal) - 1, -1, -1):
+        frontier, stats = native_layer(engine, frontier, depth, goal)
         metrics.append(dict(depth=depth, **stats))
         print(depth, stats, flush=True)
         if not frontier:
@@ -234,6 +240,7 @@ def mine(args):
             endpoints=used,
             depth_metrics=metrics,
             motifs=result,
+            **({"goal": goal} if args.single_t_triple else {}),
         ),
     )
 
@@ -243,6 +250,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("verified", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--single-t-triple",
+        action="store_true",
+        help="Require five difficult non-T singles followed by one full T-spin triple.",
+    )
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Choose a fresh artifact")
