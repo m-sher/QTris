@@ -1,0 +1,760 @@
+{
+  "hashes": {
+    "prefix": "30e7a7c7fe43c2c44e8a17b51d82e6e06cd62bfd86a563d2c2161395cdce451a",
+    "overlay": "c75c106ee6b138d781d3cd4301ee459501a48887eaf21ff86b9ead67e50f51be",
+    "source": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53"
+  },
+  "closed": {
+    "capture": "7864c92c7f43285b83fa465a6502facfe9124d8a87499fdecb25b7bc50e9b9a2",
+    "closure": "2a6f3ed88c2946215a54b876412761c3155c6ac88126afd603a32894d8b1a587",
+    "retile": "8776ffd823149419976bc9acb85d9dd3d630ed864dcb055a01efbea9a5cb7916"
+  },
+  "native": "8bf4faf886e9e6bdabe81230eb052abf18c2b3d45870a7eb8c8a589500273de7",
+  "rows": [
+    {
+      "seed": 945928515,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 32.87022299991804,
+          "stop": null,
+          "keys": [
+            4,
+            10
+          ],
+          "board": [
+            1,
+            7
+          ],
+          "hold": 2,
+          "exact": true,
+          "win": 64,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.3047619047619048
+        },
+        "expanded": {
+          "ms": 46.98931899838499,
+          "stop": null,
+          "keys": [
+            5,
+            10
+          ],
+          "board": [
+            128,
+            896
+          ],
+          "hold": 2,
+          "exact": true,
+          "win": 76,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.3619047619047619
+        }
+      }
+    },
+    {
+      "seed": 109693629,
+      "lock": 21,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 44.23377700004494,
+          "stop": null,
+          "keys": [
+            4,
+            10
+          ],
+          "board": [
+            1,
+            7
+          ],
+          "hold": 2,
+          "exact": true,
+          "win": 97,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.46190476190476193
+        },
+        "closed": {
+          "ms": 35.13586800181656,
+          "stop": null,
+          "keys": [
+            4,
+            10
+          ],
+          "board": [
+            1,
+            7
+          ],
+          "hold": 2,
+          "exact": true,
+          "win": 97,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.46190476190476193
+        }
+      }
+    },
+    {
+      "seed": 1196208256,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 10.343779998947866,
+          "stop": null,
+          "keys": [
+            7,
+            10
+          ],
+          "board": [
+            16,
+            24,
+            8
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 92,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.4380952380952381
+        },
+        "expanded": {
+          "ms": 19.561142999009462,
+          "stop": null,
+          "keys": [
+            7,
+            10
+          ],
+          "board": [
+            16,
+            24,
+            8
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 92,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.4380952380952381
+        }
+      }
+    },
+    {
+      "seed": 1232709899,
+      "lock": 41,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 12.535847999970429,
+          "stop": null,
+          "keys": [
+            2,
+            10
+          ],
+          "board": [
+            12,
+            24
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 39,
+          "total": 84,
+          "eligible": true,
+          "estimated": 0.4642857142857143
+        },
+        "closed": {
+          "ms": 10.927333998552058,
+          "stop": null,
+          "keys": [
+            2,
+            10
+          ],
+          "board": [
+            12,
+            24
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 39,
+          "total": 84,
+          "eligible": true,
+          "estimated": 0.4642857142857143
+        }
+      }
+    },
+    {
+      "seed": 2028617752,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 43.644835001032334,
+          "stop": null,
+          "keys": [
+            5,
+            10
+          ],
+          "board": [
+            512,
+            896
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 125,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5952380952380952
+        },
+        "expanded": {
+          "ms": 37.85933600011049,
+          "stop": null,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "board": [
+            768,
+            768
+          ],
+          "hold": 3,
+          "exact": true,
+          "win": 126,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.6
+        }
+      }
+    },
+    {
+      "seed": 1617156585,
+      "lock": 136,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 54.58196400286397,
+          "stop": null,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "board": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 83,
+          "total": 120,
+          "eligible": true,
+          "estimated": 0.6916666666666667
+        },
+        "closed": {
+          "ms": 44.59427900292212,
+          "stop": null,
+          "keys": [
+            4,
+            10
+          ],
+          "board": [
+            15
+          ],
+          "hold": 5,
+          "exact": true,
+          "win": 81,
+          "total": 120,
+          "eligible": true,
+          "estimated": 0.675
+        }
+      }
+    },
+    {
+      "seed": 393347703,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 51.01724900305271,
+          "stop": null,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "board": [
+            1,
+            1,
+            3
+          ],
+          "hold": 1,
+          "exact": true,
+          "win": 118,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5619047619047619
+        },
+        "expanded": {
+          "ms": 75.27218399991398,
+          "stop": null,
+          "keys": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "board": [
+            1,
+            1,
+            3
+          ],
+          "hold": 1,
+          "exact": true,
+          "win": 125,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5952380952380952
+        }
+      }
+    },
+    {
+      "seed": 1399825370,
+      "lock": 21,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 21.815462998347357,
+          "stop": null,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "board": [
+            3,
+            3
+          ],
+          "hold": 6,
+          "exact": true,
+          "win": 109,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5190476190476191
+        },
+        "closed": {
+          "ms": 20.715129998279735,
+          "stop": null,
+          "keys": [
+            1,
+            4,
+            10
+          ],
+          "board": [
+            3,
+            3
+          ],
+          "hold": 6,
+          "exact": true,
+          "win": 109,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5190476190476191
+        }
+      }
+    },
+    {
+      "seed": 739068403,
+      "lock": 96,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 3.8470500003313646,
+          "stop": null,
+          "keys": [
+            5,
+            10
+          ],
+          "board": [
+            768,
+            768
+          ],
+          "hold": 7,
+          "exact": true,
+          "win": 37,
+          "total": 42,
+          "eligible": true,
+          "estimated": 0.8809523809523809
+        },
+        "expanded": {
+          "ms": 5.667998000717489,
+          "stop": null,
+          "keys": [
+            5,
+            10
+          ],
+          "board": [
+            768,
+            768
+          ],
+          "hold": 7,
+          "exact": true,
+          "win": 37,
+          "total": 42,
+          "eligible": true,
+          "estimated": 0.8809523809523809
+        }
+      }
+    },
+    {
+      "seed": 486539247,
+      "lock": 21,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 36.9026650005253,
+          "stop": null,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "board": [
+            128,
+            384,
+            256
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 104,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.49523809523809526
+        },
+        "closed": {
+          "ms": 26.635382997483248,
+          "stop": null,
+          "keys": [
+            1,
+            5,
+            7,
+            10
+          ],
+          "board": [
+            128,
+            384,
+            256
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 104,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.49523809523809526
+        }
+      }
+    },
+    {
+      "seed": 674634441,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 57.028997001907555,
+          "stop": null,
+          "keys": [
+            4,
+            10
+          ],
+          "board": [
+            3,
+            3
+          ],
+          "hold": 3,
+          "exact": true,
+          "win": 96,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.45714285714285713
+        },
+        "expanded": {
+          "ms": 82.07961500011152,
+          "stop": "deadline",
+          "keys": null,
+          "board": null,
+          "hold": null,
+          "exact": null,
+          "win": null,
+          "total": null,
+          "eligible": false,
+          "estimated": null
+        }
+      }
+    },
+    {
+      "seed": 1745572020,
+      "lock": 21,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 69.17427000007592,
+          "stop": null,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "board": [
+            8,
+            28
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 140,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.6666666666666666
+        },
+        "closed": {
+          "ms": 60.022608002327615,
+          "stop": null,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "board": [
+            8,
+            28
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 127,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.6047619047619047
+        }
+      }
+    },
+    {
+      "seed": 18202902,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 36.710337997647,
+          "stop": null,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "board": [
+            960
+          ],
+          "hold": 6,
+          "exact": true,
+          "win": 97,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.46190476190476193
+        },
+        "expanded": {
+          "ms": 76.18950799951563,
+          "stop": null,
+          "keys": [
+            1,
+            5,
+            10
+          ],
+          "board": [
+            960
+          ],
+          "hold": 6,
+          "exact": true,
+          "win": 97,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.46190476190476193
+        }
+      }
+    },
+    {
+      "seed": 433635639,
+      "lock": 36,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 82.06779900137917,
+          "stop": "deadline",
+          "keys": null,
+          "board": null,
+          "hold": null,
+          "exact": null,
+          "win": null,
+          "total": null,
+          "eligible": false,
+          "estimated": null
+        },
+        "closed": {
+          "ms": 82.10627500011469,
+          "stop": "deadline",
+          "keys": null,
+          "board": null,
+          "hold": null,
+          "exact": null,
+          "win": null,
+          "total": null,
+          "eligible": false,
+          "estimated": null
+        }
+      }
+    },
+    {
+      "seed": 1679409549,
+      "lock": 21,
+      "order": [
+        "closed",
+        "expanded"
+      ],
+      "results": {
+        "closed": {
+          "ms": 18.81941100145923,
+          "stop": null,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "board": [
+            24,
+            12
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 88,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.41904761904761906
+        },
+        "expanded": {
+          "ms": 25.264006002544193,
+          "stop": null,
+          "keys": [
+            1,
+            2,
+            10
+          ],
+          "board": [
+            24,
+            12
+          ],
+          "hold": 4,
+          "exact": true,
+          "win": 91,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.43333333333333335
+        }
+      }
+    },
+    {
+      "seed": 406558542,
+      "lock": 21,
+      "order": [
+        "expanded",
+        "closed"
+      ],
+      "results": {
+        "expanded": {
+          "ms": 69.16961999741034,
+          "stop": null,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "board": [
+            3,
+            1,
+            1
+          ],
+          "hold": 1,
+          "exact": true,
+          "win": 118,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5619047619047619
+        },
+        "closed": {
+          "ms": 48.25261600126396,
+          "stop": null,
+          "keys": [
+            6,
+            4,
+            10
+          ],
+          "board": [
+            3,
+            1,
+            1
+          ],
+          "hold": 1,
+          "exact": true,
+          "win": 115,
+          "total": 210,
+          "eligible": true,
+          "estimated": 0.5476190476190477
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "discovery": {
+    "seeds": 24,
+    "witnesses": 102,
+    "edges": {
+      "0/0": 10940,
+      "2/5": 74,
+      "2/6": 40
+    }
+  },
+  "public": {
+    "selected": {
+      "roots": 282,
+      "probability": 0.44094478216818644,
+      "goals": 130,
+      "replay_locks": 1762,
+      "capped_first_pass": 0
+    },
+    "paired_fit": {
+      "roots": 315,
+      "probability": 0.45818342151675484,
+      "goals": 145,
+      "replay_locks": 1989,
+      "capped_first_pass": 1
+    }
+  },
+  "timed": {
+    "no_result": {
+      "closed": 1,
+      "expanded": 2
+    },
+    "non_returns_as_zero": {
+      "closed": 0.4929315476190476,
+      "expanded": 0.47700892857142857
+    },
+    "common": {
+      "closed": 0.5306972789115646,
+      "expanded": 0.5451530612244898
+    },
+    "common_favored_union": 7
+  }
+}
