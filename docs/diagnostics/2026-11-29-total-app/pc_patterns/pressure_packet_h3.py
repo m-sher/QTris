@@ -292,13 +292,13 @@ def check(audit, view, incumbent, budget_ms, certificate):
         policy.elapsed = (perf_counter() - began) * 1000
 
 
-def matched(audit, truth, policy, incumbent, chosen):
+def matched(audit, truth, policy, incumbent, chosen, tails=range(TAILS + 1)):
     factual = audit.events
     horizon = min(CAP, len(factual) - truth.index)
     results = []
     policy.deadline = float("inf")
     try:
-        for tail in range(TAILS + 1):
+        for tail in tails:
             if tail:
                 audit.events = future_events(factual, audit.seed, truth.index, tail)
             pair = dict(tail=tail, horizon=horizon)
@@ -413,7 +413,9 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("sources", type=Path, nargs=2)
     p.add_argument("--search-all-controls", action="store_true")
-    p.add_argument("--small-row-guard", action="store_true")
+    operation = p.add_mutually_exclusive_group()
+    operation.add_argument("--small-row-guard", action="store_true")
+    operation.add_argument("--confirm-root", action="store_true")
     a = p.parse_args()
     rules, engine, environment = (
         shapes_and_kicks(),
@@ -440,6 +442,12 @@ def main():
             views[seed] = observe(audit, environment)
     losses = [(s, g) for s, g in games.items() if g["own_death"]]
     assert len(losses) == 5 and len(games) == 16
+    if a.confirm_root:
+        result = confirmation(audits, views, hashes)
+        with a.out.open("x") as f:
+            json.dump(result, f, separators=(",", ":"))
+            f.write("\n")
+        return
     if a.small_row_guard:
         result = guard_sweep(audits, games, views, hashes)
         with a.out.open("x") as f:
@@ -572,6 +580,31 @@ def guard_sweep(audits, games, views, hashes):
             k: Counter(r[k]["status"] for r in records)
             for k in ("timed", "exploratory")
         },
+    )
+
+
+def confirmation(audits, views, hashes):
+    seed, i = 1956974593, 151
+    audit = audits[seed]
+    truth, incumbent = audit.factual[i]
+    result, policy, action = check(audit, views[seed][i], incumbent, 8000, True)
+    assert result["status"] == "preserving" and action.keys == (7, 6, 8, 8, 5, 10)
+    rows = matched(audit, truth, policy, incumbent, action, range(9, 41))
+    stats = {}
+    for h in (3, 8, 16):
+        old, new = ([r[a]["locks"] for r in rows] for a in ("original", "alternative"))
+        deltas = [min(h, y) - min(h, x) for x, y in zip(old, new, strict=True)]
+        stats[h] = dict(
+            locks_gained=sum(deltas),
+            improved=sum(g > 0 for g in deltas),
+            tied=sum(g == 0 for g in deltas),
+            declined=sum(g < 0 for g in deltas),
+            original_survivors=sum(g >= h for g in old),
+            alternative_survivors=sum(g >= h for g in new),
+        )
+    assert "tensorflow" not in sys.modules
+    return dict(
+        sources=hashes, seed=seed, lock=i + 1, expected=result, stats=stats, pairs=rows
     )
 
 

@@ -13,7 +13,7 @@ from mcts_pc_options import lock_keys
 from pressure_packet_h3 import H, bounded_keep, continuation_id
 from pressure_preterminal_audit import Audit, forecast_action
 from pressure_two_lock_guard import PublicHistory
-from public_pressure_verify import pressure_events
+from public_pressure_verify import pressure_environment, pressure_events
 from retro_reentry import load_rollout
 
 SEED = 1956974593
@@ -141,15 +141,104 @@ class Fork:
         return self.commit(position, view, candidate, keys, status, began)
 
 
+def verify_run(source, guard, receipt):
+    original = json.loads(source)
+    data = json.loads(receipt)
+    assert (data["source_sha256"], data["guard_sha256"]) == (
+        sha256(source).hexdigest(),
+        sha256(guard).hexdigest(),
+    )
+    archived = next(row for row in original["episodes"] if row["seed"] == SEED)
+    prefix = archived["trajectory"][: LOCK - 1]
+    expected = [(i, arm) for i, order in enumerate((ARMS, ARMS[::-1])) for arm in order]
+    assert [(r["round"], r["arm"]) for r in data["runs"]] == expected
+    rules, engine, env = shapes_and_kicks(), load_rollout(), pressure_environment()
+    checked, scenarios = 0, []
+    for result in data["runs"]:
+        rows = list(prefix)
+        for move in result["trace"]:
+            assert move["serialized_ms"] <= 100 and move["lock"] == len(rows) + 1
+            rows.append(
+                move
+                | dict(
+                    decision_reason=move["reason"],
+                    pressure=dict(
+                        incoming=move["incoming"],
+                        pending_before=move["pending"],
+                        cancelled=move["cancelled"],
+                        pushed=move["pushed"],
+                        pending_after=move["pending"]
+                        - move["cancelled"]
+                        - move["pushed"]
+                        + move["incoming"],
+                    ),
+                )
+            )
+        report = dict(seed=SEED, trajectory=rows, own_death=result["stop"] == "death")
+        actual = Audit(
+            engine, rules, env, report, original["cap"], 0.15, require_death=False
+        )
+        checked += len(actual.factual)
+        terminal = rows[-1]["effect"][0]
+        final_payable = (
+            0
+            if report["own_death"]
+            else payable(terminal)
+            if len(rows) == original["cap"]
+            else None
+        )
+        generated = sum(row["effect"][3] for row in rows)
+        assert (len(rows), generated, terminal, final_payable) == (
+            result["final_lock"],
+            result["generated"],
+            result["terminal_bank"],
+            result["payable"],
+        )
+        if result["guard_completed"]:
+            assert result["trace"][2]["reason"] == "public_h3_emergency_cash"
+            assert result["trace"][2]["broke"] and result["trace"][2]["surge"] == 0
+        if result["arm"] == "archived_first" and result["trace"]:
+            assert all(
+                result["trace"][0][k] == archived["trajectory"][LOCK - 1][k]
+                for k in ("board", "effect", "pieces_after")
+            )
+        scenarios.append(
+            [
+                result["round"],
+                result["arm"],
+                len(rows),
+                result["stop"],
+                generated,
+                final_payable,
+            ]
+        )
+    return dict(
+        live_sha256=sha256(receipt).hexdigest(),
+        checked_locks=checked,
+        scenarios=scenarios,
+    )
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     p.add_argument("guard_receipt", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--live", action="store_true")
+    operation = p.add_mutually_exclusive_group(required=True)
+    operation.add_argument("--live", action="store_true")
+    operation.add_argument("--verify", type=Path)
     a = p.parse_args()
-    if not a.live or a.out.exists():
-        p.error("Live launch and a fresh output path are required")
+    if a.verify:
+        result = verify_run(
+            a.source.read_bytes(), a.guard_receipt.read_bytes(), a.out.read_bytes()
+        )
+        with a.verify.open("x") as f:
+            json.dump(result, f, indent=2)
+            f.write("\n")
+        print(result, flush=True)
+        return
+    if a.out.exists():
+        p.error("A fresh output path is required")
     from public_pressure_rescue_follow import restore, step
     from qtris.survival.controller import Decision
     from qtris.survival.game import MatchedEnv, PressureLaw
@@ -258,9 +347,13 @@ def main():
                         or trace[0]["board"]
                         == game_row["trajectory"][LOCK - 1]["board"]
                     )
-                if arm == "public_h3" and fork.interventions[0].get("keys"):
-                    assert len(trace) >= H
-                    for actual, before in zip(trace[:H], checked["steps"], strict=True):
+                guard_active = arm == "public_h3" and bool(
+                    fork.interventions[0].get("keys")
+                )
+                if guard_active:
+                    for actual, before in zip(
+                        trace[:H], checked["steps"], strict=False
+                    ):
                         assert actual["board"] == before["board"]
                         assert actual["effect"] == [
                             before[k] for k in ("bank", "combo", "lines", "attack")
@@ -291,6 +384,7 @@ def main():
                     new_breaks=sum(r["broke"] for r in trace),
                     new_surge=sum(r["surge"] for r in trace),
                     max_ms=max(timings),
+                    guard_completed=guard_active and len(trace) >= H,
                     measured_ms=timings,
                     interventions=fork.interventions,
                     trace=trace,
