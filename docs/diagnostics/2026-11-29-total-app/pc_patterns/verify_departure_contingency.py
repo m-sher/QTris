@@ -234,7 +234,9 @@ def verify(source, departures, exhaustive, initial, bounded):
                 assert record["seed"] == game["seed"] and record["root"] == i + 1
                 for trial in record["trials"]:
                     counts["timed_roots"] += 1
-                    counts["misses"] += trial["elapsed_ms"] > receipt["slot_ms"]
+                    budget = trial.get("budget_ms", receipt["slot_ms"])
+                    assert budget <= receipt["slot_ms"]
+                    counts["misses"] += trial["elapsed_ms"] > budget
                     keys = tuple(lock_keys(trial["keys"])) if trial["keys"] else ()
                     assert (
                         bool(keys) == trial["selected"] == bool(trial["certificates"])

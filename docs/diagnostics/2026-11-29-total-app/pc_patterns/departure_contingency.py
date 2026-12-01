@@ -128,16 +128,18 @@ def earned(step, bank):
     return step.attack + payable(step.bank) - payable(bank)
 
 
-def choose(root, solver, columns, engine, slot_ms, discovery, guide):
+def choose(root, solver, columns, engine, slot_ms, discovery, guide, child_solver):
     start = perf_counter()
     deadline = start + slot_ms / 1000 - RESERVE
     candidates = root_candidates(root, engine)
+    enumerated = perf_counter()
     draws = tuple(offers(root.mask))
     checked = Counter()
     if not candidates:
         return dict(elapsed_ms=(perf_counter() - start) * 1000), {}, ()
     preview = root.pieces[2:]
     status = columns.prune(candidates, preview, draws, min(deadline, start + 0.005))
+    projected_at = perf_counter()
     projected = status.copy()
     options = [set(np.flatnonzero(row != 0).tolist()) for row in status]
     grades = [grade(step) for step in candidates]
@@ -164,6 +166,7 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
             assert world in options[index]
             winner_plans[index][world] = Branch(route, credit)
 
+    guide_started = perf_counter()
     if guide is not None:
         suspects = guide.pairs(
             root,
@@ -209,6 +212,7 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
                     install(i, w, steps, credit)
                     checked["guided_certified"] += 1
                     break
+    guide_ended = perf_counter()
 
     if discovery:
         explore_until = min(deadline, start + slot_ms / 1000 * 0.55)
@@ -249,6 +253,8 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
         )
 
     best = max(map(len, winner_plans))
+    child_started = perf_counter()
+    child_native_ms = 0.0
     for quantum in CAPS:
         order = sorted(
             range(len(candidates)),
@@ -267,7 +273,7 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
                     break
                 candidate = candidates[i]
                 first = earned(candidate, root.bank)
-                answer = solver.solve(
+                answer = child_solver.solve(
                     candidate.board,
                     (*preview, draws[world]),
                     candidate.hold,
@@ -278,7 +284,9 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
                     min_credit=max(0, 12 - root.sunk - first),
                     max_nodes=LIMIT,
                 )
+                child_native_ms += answer.milliseconds
                 checked["target:" + answer.status] += 1
+                checked[f"target_budget:{1000 * quantum:g}ms"] += 1
                 if answer.plan is not None:
                     install(
                         i,
@@ -293,6 +301,7 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
                     break
         if perf_counter() >= deadline or max(map(len, options)) == best:
             break
+    child_ended = perf_counter()
 
     index = best_index()
     plans = {draws[w]: plan for w, plan in winner_plans[index].items()}
@@ -318,6 +327,13 @@ def choose(root, solver, columns, engine, slot_ms, discovery, guide):
         selected_upper=len(options[index]) if admitted else 0,
         checked=checked,
         keys=keys if admitted else (),
+        stage_ms=dict(
+            enumeration=1000 * (enumerated - start),
+            projection=1000 * (projected_at - enumerated),
+            guided=1000 * (guide_ended - guide_started),
+            child_search=1000 * (child_ended - child_started),
+            child_native=child_native_ms,
+        ),
     )
     return record, plans if admitted else {}, geometry
 
@@ -403,13 +419,21 @@ def evaluate(
     discovery,
     repeat,
     guide,
+    guarded,
+    guarded_cutoff,
 ):
     rules, env = shapes_and_kicks(), core()
     data = {}
+    configs = [("control", slot, solver)]
+    if guarded:
+        configs.append(("guarded", slot, guarded))
+        if guarded_cutoff:
+            configs.append(("control_short", guarded_cutoff, solver))
+            configs.append(("guarded_short", guarded_cutoff, guarded))
     for arm, games in departures["arms"].items():
         roots = []
-        for game, original, expected in zip(
-            source[arm], games, reference["arms"][arm], strict=True
+        for idx, (game, original, expected) in enumerate(
+            zip(source[arm], games, reference["arms"][arm], strict=True)
         ):
             assert game["seed"] == original["seed"] == expected["seed"]
             expected = expected["root"]
@@ -439,9 +463,13 @@ def evaluate(
             ) == (i + 1, list(public.pieces), public.mask, public.sunk)
             exact = {tuple(row["keys"]): row for row in expected["candidates"]}
             trials = []
-            for _ in range(repeat):
+            plans_order = []
+            for j in range(repeat):
+                at = (idx + j) % len(configs)
+                plans_order.extend(configs[at:] + configs[:at])
+            for variant, budget, child in plans_order:
                 decision, plans, candidates = choose(
-                    public, solver, columns, engine, slot, discovery, guide
+                    public, solver, columns, engine, budget, discovery, guide, child
                 )
                 if len(candidates) != len(exact):
                     raise ValueError(
@@ -491,6 +519,8 @@ def evaluate(
                 if fallback:
                     replay_actual(game, i, fallback, rules, env)
                 decision.update(
+                    variant=variant,
+                    budget_ms=budget,
                     coverage=len(plans),
                     exact_wins=exact_wins,
                     exact_with_fallback=exact_wins
@@ -539,9 +569,15 @@ def main():
     parser.add_argument("--discovery", action="store_true")
     parser.add_argument("--atlas", type=Path)
     parser.add_argument("--covers", type=Path)
+    parser.add_argument("--guarded", type=Path)
+    parser.add_argument("--guarded-cutoff", type=float, choices=(35, 40, 45))
     args = parser.parse_args()
     if (args.atlas is None) != (args.covers is None):
         parser.error("Use --atlas and --covers together")
+    if args.guarded_cutoff and (
+        args.guarded is None or args.guarded_cutoff >= args.slot
+    ):
+        parser.error("The guarded comparison needs its index and a shorter cutoff")
     guide = TerminalRank(args.atlas, args.covers) if args.atlas else None
     source, depart, exact = (
         json.loads(getattr(args, k).read_bytes())
@@ -554,6 +590,16 @@ def main():
     assert digests["library"] == SOLVER
     if guide is not None:
         digests.update(atlas=fingerprint(args.atlas), covers=fingerprint(args.covers))
+    guarded, levels = None, {}
+    if args.guarded:
+        from terminal_index_benchmark import digest, install
+
+        guarded_path = args.guarded / "guarded.so"
+        guarded_arrays = install(guarded_path, args.guarded)
+        guarded = ColumnPC(guarded_path)
+        levels = {depth: len(data[0]) for depth, data in guarded_arrays.items()}
+        names = ("guarded.so", "compact2", "compact3", "compactwords2", "compactwords3")
+        digests["guarded"] = {name: digest(args.guarded / name) for name in names}
     assert all(
         exact["inputs"][k] == digests[k] for k in ("source", "departures", "library")
     )
@@ -574,12 +620,18 @@ def main():
         args.discovery,
         args.repeat,
         guide,
+        guarded,
+        args.guarded_cutoff,
     )
     assert "tensorflow" not in sys.modules
     with args.output.open("x") as stream:
         json.dump(
             dict(
-                inputs=digests, slot_ms=args.slot, discovery=args.discovery, data=data
+                inputs=digests,
+                slot_ms=args.slot,
+                discovery=args.discovery,
+                guarded_levels=levels,
+                data=data,
             ),
             stream,
             separators=(",", ":"),
