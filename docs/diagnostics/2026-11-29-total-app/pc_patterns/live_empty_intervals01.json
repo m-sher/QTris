@@ -1,0 +1,45 @@
+{
+  "source_sha256": "870111000bb32a4955fdde469464ecacc8545a65ee3cfb31f7fbbe66cff98b53",
+  "arms": {
+    "selected": {
+      "ten": {
+        "intervals": 220,
+        "locks": 2200,
+        "generated": 2118,
+        "net_bank": 606
+      },
+      "other_return": {
+        "intervals": 87,
+        "locks": 5430,
+        "generated": 4208,
+        "net_bank": 1437
+      },
+      "open_tail": {
+        "intervals": 16,
+        "locks": 562,
+        "generated": 392,
+        "net_bank": 138
+      }
+    },
+    "paired_fit": {
+      "ten": {
+        "intervals": 243,
+        "locks": 2430,
+        "generated": 2349,
+        "net_bank": 674
+      },
+      "other_return": {
+        "intervals": 90,
+        "locks": 5060,
+        "generated": 3914,
+        "net_bank": 1328
+      },
+      "open_tail": {
+        "intervals": 16,
+        "locks": 702,
+        "generated": 493,
+        "net_bank": 163
+      }
+    }
+  }
+}

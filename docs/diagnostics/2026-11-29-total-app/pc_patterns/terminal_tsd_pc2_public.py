@@ -170,7 +170,17 @@ def root_actions(planner, shown, mask, held, bank, combo, expected):
 
 
 def public_path(
-    game, index, raw, context, planner, first, root_result, rules, environment
+    game,
+    index,
+    raw,
+    context,
+    planner,
+    first,
+    root_result,
+    rules,
+    environment,
+    *,
+    credit_target=13,
 ):
     shown, mask, held, bank, combo = context
     board = ()
@@ -183,7 +193,7 @@ def public_path(
         assert shown == raw[offset : offset + 6]
         if offset:
             action, evidence = query(
-                planner, node, shown, mask, held, bank, combo, 13 - total
+                planner, node, shown, mask, held, bank, combo, credit_target - total
             )
         else:
             action, evidence = first, root_result
@@ -207,7 +217,9 @@ def public_path(
         mask = revealed(mask, [next_piece])
         shown = (*shown[1:], next_piece)
     status = stopped or (
-        "goal" if len(path) == HORIZON and not board and total >= 13 else "no_route"
+        "goal"
+        if len(path) == HORIZON and not board and total >= credit_target
+        else "no_route"
     )
     if path:
         replay = real_replay(game, index, path, rules, environment)
