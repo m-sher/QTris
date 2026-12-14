@@ -1,28 +1,31 @@
-"""Play archived QTris locks in a checkpoint-free pygame gallery."""
+"""Browse and play archived QTris locks without a checkpoint."""
 
 from dataclasses import dataclass
 from datetime import datetime
 
 import pygame
 
-from qtris.demo.constants import PIECE_COLORS, PIECE_DISPLAY
+from qtris.demo.constants import PIECE_DISPLAY
+from qtris.demo.display import (
+    ACCENT,
+    BACKGROUND,
+    BLACK,
+    BORDER,
+    CONTROL,
+    MUTED,
+    PANEL,
+    TEXT,
+    WARNING,
+    draw_cell,
+)
+from qtris.demo.replay_archive import load_gallery_catalog
+from qtris.demo.replay_player import Playback, ReplayView, run_player
 
-
-WIDTH, HEIGHT = 1040, 800
-BACKGROUND = (15, 20, 30)
-PANEL = (24, 32, 46)
-CONTROL = (36, 47, 64)
-BORDER = (51, 65, 84)
-TEXT = (239, 245, 252)
-MUTED = (174, 188, 207)
-ACCENT = (104, 220, 198)
-BLACK = (9, 14, 23)
-COLORS = tuple(tuple(color) for color in PIECE_COLORS.tolist())
 NAMES = " IJLOSTZ"
 SOURCE = {
     "public": ("Public policy", ACCENT),
     "attention": ("Attention policy", (187, 161, 250)),
-    "offline": ("Offline oracle", (250, 192, 112)),
+    "offline": ("Offline oracle", WARNING),
 }
 KEYS = {
     0: "Start",
@@ -37,38 +40,50 @@ KEYS = {
     9: "Soft drop",
     10: "Hard drop",
 }
-RATES = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
+
 SELECTOR = pygame.Rect(28, 73, 984, 57)
+ISSUES_BUTTON = pygame.Rect(673, 20, 162, 36)
 MENU_ROWS, MENU_HEIGHT = 7, 45
-TIMELINE = pygame.Rect(28, 718, 799, 10)
-BUTTONS = {
-    "restart": pygame.Rect(28, 746, 109, 36),
-    "previous": pygame.Rect(145, 746, 118, 36),
-    "play": pygame.Rect(271, 746, 126, 36),
-    "next": pygame.Rect(405, 746, 118, 36),
-    "slower": pygame.Rect(839, 746, 40, 36),
-    "faster": pygame.Rect(972, 746, 40, 36),
-}
+SEARCH_HEIGHT = 55
+
+MARKERS = (
+    ("Clear", (226, 239, 253)),
+    ("Incoming", (255, 181, 100)),
+    ("Pushed", (240, 129, 158)),
+    ("Cancelled", (175, 162, 252)),
+)
 
 
 def recorded_at(value):
+    if not value:
+        return "Date unavailable"
     return datetime.fromisoformat(value).astimezone().strftime("%b %d, %Y  %H:%M:%S %Z")
 
 
 def payable(frame):
-    bank = frame["bank"]
-    return frame.get("payable", bank if bank >= 4 else 0)
+    bank = frame.get("bank")
+    return frame.get("payable", None if bank is None else bank if bank >= 4 else 0)
 
 
 def app_text(value):
     return f"{value:.3f}" if value is not None else "–"
 
 
+def count_text(value):
+    return f"{value:,}" if value is not None else "–"
+
+
 def replay_title(replay):
-    title = replay["title"]
-    if pressure := replay.get("pressure"):
-        return f"{title}  ·  {pressure['chance'] * 100:g}% pressure"
-    return title
+    title = replay.get("title") or "Untitled replay"
+    chance = (replay.get("pressure") or {}).get("chance")
+    if chance is None:
+        return title
+    tag = f"{chance * 100:g}% pressure"
+    return title if tag in title.casefold() else f"{title}  ·  {tag}"
+
+
+def source_style(replay):
+    return SOURCE.get(replay.get("category"), ("Unknown source", MUTED))
 
 
 @dataclass(frozen=True)
@@ -82,36 +97,120 @@ def attack_rates(generated, payable_b2b, locks):
     if not locks:
         return AttackRates()
     return AttackRates(
-        generated / locks, payable_b2b / locks, (generated + payable_b2b) / locks
+        generated / locks if generated is not None else None,
+        payable_b2b / locks if payable_b2b is not None else None,
+        (generated + payable_b2b) / locks
+        if generated is not None and payable_b2b is not None
+        else None,
     )
+
+
+def difference(end, start):
+    return end - start if end is not None and start is not None else None
+
+
+def outcome(replay):
+    if replay.get("died"):
+        return "Died"
+    locks = len(replay["frames"]) - 1
+    horizon = replay.get("horizon") or replay.get("cap") or replay.get("locks")
+    if (
+        replay.get("censored")
+        or replay.get("completed") is False
+        or (horizon is not None and locks < horizon)
+    ):
+        return "Censored"
+    if replay.get("died") is False and (
+        replay.get("completed") is True or locks == horizon
+    ):
+        return "Completed"
+    return "Outcome unavailable"
 
 
 def replay_rates(replay, index):
     frames = replay["frames"]
     first, frame = frames[0], frames[index]
-    return attack_rates(
-        frame["attack"] - first["attack"], payable(frame) - payable(first), index
+    generated = difference(frame.get("attack"), first.get("attack"))
+    credit = None
+    if index == len(frames) - 1:
+        match outcome(replay):
+            case "Died":
+                credit = 0
+            case "Completed":
+                credit = difference(
+                    replay.get("terminal_payable", payable(frame)), payable(first)
+                )
+    return attack_rates(generated, credit, index)
+
+
+def cohort_rates(replay):
+    totals = replay.get("cohort_totals") or {}
+    censored = replay.get("cohort_censored")
+    rates = attack_rates(
+        totals.get("generated"),
+        None if censored else totals.get("payable"),
+        totals.get("locks"),
     )
+    if censored:
+        return rates
+    total = rates.total if rates.total is not None else replay.get("cohort_app")
+    return AttackRates(rates.generated, rates.payable_b2b, total)
 
 
 def last_clears(frames):
     last = None
     result = []
     for index, frame in enumerate(frames):
-        if frame["lines"]:
+        if frame.get("lines", 0):
             last = index
         result.append(last)
     return result
 
 
-@dataclass
-class Playback:
-    catalog: list
-    selected: int = 0
-    index: int = 0
-    playing: bool = False
-    rate: int = 2
-    remainder: float = 0.0
+def timeline_markers(frames):
+    result = []
+    for index, frame in enumerate(frames):
+        ledger = frame.get("pressure") or {}
+        counts = (
+            frame.get("lines"),
+            *(ledger.get(key) for key in ("incoming", "pushed", "cancelled")),
+        )
+        for lane, (count, (_, color)) in enumerate(zip(counts, MARKERS)):
+            if count:
+                result.append((index, lane, color))
+    return result
+
+
+class Gallery(ReplayView):
+    def __init__(self, catalog, errors=()):
+        length = len(catalog[0]["frames"]) if catalog else 0
+        super().__init__(Playback(length, (2, 4, 8, 16, 32, 64), 2))
+        self.catalog = catalog
+        self.errors = errors
+        self.selected = 0
+        self.stamps = [recorded_at(replay.get("recorded_at")) for replay in catalog]
+        self.search_terms = [
+            " ".join(
+                (
+                    replay_title(replay),
+                    stamp,
+                    replay.get("recorded_at") or "",
+                    str(replay.get("seed", "")),
+                    source_style(replay)[0],
+                    replay.get("source") or "",
+                    (replay.get("pressure") or {}).get("law") or "",
+                )
+            ).casefold()
+            for replay, stamp in zip(catalog, self.stamps)
+        ]
+        self.menu = False
+        self.show_errors = False
+        self.error_scroll = 0
+        self.query = ""
+        self.matches = list(range(len(catalog)))
+        self.cursor = self.scroll = 0
+        if catalog:
+            self.select(0)
 
     @property
     def replay(self):
@@ -119,179 +218,136 @@ class Playback:
 
     @property
     def frame(self):
-        return self.replay["frames"][self.index]
-
-    @property
-    def end(self):
-        return len(self.replay["frames"]) - 1
-
-    def select(self, index):
-        self.selected = index
-        self.seek(0)
-
-    def seek(self, index):
-        self.index = max(0, min(index, self.end))
-        self.remainder = 0.0
-        self.playing = False
-
-    def toggle(self):
-        if not self.end:
-            return
-        if self.index == self.end:
-            self.seek(0)
-        self.playing = not self.playing
-
-    def set_rate(self, delta):
-        self.rate = max(0, min(self.rate + delta, len(RATES) - 1))
-
-    def advance(self, seconds):
-        if not self.playing:
-            return
-        self.remainder += seconds * 8 * RATES[self.rate]
-        count = int(self.remainder)
-        self.remainder -= count
-        self.index = min(self.index + count, self.end)
-        if self.index == self.end:
-            self.playing = False
-
-    def rates_at(self, index):
-        return replay_rates(self.replay, index)
-
-
-class Gallery:
-    def __init__(self, catalog):
-        self.player = Playback(catalog)
-        self.clears = [last_clears(replay["frames"]) for replay in catalog]
-        self.stamps = [recorded_at(replay["recorded_at"]) for replay in catalog]
-        self.fonts = {
-            size: pygame.font.Font(None, size) for size in (18, 20, 22, 24, 29, 34, 39)
-        }
-        self.menu = False
-        self.cursor = 0
-        self.scroll = 0
-        self.dragging = False
-
-    def text(self, surface, label, x, y, size=24, color=TEXT, width=None):
-        font = self.fonts[size]
-        if width is not None and font.size(label)[0] > width:
-            while label and font.size(label + "…")[0] > width:
-                label = label[:-1]
-            label += "…"
-        surface.blit(font.render(label, True, color), (x, y))
+        return self.replay["frames"][self.player.index]
 
     @property
     def menu_rect(self):
-        return pygame.Rect(
-            28, 138, 984, min(MENU_ROWS, len(self.player.catalog)) * MENU_HEIGHT + 12
-        )
+        rows = max(1, min(MENU_ROWS, len(self.matches)))
+        return pygame.Rect(28, 138, 984, SEARCH_HEIGHT + rows * MENU_HEIGHT + 14)
 
     def move_cursor(self, index):
-        self.cursor = max(0, min(index, len(self.player.catalog) - 1))
-        if self.cursor < self.scroll:
-            self.scroll = self.cursor
-        if self.cursor >= self.scroll + MENU_ROWS:
-            self.scroll = self.cursor - MENU_ROWS + 1
+        self.cursor = max(0, min(index, len(self.matches) - 1))
+        self.scroll = max(
+            0, min(self.scroll, self.cursor, max(0, len(self.matches) - MENU_ROWS))
+        )
+        self.scroll = max(self.scroll, self.cursor - MENU_ROWS + 1)
+
+    def filter(self):
+        terms = self.query.casefold().split()
+        self.matches = [
+            index
+            for index, text in enumerate(self.search_terms)
+            if all(term in text for term in terms)
+        ]
+        self.cursor = self.scroll = 0
 
     def toggle_menu(self):
         self.menu = not self.menu
+        self.dragging = False
         if self.menu:
-            self.move_cursor(self.player.selected)
+            self.show_errors = False
+            self.player.seek(self.player.index)
+            self.query = ""
+            self.filter()
+            self.move_cursor(self.selected)
+            pygame.key.start_text_input()
+        else:
+            pygame.key.stop_text_input()
 
     def select(self, index):
-        self.player.select(index)
-        self.menu = False
+        self.selected = index
+        frames = self.replay["frames"]
+        self.player.length = len(frames)
+        self.player.seek(0)
+        self.clears = last_clears(frames)
+        self.markers = timeline_markers(frames)
+        self.has_pressure = bool(self.replay.get("pressure")) or any(
+            frame.get("pressure") is not None for frame in frames
+        )
+        if self.menu:
+            self.toggle_menu()
 
-    def seek_at(self, x):
-        y = (x - TIMELINE.left) / TIMELINE.width
-        self.player.seek(round(y * self.player.end))
+    def toggle_errors(self):
+        if self.menu:
+            self.toggle_menu()
+        self.show_errors = not self.show_errors
+        self.dragging = False
+        self.error_scroll = 0
+        if self.show_errors:
+            self.player.seek(self.player.index)
+
+    def text_input(self, value):
+        if self.menu:
+            self.query = (self.query + value)[:120]
+            self.filter()
 
     def key(self, key):
-        if not self.player.catalog:
-            return key != pygame.K_ESCAPE
-        if self.menu:
-            if key in (pygame.K_ESCAPE, pygame.K_TAB):
-                self.menu = False
-            elif key == pygame.K_UP:
-                self.move_cursor(self.cursor - 1)
-            elif key == pygame.K_DOWN:
-                self.move_cursor(self.cursor + 1)
-            elif key == pygame.K_PAGEUP:
-                self.move_cursor(self.cursor - MENU_ROWS)
-            elif key == pygame.K_PAGEDOWN:
-                self.move_cursor(self.cursor + MENU_ROWS)
-            elif key == pygame.K_HOME:
-                self.move_cursor(0)
-            elif key == pygame.K_END:
-                self.move_cursor(len(self.player.catalog) - 1)
-            elif key in (pygame.K_RETURN, pygame.K_KP_ENTER):
-                self.select(self.cursor)
+        if self.show_errors:
+            if key in (pygame.K_ESCAPE, pygame.K_e):
+                self.toggle_errors()
+            elif key in (pygame.K_UP, pygame.K_DOWN):
+                self.wheel(1 if key == pygame.K_UP else -1)
+            elif key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+                self.wheel(MENU_ROWS if key == pygame.K_PAGEUP else -MENU_ROWS)
             return True
-        if key == pygame.K_ESCAPE:
-            return False
-        if key == pygame.K_TAB:
+        if self.errors and key == pygame.K_e and not self.menu:
+            self.toggle_errors()
+        elif self.menu:
+            match key:
+                case pygame.K_ESCAPE | pygame.K_TAB:
+                    self.toggle_menu()
+                case pygame.K_BACKSPACE | pygame.K_DELETE:
+                    self.query = self.query[:-1] if key == pygame.K_BACKSPACE else ""
+                    self.filter()
+                case pygame.K_UP:
+                    self.move_cursor(self.cursor - 1)
+                case pygame.K_DOWN:
+                    self.move_cursor(self.cursor + 1)
+                case pygame.K_PAGEUP:
+                    self.move_cursor(self.cursor - MENU_ROWS)
+                case pygame.K_PAGEDOWN:
+                    self.move_cursor(self.cursor + MENU_ROWS)
+                case pygame.K_HOME:
+                    self.move_cursor(0)
+                case pygame.K_END:
+                    self.move_cursor(len(self.matches) - 1)
+                case pygame.K_RETURN | pygame.K_KP_ENTER if self.matches:
+                    self.select(self.matches[self.cursor])
+        elif self.catalog and key == pygame.K_TAB:
             self.toggle_menu()
-        elif key == pygame.K_SPACE:
-            self.player.toggle()
-        elif key == pygame.K_LEFT:
-            self.player.seek(self.player.index - 1)
-        elif key == pygame.K_RIGHT:
-            self.player.seek(self.player.index + 1)
-        elif key in (pygame.K_HOME, pygame.K_r):
-            self.player.seek(0)
-        elif key == pygame.K_END:
-            self.player.seek(self.player.end)
-        elif key in (pygame.K_MINUS, pygame.K_KP_MINUS):
-            self.player.set_rate(-1)
-        elif key in (pygame.K_EQUALS, pygame.K_KP_PLUS):
-            self.player.set_rate(1)
+        else:
+            return super().key(key)
         return True
 
     def click(self, point):
-        if not self.player.catalog:
+        if self.errors and ISSUES_BUTTON.collidepoint(point):
+            self.toggle_errors()
+        elif self.show_errors:
             return
-        if SELECTOR.collidepoint(point):
+        elif self.catalog and SELECTOR.collidepoint(point):
             self.toggle_menu()
-            return
-        if self.menu:
-            if self.menu_rect.collidepoint(point):
-                row = int((point[1] - self.menu_rect.top - 6) // MENU_HEIGHT)
-                index = self.scroll + row
-                if 0 <= row < MENU_ROWS and index < len(self.player.catalog):
-                    self.select(index)
-            else:
-                self.menu = False
-            return
-        if TIMELINE.inflate(0, 14).collidepoint(point):
-            self.dragging = True
-            self.seek_at(point[0])
-            return
-        actions = {
-            "restart": lambda: self.player.seek(0),
-            "previous": lambda: self.player.seek(self.player.index - 1),
-            "play": self.player.toggle,
-            "next": lambda: self.player.seek(self.player.index + 1),
-            "slower": lambda: self.player.set_rate(-1),
-            "faster": lambda: self.player.set_rate(1),
-        }
-        for name, control in BUTTONS.items():
-            if control.collidepoint(point):
-                actions[name]()
+        elif self.menu:
+            area = self.menu_rect
+            if not area.collidepoint(point):
+                self.toggle_menu()
                 return
+            row = int((point[1] - area.top - SEARCH_HEIGHT) // MENU_HEIGHT)
+            if 0 <= row < MENU_ROWS and self.scroll + row < len(self.matches):
+                self.select(self.matches[self.scroll + row])
+        else:
+            super().click(point)
 
     def wheel(self, delta):
+        if self.show_errors:
+            self.error_scroll = max(
+                0, min(self.error_scroll - delta, len(self.errors) - MENU_ROWS)
+            )
         if self.menu:
             self.scroll = max(
-                0, min(self.scroll - delta, len(self.player.catalog) - MENU_ROWS)
+                0, min(self.scroll - delta, len(self.matches) - MENU_ROWS)
             )
             if not self.scroll <= self.cursor < self.scroll + MENU_ROWS:
                 self.cursor = self.scroll
-
-    def block(self, surface, rect, color):
-        pygame.draw.rect(surface, color, rect, border_radius=3)
-        top = tuple((3 * channel + 255) // 4 for channel in color)
-        pygame.draw.line(
-            surface, top, (rect.x + 2, rect.y + 1), (rect.right - 3, rect.y + 1)
-        )
 
     def piece(self, surface, x, y, kind):
         area = pygame.Rect(x, y, 90, 73)
@@ -311,11 +367,11 @@ class Gallery:
         )
         for row, col in shape:
             rect = pygame.Rect(ox + (col - left) * 12, oy + (row - top) * 12, 11, 11)
-            self.block(surface, rect, COLORS[kind])
+            draw_cell(surface, rect, kind)
         self.text(surface, NAMES[kind], x + 41, y + 52, 20, MUTED)
 
     def draw_board(self, surface):
-        frame = self.player.frame
+        frame = self.frame
         outer = pygame.Rect(28, 149, 547, 552)
         pygame.draw.rect(surface, PANEL, outer, border_radius=13)
         board = pygame.Rect(168, 161, 220, 528)
@@ -325,10 +381,7 @@ class Gallery:
                 rect = pygame.Rect(
                     board.x + col * 22 + 1, board.y + row * 22 + 1, 20, 20
                 )
-                if cell == "0":
-                    pygame.draw.rect(surface, (14, 21, 32), rect)
-                else:
-                    self.block(surface, rect, COLORS[int(cell)])
+                draw_cell(surface, rect, int(cell))
         pygame.draw.rect(surface, BORDER, board, 1)
         pygame.draw.line(
             surface, BORDER, (board.x, board.y + 88), (board.right - 1, board.y + 88)
@@ -343,22 +396,28 @@ class Gallery:
             self.piece(surface, 429, 202 + i * 86, kind)
 
     def draw_score(self, surface):
-        p = self.player
-        frame, replay = p.frame, p.replay
+        player, frame = self.player, self.frame
         pygame.draw.rect(surface, PANEL, (590, 149, 422, 552), border_radius=13)
         self.draw_attack_rates(surface)
         self.text(surface, "Replay progress", 608, 367, 29)
+        result = None
+        if player.index == player.end:
+            result = outcome(self.replay)
+            self.right_text(surface, result, 993, 373, 20, MUTED)
+        first = self.replay["frames"][0]
+        bank, combo = frame.get("bank"), frame.get("combo")
+        potential = "Forfeited" if result == "Died" else count_text(payable(frame))
+        delta = difference(payable(frame), payable(first))
+        if delta and player.index < player.end:
+            potential += f"  ({delta:+,} from start)"
         rows = (
             (
                 "Generated attack so far",
-                f"{frame['attack'] - replay['frames'][0]['attack']:,}",
+                count_text(difference(frame.get("attack"), first.get("attack"))),
             ),
-            (
-                "Current B2B bank",
-                str(frame["bank"]) if frame["bank"] >= 0 else "Inactive",
-            ),
-            ("Payable bank now", f"{payable(frame):,}"),
-            ("Clear streak", str(max(0, frame["combo"] + 1))),
+            ("Current B2B bank", "Inactive" if bank == -1 else count_text(bank)),
+            ("B2B bank potential", potential),
+            ("Clear streak", count_text(None if combo is None else combo + 1)),
         )
         for i, (name, value) in enumerate(rows):
             y = 394 + 21 * i
@@ -367,24 +426,46 @@ class Gallery:
 
         pygame.draw.line(surface, BORDER, (608, 478), (994, 478))
         self.text(surface, "Last clear", 608, 484, 24)
-        last = self.clears[p.selected][p.index]
+        last = self.clears[player.index]
         if last is None:
-            info = "No lines cleared yet"
+            info = "No clear recorded"
         else:
-            cleared = replay["frames"][last]
+            cleared = self.replay["frames"][last]
             lines = cleared["lines"]
             label = "line" if lines == 1 else "lines"
-            info = f"Lock {last:,}   ·   {lines} {label}   ·   +{cleared['last_attack']} attack"
-        self.text(surface, info, 608, 510, 22, MUTED)
-        if last is not None and cleared.get("combo_uplift"):
-            self.text(
-                surface, f"+{cleared['combo_uplift']} from combo", 608, 535, 22, ACCENT
-            )
+            info = f"Lock {last:,}  ·  {lines} {label}"
+            if attack := cleared.get("last_attack"):
+                info += f"  ·  +{attack} attack"
+            if uplift := cleared.get("combo_uplift"):
+                info += f"  ·  {uplift:+} combo"
+        self.text(surface, info, 608, 510, 22, MUTED, 385)
 
+        if self.has_pressure:
+            ledger = frame.get("pressure") or {}
+            counts = (
+                f"{count_text(ledger.get(key))} {label}"
+                for key, label in (
+                    ("incoming", "in"),
+                    ("pushed", "pushed"),
+                    ("cancelled", "cancelled"),
+                    ("pending_after", "pending"),
+                )
+            )
+            self.text(surface, "Pressure", 608, 538, 22)
+            self.text(surface, "  ·  ".join(counts), 690, 539, 20, MUTED, 303)
         self.text(surface, "Last inputs", 608, 567, 24)
-        inputs = [KEYS.get(key, str(key)) for key in frame["keys"]]
-        for i, line in enumerate(self.wrap(inputs or ["No placement yet"], 385, 20)):
-            self.text(surface, line, 608, 593 + i * 20, 20, MUTED)
+        raw = frame.get("keys")
+        inputs = [KEYS.get(key, str(key)) for key in raw] if raw else []
+        empty = "Inputs unavailable" if raw is None else "No placement yet"
+        for i, line in enumerate(self.wrap(inputs or [empty], 385, 20)[:3]):
+            self.text(surface, line, 608, 593 + i * 20, 20, MUTED, 385)
+
+        legend = MARKERS if self.has_pressure else MARKERS[:1]
+        x = 608
+        for label, color in legend:
+            pygame.draw.circle(surface, color, (x + 4, 681), 3)
+            self.text(surface, label, x + 13, 673, 18, MUTED)
+            x += self.fonts[18].size(label)[0] + 31
 
     def right_text(self, surface, label, right, y, size=24, color=TEXT):
         self.text(
@@ -392,19 +473,13 @@ class Gallery:
         )
 
     def draw_attack_rates(self, surface):
-        player = self.player
-        replay = player.replay
-        cohort = replay.get("cohort_totals")
-        cohort_locks = cohort["locks"] if cohort else 0
-        cohort_rates = (
-            attack_rates(cohort["generated"], cohort["payable"], cohort_locks)
-            if cohort_locks
-            else AttackRates(total=replay.get("cohort_app"))
-        )
+        player, replay = self.player, self.replay
+        cohort_locks = (replay.get("cohort_totals") or {}).get("locks")
+        cohort = cohort_rates(replay)
         columns = (
-            (823, "Current", player.index, player.rates_at(player.index)),
-            (899, "Final", player.end, player.rates_at(player.end)),
-            (978, "Cohort", cohort_locks or None, cohort_rates),
+            (823, "Current", player.index, replay_rates(replay, player.index)),
+            (899, "Final", player.end, replay_rates(replay, player.end)),
+            (978, "Cohort", cohort_locks, cohort),
         )
         pygame.draw.rect(surface, CONTROL, (608, 166, 386, 189), border_radius=8)
         self.text(surface, "Attack per locked piece", 621, 178, 24)
@@ -417,16 +492,20 @@ class Gallery:
             self.right_text(surface, app_text(rates.payable_b2b), right, 278, 24)
             self.right_text(surface, app_text(rates.total), right, 302, 24, ACCENT)
         self.text(surface, "Generated attack", 621, 254, 22, MUTED)
-        self.text(surface, "Still-payable B2B", 621, 278, 22, MUTED)
+        self.text(surface, "Bank credit", 621, 278, 22, MUTED)
         self.text(surface, "Total APP", 621, 302, 22)
 
-        survivors = replay.get("cohort_survivors")
-        if survivors is not None:
-            note = f"Cohort · {survivors}/{replay['cohort_games']} survived"
-        elif cohort_rates.total is not None:
-            note = f"Cohort · {replay['cohort_games']:,} games"
+        survivors, games = replay.get("cohort_survivors"), replay.get("cohort_games")
+        if replay.get("cohort_censored"):
+            note = "Cohort total censored"
+        elif survivors is not None and games is not None:
+            note = f"Cohort · {survivors}/{games} survived"
+        elif cohort.total is not None:
+            note = "Cohort total only" if games is None else f"Cohort · {games:,} games"
+        elif games:
+            note = f"Cohort · {games:,} games · total unavailable"
         else:
-            note = "No cohort result"
+            note = "Cohort result unavailable"
         self.text(surface, note, 621, 329, 20, MUTED)
 
     def wrap(self, labels, width, size):
@@ -443,35 +522,67 @@ class Gallery:
 
     def draw_menu(self, surface, point):
         area = self.menu_rect
-        shadow = area.move(0, 6)
-        pygame.draw.rect(surface, BLACK, shadow, border_radius=10)
-        pygame.draw.rect(surface, CONTROL, area, border_radius=10)
+        pygame.draw.rect(surface, BLACK, area.move(0, 6), border_radius=10)
+        pygame.draw.rect(surface, PANEL, area, border_radius=10)
         pygame.draw.rect(surface, BORDER, area, 1, border_radius=10)
-        listings = self.player.catalog[self.scroll : self.scroll + MENU_ROWS]
-        for i, replay in enumerate(listings):
-            index = self.scroll + i
+        search = pygame.Rect(area.x + 12, area.y + 10, area.width - 24, 34)
+        pygame.draw.rect(surface, BLACK, search, border_radius=7)
+        pygame.draw.rect(surface, ACCENT, search, 1, border_radius=7)
+        self.text(
+            surface,
+            self.query + "|" if self.query else "Search title, date, seed or source",
+            search.x + 12,
+            search.y + 8,
+            22,
+            TEXT if self.query else MUTED,
+            search.width - 180,
+        )
+        self.right_text(
+            surface,
+            f"{len(self.matches):,} replays",
+            search.right - 12,
+            search.y + 9,
+            20,
+            MUTED,
+        )
+        if not self.matches:
+            self.text(
+                surface,
+                "No replays match this search",
+                area.x + 24,
+                area.y + 66,
+                24,
+                MUTED,
+            )
+        for i, index in enumerate(self.matches[self.scroll : self.scroll + MENU_ROWS]):
+            replay = self.catalog[index]
             row = pygame.Rect(
-                area.x + 6, area.y + 6 + i * MENU_HEIGHT, area.width - 20, MENU_HEIGHT
+                area.x + 6,
+                area.y + SEARCH_HEIGHT + i * MENU_HEIGHT,
+                area.width - 20,
+                MENU_HEIGHT,
             )
-            if index == self.cursor or row.collidepoint(point):
+            if i + self.scroll == self.cursor or row.collidepoint(point):
                 pygame.draw.rect(surface, BORDER, row, border_radius=6)
-            label, color = SOURCE[replay["category"]]
+            label, color = source_style(replay)
             self.text(
-                surface, replay_title(replay), row.x + 10, row.y + 8, 24, width=630
+                surface, replay_title(replay), row.x + 10, row.y + 3, 24, width=635
             )
-            rates = replay_rates(replay, replay["locks"])
+            rates = replay_rates(replay, len(replay["frames"]) - 1)
             detail = (
-                f"{label}  ·  {app_text(rates.generated)} generated + "
-                f"{app_text(rates.payable_b2b)} banked  ·  "
-                f"{app_text(rates.total)} total APP  ·  {replay['locks']:,} locks"
+                f"{label}  ·  {app_text(rates.generated)} generated  ·  "
+                f"{app_text(rates.payable_b2b)} bank credit  ·  "
+                f"{app_text(rates.total)} total APP"
             )
-            self.text(surface, detail, row.x + 10, row.y + 27, 18, color, width=630)
-            self.text(
-                surface, self.stamps[index], row.right - 299, row.y + 13, 22, MUTED
+            self.text(surface, detail, row.x + 10, row.y + 25, 18, color, width=635)
+            self.right_text(
+                surface, self.stamps[index], row.right - 11, row.y + 13, 22, MUTED
             )
-        count = len(self.player.catalog)
+        count = len(self.matches)
         if count > MENU_ROWS:
             track = area.inflate(-10, -12)
+            track.top += SEARCH_HEIGHT
+            track.height -= SEARCH_HEIGHT
             thumb = max(18, track.height * MENU_ROWS // count)
             y = track.y + round(
                 (track.height - thumb) * self.scroll / (count - MENU_ROWS)
@@ -480,137 +591,71 @@ class Gallery:
                 surface, MUTED, (area.right - 9, y, 3, thumb), border_radius=2
             )
 
-    def draw_controls(self, surface, point):
-        p = self.player
-        pygame.draw.rect(surface, CONTROL, TIMELINE, border_radius=5)
-        advance = TIMELINE.width * p.index / max(p.end, 1)
-        if advance:
-            pygame.draw.rect(
-                surface,
-                ACCENT,
-                (TIMELINE.x, TIMELINE.y, int(advance), TIMELINE.height),
-                border_radius=5,
-            )
-        pygame.draw.circle(
-            surface, ACCENT, (TIMELINE.x + round(advance), TIMELINE.centery), 7
-        )
-        self.text(surface, f"Lock {p.index:,} / {p.end:,}", 850, 713, 24)
-        labels = {
-            "restart": "Restart",
-            "previous": "Step back",
-            "play": "Pause" if p.playing else "Play",
-            "next": "Step forward",
-            "slower": "−",
-            "faster": "+",
-        }
-        for name, rect in BUTTONS.items():
-            color = (
-                ACCENT
-                if name == "play"
-                else BORDER
-                if rect.collidepoint(point)
-                else CONTROL
-            )
-            pygame.draw.rect(surface, color, rect, border_radius=7)
-            label = self.fonts[22].render(
-                labels[name], True, BLACK if name == "play" else TEXT
-            )
-            surface.blit(label, label.get_rect(center=rect.center))
-        self.text(surface, f"Speed {RATES[p.rate]:g}×", 885, 757, 20, MUTED)
-        self.text(
-            surface,
-            "Space  play    Left/Right  step    Tab  replays",
-            539,
-            757,
-            18,
-            MUTED,
-        )
+    def draw_errors(self, surface):
+        area = pygame.Rect(28, 138, 984, 74 + 60 * min(MENU_ROWS, len(self.errors)))
+        pygame.draw.rect(surface, BLACK, area.move(0, 6), border_radius=10)
+        pygame.draw.rect(surface, PANEL, area, border_radius=10)
+        pygame.draw.rect(surface, WARNING, area, width=1, border_radius=10)
+        self.text(surface, "Some archives could not be opened", 48, 156, 29)
+        self.right_text(surface, "Esc  close   Up / Down  scroll", 990, 164, 20, MUTED)
+        for i, (path, reason) in enumerate(
+            self.errors[self.error_scroll : self.error_scroll + MENU_ROWS]
+        ):
+            y = 199 + i * 60
+            self.text(surface, str(path), 48, y, 22, width=937)
+            self.text(surface, reason, 48, y + 24, 22, WARNING, 937)
 
     def draw(self, surface, point):
         surface.fill(BACKGROUND)
         self.text(surface, "QTris replay gallery", 28, 20, 39)
-        if not self.player.catalog:
-            self.text(surface, "No archived replays available", 28, 96, 29, MUTED)
-            return
-        p = self.player
-        label, color = SOURCE[p.replay["category"]]
+        if self.errors:
+            label = "archive issue" if len(self.errors) == 1 else "archive issues"
+            self.button(surface, ISSUES_BUTTON, f"{len(self.errors)} {label}", point)
+        if self.catalog:
+            self.draw_replay(surface, point)
+        else:
+            message = (
+                "No playable archives. Open archive issues for details."
+                if self.errors
+                else "No archived replays available"
+            )
+            self.text(surface, message, 28, 96, 29, MUTED)
+        if self.menu:
+            self.draw_menu(surface, point)
+        if self.show_errors:
+            self.draw_errors(surface)
+
+    def draw_replay(self, surface, point):
+        label, color = source_style(self.replay)
         pill = pygame.Rect(850, 24, 162, 27)
         pygame.draw.rect(surface, CONTROL, pill, border_radius=7)
-        self.text(surface, label, pill.x + 11, pill.y + 5, 20, color)
+        self.text(surface, label, pill.x + 11, pill.y + 5, 20, color, 140)
         pygame.draw.rect(surface, CONTROL, SELECTOR, border_radius=10)
         pygame.draw.rect(
             surface, ACCENT if self.menu else BORDER, SELECTOR, 1, border_radius=10
         )
-        self.text(surface, replay_title(p.replay), 42, 82, 29, width=900)
+        self.text(surface, replay_title(self.replay), 42, 82, 29, width=900)
+        seed = self.replay.get("seed")
         self.text(
             surface,
-            f"{self.stamps[p.selected]}   ·   Seed {p.replay['seed']}",
+            f"{self.stamps[self.selected]} · Seed {seed if seed is not None else '–'}",
             42,
             109,
             20,
             MUTED,
         )
-        tip = 88 if self.menu else 106
-        other = 106 if self.menu else 88
-        pygame.draw.polygon(surface, ACCENT, ((977, other), (991, other), (984, tip)))
+        self.right_text(surface, "Tab  Library", 992, 94, 20, MUTED)
         self.draw_board(surface)
         self.draw_score(surface)
-        self.draw_controls(surface, point)
-        if self.menu:
-            self.draw_menu(surface, point)
-
-
-def viewport(size):
-    width, height = size
-    scale = min(width / WIDTH, height / HEIGHT)
-    w, h = max(1, round(WIDTH * scale)), max(1, round(HEIGHT * scale))
-    return pygame.Rect((width - w) // 2, (height - h) // 2, w, h)
-
-
-def logical_point(point, view):
-    return (
-        (point[0] - view.x) * WIDTH / view.width,
-        (point[1] - view.y) * HEIGHT / view.height,
-    )
+        self.draw_controls(
+            surface,
+            point,
+            f"Lock {self.player.index:,} / {self.player.end:,}",
+            unit="locks/s",
+            markers=self.markers,
+        )
 
 
 def main():
-    from qtris.demo.replay_archive import load_catalog
-
-    catalog = load_catalog()
-    pygame.display.init()
-    pygame.font.init()
-    try:
-        window = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
-        pygame.display.set_caption("QTris replay gallery")
-        canvas = pygame.Surface((WIDTH, HEIGHT)).convert()
-        gallery = Gallery(catalog)
-        clock = pygame.time.Clock()
-        while True:
-            elapsed = clock.tick(60) / 1000
-            view = viewport(window.get_size())
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    return
-                if event.type == pygame.KEYDOWN and not gallery.key(event.key):
-                    return
-                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                    gallery.click(logical_point(event.pos, view))
-                if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
-                    gallery.dragging = False
-                if event.type == pygame.MOUSEMOTION and gallery.dragging:
-                    gallery.seek_at(logical_point(event.pos, view)[0])
-                if event.type == pygame.MOUSEWHEEL:
-                    gallery.wheel(event.y)
-            gallery.player.advance(elapsed)
-            gallery.draw(canvas, logical_point(pygame.mouse.get_pos(), view))
-            window.fill(BLACK)
-            image = (
-                canvas
-                if view.size == canvas.get_size()
-                else pygame.transform.smoothscale(canvas, view.size)
-            )
-            window.blit(image, view)
-            pygame.display.flip()
-    finally:
-        pygame.quit()
+    catalog, errors = load_gallery_catalog()
+    run_player(lambda: Gallery(catalog, errors), "QTris replay gallery")

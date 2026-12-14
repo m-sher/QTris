@@ -1,19 +1,20 @@
 """Keep timestamped, independently replayed records for the QTris demo."""
 
-from contextlib import contextmanager
-from datetime import datetime, timezone
 import fcntl
 import gzip
-from hashlib import sha256
 import json
-from math import isclose, isfinite
 import os
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from hashlib import sha256
+from math import isclose, isfinite
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-
+from zlib import error as CompressionError
 
 BUNDLED = Path(__file__).resolve().with_name("best_replays")
 FORMAT = "qtris-best-replay-v1"
+BOARD_DIGITS = frozenset("012345678")
 
 
 def _storage():
@@ -31,23 +32,149 @@ def _timestamp(value):
     stamp = datetime.fromisoformat(value) if isinstance(value, str) else value
     if stamp.tzinfo is None or stamp.utcoffset() is None:
         raise ValueError("Replay timestamps require an explicit timezone")
-    return stamp.astimezone(timezone.utc).isoformat(timespec="microseconds")
+    return stamp.astimezone(UTC).isoformat(timespec="microseconds")
+
+
+def _catalog_roots(directory):
+    roots = [Path(directory)] if directory is not None else [BUNDLED, _storage()]
+    return dict.fromkeys(roots)
+
+
+def _read_record(path):
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        record = json.load(handle)
+    if not isinstance(record, dict) or record.get("format") != FORMAT:
+        raise ValueError(f"Unsupported replay format in {path}")
+    return record
 
 
 def load_catalog(directory=None):
     """Read saved replays newest first, including bundled records."""
-    roots = [Path(directory)] if directory is not None else [BUNDLED, _storage()]
     records = {}
-    for root in dict.fromkeys(roots):
+    for root in _catalog_roots(directory):
         for path in sorted(root.glob("*.json.gz")):
-            with gzip.open(path, "rt", encoding="utf-8") as handle:
-                record = json.load(handle)
-            if record["format"] != FORMAT:
-                raise ValueError(f"Unsupported replay format in {path}")
-            records[path.name] = record
+            records[path.name] = _read_record(path)
     return sorted(
         records.values(), key=lambda r: (r["recorded_at"], r["total_app"]), reverse=True
     )
+
+
+def _fields(mapping, names, expected):
+    for name in names.split():
+        value = mapping.get(name)
+        if value is not None and not expected(value):
+            raise ValueError(f"Invalid {name}")
+
+
+def _integer(value):
+    return type(value) is int
+
+
+def _number(value):
+    return type(value) in (float, int) and isfinite(value)
+
+
+def _validate_for_gallery(record):
+    _fields(record, "title category recorded_at source", lambda v: isinstance(v, str))
+    _fields(
+        record,
+        "locks horizon cap cohort_games cohort_survivors",
+        lambda v: _integer(v) and v >= 0,
+    )
+    _fields(record, "seed terminal_payable", _integer)
+    _fields(record, "total_app cohort_app", _number)
+    _fields(
+        record, "died censored completed cohort_censored", lambda v: type(v) is bool
+    )
+    if stamp := record.get("recorded_at"):
+        record["recorded_at"] = _timestamp(stamp)
+    _fields(record, "pressure cohort_totals", lambda v: isinstance(v, dict))
+    pressure = record.get("pressure") or {}
+    _fields(pressure, "chance", lambda v: _number(v) and 0 <= v <= 1)
+    _fields(pressure, "law", lambda v: isinstance(v, str))
+    _fields(
+        record.get("cohort_totals") or {},
+        "generated payable locks",
+        lambda v: _integer(v) and v >= 0,
+    )
+
+    frames = record.get("frames")
+    if not isinstance(frames, list) or not frames:
+        raise ValueError("No replay frames")
+    for index, frame in enumerate(frames):
+        try:
+            _validate_frame(frame)
+        except ValueError as exc:
+            raise ValueError(f"Frame {index} · {exc}") from exc
+
+
+def _validate_frame(frame):
+    if not isinstance(frame, dict):
+        raise ValueError("Invalid frame")
+    rows, pieces = frame.get("rows"), frame.get("pieces")
+    if (
+        not isinstance(rows, list)
+        or len(rows) != 24
+        or any(
+            not isinstance(row, str) or len(row) != 10 or set(row) - BOARD_DIGITS
+            for row in rows
+        )
+    ):
+        raise ValueError("Invalid 24×10 board")
+    if (
+        not isinstance(pieces, list)
+        or len(pieces) != 7
+        or any(not _integer(piece) or not 0 <= piece <= 7 for piece in pieces)
+    ):
+        raise ValueError("Invalid active, held or preview piece")
+    _fields(frame, "bank combo", lambda v: _integer(v) and v >= -1)
+    _fields(frame, "attack payable lines last_attack", lambda v: _integer(v) and v >= 0)
+    _fields(frame, "combo_uplift", _integer)
+    _fields(frame, "keys", lambda v: isinstance(v, list) and all(map(_integer, v)))
+    _fields(frame, "pressure", lambda v: isinstance(v, dict))
+    _fields(
+        frame.get("pressure") or {},
+        "incoming pushed cancelled pending_before pending_after",
+        lambda v: _integer(v) and v >= 0,
+    )
+
+
+def load_gallery_catalog(directory=None):
+    """Return playable records and individual archive errors."""
+    records, errors = {}, []
+    for root in _catalog_roots(directory):
+        try:
+            paths = sorted(root.iterdir())
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            errors.append((root, str(exc)))
+            continue
+        for path in paths:
+            if not path.name.endswith(".json.gz"):
+                continue
+            try:
+                record = _read_record(path)
+                _validate_for_gallery(record)
+            except (
+                OSError,
+                EOFError,
+                ValueError,
+                OverflowError,
+                CompressionError,
+                RecursionError,
+            ) as exc:
+                errors.append((path, str(exc)))
+            else:
+                records[path.name] = record
+    return sorted(
+        records.values(),
+        key=lambda r: (
+            r.get("recorded_at") or "",
+            r["total_app"] if r.get("total_app") is not None else float("-inf"),
+        ),
+        reverse=True,
+    ), errors
 
 
 def cohort_group(category, seeds, cap, *, scope="zero-garbage"):
@@ -96,6 +223,7 @@ def _keys(raw):
 
 def _verify(seed, steps, pressure):
     import numpy as np
+
     from qtris.survival.game import MatchedEnv, PressureLaw, surge_potential
 
     env = MatchedEnv(seed, pressure or PressureLaw(), len(steps))
@@ -333,7 +461,7 @@ def archive_evaluation(
     return archive_replay(
         title=title,
         category=category,
-        recorded_at=datetime.now(timezone.utc),
+        recorded_at=datetime.now(UTC),
         timestamp_source="evaluation completion",
         seed=best["seed"],
         steps=best["trajectory"],

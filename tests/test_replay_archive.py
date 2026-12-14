@@ -1,6 +1,6 @@
-from copy import deepcopy
 import gzip
 import json
+from copy import deepcopy
 
 import pytest
 
@@ -148,3 +148,49 @@ def test_uniform_pressure_replay_checks_ledger_and_keeps_record_scope(tmp_path):
         "public/zero-garbage/2/individual",
         "public/zero-garbage/2/cohort/13",
     }
+
+
+def test_gallery_keeps_valid_siblings_and_respects_root_precedence(
+    tmp_path, monkeypatch
+):
+    from qtris.demo import replay_archive
+
+    bundled, local = tmp_path / "bundled", tmp_path / "local"
+    bundled.mkdir()
+    local.mkdir()
+    monkeypatch.setattr(replay_archive, "BUNDLED", bundled)
+    monkeypatch.setenv("QTRIS_REPLAY_DIR", str(local))
+
+    def write(root, name, title, stamp, **changes):
+        record = dict(
+            format=replay_archive.FORMAT,
+            title=title,
+            recorded_at=stamp,
+            frames=[dict(rows=["0" * 10] * 24, pieces=[1, 0, 2, 3, 4, 5, 6])],
+        )
+        record.update(changes)
+        with gzip.open(root / name, "wt") as handle:
+            json.dump(record, handle)
+
+    write(bundled, "same.json.gz", "Bundled", "2026-12-01T20:00:00Z")
+    write(local, "same.json.gz", "Local", "2026-12-02T00:30:00+02:00")
+    write(bundled, "fallback.json.gz", "Fallback", "2026-12-01T23:00:00Z")
+    write(local, "fallback.json.gz", "Invalid", None, frames=[])
+    write(local, "old.json.gz", "No date", None)
+    write(local, "bad-date.json.gz", "Invalid date", "yesterday")
+    (local / "bad-gzip.json.gz").write_bytes(b"invalid gzip")
+    with gzip.open(local / "bad-json.json.gz", "wt") as handle:
+        handle.write("{")
+    (local / ".pending-write").write_bytes(b"ignored")
+
+    catalog, errors = replay_archive.load_gallery_catalog()
+    assert [record["title"] for record in catalog] == ["Fallback", "Local", "No date"]
+    assert catalog[1]["recorded_at"] == "2026-12-01T22:30:00.000000+00:00"
+    assert {path.name for path, _ in errors} == {
+        "fallback.json.gz",
+        "bad-gzip.json.gz",
+        "bad-json.json.gz",
+        "bad-date.json.gz",
+    }
+    with pytest.raises(OSError):
+        replay_archive.load_catalog()
