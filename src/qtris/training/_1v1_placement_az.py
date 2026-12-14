@@ -154,12 +154,23 @@ def _collection_metrics(
     learner_placements,
     elapsed,
 ):
+    top1_shares, effective_alternatives = [], []
+    for row in search_metrics:
+        # Raw counts include visits to actions excluded by the final risk gate.
+        counts = row["counts"]
+        total = counts.sum()
+        if total > 0:
+            shares = counts / total
+            top1_shares.append(float(shares.max()))
+            effective_alternatives.append(float(1.0 / np.sum(shares * shares)))
     return {
         "attack/total_app": learner_attack / max(1, learner_placements),
         "attack/productive_app": productive_attack / max(1, learner_placements),
         "attack/surge_app": surge_attack / max(1, learner_placements),
         "progress/generation_seconds": elapsed,
         "search/max_depth": _mean_or_none([r["max_depth"] for r in search_metrics]),
+        "search/top1_visit_share": _mean_or_none(top1_shares),
+        "search/effective_root_alternatives": _mean_or_none(effective_alternatives),
         "search/eligible_candidates": _mean_or_none(
             [int(r["gate_mask"].sum()) for r in search_metrics]
         ),
@@ -714,7 +725,7 @@ def main(args):
         search_stats["search/inference_batch_utilization"] = search_work.get(
             "inference_rows", 0
         ) / max(1, search_work.get("inference_capacity", 0))
-        collection_stats = _collection_metrics(
+        diagnostics = _collection_metrics(
             search_metrics,
             learner_attack,
             productive_attack,
@@ -722,16 +733,15 @@ def main(args):
             learner_placements,
             time.monotonic() - gen_started,
         )
-        collection_stats.update(
-            {
-                **search_stats,
-                "progress/optimization_seconds": 0.0,
-                "progress/buffer_size": replay_size,
-                "progress/completed_games": len(game_lens),
-                "progress/updates": 0,
-                "counts/n_deaths": n_deaths,
-            }
-        )
+        diagnostics.update(search_stats)
+        collection_stats = {
+            **diagnostics,
+            "progress/optimization_seconds": 0.0,
+            "progress/buffer_size": replay_size,
+            "progress/completed_games": len(game_lens),
+            "progress/updates": 0,
+            "counts/n_deaths": n_deaths,
+        }
         n_new = len(gen_pos)
         if n_new == 0:
             log_step(OneVsOneCollectionLog(diagnostics=collection_stats), step=gen)
@@ -845,18 +855,11 @@ def main(args):
             death_observed,
         )
         extras = {
-            **search_stats,
+            **diagnostics,
+            "progress/generation_seconds": time.monotonic() - gen_started,
             "progress/optimization_seconds": optimization_seconds,
             **{f"risk/{k}": v for k, v in risk_stats.items()},
             "risk/loss": opt["risk_loss"],
-            **_collection_metrics(
-                search_metrics,
-                learner_attack,
-                productive_attack,
-                surge_attack,
-                learner_placements,
-                time.monotonic() - gen_started,
-            ),
         }
 
         # Pool maintenance: EMA the decisive WR and grow the pool (gated). Rating
