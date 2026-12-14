@@ -10,6 +10,7 @@ from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 from tf_agents.environments.tf_py_environment import TFPyEnvironment
 
 from qtris.config import EnvConfig, ModelConfig
+from qtris.data.garbage import resolve_traces
 from qtris.data.placement_features import build_placement_inference
 from qtris.demo.constants import PIECE_COLORS
 from qtris.demo.display import BACKGROUND
@@ -38,7 +39,6 @@ from qtris.demo.rendering import (
 from qtris.demo.replay_player import play_recording
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
-from qtris.training.placement_az import _load_trace_pools
 
 # Candidate enumeration: a wide, shallow search returns every legal root
 # placement (with landing rows + key sequences); the model does the ranking.
@@ -87,20 +87,11 @@ def main(args):
         )
         validate_budget(config.num_simulations, config.leaves_per_round, min_sims=0)
         garbage_traces = None
-        traces_dir = getattr(args, "garbage_traces", None)
-        if traces_dir:
-            pools = _load_trace_pools(traces_dir)
-            tier = getattr(args, "trace_tier", None) or (
-                list(pools)[-1] if pools else None
-            )
-            if tier not in pools:
-                raise ValueError(
-                    f"Trace tier {tier!r} missing in {traces_dir}: {list(pools)}"
-                )
-            garbage_traces = pools[tier]
-            print(
-                f"Trace garbage: tier {tier} ({len(garbage_traces)} traces)", flush=True
-            )
+        if traces_dir := getattr(args, "garbage_traces", None):
+            traces = resolve_traces(traces_dir, getattr(args, "trace_tier", None))
+            garbage_traces = [np.load(path, allow_pickle=False) for path in traces]
+            folder = traces[0].parent
+            print(f"Trace garbage: {folder} ({len(garbage_traces)} traces)", flush=True)
         yield from _open_round(
             args,
             model_config,
