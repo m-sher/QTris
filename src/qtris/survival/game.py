@@ -71,7 +71,7 @@ class PressureLaw:
 class MatchedEnv(PyTetrisEnv):
     """Apply the same pre-drawn arrival on a given lock in every alternative."""
 
-    def __init__(self, seed, law, length):
+    def __init__(self, seed, law, length, *, max_len=15):
         self._pressure_law = law
         self._pressure_seed = f"qtris-pressure-v1/{seed}"
         self._pressure_rng = None
@@ -87,7 +87,7 @@ class MatchedEnv(PyTetrisEnv):
             queue_size=5,
             max_holes=50,
             max_steps=None,
-            max_len=15,
+            max_len=max_len,
             pathfinding=False,
             seed=seed - 1,
             idx=0,
@@ -137,7 +137,9 @@ class MatchedEnv(PyTetrisEnv):
         before = self._scorer._b2b
         old_combo = self._scorer._combo
         before_pending = self._get_total_garbage()
-        ts = self.step(keys if isinstance(keys, np.ndarray) else serialize(keys))
+        ts = self.step(
+            keys if isinstance(keys, np.ndarray) else serialize(keys, self._max_len)
+        )
         bank = self._scorer._b2b
         attack = int(ts.reward["attack"])
         lines = int(ts.reward["clear"])
@@ -184,21 +186,21 @@ def public_view(raw, prefix=""):
     }
 
 
-def timed_choice(policy, observation):
+def timed_choice(policy, observation, *, max_len=15):
     """Measure the deployed interface through serialization of the actual key buffer."""
     start = perf_counter()
     decision = policy.decide(observation)
-    action = serialize(decision.keys) if decision.keys else None
+    action = serialize(decision.keys, max_len) if decision.keys else None
     elapsed_ms = (perf_counter() - start) * 1000
     if elapsed_ms > DEADLINE_MS:
         action = None
     return decision, action, elapsed_ms
 
 
-def serialize(keys):
-    if not keys or len(keys) > 15 or keys[-1] != 10 or keys.count(10) != 1:
+def serialize(keys, max_len=15):
+    if not keys or len(keys) > max_len or keys[-1] != 10 or keys.count(10) != 1:
         raise ValueError("expected one executable lock ending in HARD_DROP")
-    out = np.full(15, 11, dtype=np.int64)
+    out = np.full(max_len, 11, dtype=np.int64)
     out[: len(keys)] = keys
     return out
 

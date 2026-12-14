@@ -13,7 +13,13 @@ from qtris.cli._validation import (
 )
 from qtris.config import TRAINING_CHECKPOINT_DIR
 
-_CONTROLLERS = ("mcts", "survival-first", "legacy-attention", "public-mcts")
+_CONTROLLERS = (
+    "mcts",
+    "survival-first",
+    "legacy-attention",
+    "public-mcts",
+    "washing-machine",
+)
 _MODES = ("single", "1v1")
 
 
@@ -44,11 +50,12 @@ def _parser(argv: Sequence[str] | None) -> argparse.ArgumentParser:
     parser.add_argument(
         "--mode", choices=("single",) if public else _MODES, default="single"
     )
-    parser.add_argument(
-        "--checkpoint",
-        type=Path,
-        help="Path required for legacy-attention and public-mcts.",
-    )
+    if selected.controller != "washing-machine":
+        parser.add_argument(
+            "--checkpoint",
+            type=Path,
+            help="Path required for legacy-attention and public-mcts.",
+        )
     parser.add_argument(
         "--max-game-steps",
         type=positive_int,
@@ -57,13 +64,13 @@ def _parser(argv: Sequence[str] | None) -> argparse.ArgumentParser:
     parser.add_argument(
         "--seed", type=int, default=0, help="Seed for the piece sequence and garbage."
     )
-    if duel:
+    if duel and selected.controller != "washing-machine":
         parser.add_argument(
             "--opponent",
             type=Path,
             help="Opponent checkpoint. Required for MCTS duels.",
         )
-    else:
+    elif not duel:
         parser.add_argument(
             "--garbage-chance",
             type=probability,
@@ -218,7 +225,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
     elif args.controller == "survival-first":
         args.checkpoint = args.checkpoint or Path("checkpoints/survival_first")
-    else:
+    elif args.controller == "mcts":
         args.checkpoint = args.checkpoint or Path(TRAINING_CHECKPOINT_DIR)
 
     if args.controller != "mcts":
