@@ -12,12 +12,15 @@ a Tetris environment added here as a subtree (mine).
 uv run demo --replays
 ```
 
-Pick a dated run from the dropdown. Press Space to play or pause, use the arrow
-keys to step one lock at a time, or drag the timeline to a clear. The board,
-hold and preview show the game at that lock. **Generated APP** counts attack
-already produced per piece before garbage cancellation. **Banked B2B per piece**
-shows the current surge potential. At the completed horizon, **Total APP**
-adds the surviving player's payable bank to generated attack per piece.
+Press **Tab** to search by title, date, seed or source. Use Up and Down to
+choose a game and Enter to open it. Space plays or pauses, Left and Right
+step one lock, and minus and plus change speed. Drag the timeline to inspect
+clears, incoming garbage, pushes and cancellations.
+
+**Generated APP** counts attack already produced per piece before garbage
+cancellation. **B2B bank potential** shows how much the current bank could pay.
+At the completed horizon, **Total APP** includes the surviving player's
+change in payable bank since the start of the replay, divided by locks.
 A death forfeits the bank. An early controller stop leaves total APP unknown.
 A paid surge moves into generated attack and leaves the bank. The replay uses
 pieces placed as its denominator. The evaluation group uses all pieces placed
@@ -26,7 +29,7 @@ across its games.
 Public policies see the hold and five previews. The offline oracle also sees
 future draws. Zero-garbage evaluations save verified improvements by policy
 category and game length, and track group records on matching seeds. Earlier
-records stay in the dropdown. Reopen the gallery to see new records.
+records stay in the gallery. Reopen it to see new records.
 The checkout stores replays in `src/qtris/demo/best_replays/`.
 
 The current placement agent (AlphaZero-style MCTS, trained by 1v1 self-play), ranks env's legal candidate placements optimizing APP while handling incoming garbage:
@@ -77,8 +80,18 @@ uv run demo
 uv run demo --mode 1v1 --opponent checkpoints/placement_pretrained_policy
 ```
 
-Run any command with `--help` for the full flag surface (MCTS knobs, garbage schedule,
-garbage traces, etc.).
+Help follows the selected mode. Try `uv run demo --mode 1v1 --help`,
+`uv run demo --controller public-mcts --help` or `uv run datagen --dagger --help`.
+
+In a live game, press **Space** to pause, **Right** to step, **R** to restart
+with the same seed or **S** to open settings. Set a pieces-per-second cap
+or leave it blank to follow the display loop (up to 60 updates per second).
+Pace changes apply to the current game.
+Changing MCTS simulations or leaves per round starts a fresh game. In a duel,
+an edited search setting applies to both players.
+
+When a placement MCTS game ends, save the recording as an MP4 or skip saving
+to watch it with the same playback controls as the gallery.
 
 The selected live public MCTS checkpoint is available at `checkpoints/latest`.
 
@@ -88,13 +101,16 @@ uv run demo --controller public-mcts --pc10-planner closed2649 --checkpoint chec
 
 To change this selection, use the publisher documented in the [checkpoint repository](checkpoints/README.md).
 
-Both demos load the checkpoint's critic heads and saved search profile, disable Dirichlet
-noise, and choose moves greedily. Copy the checkpoint's `.objective.json` sidecar (or its
-directory's `objective.json`) with its weights. Search defaults come from that profile;
-without one, the budget is 256 simulations and 8 leaves per round. Explicit CLI flags
-override the budget. Solo `--num-simulations 0` selects raw greedy policy without the risk
-gate. Solo garbage uses the chance model or supplied traces; 1v1 garbage comes from the
-opponent.
+Public MCTS defaults to 128 simulations and 8 leaves per round, or 256 and 16
+with a PC10 planner. The placement MCTS demos load the checkpoint's critic heads
+and saved search profile, disable Dirichlet noise and choose moves greedily.
+Copy the checkpoint's `.objective.json` sidecar (or its directory's
+`objective.json`) with its weights. Without a profile, the placement budget
+is 256 simulations and 8 leaves per round. Explicit CLI flags
+override the budget. In solo placement MCTS, `--num-simulations 0` selects
+raw greedy policy without the risk gate. Public MCTS keeps its root checks
+at zero simulations. Solo placement accepts a garbage chance or supplied
+traces. In 1v1, garbage comes from the opponent.
 
 The 1v1 trainer credits B2B-building attack and recovery combos, with a 24-placement
 own-death risk gate.
