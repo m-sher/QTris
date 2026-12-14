@@ -620,7 +620,7 @@ non-T spins generated 26. Combo uplift was zero. The maximum serialized
 decision time across the 16 pressure runs was 84.39 ms. The
 paired independent key verification is
 `public_finish_retile_closed2649_pressure15_packets_pooled16_verified.json`.
-The replay dropdown entry is `Closed2649 PC10 + pending MCTS (replication)`
+The replay gallery entry is `Closed2649 PC10 + pending MCTS (replication)`
 at 15:16:34 PST on November 30. Use `--seed 949150041` with the live
 command above for that seed and garbage stream. A time-budgeted live search
 can choose a different move when it finishes a different number of simulations.

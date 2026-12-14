@@ -1,20 +1,25 @@
 import sys
-from types import ModuleType
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
 
+import numpy as np
 import pygame
 import pytest
 
 from qtris.cli.demo import main as demo
+from qtris.demo.display import logical_point, viewport
+from qtris.demo.replay_player import Playback, Recording, play_recording
 from qtris.demo.replays import (
-    COLORS,
+    MARKERS,
+    SEARCH_HEIGHT,
     SELECTOR,
     AttackRates,
     Gallery,
-    Playback,
-    logical_point,
-    viewport,
+    cohort_rates,
+    replay_rates,
 )
 from qtris.demo.replays import main as show_gallery
+from qtris.demo.utils import save_frames_as_video
 
 
 def entries(count):
@@ -62,6 +67,7 @@ def entries(count):
             locks=2,
             total_app=3.5,
             terminal_payable=4,
+            died=False,
             frames=frames,
         )
         for i in range(count)
@@ -69,49 +75,61 @@ def entries(count):
 
 
 @pytest.fixture
-def fonts():
+def fonts(monkeypatch):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    pygame.display.init()
     pygame.font.init()
     yield
-    pygame.font.quit()
+    pygame.quit()
 
 
-def test_playback_speed_pause_rewind_and_archive_choice():
-    player = Playback(entries(2))
-    assert player.index == 0 and player.rates_at(player.index) == AttackRates()
+def test_playback_speed_pause_rewind_and_single_frame():
+    player = Playback(3, (2, 4, 8, 16), 2)
+    assert player.index == 0
     player.toggle()
     player.advance(0.125)
-    assert (player.index, player.rates_at(player.index)) == (
-        1,
-        AttackRates(2.0, 0, 2.0),
-    )
+    assert player.index == 1
     player.toggle()
     player.advance(1)
     assert player.index == 1
-    player.set_rate(1)
+    player.action("faster")
     player.toggle()
     player.advance(0.0625)
-    assert (player.index, player.rates_at(player.index), player.playing) == (
-        2,
-        AttackRates(1.5, 2.0, 3.5),
-        False,
-    )
-    player.seek(-1)
-    assert player.index == 0
+    assert (player.index, player.playing) == (2, False)
     player.toggle()
-    player.select(1)
-    assert (player.replay["title"], player.index, player.playing) == ("Run 1", 0, False)
+    assert (player.index, player.playing) == (0, True)
+    player.seek(-1)
+    assert (player.index, player.playing) == (0, False)
+    for length in (0, 1):
+        fixed = Playback(length, (30,), 0)
+        fixed.toggle()
+        fixed.advance(1)
+        fixed.seek(12)
+        assert (fixed.index, fixed.playing) == (0, False)
 
 
-def test_warm_replay_rate_counts_new_generated_attack_and_payable_bank():
-    catalog = entries(1)
-    reset, frame, terminal = catalog[0]["frames"]
+def test_warm_replay_separates_current_potential_and_terminal_credit():
+    [replay] = entries(1)
+    reset, frame, terminal = replay["frames"]
     reset.update(bank=4, attack=10)
     frame.update(bank=5, attack=12)
     terminal.update(bank=5, attack=13)
-    player = Playback(catalog)
-    assert player.rates_at(0) == AttackRates()
-    assert player.rates_at(1) == AttackRates(2, 1, 3)
-    assert player.rates_at(player.end) == AttackRates(1.5, 0.5, 2)
+    replay.update(terminal_payable=5)
+    assert replay_rates(replay, 0) == AttackRates()
+    assert replay_rates(replay, 1) == AttackRates(generated=2)
+    assert replay_rates(replay, 2) == AttackRates(1.5, 0.5, 2)
+    assert replay_rates({**replay, "died": True}, 2) == AttackRates(1.5, 0, 1.5)
+    assert replay_rates({**replay, "horizon": 3}, 2) == AttackRates(generated=1.5)
+    assert replay_rates({**replay, "censored": True}, 2) == AttackRates(generated=1.5)
+    assert replay_rates({**replay, "terminal_payable": None}, 2) == AttackRates(
+        generated=1.5
+    )
+    assert replay_rates({**replay, "died": None}, 2) == AttackRates(generated=1.5)
+    assert cohort_rates(replay) == AttackRates(total=1)
+    totals = dict(generated=3, payable=2, locks=4)
+    assert cohort_rates(
+        {**replay, "cohort_totals": totals, "cohort_censored": True}
+    ) == (AttackRates(generated=0.75))
 
 
 @pytest.mark.usefixtures("fonts")
@@ -142,7 +160,7 @@ def test_rates_render_at_reset_and_update_with_replay_steps(monkeypatch):
     gallery.select(1)
     gallery.key(pygame.K_RIGHT)
     gallery.draw(surface, (-1, -1))
-    assert column(823) == ("1 lock", "2.000", "0.000", "2.000")
+    assert column(823) == ("1 lock", "2.000", "–", "–")
     assert column(978) == ("4 locks", "0.750", "0.250", "1.000")
     gallery.key(pygame.K_RIGHT)
     gallery.draw(surface, (-1, -1))
@@ -167,18 +185,18 @@ def test_pressure_scope_appears_in_dropdown_title(monkeypatch):
 @pytest.mark.usefixtures("fonts")
 def test_dropdown_scroll_selects_beyond_first_page_and_draws_piece_color(monkeypatch):
     gallery = Gallery(entries(14))
-    view = viewport((520, 490))
+    view = viewport((520, 490), gallery.size)
     point = (view.x + SELECTOR.centerx / 2, view.y + SELECTOR.centery / 2)
-    gallery.click(logical_point(point, view))
+    gallery.click(logical_point(point, view, gallery.size))
     assert gallery.menu
     gallery.wheel(-9)
     assert gallery.scroll == 7
-    gallery.click((40.5, gallery.menu_rect.top + 22.5))
-    assert not gallery.menu and gallery.player.selected == 7
+    gallery.click((40.5, gallery.menu_rect.top + SEARCH_HEIGHT + 22.5))
+    assert not gallery.menu and gallery.selected == 7
     gallery.key(pygame.K_RIGHT)
     surface = pygame.Surface((1040, 800))
     gallery.draw(surface, (-1, -1))
-    assert surface.get_at((179, 161 + 23 * 22 + 11))[:3] == COLORS[4]
+    assert surface.get_at((179, 161 + 23 * 22 + 11))[:3] == (241, 201, 72)
     gallery.key(pygame.K_TAB)
     labels = []
     original = gallery.text
@@ -190,12 +208,12 @@ def test_dropdown_scroll_selects_beyond_first_page_and_draws_piece_color(monkeyp
     monkeypatch.setattr(gallery, "text", text)
     gallery.draw(surface, (-1, -1))
     assert any(
-        "1.500 generated + 2.000 banked  ·  3.500 total APP" in s for s in labels
+        "1.500 generated  ·  2.000 bank credit  ·  3.500 total APP" in s for s in labels
     )
     gallery.key(pygame.K_END)
     gallery.key(pygame.K_PAGEDOWN)
     gallery.key(pygame.K_RETURN)
-    assert gallery.player.selected == 13 and gallery.player.index == 0
+    assert gallery.selected == 13 and gallery.player.index == 0
 
 
 def test_demo_replay_flag_dispatches_without_a_checkpoint(monkeypatch):
@@ -209,11 +227,9 @@ def test_demo_replay_flag_dispatches_without_a_checkpoint(monkeypatch):
 
 
 def test_restart_reads_latest_catalog_and_renders(monkeypatch):
-    archive = ModuleType("qtris.demo.replay_archive")
-    loaded = iter([entries(1), entries(2)])
-    archive.load_catalog = lambda: next(loaded)
+    loaded = iter([(entries(1), []), (entries(2), [])])
     monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
-    monkeypatch.setitem(sys.modules, archive.__name__, archive)
+    monkeypatch.setattr("qtris.demo.replays.load_gallery_catalog", lambda: next(loaded))
     quit_event = pygame.event.Event(pygame.QUIT)
     events = iter([[], [quit_event], [], [quit_event]])
     monkeypatch.setattr(pygame.event, "get", lambda: next(events))
@@ -221,10 +237,239 @@ def test_restart_reads_latest_catalog_and_renders(monkeypatch):
     original = Gallery.draw
 
     def draw(gallery, surface, point):
-        seen.append(len(gallery.player.catalog))
+        seen.append(len(gallery.catalog))
         original(gallery, surface, point)
 
     monkeypatch.setattr(Gallery, "draw", draw)
     show_gallery()
     show_gallery()
     assert seen == [1, 2]
+
+
+@pytest.mark.usefixtures("fonts")
+def test_search_focus_filtering_and_pressure_marks():
+    catalog = entries(3)
+    catalog[1].update(
+        pressure=dict(chance=0.15, law="test uniform"), title="Pressure run"
+    )
+    catalog[1]["frames"] = [dict(frame) for frame in catalog[1]["frames"]]
+    catalog[1]["frames"][1]["pressure"] = dict(incoming=4, pending_after=4)
+    catalog[1]["frames"][2]["pressure"] = dict(pushed=3, cancelled=1, pending_after=0)
+    gallery = Gallery(catalog)
+    view = viewport((1040, 800), gallery.size)
+
+    def event(kind, **values):
+        return gallery.handle(pygame.event.Event(kind, **values), view)
+
+    event(pygame.KEYDOWN, key=pygame.K_RIGHT)
+    event(pygame.KEYDOWN, key=pygame.K_TAB)
+    event(pygame.TEXTINPUT, text="not a match")
+    event(pygame.KEYDOWN, key=pygame.K_RETURN)
+    assert gallery.menu and gallery.selected == 0 and gallery.player.index == 1
+    event(pygame.KEYDOWN, key=pygame.K_DELETE)
+    event(pygame.TEXTINPUT, text="2026 pressure 15%")
+    assert gallery.matches == [1]
+    event(pygame.KEYDOWN, key=pygame.K_RIGHT)
+    assert gallery.player.index == 1
+    event(pygame.KEYDOWN, key=pygame.K_RETURN)
+    assert (gallery.selected, gallery.player.index, gallery.menu) == (1, 0, False)
+    assert gallery.markers == [
+        (1, 0, MARKERS[0][1]),
+        (1, 1, MARKERS[1][1]),
+        (2, 0, MARKERS[0][1]),
+        (2, 2, MARKERS[2][1]),
+        (2, 3, MARKERS[3][1]),
+    ]
+
+
+@pytest.mark.usefixtures("fonts")
+def test_resized_scrub_clamps_to_edges_and_releases_on_focus_loss():
+    gallery = Gallery(entries(1))
+    view = viewport((730, 920), gallery.size)
+    track = gallery.timeline
+
+    def event(kind, **values):
+        gallery.handle(pygame.event.Event(kind, **values), view)
+
+    def at(x, y):
+        return round(view.left + x * view.width / 1040), round(
+            view.top + y * view.height / 800
+        )
+
+    gallery.player.toggle()
+    event(pygame.MOUSEBUTTONDOWN, button=1, pos=(5, 5))
+    assert gallery.player.playing
+    event(pygame.MOUSEBUTTONDOWN, button=1, pos=at(track.centerx, track.centery))
+    assert (gallery.player.index, gallery.player.playing, gallery.dragging) == (
+        1,
+        False,
+        True,
+    )
+    event(pygame.MOUSEMOTION, pos=(800, 900))
+    assert gallery.player.index == 2
+    event(pygame.WINDOWFOCUSLOST)
+    event(pygame.MOUSEMOTION, pos=(0, 0))
+    assert not gallery.dragging and gallery.player.index == 2
+
+    event(pygame.MOUSEBUTTONDOWN, button=1, pos=at(track.right, track.centery))
+    event(pygame.MOUSEBUTTONUP, button=1, pos=(0, 0))
+    assert not gallery.dragging and gallery.player.index == 0
+
+
+@pytest.mark.usefixtures("fonts")
+def test_rgb_recording_keeps_original_pixels_and_export_sequence(monkeypatch, tmp_path):
+    frames = [np.zeros((3, 5, 3), dtype=np.uint8) for _ in range(2)]
+    frames[0][1, 3] = 5, 47, 191
+    frames[1][2, 4] = 92, 27, 16
+    destination = tmp_path / "DemoPlacement1v1.mp4"
+    destination.write_bytes(b"existing video")
+    saved = []
+    output = []
+
+    class Writer:
+        def __init__(self, path):
+            self.path = path
+
+        def append_data(self, frame):
+            saved.append(frame)
+
+        def close(self):
+            self.path.write_bytes(b"finished video")
+            output.append("closed")
+
+    def writer(path, fps):
+        assert path.parent == destination.parent and path.suffix == ".mp4"
+        assert path != destination
+        output.append((path, fps))
+        return Writer(path)
+
+    def verify(path):
+        assert output == [(path, 30), "closed"]
+        assert path.read_bytes() == b"finished video"
+        assert destination.read_bytes() == b"existing video"
+        output.append("verified")
+        return len(saved), len(saved) / 30
+
+    monkeypatch.setitem(sys.modules, "imageio", SimpleNamespace(get_writer=writer))
+    monkeypatch.setattr("imageio_ffmpeg.count_frames_and_secs", verify)
+
+    def inspect(make_view, caption):
+        recording = make_view()
+        surface = pygame.Surface(recording.size)
+        recording.draw(surface, (-1, -1))
+        np.testing.assert_array_equal(
+            pygame.surfarray.array3d(recording.capture).swapaxes(0, 1),
+            frames[1],
+        )
+        recording.key(pygame.K_y)
+        assert not recording.prompt
+        recording.draw(surface, (-1, -1))
+        np.testing.assert_array_equal(
+            pygame.surfarray.array3d(recording.capture).swapaxes(0, 1),
+            frames[0],
+        )
+        assert recording.player.end == 1
+
+    monkeypatch.setattr("qtris.demo.replay_player.run_player", inspect)
+    play_recording(frames, destination)
+    (temporary, fps), *states = output
+    assert fps == 30 and states == ["closed", "verified"]
+    assert destination.read_bytes() == b"finished video"
+    assert not temporary.exists()
+    assert list(tmp_path.iterdir()) == [destination]
+    assert len(saved) == 12
+    assert all(frame is frames[index // 6] for index, frame in enumerate(saved))
+    assert tuple(frames[0][1, 3]) == (5, 47, 191)
+    assert tuple(frames[1][2, 4]) == (92, 27, 16)
+
+
+@pytest.mark.parametrize(
+    "failure", ["open", "append", "close", "verify", "short", "replace"]
+)
+def test_video_export_preserves_existing_file_on_failure(
+    monkeypatch, tmp_path, failure
+):
+    destination = tmp_path / "DemoPlacement.mp4"
+    destination.write_bytes(b"previous export")
+    calls = []
+
+    class Writer:
+        def append_data(self, frame):
+            calls.append("append")
+            if failure == "append":
+                raise OSError("append")
+
+        def close(self):
+            calls.append("close")
+            if failure == "close":
+                raise OSError("close")
+
+    def open_writer(path, fps):
+        assert path != destination and path.parent == tmp_path and path.suffix == ".mp4"
+        calls.append("open")
+        path.write_bytes(b"partial export")
+        if failure == "open":
+            raise OSError("open")
+        return Writer()
+
+    def verify(path):
+        calls.append("verify")
+        if failure == "verify":
+            raise RuntimeError("verify")
+        return (5 if failure == "short" else 6), 0.2
+
+    def fail_replace(source, target):
+        assert failure == "replace"
+        assert source.parent == target.parent == tmp_path
+        calls.append("replace")
+        raise OSError("replace")
+
+    monkeypatch.setitem(sys.modules, "imageio", SimpleNamespace(get_writer=open_writer))
+    monkeypatch.setattr("imageio_ffmpeg.count_frames_and_secs", verify)
+    monkeypatch.setattr(Path, "replace", fail_replace)
+
+    expected_error = {
+        "verify": (RuntimeError, "verify"),
+        "short": (ValueError, "Expected 6"),
+    }.get(failure, (OSError, failure))
+    with pytest.raises(expected_error[0], match=expected_error[1]):
+        save_frames_as_video([np.zeros((16, 16, 3), dtype=np.uint8)], destination)
+
+    expected_calls = ["open"]
+    if failure != "open":
+        expected_calls += ["append"] * (1 if failure == "append" else 6) + ["close"]
+    if failure in {"verify", "short", "replace"}:
+        expected_calls.append("verify")
+    if failure == "replace":
+        expected_calls.append("replace")
+    assert calls == expected_calls
+    assert destination.read_bytes() == b"previous export"
+    assert list(tmp_path.iterdir()) == [destination]
+
+
+def test_empty_video_export_keeps_existing_file(tmp_path):
+    destination = tmp_path / "DemoPlacement.mp4"
+    destination.write_bytes(b"previous export")
+    with pytest.raises(ValueError, match="No recorded frames"):
+        save_frames_as_video([], destination)
+    assert destination.read_bytes() == b"previous export"
+    assert list(tmp_path.iterdir()) == [destination]
+
+
+@pytest.mark.usefixtures("fonts")
+def test_recording_empty_skip_and_failed_save_remain_readable(monkeypatch):
+    empty = Recording([], "DemoPlacement.mp4")
+    empty.draw(pygame.Surface(empty.size), (-1, -1))
+    assert not empty.prompt and empty.player.length == 0
+
+    def fail(*args):
+        raise OSError("unwritable output")
+
+    monkeypatch.setattr("qtris.demo.replay_player.save_frames_as_video", fail)
+    single = Recording([np.zeros((2, 3, 3), dtype=np.uint8)], "DemoPlacement.mp4")
+    single.click(single.save_button.center)
+    assert single.prompt and "unwritable output" in single.status
+    single.draw(pygame.Surface(single.size), (-1, -1))
+    single.click(single.skip_button.center)
+    single.key(pygame.K_SPACE)
+    assert not single.prompt and not single.player.playing and single.player.end == 0
