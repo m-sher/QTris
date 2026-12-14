@@ -53,8 +53,11 @@ Copy the canonical checkpoint directory with its objective sidecars, then run:
 uv run demo --garbage-traces garbage_traces/
 ```
 
-The demo defaults to `checkpoints/1v1_placement_az`, its saved search profile, the
-hardest trace tier and seed 0. It disables Dirichlet noise and move temperature.
+The demo defaults to `checkpoints/1v1_placement_az`, its saved search profile
+and seed 0. It reads nonempty `.npy` traces from the selected directory or,
+if there are none, from the last populated tier in name order. Select a
+specific tier with `--trace-tier NAME`. The demo disables Dirichlet noise
+and move temperature.
 Use `--num-simulations` and `--leaves-per-round` to override the saved budget.
 Press **S** during play to edit these settings and restart on the same seed.
 Use `--garbage-chance 0.15` without a

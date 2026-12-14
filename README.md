@@ -90,6 +90,11 @@ Pace changes apply to the current game.
 Changing MCTS simulations or leaves per round starts a fresh game. In a duel,
 an edited search setting applies to both players.
 
+Solo placement, legacy attention and survival-first demos accept
+`--garbage-traces DIR`. Use `--trace-tier NAME` to select a child directory.
+Otherwise, the demos use nonempty `.npy` traces directly in `DIR` first,
+then the last populated child directory in alphabetical order.
+
 When a placement MCTS game ends, save the recording as an MP4 or skip saving
 to watch it with the same playback controls as the gallery.
 
