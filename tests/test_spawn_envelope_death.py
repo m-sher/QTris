@@ -1,5 +1,4 @@
 import numpy as np
-
 from TetrisEnv.PyTetrisEnv import DEATH_HEIGHT_CAP, PyTetrisEnv, spawn_envelope_blocked
 
 

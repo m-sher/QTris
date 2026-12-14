@@ -12,10 +12,10 @@ import os
 
 import numpy as np
 import pytest
-
+from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
-from TetrisEnv.CB2BSearch import CB2BSearch
+
 from qtris.search.placement_search import (
     clone_sim_env,
     descriptor_key_sequence,

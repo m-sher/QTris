@@ -3,7 +3,6 @@
 import copy
 
 import numpy as np
-
 from TetrisEnv.Moves import Keys
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import apply_four_wide_walls

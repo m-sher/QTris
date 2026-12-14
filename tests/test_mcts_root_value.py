@@ -2,9 +2,9 @@
 
 import numpy as np
 import pytest
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
-
 from test_mcts_rounds import _played_env
+
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
 
 SIMS = 64
 LPR = 8

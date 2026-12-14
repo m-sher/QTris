@@ -1,10 +1,10 @@
 """Compare complete generation windows from the QTris placement trainer."""
 
 import argparse
+import json
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
-import json
+from datetime import UTC, datetime
 from statistics import fmean
 
 import wandb
@@ -38,9 +38,7 @@ def compare(run, size):
         state=run.state,
         code=run.commit,
         created=run.created_at,
-        last_log_utc=datetime.fromtimestamp(
-            summary["_timestamp"], timezone.utc
-        ).isoformat()
+        last_log_utc=datetime.fromtimestamp(summary["_timestamp"], UTC).isoformat()
         if "_timestamp" in summary
         else None,
     )
@@ -125,7 +123,7 @@ def main():
     print(
         json.dumps(
             dict(
-                fetched=datetime.now(timezone.utc).isoformat(),
+                fetched=datetime.now(UTC).isoformat(),
                 project=PROJECT,
                 window=args.window,
                 runs=results,

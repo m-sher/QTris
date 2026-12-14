@@ -2,13 +2,12 @@
 
 from dataclasses import dataclass
 from itertools import combinations
-from random import Random
 from math import log, sqrt
+from random import Random
 
 import numpy as np
 
 from .game import MatchedEnv, timed_choice
-
 
 HORIZON = 24
 

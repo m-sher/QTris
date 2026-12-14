@@ -3,10 +3,10 @@
 import inspect
 
 import numpy as np
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
-from qtris.search.placement_mcts import MCTSConfig
-
 from test_mcts_rounds import _played_env
+
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
+from qtris.search.placement_mcts import MCTSConfig
 
 SIMS = 64
 LPR = 8

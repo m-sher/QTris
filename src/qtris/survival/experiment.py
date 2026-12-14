@@ -1,9 +1,9 @@
 """Train, qualify, and evaluate immutable survival-first policy bundles."""
 
+import json
 from collections import Counter
 from contextlib import ExitStack
 from hashlib import sha256
-import json
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
@@ -13,11 +13,17 @@ import numpy as np
 from TetrisEnv.Moves import Keys
 
 from .controller import Controller
-from .game import MatchedEnv, PressureLaw, surge_potential, timed_choice
+from .game import (
+    DEADLINE_MS,
+    MatchedEnv,
+    PressureLaw,
+    latency_summary,
+    surge_potential,
+    timed_choice,
+)
 from .learning import audit_episode, collect_episode, joint_bounds
 from .model import Provenance, read_manifest
 from .worker import InferenceWorker
-
 
 RULES = "qtris-keyplay-stationary-kick-v1"
 OBSERVATION = "own24-five-total-history-v1"
@@ -273,7 +279,7 @@ def run_episode(
         reasons[decision.reason] += 1
         if action is None:
             failures += int(not decision.keys)
-            stop_reason = "deadline" if elapsed > 100 else "no_keys"
+            stop_reason = "deadline" if elapsed > DEADLINE_MS else "no_keys"
             break
         result = env.play(action)
         if replay_steps is not None:
@@ -423,7 +429,7 @@ def evaluate(args):
                     )
                 )
             measured = row.pop("timings")
-            row["misses"] = sum(x > 100 for x in measured)
+            row["misses"] = sum(x > DEADLINE_MS for x in measured)
             row["seed"] = seed
             row["trace_source"] = game.trace_source
             timings.extend(measured)
@@ -446,13 +452,8 @@ def evaluate(args):
         enabled_forecast_groups=_eligible_groups(data, report, law),
         episodes=episodes,
         startup_ms=ready_ms,
-        latency_ms=dict(
-            zip(
-                ("median", "p95", "p99", "max"),
-                np.percentile(timings, [50, 95, 99, 100]).tolist(),
-            )
-        ),
-        deadline_misses=sum(x > 100 for x in timings),
+        latency_ms=latency_summary(timings),
+        deadline_misses=sum(x > DEADLINE_MS for x in timings),
         trained_on_evaluated_seed=bool(evaluated_seeds & set(data["training_seeds"]))
         if data is not None
         else None,

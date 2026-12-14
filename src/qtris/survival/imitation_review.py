@@ -3,14 +3,11 @@
 from collections import Counter
 from itertools import islice, pairwise
 
-import numpy as np
-
 from .controller import Controller
-from .game import MatchedEnv, PressureLaw
+from .game import DEADLINE_MS, MatchedEnv, PressureLaw, latency_summary
 
 MAX_REVIEW_SEEDS = 16
 MAX_REVIEW_LOCKS = 192
-DEADLINE_MS = 100
 STRENGTH_APP = 1.1
 HISTORICAL_SEEDS = frozenset({0, 1, 2})
 _SEED_MODULUS = 2**31 - 1
@@ -36,15 +33,6 @@ def _review_seeds(seeds, training_seeds, locks):
     return selected
 
 
-def _latency(timings):
-    return dict(
-        zip(
-            ("median", "p95", "p99", "max"),
-            np.percentile(timings, [50, 95, 99, 100]).tolist(),
-        )
-    )
-
-
 def _episode_metrics(row, timings, locks):
     bank = row["bank_path"]
     surviving_bank = bank[:-1] if row["own_death"] else bank
@@ -62,7 +50,7 @@ def _episode_metrics(row, timings, locks):
         decisions=len(timings),
         failed_inference_attempts=row["inference_attempts"] - row["neural_decisions"],
         deadline_fallbacks=row["reasons"].get("deadline_fallback", 0),
-        latency_ms=_latency(timings),
+        latency_ms=latency_summary(timings),
         deadline_misses=sum(ms > DEADLINE_MS for ms in timings),
     )
     row["strength_checks"] = {
@@ -124,7 +112,7 @@ def _aggregate(rows, timings, common_locks):
         ),
         coverage_failures=sum(row["coverage_failures"] for row in rows),
         deadline_misses=sum(row["deadline_misses"] for row in rows),
-        latency_ms=_latency(timings),
+        latency_ms=latency_summary(timings),
         reasons=dict(reasons),
     )
 

@@ -3,11 +3,15 @@
 from TetrisEnv.CKeySequences import CKeySequenceFinder
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+
 from qtris.data.placement_features import (
     CANDIDATE_CAPACITY as BC_CAPACITY,
+)
+from qtris.data.placement_features import (
     MCTS_CANDIDATE_CAPACITY,
 )
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY as MCTS_CAP
+from qtris.search.cmcts import CANDIDATE_CAPACITY as MCTS_CAP
+from qtris.search.cmcts import CMCTS
 from qtris.search.placement_search import descriptor_key_sequence
 
 

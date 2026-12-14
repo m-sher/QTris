@@ -2,6 +2,8 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from TetrisEnv import PieceType
+from TetrisEnv.Moves import Keys
 
 from qtris.survival.controller import Controller
 from qtris.survival.experiment import run_episode
@@ -12,8 +14,6 @@ from qtris.survival.learning import (
     joint_bounds,
     targets,
 )
-from TetrisEnv import PieceType
-from TetrisEnv.Moves import Keys
 
 
 class FixedPlacement:
@@ -165,6 +165,7 @@ def test_activating_mini_single_counts_zero_base_combo_attack():
 
 def test_matched_game_and_duel_agree_on_clear_cancellation_and_next_push():
     from TetrisEnv import PyTetris1v1Env
+
     from qtris.survival.game import serialize
 
     solo = MatchedEnv(15, PressureLaw(), 2)

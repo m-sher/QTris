@@ -7,7 +7,8 @@ import pytest
 import tensorflow as tf
 
 from qtris.config import PRETRAINED_CHECKPOINT_DIR, TRAINING_CHECKPOINT_DIR
-from qtris.search.cmcts import CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
+from qtris.search.cmcts import CANDIDATE_CAPACITY as CAP
+from qtris.search.cmcts import RISK_HORIZON as H
 from qtris.training._1v1_placement_az import _build_net
 from qtris.training.attack_risk import (
     attack_risk_config,
@@ -15,8 +16,8 @@ from qtris.training.attack_risk import (
     load_profile,
     prepare_destination,
     save_profile,
-    training_destination,
     train_step,
+    training_destination,
 )
 from qtris.training.placement_az import warm_start_policy_only
 

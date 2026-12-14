@@ -10,13 +10,14 @@ import tensorflow as tf
 
 from qtris.data.placement_features import MCTS_CANDIDATE_CAPACITY, MODEL_ROWS
 from qtris.search.cmcts import RISK_HORIZON
+
 from .controller import (
     _BUDGET,
     _OUTPUT_RESERVE,
-    _action_order,
-    _fallback_order,
     Controller,
     Decision,
+    _action_order,
+    _fallback_order,
 )
 from .emergency_surge import surge_choice, surge_root
 from .legacy_attention import attention_inputs

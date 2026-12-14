@@ -3,10 +3,11 @@ documented normalisers."""
 
 import numpy as np
 import pytest
-from TetrisEnv.Pieces import PieceType
 from TetrisEnv.CB2BSearch import CB2BSearch
+from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
+
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
 from qtris.search.placement_mcts import MCTSConfig
 
 HEIGHT_MAX = 24.0

@@ -10,6 +10,13 @@ from time import perf_counter
 import numpy as np
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv, _surge_segments
 
+DEADLINE_MS = 100
+
+
+def latency_summary(timings: list[float]) -> dict[str, float]:
+    median, p95, p99, maximum = np.percentile(timings, [50, 95, 99, 100]).tolist()
+    return {"median": median, "p95": p95, "p99": p99, "max": maximum}
+
 
 @dataclass(frozen=True)
 class PressureLaw:
@@ -183,7 +190,7 @@ def timed_choice(policy, observation):
     decision = policy.decide(observation)
     action = serialize(decision.keys) if decision.keys else None
     elapsed_ms = (perf_counter() - start) * 1000
-    if elapsed_ms > 100:
+    if elapsed_ms > DEADLINE_MS:
         action = None
     return decision, action, elapsed_ms
 

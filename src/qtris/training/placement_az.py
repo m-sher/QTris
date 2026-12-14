@@ -20,18 +20,20 @@ from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
-
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Moves import Keys
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+
 from qtris.config import PRETRAINED_CHECKPOINT_DIR
 from qtris.data.placement_features import (
     MCTS_CANDIDATE_CAPACITY as CANDIDATE_CAPACITY,
+)
+from qtris.data.placement_features import (
     PLACEMENT_FEATURE_DIM,
 )
 from qtris.models.placement.model import PlacementPolicyValueNet
-from qtris.observability.models import AlphaZeroTrainConfig, SingleAgentAZLog
 from qtris.observability.backend import finish, init_run, log_step
+from qtris.observability.models import AlphaZeroTrainConfig, SingleAgentAZLog
 from qtris.search.placement_mcts import MCTSConfig, PlacementMCTS
 from qtris.search.placement_search import placement_step
 from qtris.training.gae import compute_gae_and_returns, compute_raw_returns

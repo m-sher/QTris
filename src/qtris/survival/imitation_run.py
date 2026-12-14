@@ -1,9 +1,9 @@
 """Train and review a zero-garbage fallback imitation bundle."""
 
+import sys
 from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
