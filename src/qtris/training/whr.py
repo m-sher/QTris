@@ -154,9 +154,10 @@ class WHRBook:
         return int(m.group(1)) if m else 0
 
     def fit(self, gen=None, full_sigma=True):
-        """MAP refit of the whole log. Updates ratings/sigmas/games in place."""
+        """Update the rating snapshot only when the whole-log fit converges."""
+        generation = self.last_gen if self._entries else None
         if gen is not None:
-            self.fitted_at_gen = int(gen)
+            generation = int(gen)
         games = {self.learner: 0, self.anchor: 0}
         for s in self._snapshots:
             games.setdefault(s, 0)
@@ -164,28 +165,27 @@ class WHRBook:
             n = e["wins"] + e["losses"] + e["draws"]
             games[e["p1"]] = games.get(e["p1"], 0) + n
             games[e["p2"]] = games.get(e["p2"], 0) + n
-        self.games = games
-
         epochs = sorted(
             {e["gen"] for e in self._entries if self.learner in (e["p1"], e["p2"])}
         )
         snaps = sorted(self._snapshots, key=self._creation_gen)
-        if not epochs:  # nothing to fit: everyone at init, prior-width sigmas
+        if epochs:
+            try:
+                self._solve(epochs, snaps, full_sigma)
+            except Exception as exc:
+                print(f"WHR: fit failed ({exc}); keeping previous ratings.", flush=True)
+                self.converged = False
+                return
+        else:
             self.ratings = {self.learner: self.init, self.anchor: self.init}
             self.sigmas = {self.learner: self.level_sigma, self.anchor: 0.0}
             for s in snaps:
                 self.ratings[s] = self.init
                 self.sigmas[s] = self.tie_sigma
-            self.converged = True
             self._trajectory = []
-            return
-
-        try:
-            self._solve(epochs, snaps, full_sigma)
-            self.converged = True
-        except Exception as exc:  # never raise into the trainer
-            print(f"WHR: fit failed ({exc}); keeping previous ratings.", flush=True)
-            self.converged = False
+        self.games = games
+        self.fitted_at_gen = generation
+        self.converged = True
 
     def _solve(self, epochs, snaps, full_sigma):
         # Layout: [snapshots..., ctx, epochs ascending]; latest epoch LAST so its
@@ -319,24 +319,35 @@ class WHRBook:
 
         # Damped Newton with jitter-retry Cholesky.
         obj = neg_logpost(x)
-        L = None
-        for _ in range(50):
+        if not math.isfinite(obj):
+            raise ArithmeticError("Nonfinite rating objective")
+        for iteration in range(51):
             g, A = grad_hess(x)
+            if not np.isfinite(g).all():
+                raise ArithmeticError("Nonfinite rating gradient")
             L = self._chol_jitter(A)
             step = self._chol_solve(L, g)
+            if not np.isfinite(step).all():
+                raise ArithmeticError("Nonfinite Newton step")
+            if np.max(np.abs(step)) < 1e-6:
+                break
+            if iteration == 50:
+                raise ArithmeticError("Newton iteration limit reached")
             t = 1.0
+            tolerance = max(1e-12, 32 * math.ulp(float(obj)))
             for _bt in range(10):
                 x_new = x + t * step
                 obj_new = neg_logpost(x_new)
-                if obj_new <= obj + 1e-12:
+                if (
+                    math.isfinite(obj_new)
+                    and obj_new <= obj + tolerance
+                    and np.isfinite(x_new).all()
+                ):
+                    x, obj = x_new, obj_new
                     break
                 t *= 0.5
-            x, obj = x_new, obj_new
-            if np.max(np.abs(t * step)) < 1e-6:
-                break
-
-        _, A = grad_hess(x)
-        L = self._chol_jitter(A)
+            else:
+                raise ArithmeticError("Newton line search failed")
 
         ratings = {self.learner: self.init + SCALE * x[S + E], self.anchor: self.init}
         for s in snaps:
@@ -348,6 +359,8 @@ class WHRBook:
         trajectory = self._trajectory
         if full_sigma:
             var = np.diag(np.linalg.inv(A))
+            if not np.isfinite(var).all() or np.any(var <= 0):
+                raise ArithmeticError("Invalid rating variance")
             sigmas[self.learner] = SCALE * math.sqrt(var[S + E])
             for s in snaps:
                 sigmas[s] = SCALE * math.sqrt(var[snap_idx[s]])
@@ -359,8 +372,8 @@ class WHRBook:
             for s in snaps:
                 sigmas[s] = self.sigmas.get(s, self.tie_sigma)
 
-        # Commit state only after every solve/inverse step has succeeded, so a
-        # failure leaves the previous fit fully intact (never a mixed state).
+        if not math.isfinite(sigmas[self.learner]) or sigmas[self.learner] <= 0:
+            raise ArithmeticError("Invalid learner uncertainty")
         self._warm = {f"snap:{s}": x[snap_idx[s]] for s in snaps}
         self._warm["ctx"] = x[ctx_i]
         self._warm.update({f"ep:{g_}": x[i] for g_, i in ep_idx.items()})
