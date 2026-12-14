@@ -1,10 +1,23 @@
 import numpy as np
 import pytest
-
 from TetrisEnv.Moves import Keys
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetris1v1Env import PyTetris1v1Env
+
 from qtris.survival.game import MatchedEnv, PressureLaw, serialize
+
+
+@pytest.mark.parametrize("auto_reset", [True, False])
+def test_duel_deaths_include_garbage_and_reset_with_the_round(auto_reset):
+    match = PyTetris1v1Env(5, 50, None, 15, False, 1, 0)
+    match.reset()
+    match._env2._garbage_queue = [(40, 3, 1)]
+    actions = np.tile(serialize((Keys.HARD_DROP,)), 2)
+    assert match.step(actions).is_last()
+    assert match.last_deaths == (False, True)
+    fresh = match.step(actions) if auto_reset else match.reset()
+    assert fresh.is_first()
+    assert match.last_deaths == (False, False)
 
 
 @pytest.mark.parametrize("cancelled", [3, 4])
