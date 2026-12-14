@@ -21,7 +21,7 @@ from qtris.demo.replays import (
     replay_rates,
 )
 from qtris.demo.replays import main as show_gallery
-from qtris.demo.utils import save_frames_as_video
+from qtris.demo.utils import FrameStore, save_frames_as_video
 
 
 def entries(count):
@@ -375,6 +375,34 @@ def test_resized_scrub_clamps_to_edges_and_releases_on_focus_loss():
     event(pygame.MOUSEBUTTONDOWN, button=1, pos=at(track.right, track.centery))
     event(pygame.MOUSEBUTTONUP, button=1, pos=(0, 0))
     assert not gallery.dragging and gallery.player.index == 0
+
+
+@pytest.mark.usefixtures("fonts")
+def test_frame_store_seeks_and_appends_without_losing_rgb_pixels(monkeypatch):
+    screen = pygame.Surface((5, 3))
+    frames = FrameStore(screen)
+    for i in range(12):
+        screen.fill((i, 28, 33))
+        screen.set_at((4, 2), (84, 71, i))
+        frames.capture(screen)
+        assert tuple(frames[0][0, 0]) == (0, 28, 33)
+    assert len(frames) == 12
+    assert tuple(frames[-1][2, 4]) == (84, 71, 11)
+    assert [frame[0, 0, 0] for frame in frames] == list(range(12))
+    with pytest.raises(IndexError):
+        frames[12]
+
+    def inspect(make_view, caption):
+        view = make_view()
+        view.draw(pygame.Surface(view.size), (-1, -1))
+        assert view.capture.get_at((4, 2))[:3] == (84, 71, 11)
+        raise RuntimeError("display closed")
+
+    monkeypatch.setattr("qtris.demo.replay_player.run_player", inspect)
+    with pytest.raises(RuntimeError, match="display closed"):
+        play_recording(frames, "demo.mp4")
+    with pytest.raises(ValueError, match="closed"):
+        frames[0]
 
 
 @pytest.mark.usefixtures("fonts")

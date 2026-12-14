@@ -31,6 +31,7 @@ from qtris.demo.panels import (
 )
 from qtris.demo.rendering import draw_garbage_bar
 from qtris.demo.replay_player import play_recording
+from qtris.demo.utils import FrameStore
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
 
@@ -125,7 +126,7 @@ def _make_game(env, py_env, players, searchers, queue_size, max_len, num_steps):
     small_font = pygame.font.Font(None, 20)
     big_font = pygame.font.Font(None, 36)
 
-    frames = []
+    frames = FrameStore(screen)
     attacks = [0, 0]
     winner = None
 
@@ -201,7 +202,7 @@ def _make_game(env, py_env, players, searchers, queue_size, max_len, num_steps):
             winner = duel_result_label(py_env.last_deaths)
 
         render(len(frames) + 1, (p1_value, p2_value))
-        frames.append(pygame.surfarray.array3d(screen).swapaxes(0, 1))
+        frames.capture(screen)
         return winner
 
     render(0, (None, None))

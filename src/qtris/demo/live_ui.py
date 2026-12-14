@@ -25,6 +25,7 @@ from qtris.demo.display import (
     present,
     viewport,
 )
+from qtris.demo.utils import FrameStore
 
 MAX_EDITABLE_SIMS = 2048
 
@@ -42,7 +43,7 @@ class LiveGame:
     canvas: pygame.Surface
     players: tuple[LivePlayer, ...]
     advance: Callable[[], str | None]
-    frames: list | None = None
+    frames: FrameStore | None = None
     detail: str = ""
     animating: bool = False
 
@@ -488,8 +489,12 @@ def run_live(
                 ui.status, ui.failed = str(exc) or type(exc).__name__, True
                 print(f"QTris: {ui.status}", flush=True)
                 result = _turn_loop(ui, window, paint, clock)
+            if result == "recording":
+                return ui.game.frames
+            if ui.game and ui.game.frames is not None:
+                ui.game.frames.close()
             if result != "restart":
-                return ui.game.frames if result == "recording" else None
+                return None
             game = None
     finally:
         pygame.display.quit()

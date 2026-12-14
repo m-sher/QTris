@@ -19,7 +19,7 @@ from qtris.demo.display import (
     present,
     viewport,
 )
-from qtris.demo.utils import save_frames_as_video
+from qtris.demo.utils import FrameStore, save_frames_as_video
 
 WIDTH, HEIGHT = 1040, 800
 
@@ -272,9 +272,7 @@ class Recording(ReplayView):
     def __init__(self, frames, filename):
         self.frames = frames
         self.filename = filename
-        width, height = (
-            (frames[0].shape[1], frames[0].shape[0]) if len(frames) else (0, 0)
-        )
+        height, width = frames[0].shape[:2] if len(frames) else (0, 0)
         width = max(1, width)
         self.capture = pygame.Surface((width, max(1, height)))
         preview_scale = min(1.0, (WIDTH - 56) / width)
@@ -373,4 +371,8 @@ class Recording(ReplayView):
 
 def play_recording(frames, filename):
     """Replay captured HWC RGB frames and offer to export the original sequence."""
-    run_player(lambda: Recording(frames, filename), "QTris game replay")
+    try:
+        run_player(lambda: Recording(frames, filename), "QTris game replay")
+    finally:
+        if isinstance(frames, FrameStore):
+            frames.close()
