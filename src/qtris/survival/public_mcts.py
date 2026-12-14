@@ -1,9 +1,9 @@
 """Search QTris from reconstructed public observations and compatible bag samples."""
 
+import gc
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import replace
-import gc
 from hashlib import sha256
 from random import Random
 from time import perf_counter
@@ -19,7 +19,6 @@ from qtris.search.cmcts import MAX_GARB_ENTRIES
 from qtris.search.placement_mcts import PlacementMCTS
 
 from .controller import Controller, Decision
-
 
 DEADLINE_MS = 100
 

@@ -1,7 +1,7 @@
 """Certify a forced B2B release over the six visible zero-garbage locks."""
 
-from collections import deque
 import ctypes
+from collections import deque
 from time import perf_counter
 
 import numpy as np

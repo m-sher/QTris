@@ -1,12 +1,11 @@
 """Encode exact placement geometry and load an active-bank attention residual."""
 
+import json
 from dataclasses import dataclass
 from hashlib import file_digest
-import json
 from pathlib import Path
 
 import numpy as np
-
 
 FORMAT = "qtris-active-geometry-residual-v1"
 FEATURES = (

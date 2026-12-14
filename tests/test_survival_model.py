@@ -8,8 +8,8 @@ import tensorflow as tf
 
 from qtris.survival.model import (
     CANDIDATE_CAPACITY,
-    HORIZON,
     HISTORY_LENGTH,
+    HORIZON,
     PositionFeatures,
     Provenance,
     build_model,

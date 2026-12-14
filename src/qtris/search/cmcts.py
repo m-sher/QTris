@@ -1,10 +1,9 @@
 """ctypes protocol for batched C MCTS, committed statistics, and death-risk curves."""
 
 import ctypes
-import glob
 import math
-import os
 from operator import index
+from pathlib import Path
 
 import numpy as np
 
@@ -24,11 +23,16 @@ _U16 = np.ctypeslib.ndpointer(dtype=np.uint16, ndim=1, flags="C_CONTIGUOUS")
 _U8 = np.ctypeslib.ndpointer(dtype=np.uint8, ndim=1, flags="C_CONTIGUOUS")
 
 
+def _root_buffer(values: list[int]) -> np.ndarray:
+    """Provide nonempty C storage even when the logical count is zero."""
+    return np.asarray(values or [0], dtype=np.int32)
+
+
 def _load_lib():
     import TetrisEnv
 
-    pkg = os.path.dirname(os.path.abspath(TetrisEnv.__file__))
-    cands = glob.glob(os.path.join(pkg, "b2b_search*.so"))
+    pkg = Path(TetrisEnv.__file__).resolve().parent
+    cands = sorted(pkg.glob("b2b_search*.so"))
     if not cands:
         raise RuntimeError(f"b2b_search .so not found in {pkg}")
     lib = ctypes.CDLL(cands[0])
@@ -344,32 +348,25 @@ class CMCTS:
     def set_root(self, tree, env):
         occ = (env._board != 0).astype(np.uint16)
         board = np.ascontiguousarray((occ * _COL_BITS).sum(axis=1, dtype=np.uint16))
-        queue = np.array([p.value for p in env._queue], np.int32)
-        pending = np.array([p.value for p in env._next_bag], np.int32)
-        # Clamp to the C root's fixed capacity; the front entries are the imminent ones a
-        # search can reach (surge segmentation can lengthen the queue past the cap).
+        queue = [p.value for p in env._queue]
+        pending = [p.value for p in env._next_bag]
         gq = env._garbage_queue[:MAX_GARB_ENTRIES]
-        gr = np.array([g[0] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
-        gc = np.array([g[1] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
-        gt = np.array([g[2] for g in gq], np.int32) if gq else np.zeros(0, np.int32)
-        # ndpointer rejects size-0 arrays; pad to length 1 (gcnt=0 means C ignores them)
-        ensure = lambda a: a if a.size else np.zeros(1, np.int32)  # noqa: E731
         self.lib.mcts_set_root(
             self.h,
             tree,
             board,
             env._active_piece.piece_type.value,
             env._hold_piece.value,
-            ensure(queue),
+            _root_buffer(queue),
             len(queue),
             env._scorer._b2b,
             env._scorer._combo,
             int(env._tetrio_rng._t),
-            ensure(pending),
+            _root_buffer(pending),
             len(pending),
-            ensure(gr),
-            ensure(gc),
-            ensure(gt),
+            _root_buffer([rows for rows, _, _ in gq]),
+            _root_buffer([column for _, column, _ in gq]),
+            _root_buffer([timer for _, _, timer in gq]),
             len(gq),
         )
 

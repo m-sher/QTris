@@ -1,17 +1,16 @@
 """Open the checkout's verified public PC10 hybrid for the solo demo."""
 
+import json
+import platform
+import subprocess
+import sys
 from contextlib import contextmanager
 from functools import partial
 from gzip import decompress
 from hashlib import sha256
-import json
 from pathlib import Path
-import platform
-import subprocess
-import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-
 
 _ROOT = Path(__file__).resolve().parents[3]
 _DIAGNOSTICS = "docs/diagnostics/2026-11-29-total-app"
@@ -120,9 +119,9 @@ def _load_planner(diagnostics, planner="reference"):
         sys.path[:0] = [str(diagnostics), str(patterns)]
         from column_pc_repair import ColumnPC
         from public_mcts_closed_book import ClosedBookMCTS, OpeningTable
-        from retro_utility import NativeUtility, load_utility
         from retro_close import load_overlay
         from retro_merge import MergedBook
+        from retro_utility import NativeUtility, load_utility
         from retro_warm import PackedBook, load_library
 
         if planner == "closed2649":

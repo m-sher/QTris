@@ -3,7 +3,6 @@ from math import floor, log1p
 
 import numpy as np
 import pytest
-
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.CLockPaths import enumerate_locks
 from TetrisEnv.Moves import Keys

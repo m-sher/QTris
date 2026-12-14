@@ -4,32 +4,33 @@ import glob
 import os
 import random
 import time
-from pathlib import Path
 from collections import deque
 from dataclasses import replace as dc_replace
+from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
-
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+
 from qtris.data.dagger import _state_record, save_states
 from qtris.data.placement_features import (
     MCTS_CANDIDATE_CAPACITY as CANDIDATE_CAPACITY,
+)
+from qtris.data.placement_features import (
     PLACEMENT_FEATURE_DIM,
 )
 from qtris.models.placement.model import PlacementPolicyValueNet
 from qtris.observability.backend import finish, init_run, log_step
 from qtris.observability.models import (
     OneVsOneAZLog,
-    OneVsOnePlacementAZConfig,
     OneVsOneCollectionLog,
+    OneVsOnePlacementAZConfig,
 )
+from qtris.search.cmcts import RISK_HORIZON
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import placement_step
-from qtris.training.whr import WHRBook
-from qtris.training.placement_az import _gen_log_probs
 from qtris.training.attack_risk import (
     OBJECTIVE,
     PROFILE_NAME,
@@ -44,10 +45,11 @@ from qtris.training.attack_risk import (
     save_checkpoint,
     save_profile,
     state_observation,
-    training_destination,
     train_step,
+    training_destination,
 )
-from qtris.search.cmcts import RISK_HORIZON
+from qtris.training.placement_az import _gen_log_probs
+from qtris.training.whr import WHRBook
 
 
 def _build_game_pairs(num_games, queue_size, max_holes, max_len, seed0=123):

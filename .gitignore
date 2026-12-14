@@ -7,11 +7,16 @@ tb_logs/
 **/nohup.out
 datasets/
 **/**checkpoint**
+!/src/**/*.py
+!/tests/**/*.py
+!/scripts/**/*.py
 build/
+/dist/
+/logs/
 .wrangler/
 *.egg-info/
 *.so
 tetrio/
 garbage_traces/
-data/
+/data/
 /docs/

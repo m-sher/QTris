@@ -5,8 +5,8 @@ is a 3-tuple of scalars), so they live under `qtris.models.` rather than
 `qtris.nn.`.
 """
 
-import tensorflow as tf
 import keras
+import tensorflow as tf
 from keras import layers
 
 

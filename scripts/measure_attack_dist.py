@@ -13,9 +13,9 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Moves import Keys
+
 from qtris.config import TRAINING_CHECKPOINT_DIR
 from qtris.demo.loading import load_placement_checkpoint
 from qtris.search.placement_mcts import PlacementMCTS

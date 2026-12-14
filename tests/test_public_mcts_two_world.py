@@ -1,9 +1,9 @@
+import sys
 from collections import namedtuple
 from contextlib import nullcontext
 from dataclasses import dataclass
 from enum import IntEnum
 from importlib import import_module
-import sys
 from threading import Event, local
 from time import perf_counter
 from types import SimpleNamespace

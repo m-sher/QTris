@@ -1,33 +1,23 @@
-"""Pydantic schemas for run configs + per-step training metrics.
-
-Each run config and each per-step log payload has a typed model here. Trainers
-construct an instance per step; the observability backend serializes it and
-writes the numpy fields named in `_image_fields` as images.
-
-`LogPayloadModel` is the base of every per-step payload; the AZ configs are
-flat models.
-"""
+"""Run configurations and per-step training metrics."""
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, ClassVar
 
 import numpy as np
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from qtris.config import TRAINING_CHECKPOINT_DIR
 
 
 class LogPayloadModel(BaseModel):
-    """Base for any per-step log payload model. The backend writes the fields
-    named in `_image_fields` as images and the numeric rest as scalars, tagged
-    `group/field` per `_tag_groups` (how TensorBoard/wandb section the charts)."""
+    """Define TensorBoard image fields and scalar tag groups for a training step."""
 
     class Config:
         arbitrary_types_allowed = True
 
-    _image_fields: tuple[str, ...] = ()
-    _tag_groups: dict[str, tuple[str, ...]] = {}
+    _image_fields: ClassVar[tuple[str, ...]] = ()
+    _tag_groups: ClassVar[dict[str, tuple[str, ...]]] = {}
 
     def to_payload(self) -> dict[str, Any]:
         return self.dict()
@@ -52,15 +42,15 @@ class AlphaZeroTrainConfig(BaseModel):
     learning_rate: float
     replay_capacity: int
     gae_lambda: float
-    garbage_traces: Optional[str] = None
+    garbage_traces: str | None = None
     trace_free_envs: int = 0
     return_scale: float = 0.0
     resumed: bool = False
     checkpoint_dir: str
-    run_name: Optional[str] = None
+    run_name: str | None = None
     harvest: bool = True
-    trace_tiers: Optional[str] = None
-    seed: Optional[int] = None
+    trace_tiers: str | None = None
+    seed: int | None = None
     curriculum: bool = False
     curriculum_start: float = 0.0
 
@@ -77,7 +67,7 @@ class OneVsOnePlacementAZConfig(BaseModel):
     q_norm: bool = True
     leaves_per_round: int = 8
     vloss: float = 1.0
-    init_checkpoint: Optional[str] = None
+    init_checkpoint: str | None = None
 
     num_games: int
     horizon: int
@@ -107,9 +97,9 @@ class OneVsOnePlacementAZConfig(BaseModel):
     n_step: int = 14
     resumed: bool = False
     checkpoint_dir: str = TRAINING_CHECKPOINT_DIR
-    run_name: Optional[str] = None
-    seed: Optional[int] = None
-    save_states: Optional[str] = None
+    run_name: str | None = None
+    seed: int | None = None
+    save_states: str | None = None
     # Opponent-pool rating (WHR batch refit)
     elo_enabled: bool = True
     elo_init: float = 1500.0
@@ -138,20 +128,20 @@ class OneVsOneAZLog(LogPayloadModel):
     win_rate_vs_ref: float
     ref_decisive: int
     avg_b2b: float
-    b2b_at_death: Optional[float]
-    chain_run_len: Optional[float]
+    b2b_at_death: float | None
+    chain_run_len: float | None
     n_deaths: int
     updates: int
     buffer_size: int
     completed_games: int
-    diagnostics: dict[str, float | None] = {}
+    diagnostics: dict[str, float | None] = Field(default_factory=dict)
 
     def to_payload(self) -> dict[str, Any]:
         d = super().to_payload()
         d.update(d.pop("diagnostics", {}))
         return d
 
-    _tag_groups: dict[str, tuple[str, ...]] = {
+    _tag_groups = {
         "optimization": (
             "policy_loss",
             "value_loss",
@@ -212,8 +202,8 @@ class SingleAgentAZLog(LogPayloadModel):
     # Visualization (wrapped at log time)
     board: np.ndarray
 
-    _image_fields: tuple[str, ...] = ("board",)
-    _tag_groups: dict[str, tuple[str, ...]] = {
+    _image_fields = ("board",)
+    _tag_groups = {
         "optimization": (
             "policy_loss",
             "value_loss",
