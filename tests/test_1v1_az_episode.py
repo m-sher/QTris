@@ -1,8 +1,32 @@
 import numpy as np
 import pytest
 
-from qtris.training._1v1_placement_az import _episode, _finalize_episodes
+from qtris.training._1v1_placement_az import (
+    _collection_metrics,
+    _episode,
+    _finalize_episodes,
+)
 from qtris.training.attack_risk import death_targets, n_step_attack, risk_calibration
+
+
+def test_root_visit_concentration_includes_gated_moves_and_skips_empty_roots():
+    def root(counts):
+        return dict(
+            counts=np.array(counts),
+            gate_mask=np.array([False, True]),
+            max_depth=2,
+            break_mask=np.array([False, False]),
+            slot=1,
+        )
+
+    empty = root([0, 0])
+    metrics = _collection_metrics([empty, root([3, 1]), root([2, 2])], 0, 0, 0, 3, 1)
+    assert metrics["search/top1_visit_share"] == pytest.approx(0.625)
+    assert metrics["search/effective_root_alternatives"] == pytest.approx(1.8)
+    assert metrics["search/eligible_candidates"] == 1
+    metrics = _collection_metrics([empty], 0, 0, 0, 1, 1)
+    assert metrics["search/top1_visit_share"] is None
+    assert metrics["search/effective_root_alternatives"] is None
 
 
 def _pend(n1, n2):
