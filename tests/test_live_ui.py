@@ -17,6 +17,7 @@ from qtris.demo.live_ui import (
     run_live,
 )
 from qtris.demo.panels import draw_bcg_panel, draw_board_area, generated_app
+from qtris.demo.utils import FrameStore
 
 
 def key(code, text=""):
@@ -73,25 +74,34 @@ def test_live_loop_steps_while_paused_and_closes_before_restarting(monkeypatch):
     )
     monkeypatch.setattr(pygame.event, "get", lambda: next(batches, [quit_event]))
     calls = []
+    recordings = []
 
     @contextmanager
     def open_game(overrides):
         calls.append(("open", overrides))
         simul = 256 if overrides[0] is None else overrides[0]
+        screen = pygame.Surface((376, 604))
+        frames = FrameStore(screen)
+        recordings.append(frames)
 
         def advance():
             calls.append(("step", simul))
+            frames.capture(screen)
 
         try:
             yield LiveGame(
-                pygame.Surface((376, 604)),
+                screen,
                 (LivePlayer("Player", Path("test-checkpoint"), "MCTS", (simul, 8)),),
                 advance,
+                frames,
             )
         finally:
             calls.append(("close", simul))
 
     assert run_live("Settings", (376, 604), open_game) is None
+    for frames in recordings:
+        with pytest.raises(ValueError, match="closed"):
+            frames[0]
     assert calls == [
         ("open", (None, None)),
         ("step", 256),

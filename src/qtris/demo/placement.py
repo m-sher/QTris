@@ -37,6 +37,7 @@ from qtris.demo.rendering import (
     draw_garbage_bar,
 )
 from qtris.demo.replay_player import play_recording
+from qtris.demo.utils import FrameStore
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
 
@@ -177,7 +178,7 @@ def _make_game(
     small_font = pygame.font.Font(None, 20)
     time_step = env.reset()
 
-    frames = []
+    frames = FrameStore(screen)
     episode_locks = running_attacks = running_clears = 0
     stat_tracker = MaxStatTracker()
 
@@ -322,7 +323,7 @@ def _make_game(
             max_stats,
             "  ".join(labels),
         )
-        frames.append(pygame.surfarray.array3d(screen).swapaxes(0, 1))
+        frames.capture(screen)
         if len(frames) >= num_steps:
             return "Lock limit reached"
         game.detail = (
