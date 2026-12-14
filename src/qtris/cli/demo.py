@@ -69,7 +69,7 @@ def _parser(argv: Sequence[str] | None) -> argparse.ArgumentParser:
                 "--garbage-traces", help="Directory of replay garbage traces."
             )
             parser.add_argument(
-                "--trace-tier", help="Tier under --garbage-traces (default: strongest)."
+                "--trace-tier", help="Select a subdirectory of --garbage-traces."
             )
     if selected.controller in {"mcts", "public-mcts"}:
         greedy = selected.controller == "mcts" and not duel

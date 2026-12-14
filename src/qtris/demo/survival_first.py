@@ -7,6 +7,7 @@ import numpy as np
 import pygame
 from TetrisEnv import PyTetris1v1Env
 
+from qtris.data.garbage import resolve_traces
 from qtris.demo.display import BACKGROUND
 from qtris.demo.live_ui import (
     LiveGame,
@@ -115,18 +116,7 @@ def main(args):
 def _pressure_law(args):
     traces = ()
     if trace_dir := getattr(args, "garbage_traces", None):
-        path = Path(trace_dir)
-        if tier := getattr(args, "trace_tier", None):
-            path /= tier
-        elif not any(path.glob("*.npy")):
-            tiers = sorted(
-                p for p in path.iterdir() if p.is_dir() and any(p.glob("*.npy"))
-            )
-            if tiers:
-                path = tiers[-1]
-        traces = tuple(sorted(path.glob("*.npy")))
-        if not traces:
-            raise ValueError(f"No traces in {path}")
+        traces = resolve_traces(trace_dir, getattr(args, "trace_tier", None))
     return PressureLaw(args.garbage_chance, traces)
 
 
