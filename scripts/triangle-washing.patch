@@ -117,6 +117,23 @@ index 50cd33a..524223f 100644
  export function unratedReason(boardWidth: number): string | null {
 +    if (config.washing) return "Washing Machine"
      if (!isRatedSearch()) return `sims=${config.sims} leaves=${config.leaves}`
+diff --git a/tetrio/connect/index.ts b/tetrio/connect/index.ts
+index eae375e..929a157 100644
+--- a/tetrio/connect/index.ts
++++ b/tetrio/connect/index.ts
+@@ -92,2 +92,3 @@ client.on("client.game.round.end", async (winnerId) => {
+     const { user, mode, setting, result } = done.row
++    gameOpp = { user, mode }
+     const latest = done.fit.latest
+@@ -214,3 +215,3 @@ client.on("client.game.round.start", async ([tick, engine]) => {
+         const auto = mode === "pps" ? config.ppsAuto : config.turnBasedAuto
+-        if (auto) {
++        if (auto && !config.washing) {
+             const firstRound = perRound === null
+@@ -239,3 +240,2 @@ client.on("client.game.round.start", async ([tick, engine]) => {
+         } else {
+-            gameOpp = { user: opp.name.toLowerCase(), mode }
+             armed = armRound({
 diff --git a/tetrio/connect/smoke_offline.ts b/tetrio/connect/smoke_offline.ts
 index 18c586a..f574f31 100644
 --- a/tetrio/connect/smoke_offline.ts
@@ -191,6 +208,198 @@ index 18c586a..f574f31 100644
 +    results.push(await round(20261130, 24, false, 20))
 +    results.push(await round(101, 64, false, 56))
      results.push(await round(20261201, 24, true))
+diff --git a/tetrio/connect/washing-rounds.test.ts b/tetrio/connect/washing-rounds.test.ts
+new file mode 100644
+index 0000000..b9024bf
+--- /dev/null
++++ b/tetrio/connect/washing-rounds.test.ts
+@@ -0,0 +1,186 @@
++import { mock, test } from "bun:test"
++import assert from "node:assert/strict"
++import { EventEmitter } from "node:events"
++import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
++import { tmpdir } from "node:os"
++import { join } from "node:path"
++
++async function exerciseRounds() {
++    const chats: string[] = []
++    const settings: unknown[] = []
++    const handlers = new Map<string, (data?: any) => unknown>()
++    const opponent = {
++        name: "Pilot", userid: "pilot-id", gameid: 2, engine: { events: new EventEmitter() },
++    }
++    const client = {
++        user: { id: "self" },
++        game: { opponents: [opponent], spectate: async () => {} },
++        room: { chat: async (message: string) => chats.push(message) },
++        on: (event: string, fn: (data?: any) => unknown) => handlers.set(event, fn),
++    }
++    mock.module("@haelp/teto", () => ({ Client: { create: async () => client } }))
++    mock.module("@haelp/teto/utils", () => ({
++        adapters: { IO: class {
++            async initialize() {}
++            config() {}
++            update() {}
++            async play() { return { keys: [] } }
++            send(data: unknown) { settings.push(data) }
++        } },
++        BotWrapper: { frames: () => [] },
++    }))
++    await import("./index.ts")
++    const { config } = await import("./config.ts")
++    const { pendingRound, ratingFor, readRows, logPath, recordRound, PLACEMENT_SIGMA } =
++        await import("./rating.ts")
++    const { buildPayload, digest } = await import("./publish.ts")
++    const emit = (event: string, data?: unknown) => handlers.get(event)!(data)
++    const say = (content: string) =>
++        emit("room.chat", { content, user: { username: "operator" } })
++    async function startRound() {
++        opponent.engine.events = new EventEmitter()
++        const engine = {
++            handling: { arr: 0, sdf: 41 }, board: { width: 10, state: [] },
++            garbageQueue: { size: 0 }, queue: { raw: () => [] },
++            frame: 0, stats: { pieces: 4 }, events: new EventEmitter(),
++        }
++        let tick!: (state: unknown) => Promise<unknown>
++        await emit("client.game.round.start", [
++            (fn: typeof tick) => { tick = fn }, engine,
++        ])
++        const locks = opponent.engine.events
++        const observe = async () => {
++            locks.emit("falling.lock")
++            await tick({ engine, events: [] })
++        }
++        await observe()
++        return observe
++    }
++    const endRound = (winner: string) => emit("client.game.round.end", winner)
++    function snapshot() {
++        const payload = buildPayload(readRows())
++        return {
++            bytes: readFileSync(logPath(), "utf8"),
++            players: payload.data, rounds: payload.rounds, digest: digest(payload),
++            fits: ["pilot", "bystander", "newcomer"].map(user =>
++                (["pps", "turnbased"] as const).map(mode => ratingFor(user, mode))),
++        }
++    }
++
++    for (let i = 0; i < 40; i++) {
++        recordRound({
++            ts: Date.now() - (40 - i) * 1000,
++            user: i % 4 === 0 ? "bystander" : "pilot", userid: "synthetic",
++            mode: i % 4 === 0 ? "turnbased" : "pps", setting: 1,
++            result: i % 2 === 0 ? "win" : "loss", pieces: 50, botPieces: 50, frames: 3000,
++        })
++    }
++    assert(ratingFor("pilot", "pps").latest.sigma < PLACEMENT_SIGMA)
++    const baseline = snapshot()
++    await say("!pps auto")
++    await emit("client.game.start")
++    const staleTick = await startRound()
++    assert(pendingRound())
++    await say("!washing on")
++    assert.equal(pendingRound(), null)
++    await say("!washing off")
++    await staleTick()
++    await endRound("pilot-id")
++    await endRound("self")
++    chats.length = 0
++    await emit("client.game.end")
++    assert.deepEqual(chats, ["gg!"], "voided round generated an end-of-game rating report")
++    assert.deepEqual(snapshot(), baseline)
++
++    await say("!washing on")
++    await emit("client.game.start")
++    await say("!pps auto")
++    const speed = [config.minPPS, config.maxPPS]
++    await startRound()
++    assert.equal(pendingRound(), null)
++    assert.deepEqual([config.minPPS, config.maxPPS], speed, "washing reset auto PPS")
++    await endRound("self")
++    opponent.name = "Newcomer"
++    opponent.userid = "new-id"
++    await say("!turnbased auto")
++    await startRound()
++    await say("!washing off")
++    assert.equal(pendingRound(), null)
++    await endRound("new-id")
++    await say("!washing on")
++    await startRound()
++    await emit("client.game.abort")
++    await endRound("self")
++    assert.deepEqual(snapshot(), baseline)
++    assert.equal(config.turnBasedAuto, true)
++    assert.equal(config.turnBasedRatio, 1)
++    assert.deepEqual(settings, [true, false, true, false, true].map(washing =>
++        ({ type: "set_search", washing })))
++
++    await say("!washing off")
++    await emit("client.game.start")
++    const oldRound = await startRound()
++    await emit("client.game.abort")
++    await endRound("new-id")
++    assert.deepEqual(snapshot(), baseline)
++    await startRound()
++    await oldRound()
++    assert.equal(pendingRound()?.obs.pieces, 1)
++    await endRound("new-id")
++    await endRound("self")
++    await say("!pps 2.5")
++    await startRound()
++    await endRound("self")
++    await emit("client.game.end")
++    const rows = readRows().slice(40)
++    assert.deepEqual(rows.map(r => [r.user, r.mode, r.setting, r.result, r.pieces, r.botPieces,
++        r.sims, r.leaves]), [
++        ["newcomer", "turnbased", 1, "win", 1, 4, 256, 8],
++        ["newcomer", "pps", 2.5, "loss", 1, 4, 256, 8],
++    ])
++    const after = snapshot()
++    assert.equal(after.rounds, 42)
++    assert.notEqual(after.digest, baseline.digest)
++    assert.deepEqual(after.players.newcomer!.map(s => [s.games, s.wins]), [[1, 0], [1, 1]])
++
++    opponent.name = "Pilot"
++    opponent.userid = "pilot-id"
++    await say("!pps auto")
++    await emit("client.game.start")
++    await startRound()
++    await endRound("pilot-id")
++    const rated = snapshot()
++    assert.equal(rated.rounds, 43)
++    await say("!washing on")
++    await startRound()
++    await endRound("self")
++    chats.length = 0
++    await emit("client.game.end")
++    assert.match(chats[0]!, /^pilot: pps /)
++    assert.deepEqual(snapshot(), rated)
++}
++
++if (process.argv.includes("--exercise-rounds")) {
++    await exerciseRounds()
++} else {
++    test("Washing Machine round lifecycle leaves the local ladder intact", () => {
++        const dir = mkdtempSync(join(tmpdir(), "qtris-washing-rounds-"))
++        try {
++            for (const name of ["index", "commands", "allowlist", "config", "rating", "publish",
++                "washing-rounds.test"]) {
++                copyFileSync(join(import.meta.dir, name + ".ts"), join(dir, name + ".ts"))
++            }
++            writeFileSync(join(dir, "allowlist.json"), JSON.stringify(["operator"]))
++            const run = Bun.spawnSync([
++                process.execPath, "--env-file=/dev/null", "--no-install",
++                "washing-rounds.test.ts", "--exercise-rounds",
++            ], {
++                cwd: dir, env: { RATING_LOG: join(dir, "games.jsonl") },
++                stdout: "pipe", stderr: "pipe",
++            })
++            assert.equal(run.exitCode, 0, run.stdout.toString() + run.stderr.toString())
++        } finally {
++            rmSync(dir, { recursive: true, force: true })
++        }
++    })
++}
 diff --git a/tetrio/triangle_integration_placement.py b/tetrio/triangle_integration_placement.py
 index 84e557e..35d2293 100755
 --- a/tetrio/triangle_integration_placement.py
