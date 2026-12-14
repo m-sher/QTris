@@ -13,7 +13,7 @@ from qtris.survival.controller import PublicObservation
 from qtris.survival.game import serialize
 
 _BITS = np.uint16(1) << np.arange(10, dtype=np.uint16)
-_RECOVERY_HEIGHT = 10
+_RECOVERY_HEIGHT = 15
 WASH_MAX_KEYS = 19  # Hold, two translations, three entry keys, two laps and hard drop
 
 
@@ -90,7 +90,11 @@ class WashingMachine:
         board[-24:] = (state.board * _BITS).sum(axis=1, dtype=np.uint16)
         occupied = np.flatnonzero(board)
         height = len(board) - int(occupied[0]) if occupied.size else 0
-        pursue = self.pursue and height + state.pending < _RECOVERY_HEIGHT
+        pursue = (
+            self.pursue
+            and state.pending < 6
+            and height + state.pending < _RECOVERY_HEIGHT
+        )
         keys = np.empty(WASH_MAX_KEYS, dtype=np.int8)
         info = np.zeros(2, dtype=np.int32)
         length = self.search(

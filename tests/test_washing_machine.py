@@ -201,11 +201,30 @@ def test_replans_after_pending_garbage_changes(env):
     assert player.decide(env.public()) == choice
 
 
-def test_bridge_clear_spends_bank_to_release_center(env):
+@pytest.mark.parametrize("clear", [True, False])
+def test_tall_stack_only_finishes_a_machine_that_clears(env, clear):
+    setup_orbit(env, PieceType.L, 3, y=31)
+    env._board[33:, :9] = 1
+    if clear:
+        env._board[32, :] = 1
+        env._board[32, 2:5] = 0
+    player = WashingMachine(depth=1, budget_ms=0)
+    choice = player.decide(env.public())
+    assert choice.first_wash == int(clear)
+    if clear:
+        orbit_frames(env, choice.keys)
+        lock = env.play(choice.keys)
+        assert lock.lines == 1 and not lock.died
+
+
+@pytest.mark.parametrize("pending", [0, 5])
+def test_bridge_clear_spends_bank_to_release_center(env, pending):
     env._active_piece = env._spawn_piece(PieceType.J)
     env._hold_piece = PieceType.L
     env._queue[0] = PieceType.O
     env._scorer._b2b = 4
+    if pending:
+        env._garbage_queue = [(pending, 4, 1)]
     env._board[35:38, 1] = 1
     env._board[38:40] = 1
     env._board[38, 3:6] = 0
@@ -215,6 +234,7 @@ def test_bridge_clear_spends_bank_to_release_center(env):
     assert build.first_wash == 2
     lock = env.play(build.keys)
     assert lock.broke and lock.bank == -1 and lock.attack == 5
+    assert not env._garbage_queue
     np.testing.assert_array_equal(
         env._board[37:40, 2:5], [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
     )
@@ -223,6 +243,23 @@ def test_bridge_clear_spends_bank_to_release_center(env):
     orbit_frames(env, orbit.keys)
     finish = env.play(orbit.keys)
     assert not finish.died and finish.lines == 1 and finish.bank == 0
+
+
+def test_builds_a_staggered_bridge_and_kick_guide(env):
+    env._active_piece = env._spawn_piece(PieceType.J)
+    env._hold_piece = PieceType.N
+    env._queue[:3] = [PieceType.L, PieceType.L, PieceType.J]
+    env._board[38, [0, 1, 8, 9]] = 1
+    env._board[39, [0, 1, 2, 6, 8, 9]] = 1
+    for remaining in range(4, 0, -1):
+        player = WashingMachine(depth=remaining, budget_ms=0)
+        choice = player.decide(env.public())
+        assert choice.first_wash == remaining
+        if remaining == 1:
+            orbit_frames(env, choice.keys)
+        lock = env.play(choice.keys)
+        assert not lock.died
+    assert lock.lines == 1
 
 
 def test_constructs_from_empty_and_rebuilds_late_in_game(env):

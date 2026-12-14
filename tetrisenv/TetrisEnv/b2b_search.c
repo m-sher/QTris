@@ -2754,6 +2754,7 @@ int64_t survival_rollout_c(const uint16_t* boards, const int32_t* pieces,
 typedef struct {
     uint16_t board[BOARD_ROWS];
     int draw, hold, bank, combo, first_wash;
+    bool root_clear;
     float credit, score;
     uint64_t hash;
     LockPath root;
@@ -2773,7 +2774,7 @@ static int wash_potential(const WashNode* node, const int* draws, int top) {
     for (int i = node->draw; i < 6; i++) supply |= 1 << draws[i];
     int best = 0;
     unsigned above = 0;
-    for (int y = top < 2 ? 2 : top; y <= BOARD_ROWS - 2; y++) {
+    for (int y = top < 4 ? 3 : top - 1; y <= BOARD_ROWS - 2; y++) {
         unsigned base = y + 2 == BOARD_ROWS ? 1023 : b[y + 2];
         unsigned gap = (base >> 1) & (base << 1) & 0x1fe;
         unsigned blocked = above | b[y + 1];
@@ -2781,6 +2782,35 @@ static int wash_potential(const WashNode* node, const int* draws, int top) {
         for (; gap; gap &= gap - 1) {
             int x = __builtin_ctz(gap);
             int center = 1 << x, span = 7 << (x - 1);
+            if (b[y - 1] & span) {
+                if ((b[y - 1] & span) == center && (b[y] & center)) {
+                    int score = 10 * __builtin_popcount(b[y])
+                        + 7 * __builtin_popcount(b[y + 1]);
+                    if (score > best) best = score;
+                }
+                continue;
+            }
+            // A flat J or L can bridge two cells from the adjacent ledge.
+            for (int d = -1; d <= 1; d += 2) {
+                int end = x + 2 * d;
+                if (end < 0 || end >= BOARD_COLS) continue;
+                int ledge = 1 << end;
+                int bridge = 7 << (d > 0 ? x : end);
+                if (!(b[y + 1] & ledge) || ((above | b[y - 1] | b[y]) & bridge))
+                    continue;
+                int builder = d > 0 ? PIECE_J : PIECE_L;
+                int finisher = d > 0 ? PIECE_L : PIECE_J;
+                int score = 5 * __builtin_popcount(b[y + 1])
+                    + 6 * __builtin_popcount(b[y]);
+                if (supply & (1 << builder)) score += 18;
+                int wall = x - 2 * d;
+                if (wall < 0 || wall >= BOARD_COLS ||
+                    ((b[y - 3] | b[y - 2]) & (1 << wall))) {
+                    score += 12;
+                    if (supply & (1 << finisher)) score += 18;
+                }
+                if (score > best) best = score;
+            }
             bool isolated = (b[y] & span) == center;
             int score = 4 * __builtin_popcount(b[y + 1]);
             if (isolated) score += 80;
@@ -2801,14 +2831,14 @@ static int wash_potential(const WashNode* node, const int* draws, int top) {
                 if (value > best) best = value;
             }
         }
-        above |= b[y];
+        above |= b[y - 1];
     }
     return best;
 }
 
 static bool wash_score(WashNode* child, const WashNode* parent, const int* draws,
                        int piece, bool swap, const LockPath* path, bool orbit,
-                       int ply, int pending, bool pursue) {
+                       int ply, int pending, bool building) {
     *child = *parent;
     if (ply == 1) child->root = *path;
     if (swap) child->hold = draws[parent->draw];
@@ -2832,16 +2862,20 @@ static bool wash_score(WashNode* child, const WashNode* parent, const int* draws
     if (holes > 50 && count_enclosed_cells(child->board, height) > 50) return false;
 
     int pressure = height + pending;
+    if (ply == 1) child->root_clear = lines > 0;
     if (ply == 1 && pending && !lines && pressure >= 22)
         child->credit -= 2000;
     if (orbit) {
+        if (!lines && (!building || pressure >= 9)) return false;
         if (!child->first_wash) child->first_wash = ply;
         child->credit += 500 - 35 * ply;
     }
-    child->credit += 6 * attack + 2 * lines;
+    child->credit += building ? 6 * attack + 2 * lines : 9 * attack + 6 * lines;
     if (ply == 1 && pending) child->credit += 10 * (lines > 0) + 5 * attack;
     int risk = pressure > 10 ? pressure - 10 : 0;
-    int setup = pursue && pressure < 16 ? wash_potential(child, draws, top) : 0;
+    int setup = building && pressure < 16
+        ? wash_potential(child, draws, top) : 0;
+    if (setup && (child->hold == PIECE_J || child->hold == PIECE_L)) setup += 16;
     child->score = child->credit + setup + 3 * (child->bank >= 0)
         - 3 * height - 11 * holes - 2 * rough - 4 * risk * risk;
     child->hash = state_hash_rows(child->board, BOARD_ROWS, child->bank,
@@ -2867,6 +2901,7 @@ int washing_bottom_search_c(const uint16_t* board, const int32_t* pieces, int ba
     beam->bank = bank;
     beam->combo = combo;
     beam->hold = pieces[1];
+    bool building = pursue && max_stack_height_c(board, BOARD_ROWS) + pending < 10;
     int retained = 1;
     LockPath paths[SURVIVAL_LOCK_CAPACITY + BOARD_COLS - 2];
     result = 0;
@@ -2878,6 +2913,8 @@ int washing_bottom_search_c(const uint16_t* board, const int32_t* pieces, int ba
             const WashNode* parent = &beam[i];
             int draw = parent->draw;
             if (draw == 6) continue;
+            bool clear_chain = ply == 1 || (ply == 2 && parent->root_clear);
+            bool finish = building || (pursue && clear_chain);
             for (int swap = 0; swap < 2; swap++) {
                 if (swap && (parent->hold == draws[draw] ||
                              (!parent->hold && draw == 5))) continue;
@@ -2887,7 +2924,7 @@ int washing_bottom_search_c(const uint16_t* board, const int32_t* pieces, int ba
                     3, swap, false, SURVIVAL_LOCK_CAPACITY, paths);
                 if (normal < 0) { result = -1; goto done; }
                 int size = normal;
-                if (pursue && (piece == PIECE_J || piece == PIECE_L)) {
+                if (finish && (piece == PIECE_J || piece == PIECE_L)) {
                     for (int x = 1; x < BOARD_COLS - 1; x++) {
                         int y = 0;
                         while (y < BOARD_ROWS && !(parent->board[y] & (1 << x))) y++;
@@ -2908,7 +2945,7 @@ int washing_bottom_search_c(const uint16_t* board, const int32_t* pieces, int ba
                 }
                 for (int j = 0; j < size; j++) {
                     if (wash_score(&next[count], parent, draws, piece, swap,
-                                   &paths[j], j >= normal, ply, pending, pursue))
+                                   &paths[j], j >= normal, ply, pending, building))
                         count++;
                 }
             }
