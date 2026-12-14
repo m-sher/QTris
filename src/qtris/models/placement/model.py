@@ -1,16 +1,18 @@
 import math
-import tensorflow as tf
+
 import keras
+import tensorflow as tf
 from keras import layers
 from tensorflow_probability import distributions
-from qtris.nn.transformer import CrossAttentionLayer, DecoderLayer, PosEncoding
-from qtris.models.encoders import make_patches
-from qtris.models.base import QtrisModelBase
+from TetrisEnv.Moves import Keys
+
 from qtris.data.placement_features import (
     MCTS_CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
 )
-from TetrisEnv.Moves import Keys
+from qtris.models.base import QtrisModelBase
+from qtris.models.encoders import make_patches
+from qtris.nn.transformer import CrossAttentionLayer, DecoderLayer, PosEncoding
 
 HARD_DROP_ID = Keys.HARD_DROP
 

@@ -1,15 +1,14 @@
 """Open the guarded wildcard197 profile for the checkout's live demo."""
 
+import platform
+import sys
 from contextlib import contextmanager
 from hashlib import file_digest, sha256
 from pathlib import Path
-import platform
-import sys
 from tempfile import TemporaryDirectory
 from threading import RLock
 
 from . import live_pc10
-
 
 PROFILE_NAME = "wildcard197-guarded"
 _ROOT = Path(__file__).resolve().parents[3]

@@ -3,7 +3,8 @@
 import numpy as np
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
+
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
 
 SIMS = 64
 LPR = 8
@@ -109,6 +110,7 @@ def test_q_norm_reaches_the_search():
 def test_q_norm_is_the_default_everywhere():
     """Every pipeline that builds a search without naming q_norm gets it."""
     import inspect
+
     from qtris.search.placement_mcts import MCTSConfig
 
     assert MCTSConfig().q_norm is True

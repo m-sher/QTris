@@ -1,6 +1,6 @@
+import json
 from dataclasses import replace
 from hashlib import sha256
-import json
 
 import numpy as np
 import pytest

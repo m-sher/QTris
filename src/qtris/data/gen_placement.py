@@ -1,18 +1,20 @@
-from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+import os
+import shutil
+
+import numpy as np
+import tensorflow as tf
 from TetrisEnv.CB2BSearch import CB2BSearch
+from TetrisEnv.PyTetrisEnv import PyTetrisEnv
+from tqdm import tqdm
+
 from qtris.config import DataGenConfig
 from qtris.data.placement_features import (
-    require_oracle_contract,
-    write_oracle_contract,
     CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
     build_placement_target,
+    require_oracle_contract,
+    write_oracle_contract,
 )
-import os
-import shutil
-import numpy as np
-import tensorflow as tf
-from tqdm import tqdm
 
 
 def collect(

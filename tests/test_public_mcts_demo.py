@@ -1,10 +1,10 @@
-from contextlib import contextmanager
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import os
-from pathlib import Path
 import runpy
 import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest

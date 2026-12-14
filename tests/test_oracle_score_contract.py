@@ -1,10 +1,10 @@
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
-
 from TetrisEnv.CB2BSearch import CB2BSearch
+
 from qtris.data.placement_features import (
     build_placement_target,
     require_oracle_contract,
@@ -89,6 +89,7 @@ def test_dagger_rejects_unversioned_destination_without_modifying_it(tmp_path):
 
 def test_collection_rejects_unversioned_destination_before_rollout(tmp_path):
     from types import SimpleNamespace
+
     from qtris.data.gen_placement import main
 
     marker = tmp_path / "existing_data"

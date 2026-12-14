@@ -1,7 +1,7 @@
 """Batched C PUCT search with scalar or credited-attack/death-risk critics."""
 
-from dataclasses import dataclass
 import time
+from dataclasses import dataclass
 
 import numpy as np
 import tensorflow as tf

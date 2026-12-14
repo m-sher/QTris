@@ -3,7 +3,6 @@ from copy import deepcopy
 
 import numpy as np
 import pytest
-
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.CLockPaths import direct_locks, enumerate_locks
 from TetrisEnv.Moves import Keys

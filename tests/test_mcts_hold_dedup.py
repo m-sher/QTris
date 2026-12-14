@@ -1,10 +1,10 @@
 """A hold piece of the active piece's type adds no candidates; any other hold piece does."""
 
 import numpy as np
-from TetrisEnv.Pieces import PieceType
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
-
 from test_mcts_rounds import _played_env
+from TetrisEnv.Pieces import PieceType
+
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
 
 HOLD_BASE = CANDIDATE_CAPACITY // 2
 

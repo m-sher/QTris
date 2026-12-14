@@ -1,13 +1,13 @@
 """Backfill the QTris replay gallery from complete historical key traces."""
 
+import json
+import os
 from argparse import ArgumentParser
 from contextlib import ExitStack
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from hashlib import file_digest
-import json
 from math import isclose
-import os
 from pathlib import Path
 
 from qtris.demo.replay_archive import (
@@ -15,7 +15,6 @@ from qtris.demo.replay_archive import (
     cohort_group,
     individual_group,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGNOSTICS = ROOT / "docs/diagnostics/2026-11-29-total-app"
@@ -159,7 +158,7 @@ def location(path):
 def timestamp(path, explicit=None):
     if explicit is not None:
         return datetime.fromisoformat(explicit), "artifact completion timestamp"
-    return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc), "artifact mtime"
+    return datetime.fromtimestamp(path.stat().st_mtime, UTC), "artifact mtime"
 
 
 def read(path):
@@ -395,7 +394,7 @@ def regenerate_attention(diagnostics):
             f"Regeneration differs from historical episode: {', '.join(differing)}"
         )
     stamp, stamp_source = timestamp(path)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     provenance = (
         f"{location(path)}#student; recorded evaluation {stamp.isoformat()} ({stamp_source}); "
         f"regenerated from {location(checkpoint)}; all non-timing episode fields matched"

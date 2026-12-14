@@ -1,11 +1,11 @@
 """A chain-breaking clear earns attack credit only for the garbage rows it cancels."""
 
 import numpy as np
+from test_mcts_rounds import _played_env
 from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Pieces import PieceType
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY
 
-from test_mcts_rounds import _played_env
+from qtris.search.cmcts import CANDIDATE_CAPACITY, CMCTS
 
 BANK = 6
 SIMS = 16

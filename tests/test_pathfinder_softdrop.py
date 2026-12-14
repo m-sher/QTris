@@ -11,7 +11,6 @@ Two guarantees, both exercised against the REAL env over boards drawn from rando
 """
 
 import numpy as np
-
 from TetrisEnv.Moves import Keys
 from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 

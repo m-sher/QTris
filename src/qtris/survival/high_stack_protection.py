@@ -4,7 +4,6 @@ from time import perf_counter
 
 import numpy as np
 
-
 MIN_HEIGHT = 17
 NEW_HOLES = 8
 

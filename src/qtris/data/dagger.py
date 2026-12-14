@@ -18,19 +18,19 @@ import shutil
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
+from TetrisEnv.CB2BSearch import CB2BSearch
+from TetrisEnv.PyTetrisEnv import PyTetrisEnv
 from tqdm import tqdm
 
-from TetrisEnv.PyTetrisEnv import PyTetrisEnv
-from TetrisEnv.CB2BSearch import CB2BSearch
-from qtris.models.placement.model import PlacementPolicyValueNet
 from qtris.data.placement_features import (
-    require_oracle_contract,
-    write_oracle_contract,
     CANDIDATE_CAPACITY,
     PLACEMENT_FEATURE_DIM,
     build_placement_inference,
     build_placement_target,
+    require_oracle_contract,
+    write_oracle_contract,
 )
+from qtris.models.placement.model import PlacementPolicyValueNet
 
 # Fields of a placement state record (net inputs + oracle search inputs), in save order.
 _STATE_FIELDS = {
@@ -508,7 +508,8 @@ def main_label(cli_args):
 
 def main(cli_args):
     from types import SimpleNamespace
-    from qtris.config import ModelConfig, EnvConfig
+
+    from qtris.config import EnvConfig, ModelConfig
 
     m = ModelConfig()
     e = EnvConfig()

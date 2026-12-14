@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 import tensorflow as tf
-
+from TetrisEnv.CB2BSearch import CB2BSearch
 from TetrisEnv.Moves import Keys
 from TetrisEnv.Pieces import PieceType
 from TetrisEnv.PyTetrisEnv import (
@@ -13,7 +13,7 @@ from TetrisEnv.PyTetrisEnv import (
     PyTetrisEnv,
     apply_four_wide_walls,
 )
-from TetrisEnv.CB2BSearch import CB2BSearch
+
 from qtris.search.cmcts import (
     CANDIDATE_CAPACITY,
     CMCTS,

@@ -1,17 +1,19 @@
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
 import tensorflow as tf
+from test_mcts_break_credit import _legal_desc, _position_with_break_and_maintain
+from test_mcts_rounds import _played_env
 from TetrisEnv.Pieces import PieceType
 
-from qtris.search.cmcts import CMCTS, CANDIDATE_CAPACITY as CAP, RISK_HORIZON as H
+from qtris.search.cmcts import CANDIDATE_CAPACITY as CAP
+from qtris.search.cmcts import CMCTS
+from qtris.search.cmcts import RISK_HORIZON as H
 from qtris.search.placement_mcts import PlacementMCTS
 from qtris.search.placement_search import descriptor_key_sequence
 from qtris.training.attack_risk import attack_credit, attack_risk_config
-from test_mcts_break_credit import _legal_desc, _position_with_break_and_maintain
-from test_mcts_rounds import _played_env
 
 
 def test_c_committed_statistics_gate_and_risk_independence(tmp_path):
