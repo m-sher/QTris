@@ -3,15 +3,16 @@ name = "qtris"
 version = "0.8.0"
 description = "Vision Transformer for playing Modern Tetris"
 readme = "README.md"
-requires-python = ">=3.11.11"
+requires-python = ">=3.11.11,<3.12"
 dependencies = [
     "imageio[ffmpeg]>=2.37.3",
-    "pydantic>=1.10.26",
-    "pygame-widgets>=1.3.2",
+    "keras>=2.15,<2.16",
+    "numpy>=1.23.5,<2",
+    "pydantic>=1.10.26,<2",
+    "pygame>=2.1.3",
     "tensorflow[and-cuda]==2.15.1",
+    "tensorflow-probability>=0.23,<0.24",
     "tetrisenv",
-    # TODO: drop tf-agents dep - pins typing-extensions==4.5.0, blocks pydantic v2
-    # + py3.12 + TF 2.18 upgrades.
     "tf-agents==0.19.0",
     "tqdm>=4.67.3",
     "wandb>=0.19.11",
@@ -35,7 +36,11 @@ packages = ["src/qtris"]
 tetrisenv = { path = "tetrisenv", editable = true }
 
 [tool.ruff]
+target-version = "py311"
 extend-exclude = ["tetrisenv"]
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]
 
 [dependency-groups]
 dev = [
