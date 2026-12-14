@@ -80,6 +80,7 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
 
         self._step_num = 0
         self._episode_ended = False
+        self.last_deaths = (False, False)
 
         num_sequences = 160 * num_row_tiers
 
@@ -180,6 +181,7 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
         self._env2._reset()
         self._step_num = 0
         self._episode_ended = False
+        self.last_deaths = (False, False)
         self._random = random.Random(self._random.randint(0, 2**31))
 
         observation = self._create_1v1_observation()
@@ -236,6 +238,7 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
         h2, holes2, _, _ = self._env2._board_stats(self._env2._board)
         if self._max_holes is not None and holes2 > self._max_holes:
             p2_died = True
+        self.last_deaths = (bool(p1_died), bool(p2_died))
 
         # Diagnostic (not part of training reward)
         attack_reward = self._env1._attack_reward * net1
