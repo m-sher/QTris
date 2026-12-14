@@ -19,14 +19,19 @@ _MODES = ("single", "1v1")
 
 def _parser(argv: Sequence[str] | None) -> argparse.ArgumentParser:
     selector = argparse.ArgumentParser(prog="demo", add_help=False, allow_abbrev=False)
-    selector.add_argument("--replays", action="store_true")
+    selector.add_argument("--replays", nargs="?", const=True, type=Path)
     selector.add_argument("--controller", choices=_CONTROLLERS, default="mcts")
     selector.add_argument("--mode", choices=_MODES, default="single")
     selected, _ = selector.parse_known_args(argv)
     parser = argparse.ArgumentParser(prog="demo", allow_abbrev=False)
     if selected.replays:
         parser.add_argument(
-            "--replays", action="store_true", help="Open the replay gallery."
+            "--replays",
+            nargs="?",
+            const=True,
+            type=Path,
+            metavar="PATH",
+            help="Open the gallery or inspect a local TETR.IO JSON recording.",
         )
         return parser
 
@@ -196,7 +201,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if getattr(args, "replays", False):
         from qtris.demo.replays import main as show_replays
 
-        show_replays()
+        if args.replays is True:
+            show_replays()
+        else:
+            show_replays(args.replays)
         return
     if args.controller == "public-mcts":
         os.environ.setdefault("OMP_NUM_THREADS", "1")
