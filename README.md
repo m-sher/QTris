@@ -6,6 +6,29 @@ Vision-transformer reinforcement-learning agent for modern Tetris, trained by be
 cloning from a fast C beam-search oracle then refined with AlphaZero-style MCTS, in
 a Tetris environment added here as a subtree (mine).
 
+## Watch the best games
+
+```bash
+uv run demo --replays
+```
+
+Pick a dated run from the dropdown. Press Space to play or pause, use the arrow
+keys to step one lock at a time, or drag the timeline to a clear. The board,
+hold and preview show the game at that lock. **Generated APP** counts attack
+already produced per piece before garbage cancellation. **Banked B2B per piece**
+shows the current surge potential. At the completed horizon, **Total APP**
+adds the surviving player's payable bank to generated attack per piece.
+A death forfeits the bank. An early controller stop leaves total APP unknown.
+A paid surge moves into generated attack and leaves the bank. The replay uses
+pieces placed as its denominator. The evaluation group uses all pieces placed
+across its games.
+
+Public policies see the hold and five previews. The offline oracle also sees
+future draws. Zero-garbage evaluations save verified improvements by policy
+category and game length, and track group records on matching seeds. Earlier
+records stay in the dropdown. Reopen the gallery to see new records.
+The checkout stores replays in `src/qtris/demo/best_replays/`.
+
 The current placement agent (AlphaZero-style MCTS, trained by 1v1 self-play), ranks env's legal candidate placements optimizing APP while handling incoming garbage:
 
 https://github.com/user-attachments/assets/c9977fe0-0242-44c0-862b-2001b0db2b20
