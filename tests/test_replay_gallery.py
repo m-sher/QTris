@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
@@ -15,6 +16,7 @@ from qtris.demo.replays import (
     SELECTOR,
     AttackRates,
     Gallery,
+    RawReplay,
     cohort_rates,
     replay_rates,
 )
@@ -224,6 +226,65 @@ def test_demo_replay_flag_dispatches_without_a_checkpoint(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["demo", "--replays"])
     demo()
     assert launched == [True]
+
+
+def test_raw_replay_cli_keeps_discarded_frames_and_recorded_keys(tmp_path, monkeypatch):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    path = tmp_path / "spectate file.json"
+    first = {
+        "board": [[0.0] * 10 for _ in range(24)],
+        "pieces": [1, 0, 2, 3, 4, 5, 6, 7],
+        "b2b_combo_garbage": [-1.0, -1.0, 5.0],
+        "game": 1,
+        "round": 2,
+        "used": False,
+        "key_sequence": [0, 4, 10, 11],
+        "converted_keys": ["dasLeft", "hardDrop"],
+    }
+    second = dict(first, used=None, round=3, key_sequence=[10], converted_keys=[])
+    data = json.dumps({"mode": "spectate", "frames": [first, second]}).encode()
+    path.write_bytes(data)
+    events = iter(
+        [
+            [],
+            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT)],
+            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_HOME)],
+            [pygame.event.Event(pygame.QUIT)],
+        ]
+    )
+    monkeypatch.setattr(pygame.event, "get", lambda: next(events))
+    labels = {}
+    original = RawReplay.text
+
+    def text(view, surface, label, *args, **kwargs):
+        labels.setdefault(view.player.index, []).append(label)
+        original(view, surface, label, *args, **kwargs)
+
+    monkeypatch.setattr(RawReplay, "text", text)
+    demo(["--replays", str(path)])
+    assert labels[0].count("Discarded") == 2
+    assert "0  ·  4  ·  10  ·  11" in labels[0]
+    assert "dasLeft  ·  hardDrop" in labels[0]
+    assert "Unconfirmed" in labels[1] and "Empty" in labels[1]
+    assert "Frame 2 / 2" in labels[1]
+    assert not any("APP" in label for frame in labels.values() for label in frame)
+    assert path.read_bytes() == data
+
+
+def test_raw_replay_errors_and_live_flags_exit_before_display(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "qtris.demo.replays.run_player",
+        lambda *args: pytest.fail("Opened a window for invalid arguments"),
+    )
+    path = tmp_path / "missing.json"
+    with pytest.raises(SystemExit, match="Cannot open replay"):
+        demo([f"--replays={path}"])
+    path.write_text("[]")
+    with pytest.raises(SystemExit, match="Cannot open replay"):
+        demo(["--replays", str(path)])
+    with pytest.raises(SystemExit) as error:
+        demo(["--replays", str(path), "--seed", "3"])
+    assert error.value.code == 2
 
 
 def test_restart_reads_latest_catalog_and_renders(monkeypatch):

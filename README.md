@@ -32,6 +32,12 @@ category and game length, and track group records on matching seeds. Earlier
 records stay in the gallery. Reopen it to see new records.
 The checkout stores replays in `src/qtris/demo/best_replays/`.
 
+To inspect a local TETR.IO bot recording, pass its JSON file to
+`uv run demo --replays PATH`. The same playback controls step through
+pre-move snapshots in file order, including discarded plans. The viewer
+shows the recorded inputs and round tags. It leaves the file untouched
+and does not infer missing moves or score the game from partial boards.
+
 The current placement agent (AlphaZero-style MCTS, trained by 1v1 self-play), ranks env's legal candidate placements optimizing APP while handling incoming garbage:
 
 https://github.com/user-attachments/assets/c9977fe0-0242-44c0-862b-2001b0db2b20
