@@ -2,6 +2,8 @@
 
 **QTris design decision.** Choose a placement from the player's own observations in one neural forward pass. Survival takes priority, then establishing and preserving back-to-back (B2B), then productive attack per piece (APP). Use non-clearing placements to prepare consecutive difficult clears. Spend an active bank only to avert death or materially reduce high death risk. The decision budget is 100 ms per piece at batch size one, including returning executable inputs. The proofs concern standard QTris movement and scoring.
 
+The one-pass player also serves as the control for QTris attention-guided MCTS. Compare them with the same checkpoint, public information, seeds and executable moves. Measure both full-search strength and play under the 100 ms deadline. [Matched search evaluation](../SURVIVAL_FIRST.md#qtris-placement-attention-driving-mcts)
+
 The standing zero-garbage goal requires survival, zero breaks, a growing bank and productive APP above 1.0. The stronger design target below is sustained APP strictly above 1.1. Productive APP divides **generated attack on difficult clears**, before cancellation, by **all locked pieces**. It excludes the bank payout and ordinary recovery clears. A life-saving break still fails the zero-garbage objective. Under pressure, report own death, breaks, bank rebuilt after each break, productive APP and outgoing surge separately. [Project constraints](../docs/rules/constraints.md) · [Earlier research and run evidence](<Designing a surge bot.md>)
 
 **Current performance target.** Reach at least **1.2 total APP**, counting realized
