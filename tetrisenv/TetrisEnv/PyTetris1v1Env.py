@@ -116,9 +116,8 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
             ),
         }
 
-        # Two key sequences concatenated: player 1 (15) + player 2 (15)
         self._action_spec = array_spec.BoundedArraySpec(
-            shape=(30,), dtype=np.int64, minimum=0, maximum=11, name="key_sequences",
+            shape=(2 * max_len,), dtype=np.int64, minimum=0, maximum=11, name="key_sequences",
         )
 
         self._reward_spec = {
@@ -191,8 +190,8 @@ class PyTetris1v1Env(py_environment.PyEnvironment):
         if self._episode_ended:
             return self.reset()
 
-        action1 = combined_action[:15]
-        action2 = combined_action[15:]
+        action1 = combined_action[:self._max_len]
+        action2 = combined_action[self._max_len:]
         if Keys.HARD_DROP not in action1 or Keys.HARD_DROP not in action2:
             raise ValueError("Both actions must contain a hard drop")
         self._step_num += 1

@@ -222,7 +222,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
             )
 
         self._action_spec = array_spec.BoundedArraySpec(
-            shape=(15,), dtype=np.int64, minimum=0, maximum=11, name="key_sequence"
+            shape=(max_len,), dtype=np.int64, minimum=0, maximum=11, name="key_sequence"
         )
 
         self._reward_spec = {

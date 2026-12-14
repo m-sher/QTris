@@ -468,7 +468,6 @@ static void sort_candidates(SlotCandidates* slot) {
     }
 }
 
-// Expand one BFS node: enqueue all reachable neighbors (taps, DAS, rotations w/ kicks, soft drop).
 static bool is_rotation_key(int key) {
     return key >= KEY_CLOCKWISE && key <= KEY_ROTATE_180;
 }
@@ -510,6 +509,64 @@ static int key_destination(const uint16_t* board, int height, int piece,
         }
     }
     return 0;
+}
+
+// Enter below the center and prove one repeatable circuit in the lock buffer.
+bool washing_lock_c(const uint16_t* board, int piece, int start_row, bool hold,
+                    int y, int x, LockPath* out) {
+    if (piece != PIECE_L && piece != PIECE_J) return false;
+    init_pieces();
+    int d = piece == PIECE_L ? 1 : -1;
+    int turn = d == 1 ? KEY_CLOCKWISE : KEY_ANTICLOCKWISE;
+    int side = d == 1 ? KEY_ANTICLOCKWISE : KEY_CLOCKWISE;
+    int pivot = x + d;
+    int8_t keys[LOCK_MAX_KEYS];
+    int n = 0;
+    if (hold) keys[n++] = KEY_HOLD;
+    if (pivot == 0 || pivot == BOARD_COLS - 1) {
+        keys[n++] = side;
+        keys[n++] = pivot == 0 ? KEY_DAS_LEFT : KEY_DAS_RIGHT;
+    } else {
+        if (pivot == 1) keys[n++] = KEY_DAS_LEFT;
+        else if (pivot >= 7) {
+            keys[n++] = KEY_DAS_RIGHT;
+            if (pivot == 7) keys[n++] = KEY_TAP_LEFT;
+        } else {
+            for (int i = 0; i < abs(pivot - 4); i++)
+                keys[n++] = pivot < 4 ? KEY_TAP_LEFT : KEY_TAP_RIGHT;
+        }
+        keys[n++] = side;
+    }
+    keys[n++] = KEY_SOFT_DROP;
+    int row = start_row, col = 3, rot = 0;
+    if (check_collision(board, BOARD_ROWS, piece, rot, row, col)) return false;
+    for (int i = hold; i < n; i++)
+        key_destination(board, BOARD_ROWS, piece, keys[i], &row, &col, &rot);
+
+    const int dy[] = {0, 1, 0, -1}, dx[] = {d, 0, -d, 0};
+    for (int i = 0; i <= 5; i++) {
+        int phase = i % 4;
+        if (row + 1 != y + dy[phase] || col + 1 != x + dx[phase] ||
+            rot != ((phase - 1) * d + 4) % 4) return false;
+        if (i == 5) break;
+        phase = (phase + 1) % 4;
+        keys[n++] = turn;
+        if (!key_destination(board, BOARD_ROWS, piece, turn, &row, &col, &rot))
+            return false;
+        if (phase == 3 || phase == 0) {
+            if (row + 1 != y + dy[phase] - 1 || col + 1 != x + dx[phase])
+                return false;
+            keys[n++] = KEY_SOFT_DROP;
+            row = hard_drop_row(board, BOARD_ROWS, piece, rot, row, col);
+        }
+    }
+    if (hard_drop_row(board, BOARD_ROWS, piece, rot, row, col) != row)
+        return false;
+    int spin = compute_spin_type(board, BOARD_ROWS, piece, rot, row, col, d, 2);
+    keys[n++] = KEY_HARD_DROP;
+    *out = (LockPath){rot, col, row, spin, n, {0}};
+    memcpy(out->keys, keys, n);
+    return true;
 }
 
 static void bfs_expand(const uint16_t* board_rows, int board_height, int piece_type,
