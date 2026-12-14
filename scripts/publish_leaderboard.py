@@ -1,18 +1,6 @@
-"""Publish the 1v1 AZ WHR ratings to the Cloudflare leaderboard Worker.
-
-Reads the trainer's `pool/ratings.json` (WHR batch-fit output: rating + sigma per
-player), builds a compact ranked payload, and POSTs it to the Worker's
-`/api/publish`. Stdlib only, so it runs as a bare cron job without the training env.
-
-Env (or flags): LEADERBOARD_URL (the Worker base URL), LEADERBOARD_TOKEN (the publish
-secret). Publishes when the DISPLAYED content changes (ratings quantized to integers
-for the digest, so refit micro-jitter never burns a write), at most once per
---min-interval, with an hourly force-publish so updated_at stays an honest liveness
-signal. Keeps well under Workers KV's free-tier 1,000 writes/day.
-"""
+"""Publish fitted 1v1 ratings and measured outcomes to the leaderboard Worker."""
 
 import argparse
-import glob
 import hashlib
 import http.client
 import json
@@ -20,11 +8,17 @@ import math
 import os
 import time
 import urllib.request
-from datetime import datetime, timezone
+from collections import deque
+from datetime import UTC, datetime
+from pathlib import Path
 
 DEFAULT_POOL = "checkpoints/1v1_placement_az/pool"
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _USER_AGENT = "qtris-leaderboard-publisher/1.0"
+_MAX_SAFE_INT = 2**53 - 1
+_MAX_ENTRIES = 32_768
+_MAX_BODY_BYTES = 8 * 1024 * 1024
+_MAX_LOG_LINE = 64 * 1024
 
 
 def _load_dotenv(path):
@@ -43,86 +37,207 @@ def _load_dotenv(path):
         os.environ.setdefault(key, val.strip().strip("\"'"))
 
 
-def _present_gens(pool_dir):
-    """Basenames of pool snapshots currently on disk (gen_*.index)."""
-    return {
-        os.path.basename(p)[: -len(".index")]
-        for p in glob.glob(os.path.join(pool_dir, "gen_*.index"))
-    }
+def _count(value):
+    return type(value) is int and 0 <= value <= _MAX_SAFE_INT
 
 
-def build_payload(pool_dir):
-    """Ranked leaderboard payload from ratings.json, or None if missing/mid-write."""
-    ratings_path = os.path.join(pool_dir, "ratings.json")
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _signature(stat):
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+
+def _log_outcomes(path, gen, learner, anchor, expected):
+    outcomes = {pid: {"pool": [0, 0, 0], "eval": [0, 0, 0]} for pid in expected}
+    totals = dict.fromkeys(expected, 0)
+    epochs = set()
+    previous = -1
     try:
-        with open(ratings_path) as f:
-            book = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return None
+        log = path.open("rb")
+    except FileNotFoundError:
+        if any(expected.values()):
+            raise ValueError("missing fitted game log") from None
+        return outcomes, epochs
 
+    with log:
+        start = os.fstat(log.fileno())
+        remaining = start.st_size
+        while remaining:
+            line = log.readline(min(remaining, _MAX_LOG_LINE + 1))
+            if not line or len(line) > _MAX_LOG_LINE:
+                raise ValueError("unreadable game log")
+            remaining -= len(line)
+            if not line.endswith(b"\n"):
+                break
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            epoch = row["gen"]
+            if not _count(epoch) or epoch < previous:
+                raise ValueError("invalid game generation")
+            if gen is None or epoch > gen:
+                break
+            previous = epoch
+            p1, p2 = row["p1"], row["p2"]
+            ctx = row.get("ctx", "pool")
+            wins, draws, losses = (row[k] for k in ("wins", "draws", "losses"))
+            if (
+                p1 == p2
+                or learner not in (p1, p2)
+                or p1 not in totals
+                or p2 not in totals
+                or ctx not in ("pool", "eval")
+                or (ctx == "eval" and anchor not in (p1, p2))
+                or not all(_count(n) for n in (wins, draws, losses))
+                or (n := wins + draws + losses) == 0
+            ):
+                raise ValueError("invalid fitted game record")
+            epochs.add(epoch)
+            for pid, player_wins, player_losses in (
+                (p1, wins, losses),
+                (p2, losses, wins),
+            ):
+                totals[pid] += n
+                bucket = outcomes[pid][ctx]
+                bucket[0] += player_wins
+                bucket[1] += draws
+                bucket[2] += player_losses
+
+        current = path.stat()
+        if (
+            (start.st_dev, start.st_ino) != (current.st_dev, current.st_ino)
+            or current.st_size < start.st_size
+            or (
+                current.st_size == start.st_size
+                and current.st_mtime_ns != start.st_mtime_ns
+            )
+        ):
+            raise ValueError("game log changed during read")
+        if totals != expected:
+            raise ValueError("fitted game counts do not match the log")
+    return outcomes, epochs
+
+
+def _read_payload(pool):
+    path = pool / "ratings.json"
+    with path.open("rb") as fit:
+        before = _signature(os.fstat(fit.fileno()))
+        book = json.load(fit)
+        if _signature(os.fstat(fit.fileno())) != before:
+            raise ValueError("ratings changed during read")
+    if book["converged"] is not True:
+        raise ValueError("trainer reported an unsuccessful fit")
+    gen = book["fitted_at_gen"]
     learner, anchor = book["learner"], book["anchor"]
-    present = _present_gens(pool_dir)
+    records = book["ratings"]
+    if (
+        (gen is not None and not _count(gen))
+        or learner == anchor
+        or learner not in records
+        or anchor not in records
+        or not 2 <= len(records) <= _MAX_ENTRIES
+    ):
+        raise ValueError("invalid fit metadata")
 
-    entries = [
-        {
-            "id": pid,
-            "rating": round(float(rec["rating"]), 1),
-            "sigma": round(float(rec["sigma"]), 1),
-            "games": int(rec.get("games", 0)),
-            # learner and the pinned anchor are always live; other gens only if on disk.
-            "present": pid in (learner, anchor) or pid in present,
-            "is_learner": pid == learner,
-            "is_reference": pid == anchor,
-        }
-        for pid, rec in book["ratings"].items()
-    ]
-    entries.sort(key=lambda e: e["rating"], reverse=True)
+    expected = {}
+    present = {index.stem for index in pool.glob("gen_*.index")}
+    entries = []
+    for pid, rec in records.items():
+        rating, sigma, games = rec["rating"], rec["sigma"], rec["games"]
+        if (
+            not pid
+            or len(pid.encode("utf-8")) > 128
+            or not _number(rating)
+            or not _number(sigma)
+            or not -1e6 <= rating <= 1e6
+            or not 0 <= sigma <= 1e6
+            or not _count(games)
+            or (pid == anchor and (rating != book["init"] or sigma != 0))
+        ):
+            raise ValueError("invalid fitted player record")
+        expected[pid] = games
+        entries.append(
+            {
+                "id": pid,
+                "rating": round(rating, 1),
+                "sigma": round(sigma, 1),
+                "games": games,
+                "present": pid in (learner, anchor) or pid in present,
+                "is_learner": pid == learner,
+                "is_reference": pid == anchor,
+            }
+        )
 
-    pool = [
-        e["rating"] for e in entries if not e["is_learner"] and not e["is_reference"]
-    ]
+    outcomes, epochs = _log_outcomes(
+        pool / "games.jsonl", gen, learner, anchor, expected
+    )
+    trajectory = deque(maxlen=200)
+    for epoch, point in zip(sorted(epochs), book["trajectory"], strict=True):
+        g, rating, sigma = point
+        if (
+            not _count(g)
+            or g != epoch
+            or not _number(rating)
+            or not _number(sigma)
+            or not -1e6 <= rating <= 1e6
+            or not 0 <= sigma <= 1e6
+        ):
+            raise ValueError("invalid fitted trajectory")
+        trajectory.append(point)
+    if _signature(path.stat()) != before:
+        raise ValueError("ratings replaced during log read")
+    for entry in entries:
+        entry["outcomes"] = outcomes[entry["id"]]
+    entries.sort(key=lambda entry: (-entry["rating"], entry["id"]))
+    active_snapshots = (
+        e["rating"]
+        for e in entries
+        if e["present"] and not e["is_learner"] and not e["is_reference"]
+    )
     return {
-        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "gen": book.get("fitted_at_gen"),
-        "best_pool": max(pool) if pool else None,
-        # Tail of the learner trajectory; pages may ignore it.
-        "trajectory": book.get("trajectory", [])[-200:],
+        "version": 2,
+        "updated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "fit_at": datetime.fromtimestamp(before[3] / 1e9, UTC).isoformat(
+            timespec="seconds"
+        ),
+        "fit_status": "trainer_converged",
+        "gen": gen,
+        "best_pool": max(active_snapshots, default=None),
+        "trajectory": list(trajectory),
         "entries": entries,
     }
 
 
-def _half_up(x):
-    """Round half away from zero for x >= 0, matching the page's Math.round."""
-    return int(math.floor(x + 0.5))
+def build_payload(pool_dir):
+    """Return the reconciled leaderboard payload or None for an unusable fit."""
+    try:
+        return _read_payload(Path(pool_dir))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        return None
 
 
 def _digest(payload):
-    """Hash of the DISPLAYED content only: integer-quantized ratings/sigmas,
-    bucketed game counts, and coarse gen, so refit micro-jitter and per-gen
-    counters never flip it."""
-    body = [
-        (
-            e["id"],
-            _half_up(e["rating"]),
-            _half_up(e["sigma"]),
-            e["games"] // 50,
-            e["present"],
-        )
-        for e in payload["entries"]
-    ]
-    gen = payload.get("gen")
-    body.append(gen // 25 if gen is not None else None)
+    """Hash the displayed results independently of publication and file times."""
+    body = {
+        key: value
+        for key, value in payload.items()
+        if key not in ("updated_at", "fit_at")
+    }
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
 
 
 def publish(payload, url, token):
+    data = json.dumps(payload, allow_nan=False, separators=(",", ":")).encode()
+    if len(data) > _MAX_BODY_BYTES:
+        raise ValueError("leaderboard payload exceeds the Worker limit")
     req = urllib.request.Request(
         url.rstrip("/") + "/api/publish",
-        data=json.dumps(payload).encode(),
+        data=data,
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            # The endpoint's bot check rejects the default urllib User-Agent.
             "User-Agent": _USER_AGENT,
         },
         method="POST",
@@ -138,7 +253,7 @@ def main():
     ap.add_argument(
         "--pool-dir",
         default=DEFAULT_POOL,
-        help="dir holding ratings.json + gen_*.index",
+        help="dir holding ratings.json, games.jsonl, and gen_*.index",
     )
     ap.add_argument("--url", default=None, help="Worker base URL (or LEADERBOARD_URL)")
     ap.add_argument(
@@ -183,7 +298,7 @@ def main():
         published = False
         payload = build_payload(args.pool_dir)
         if payload is None:
-            print(f"no readable ratings.json in {args.pool_dir}, skipping", flush=True)
+            print(f"no usable fitted snapshot in {args.pool_dir}, skipping", flush=True)
         else:
             digest = _digest(payload)
             now = time.monotonic()
@@ -196,7 +311,7 @@ def main():
                     # URLError/TimeoutError are OSError; HTTPException covers
                     # RemoteDisconnected etc. raised while reading the response.
                     status = publish(payload, url, token)
-                except (OSError, http.client.HTTPException) as exc:
+                except (OSError, http.client.HTTPException, ValueError) as exc:
                     retry = "" if args.once else "; retrying next cycle"
                     print(f"publish failed ({exc}){retry}", flush=True)
                 else:
