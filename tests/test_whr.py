@@ -252,6 +252,7 @@ def test_last_gen_resume_offset(tmp_path):
     assert book.last_gen == 57
     resumed = WHRBook(str(tmp_path / "games.jsonl"))
     assert resumed.last_gen == 57
+    assert resumed.fitted_at_gen == 57
 
 
 def test_pool_dir_registry(tmp_path):
@@ -296,27 +297,51 @@ def test_warm_matches_cold(tmp_path):
     assert cold.ratings["learner"] == pytest.approx(warm.ratings["learner"], abs=0.05)
 
 
-def test_fit_failure_keeps_previous_ratings(tmp_path, monkeypatch):
-    """The never-raise contract: a solver failure must not raise, must flag
-    converged=False, and must leave the previous fit fully intact."""
+@pytest.mark.parametrize(
+    "failure", ["cholesky", "uphill", "slow", "nonfinite", "variance"]
+)
+def test_fit_failure_keeps_previous_ratings(tmp_path, monkeypatch, failure):
     book = _book(tmp_path)
     book.record(0, "gen_0", 6, 2, ctx="eval")
     book.fit(gen=0)
     prev_r = dict(book.ratings)
     prev_s = dict(book.sigmas)
-    book.record(1, "gen_0", 5, 3, ctx="eval")
-    monkeypatch.setattr(
-        np.linalg,
-        "cholesky",
-        lambda A: (_ for _ in ()).throw(np.linalg.LinAlgError("boom")),
+    previous = (
+        dict(book.games),
+        dict(book._warm),
+        list(book._trajectory),
+        book.ctx_offset,
     )
-    book.fit(gen=1)  # must not raise
+    book.record(1, "gen_1", 5, 3)
+    if failure == "cholesky":
+
+        def broken(matrix):
+            raise np.linalg.LinAlgError("singular")
+
+        monkeypatch.setattr(np.linalg, "cholesky", broken)
+    elif failure == "variance":
+        monkeypatch.setattr(np.linalg, "inv", lambda matrix: np.zeros_like(matrix))
+    else:
+        solve = book._chol_solve
+        factor = {"uphill": -1, "slow": 0.001, "nonfinite": np.nan}[failure]
+        monkeypatch.setattr(book, "_chol_solve", lambda L, g: factor * solve(L, g))
+    book.fit(gen=1)
     assert book.converged is False
+    assert book.last_gen == 1
+    assert book.fitted_at_gen == 0
     assert book.ratings == prev_r
     assert book.sigmas == prev_s
+    assert (book.games, book._warm, book._trajectory, book.ctx_offset) == previous
     out = tmp_path / "ratings.json"
     book.to_json(str(out))
-    assert json.loads(out.read_text())["converged"] is False
+    snapshot = json.loads(out.read_text())
+    assert snapshot["converged"] is False
+    assert snapshot["fitted_at_gen"] == 0
+    assert snapshot["ratings"]["learner"]["games"] == 8
+    monkeypatch.undo()
+    book.fit()
+    assert book.converged and book.fitted_at_gen == 1
+    assert book.games["learner"] == 16
 
 
 def test_legacy_resume_snapshots_not_glued_to_learner(tmp_path):
