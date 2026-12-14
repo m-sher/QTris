@@ -1,36 +1,34 @@
 """Train or evaluate the observation-limited placement player."""
 
 import argparse
-from contextlib import redirect_stdout
 import json
 import os
-from pathlib import Path
 import sys
+from collections.abc import Sequence
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from qtris.cli._validation import nonnegative_int, number, positive_int, probability
+
+_LEARNING_RATE = number(float.fromhex("0x1p-126"), 1)
 
 
-def positive(value):
-    n = int(value)
-    if n < 1:
-        raise argparse.ArgumentTypeError("expected a positive integer")
-    return n
-
-
-def main():
+def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="survival-first")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("train", "evaluate", "qualify"):
         cmd = commands.add_parser(name)
         cmd.add_argument(
             "--seed",
-            type=int,
+            type=nonnegative_int,
             default={"train": 100, "evaluate": 0, "qualify": 10000}[name],
         )
         cmd.add_argument(
-            "--episodes", type=positive, default=2 if name == "train" else 3
+            "--episodes", type=positive_int, default=2 if name == "train" else 3
         )
         cmd.add_argument(
             "--chance",
-            type=float,
+            type=probability,
             default=0,
             help="Exogenous arrival probability per lock",
         )
@@ -46,16 +44,16 @@ def main():
             )
             cmd.add_argument(
                 "--roots",
-                type=positive,
+                type=positive_int,
                 default=3,
                 help="Paired training roots per episode",
             )
-            cmd.add_argument("--alternatives", type=positive, default=3)
-            cmd.add_argument("--stride", type=positive, default=8)
-            cmd.add_argument("--learning-rate", type=float, default=0.001)
+            cmd.add_argument("--alternatives", type=positive_int, default=3)
+            cmd.add_argument("--stride", type=positive_int, default=8)
+            cmd.add_argument("--learning-rate", type=_LEARNING_RATE, default=0.001)
         else:
             cmd.add_argument("--checkpoint", type=Path)
-            cmd.add_argument("--steps", type=positive, default=192)
+            cmd.add_argument("--steps", type=positive_int, default=192)
             if name == "evaluate":
                 cmd.add_argument(
                     "--controller",
@@ -76,25 +74,25 @@ def main():
                 )
     cmd = commands.add_parser("imitate", help="Train on fallback and learner games")
     cmd.add_argument("--output", type=Path, required=True)
-    cmd.add_argument("--seed", type=int, default=20000)
-    cmd.add_argument("--episodes", type=positive, default=32, help="Games per stage")
-    cmd.add_argument("--steps", type=positive, default=96)
-    cmd.add_argument("--epochs", type=positive, default=12, help="Epochs per stage")
-    cmd.add_argument("--batch-size", type=positive, default=32)
-    cmd.add_argument("--learning-rate", type=float, default=0.002)
+    cmd.add_argument("--seed", type=nonnegative_int, default=20000)
+    cmd.add_argument(
+        "--episodes", type=positive_int, default=32, help="Games per stage"
+    )
+    cmd.add_argument("--steps", type=positive_int, default=96)
+    cmd.add_argument("--epochs", type=positive_int, default=12, help="Epochs per stage")
+    cmd.add_argument("--batch-size", type=positive_int, default=32)
+    cmd.add_argument("--learning-rate", type=_LEARNING_RATE, default=0.002)
     cmd = commands.add_parser("review-imitation", help="Compare held-out paired games")
     cmd.add_argument("--checkpoint", type=Path, required=True)
-    cmd.add_argument("--seed", type=int, default=24000)
-    cmd.add_argument("--episodes", type=positive, default=12)
-    cmd.add_argument("--steps", type=positive, default=192)
-    args = parser.parse_args()
+    cmd.add_argument("--seed", type=nonnegative_int, default=24000)
+    cmd.add_argument("--episodes", type=positive_int, default=12)
+    cmd.add_argument("--steps", type=positive_int, default=192)
+    args = parser.parse_args(argv)
     seed_count = args.episodes * (2 if args.command == "imitate" else 1)
-    if args.seed < 0 or args.seed + seed_count > 2**31 - 1:
+    if args.seed + seed_count > 2**31 - 1:
         parser.error("seed range must fit the native generator")
     if getattr(args, "traces", None) and args.chance:
         parser.error("choose either trace pressure or chance pressure")
-    if args.command in {"train", "imitate"} and not 0 < args.learning_rate <= 1:
-        parser.error("learning rate must be in (0, 1]")
     if (
         getattr(args, "geometry_residual", None)
         and args.controller != "legacy-attention"
