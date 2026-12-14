@@ -20,3 +20,5 @@ tetrio/
 garbage_traces/
 /data/
 /docs/
+/.agents/
+/.claude/
