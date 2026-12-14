@@ -54,8 +54,10 @@ uv run demo --garbage-traces garbage_traces/
 ```
 
 The demo defaults to `checkpoints/1v1_placement_az`, its saved search profile, the
-hardest trace tier and seed 0. It disables Dirichlet noise and move temperature. CLI
-search settings override the saved profile. Use `--garbage-chance 0.15` without a
+hardest trace tier and seed 0. It disables Dirichlet noise and move temperature.
+Use `--num-simulations` and `--leaves-per-round` to override the saved budget.
+Press **S** during play to edit these settings and restart on the same seed.
+Use `--garbage-chance 0.15` without a
 trace argument for random garbage. Both demos share the training search implementation.
 
 The solo demo uses a 50-hole death limit and 512-placement display limit. Its

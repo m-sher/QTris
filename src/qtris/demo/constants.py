@@ -18,7 +18,6 @@ PIECE_COLORS = np.array(
 )
 
 # Sidebar glyphs: (piece_id, 4, 5) binary masks for empty + I J L O S T Z.
-# Indexed by piece type id; used by colorize_piece_sidebar.
 PIECE_DISPLAY = np.array(
     [
         # 0 empty
@@ -80,20 +79,6 @@ PIECE_DISPLAY = np.array(
     ],
     dtype=np.int32,
 )
-
-# Key ID -> short display string
-READABLE_KEYS = {
-    1: "h",
-    2: "l",
-    3: "r",
-    4: "L",
-    5: "R",
-    6: "c",
-    7: "a",
-    8: "1",
-    9: "s",
-    10: "H",
-}
 
 # BCG attention heatmap colors (b2b=cyan, combo=yellow, garbage=red)
 BCG_COLORS_RGB = np.array(
