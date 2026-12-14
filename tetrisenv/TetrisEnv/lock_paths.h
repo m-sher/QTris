@@ -15,6 +15,9 @@ typedef struct {
     int8_t keys[LOCK_MAX_KEYS];
 } LockPath;
 
+bool washing_lock_c(const uint16_t* board, int piece, int start_row, bool hold,
+                    int y, int x, LockPath* out);
+
 int enumerate_lock_paths_c(const uint16_t* board, int piece, int start_row,
                            int start_col, bool hold, bool direct_only,
                            int capacity, LockPath* out);

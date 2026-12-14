@@ -32,7 +32,7 @@ MAX_EDITABLE_SIMS = 2048
 @dataclass(frozen=True)
 class LivePlayer:
     name: str
-    checkpoint: Path
+    checkpoint: Path | None
     model: str
     budget: tuple[int, int] | None = None
 
@@ -44,6 +44,7 @@ class LiveGame:
     advance: Callable[[], str | None]
     frames: list | None = None
     detail: str = ""
+    animating: bool = False
 
 
 class TurnClock:
@@ -371,9 +372,14 @@ class LiveWindow:
             pygame.draw.rect(surface, CONTROL, card, border_radius=8)
             self.text(player.name, (x + 9, y + 9), 24)
             self.text(player.model, (x + 9, y + 35), 20, MUTED, fit=234)
-            self.text(
-                checkpoint_label(player.checkpoint), (x + 9, y + 56), 20, MUTED, fit=234
-            )
+            if player.checkpoint is not None:
+                self.text(
+                    checkpoint_label(player.checkpoint),
+                    (x + 9, y + 56),
+                    20,
+                    MUTED,
+                    fit=234,
+                )
             if player.budget is not None:
                 sims, leaves = player.budget
                 label = (
@@ -382,6 +388,8 @@ class LiveWindow:
                     if sims
                     else "0 simulations"
                 )
+            elif player.checkpoint is None:
+                label = "Public beam search"
             else:
                 label = "Single-pass inference"
             self.text(label, (x + 9, y + 79), 20, ACCENT)
@@ -507,7 +515,8 @@ def _turn_loop(ui, window, paint, clock):
             ui.turn_clock.start(now)
             ui.single = False
             result = ui.game.advance()
-            ui.locks += 1
+            if not ui.game.animating:
+                ui.locks += 1
             if result:
                 ui.status = result
                 if ui.game.frames is not None:

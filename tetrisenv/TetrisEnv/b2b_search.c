@@ -2749,6 +2749,193 @@ int64_t survival_rollout_c(const uint16_t* boards, const int32_t* pieces,
     return total;
 }
 
+// Washing Machine planning
+
+typedef struct {
+    uint16_t board[BOARD_ROWS];
+    int draw, hold, bank, combo, first_wash;
+    float credit, score;
+    uint64_t hash;
+    LockPath root;
+} WashNode;
+
+static int wash_order(const void* lhs, const void* rhs) {
+    const WashNode *a = lhs, *b = rhs;
+    if (a->score != b->score) return a->score > b->score ? -1 : 1;
+    if (a->hash != b->hash) return a->hash < b->hash ? -1 : 1;
+    return memcmp(a->root.keys, b->root.keys, LOCK_MAX_KEYS);
+}
+
+// A bridge above a three-cell gap can clear away beneath an isolated cap.
+static int wash_potential(const WashNode* node, const int* draws, int top) {
+    const uint16_t* b = node->board;
+    int supply = 1 << node->hold;
+    for (int i = node->draw; i < 6; i++) supply |= 1 << draws[i];
+    int best = 0;
+    unsigned above = 0;
+    for (int y = top < 2 ? 2 : top; y <= BOARD_ROWS - 2; y++) {
+        unsigned base = y + 2 == BOARD_ROWS ? 1023 : b[y + 2];
+        unsigned gap = (base >> 1) & (base << 1) & 0x1fe;
+        unsigned blocked = above | b[y + 1];
+        gap &= ~(blocked | (blocked >> 1) | (blocked << 1));
+        for (; gap; gap &= gap - 1) {
+            int x = __builtin_ctz(gap);
+            int center = 1 << x, span = 7 << (x - 1);
+            bool isolated = (b[y] & span) == center;
+            int score = 4 * __builtin_popcount(b[y + 1]);
+            if (isolated) score += 80;
+            else {
+                score += 3 * __builtin_popcount(b[y]);
+                if (b[y] & span) score += 12;
+            }
+            for (int d = -1; d <= 1; d += 2) {
+                int piece = d == 1 ? PIECE_L : PIECE_J;
+                int col = x - 2 * d;
+                int wall = col < 0 || col >= BOARD_COLS ? 0 : 1 << col;
+                bool ready = !wall || ((b[y - 2] | b[y - 1]) & wall);
+                int value = score + (ready ? 20 : 0) + !!(b[y] & wall) * 6;
+                if (supply & (1 << piece)) value += 15;
+                if (isolated && ready && node->draw < 6 &&
+                    (draws[node->draw] == piece || node->hold == piece))
+                    value += 35;
+                if (value > best) best = value;
+            }
+        }
+        above |= b[y];
+    }
+    return best;
+}
+
+static bool wash_score(WashNode* child, const WashNode* parent, const int* draws,
+                       int piece, bool swap, const LockPath* path, bool orbit,
+                       int ply, int pending, bool pursue) {
+    *child = *parent;
+    if (ply == 1) child->root = *path;
+    if (swap) child->hold = draws[parent->draw];
+    child->draw += 1 + (swap && !parent->hold);
+    int lines;
+    float attack;
+    b2b_lock_score_c(child->board, BOARD_ROWS, piece, path->rotation,
+                     path->norm_col, path->landing_row, path->spin, parent->bank,
+                     parent->combo, &lines, &attack, &child->bank, &child->combo);
+    if (board_topped_out(child->board, BOARD_ROWS)) return false;
+
+    int height = max_stack_height_c(child->board, BOARD_ROWS);
+    int top = BOARD_ROWS - height, holes = 0, rough = 0;
+    unsigned seen = 0;
+    for (int r = top; r < BOARD_ROWS; r++) {
+        unsigned row = child->board[r];
+        holes += __builtin_popcount(seen & ~row);
+        seen |= row;
+        rough += __builtin_popcount((seen ^ (seen >> 1)) & 511);
+    }
+    if (holes > 50 && count_enclosed_cells(child->board, height) > 50) return false;
+
+    int pressure = height + pending;
+    if (ply == 1 && pending && !lines && pressure >= 22)
+        child->credit -= 2000;
+    if (orbit) {
+        if (!child->first_wash) child->first_wash = ply;
+        child->credit += 500 - 35 * ply;
+    }
+    child->credit += 6 * attack + 2 * lines;
+    if (ply == 1 && pending) child->credit += 10 * (lines > 0) + 5 * attack;
+    int risk = pressure > 10 ? pressure - 10 : 0;
+    int setup = pursue && pressure < 16 ? wash_potential(child, draws, top) : 0;
+    child->score = child->credit + setup + 3 * (child->bank >= 0)
+        - 3 * height - 11 * holes - 2 * rough - 4 * risk * risk;
+    child->hash = state_hash_rows(child->board, BOARD_ROWS, child->bank,
+                                  child->combo, child->hold, child->draw, 0, 0, 0);
+    return true;
+}
+
+int washing_bottom_search_c(const uint16_t* board, const int32_t* pieces, int bank,
+                            int combo, int pending, int width, int depth, bool pursue,
+                            double seconds, int max_keys, int8_t* keys, int32_t* info) {
+    if (!b2b_initialized) b2b_init_pieces();
+    if (!zobrist_initialized) zobrist_init();
+    if (width < 1 || width > 512 || depth < 1 || depth > 6) return -1;
+    const int draws[] = {pieces[0], pieces[2], pieces[3], pieces[4], pieces[5],
+                         pieces[6]};
+    double deadline = seconds > 0 ? omp_get_wtime() + seconds : INFINITY;
+    int capacity = width * 96;
+    WashNode* beam = calloc(width, sizeof(WashNode));
+    WashNode* next = malloc(capacity * sizeof(WashNode));
+    int result = -1;
+    if (!beam || !next) goto done;
+    memcpy(beam->board, board, sizeof(beam->board));
+    beam->bank = bank;
+    beam->combo = combo;
+    beam->hold = pieces[1];
+    int retained = 1;
+    LockPath paths[SURVIVAL_LOCK_CAPACITY + BOARD_COLS - 2];
+    result = 0;
+    if (!pieces[1] && depth > 5) depth = 5;
+    for (int ply = 1; ply <= depth; ply++) {
+        int count = 0;
+        for (int i = 0; i < retained; i++) {
+            if (ply > 1 && omp_get_wtime() >= deadline) goto done;
+            const WashNode* parent = &beam[i];
+            int draw = parent->draw;
+            if (draw == 6) continue;
+            for (int swap = 0; swap < 2; swap++) {
+                if (swap && (parent->hold == draws[draw] ||
+                             (!parent->hold && draw == 5))) continue;
+                int piece = !swap ? draws[draw] :
+                    (parent->hold ? parent->hold : draws[draw + 1]);
+                int normal = enumerate_lock_paths_c(parent->board, piece, SPAWN_ROW,
+                    3, swap, false, SURVIVAL_LOCK_CAPACITY, paths);
+                if (normal < 0) { result = -1; goto done; }
+                int size = normal;
+                if (pursue && (piece == PIECE_J || piece == PIECE_L)) {
+                    for (int x = 1; x < BOARD_COLS - 1; x++) {
+                        int y = 0;
+                        while (y < BOARD_ROWS && !(parent->board[y] & (1 << x))) y++;
+                        if (y < SPAWN_ROW + 3 || y >= BOARD_ROWS - 1) continue;
+                        int span = 7 << (x - 1);
+                        if (((parent->board[y - 1] | parent->board[y + 1]) & span) ||
+                            (parent->board[y] & span) != (1 << x)) continue;
+                        if (washing_lock_c(parent->board, piece, SPAWN_ROW,
+                                           swap, y, x, &paths[size]))
+                            size++;
+                    }
+                }
+                if (count + size > capacity) {
+                    capacity = 2 * (count + size);
+                    WashNode* grown = realloc(next, capacity * sizeof(WashNode));
+                    if (!grown) { result = -1; goto done; }
+                    next = grown;
+                }
+                for (int j = 0; j < size; j++) {
+                    if (wash_score(&next[count], parent, draws, piece, swap,
+                                   &paths[j], j >= normal, ply, pending, pursue))
+                        count++;
+                }
+            }
+        }
+        if (!count) break;
+        qsort(next, count, sizeof(WashNode), wash_order);
+        retained = 0;
+        for (int j = 0; j < count && retained < width; j++) {
+            if (j && next[j].hash == next[j - 1].hash) continue;
+            beam[retained++] = next[j];
+        }
+        // Repeat the verified bottom-to-bottom circuit before the single hard drop.
+        int repeat = beam->first_wash == 1 ? 6 : 0;
+        int length = beam->root.length;
+        result = length + repeat;
+        if (result > max_keys) { result = -1; goto done; }
+        memcpy(keys, beam->root.keys, length - 1);
+        memcpy(keys + length - 1, beam->root.keys + length - 1 - repeat, repeat + 1);
+        info[0] = beam->first_wash;
+        info[1] = ply;
+    }
+done:
+    free(beam);
+    free(next);
+    return result;
+}
+
 // Bounded public perfect-clear search
 
 #define PC_MAX_LOCKS 5

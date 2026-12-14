@@ -1,0 +1,242 @@
+diff --git a/tetrio/_bot.py b/tetrio/_bot.py
+index 298cc1f..7cb988f 100644
+--- a/tetrio/_bot.py
++++ b/tetrio/_bot.py
+@@ -382,2 +382,12 @@ class TriangleBot:
+
++    def _rewind_prepared(self):
++        """Restore the position before the first unsent move."""
++        if not self._snapshots:
++            return
++        self._restore_state(self._snapshots[0])
++        self._clear_terminal("rewind")
++        self._snapshots.clear()
++        self._mark_pending_unused()
++        self._prepared_moves.clear()
++
+     def _set_garbage(self, rows):
+@@ -443,6 +453,3 @@ class TriangleBot:
+                 )
+-                self._restore_state(self._snapshots[0])
+-                self._snapshots = []
+-                self._mark_pending_unused()
+-                self._prepared_moves = []
++            self._rewind_prepared()
+             self._set_garbage(msg["queue"])
+diff --git a/tetrio/connect/commands.test.ts b/tetrio/connect/commands.test.ts
+index 76deb03..3677fcb 100644
+--- a/tetrio/connect/commands.test.ts
++++ b/tetrio/connect/commands.test.ts
+@@ -25,3 +25,4 @@ const client = {
+ } as any
+-const adapter = { send: () => {}, stop: () => {}, events: { once: () => {} } } as any
++const sent: unknown[] = []
++const adapter = { send: (msg: unknown) => sent.push(msg), stop: () => {}, events: { once: () => {} } } as any
+
+@@ -33,2 +34,4 @@ beforeEach(() => {
+     chats.length = 0
++    sent.length = 0
++    config.washing = false
+     config.minPPS = 1.0
+@@ -44,2 +47,33 @@ beforeEach(() => {
+
++describe("!washing", () => {
++    test("switches once per change, preserves pace and voids mixed rounds", async () => {
++        await say("!pps 2.5")
++        armRound({
++            user: "offline", userid: "opp", mode: "pps", setting: 2.5,
++            sims: DEFAULT_SIMS, leaves: DEFAULT_LEAVES,
++        })
++        await say("!washing")
++        expect(chats.at(-1)).toContain("off")
++        await say("!washing on", "unlisted-test-sender")
++        await say("!washing on off")
++        expect(chats.at(-1)).toContain("Usage")
++        expect(pendingRound()).not.toBeNull()
++        expect(sent).toEqual([])
++        await say("!washing on")
++        expect(pendingRound()).toBeNull()
++        expect(unratedReason(10)).toBe("Washing Machine")
++        await say("!washing on")
++        await say("!washing")
++        expect(chats.at(-1)).toContain("on (10-wide only, unrated)")
++        await say("!washing off")
++        expect(unratedReason(10)).toBeNull()
++        expect(pendingRound()).toBeNull()
++        expect(sent).toEqual([
++            { type: "set_search", washing: true },
++            { type: "set_search", washing: false },
++        ])
++        expect([config.minPPS, config.maxPPS]).toEqual([2.5, 2.5])
++    })
++})
++
+ describe("!pps", () => {
+diff --git a/tetrio/connect/commands.ts b/tetrio/connect/commands.ts
+index 4b80de9..65b356d 100644
+--- a/tetrio/connect/commands.ts
++++ b/tetrio/connect/commands.ts
+@@ -67,2 +67,3 @@ export function getStatusMessage(): string[] {
+             `leaves: ${config.leaves}`,
++            config.washing ? "washing on (rounds unrated)" : "washing off",
+             ...(isRatedSearch() ? [] : ["(rounds unrated: search off default)"]),
+@@ -79,2 +80,3 @@ export function getStatusMessage(): string[] {
+             "!rating [user] - Show your rating per mode",
++            "!washing [on|off] - Show or toggle Washing Machine (10-wide, unrated)",
+             "!sims [val] - Set MCTS simulations (owner)",
+@@ -175,2 +177,20 @@ export async function handleChatCommand(
+     switch (cmd) {
++        case "!washing": {
++            const options = args.slice(1).filter(Boolean)
++            const mode = options[0]?.toLowerCase()
++            if (options.length > 1 || (mode && mode !== "on" && mode !== "off")) {
++                await sendChat(client, "Usage: !washing [on|off]")
++                break
++            }
++            if (mode && (mode === "on") !== config.washing) {
++                const washing = mode === "on"
++                ;(adapter as any).send({ type: "set_search", washing })
++                config.washing = washing
++                armRound(null)
++            }
++            await sendChat(client, config.washing
++                ? "Washing Machine on (10-wide only, unrated)"
++                : "Washing Machine off (MCTS)")
++            break
++        }
+         case "!leave": {
+diff --git a/tetrio/connect/config.ts b/tetrio/connect/config.ts
+index 50cd33a..524223f 100644
+--- a/tetrio/connect/config.ts
++++ b/tetrio/connect/config.ts
+@@ -15,2 +15,3 @@ export const config = {
+     spectate: false,
++    washing: false,
+     sims: DEFAULT_SIMS,
+@@ -33,2 +34,3 @@ export function isRatedSearch(): boolean {
+ export function unratedReason(boardWidth: number): string | null {
++    if (config.washing) return "Washing Machine"
+     if (!isRatedSearch()) return `sims=${config.sims} leaves=${config.leaves}`
+diff --git a/tetrio/connect/smoke_offline.ts b/tetrio/connect/smoke_offline.ts
+index 18c586a..f574f31 100644
+--- a/tetrio/connect/smoke_offline.ts
++++ b/tetrio/connect/smoke_offline.ts
+@@ -27,2 +27,5 @@ type ReplayMove = {
+ const logDir = await mkdtemp(join(import.meta.dir, ".offline-triangle-"))
++process.env.RATING_LOG = join(logDir, "games.jsonl")
++const { pendingRound } = await import("./rating.ts")
++const { config: settings } = await import("./config.ts")
+ console.log(`Offline replays: ${logDir}`)
+@@ -87,2 +90,3 @@ const opponent = { name: "Offline", userid: "offline-opponent", gameid: 2, engin
+ const client = Object.assign(new EventEmitter(), {
++    room: { chat: async (_text: string) => {} },
+     user: { id: "offline-self" },
+@@ -136,4 +140,35 @@ function receiveGarbage(frame: number, iid: number, amount: number): ReplayFrame
+
+-async function round(seed: number, count: number, pressure: boolean) {
++async function toggle(washing: boolean) {
++    const [username] = JSON.parse(await readFile(join(import.meta.dir, "allowlist.json"), "utf8"))
++    await client.listeners("room.chat")[0]!({
++        content: washing ? "!washing on" : "!washing off", user: { username },
++    })
++    assert.equal(settings.washing, washing)
++    assert.equal(pendingRound(), null)
++}
++
++async function round(seed: number, count: number, pressure: boolean, switchAt?: number) {
+     const engine = newEngine(seed)
++    const startedWashing = settings.washing
++    let machines = 0
++    const drop = engine.hardDrop.bind(engine)
++    engine.hardDrop = () => {
++        const keys = received.at(-1)!
++        if (keys.length > 15) {
++            assert(settings.washing)
++            const piece = engine.falling
++            assert(piece.symbol === "l" || piece.symbol === "j")
++            const turn = piece.symbol === "l" ? "rotateCW" : "rotateCCW"
++            const lap = [turn, turn, "softDrop", turn, "softDrop", turn]
++            assert.deepEqual(keys.slice(-13, -1), [...lap, ...lap])
++            const cells = piece.absoluteBlocks
++            const y = Math.min(...cells.map(block => block[1]))
++            const x = Math.min(...cells.map(block => block[0])) + 1
++            assert.equal(cells.filter(block => block[1] === y).length, 3)
++            assert(engine.board.state[y + 1]![x])
++            assert(y === 0 || engine.board.state[y - 1]!.slice(x - 1, x + 2).some(Boolean))
++            machines++
++        }
++        return drop()
++    }
+     const locks: LockRes[] = []
+@@ -161,2 +196,3 @@ async function round(seed: number, count: number, pressure: boolean) {
+     assert(hook.tick)
++    assert.equal(pendingRound() === null, startedWashing)
+
+@@ -200,2 +236,3 @@ async function round(seed: number, count: number, pressure: boolean) {
+             assert.equal(cells(), beforeCells + 4 - 10 * lock.lines + rows)
++            if (locks.length === switchAt) await toggle(!startedWashing)
+         }
+@@ -205,2 +242,3 @@ async function round(seed: number, count: number, pressure: boolean) {
+     assert.equal(locks.length, count)
++    if (startedWashing) assert(machines > 0)
+     assert.equal(received.length - roundKeys, count)
+@@ -219,3 +257,3 @@ async function round(seed: number, count: number, pressure: boolean) {
+         observed, roundKeys, seed, locks: locks.length, lines: engine.stats.lines, queueRefills,
+-        receivedRows, tanked, cancelled, keys: [...keyCoverage].sort(), replay: files[0]!,
++        receivedRows, tanked, cancelled, machines, keys: [...keyCoverage].sort(), replay: files[0]!,
+     }
+@@ -247,3 +285,4 @@ try {
+     assert.equal(connected.length, 1)
+-    results.push(await round(20261130, 24, false))
++    results.push(await round(20261130, 24, false, 20))
++    results.push(await round(101, 64, false, 56))
+     results.push(await round(20261201, 24, true))
+diff --git a/tetrio/triangle_integration_placement.py b/tetrio/triangle_integration_placement.py
+index 84e557e..35d2293 100755
+--- a/tetrio/triangle_integration_placement.py
++++ b/tetrio/triangle_integration_placement.py
+@@ -16,2 +16,3 @@ from qtris.search.placement_mcts import PlacementMCTS
+ from qtris.search.placement_search import descriptor_key_sequence
++from qtris.search.washing_machine import WASH_MAX_KEYS, WashingMachine
+ from qtris.survival.controller import _remainder_after
+@@ -28,3 +29,3 @@ FULL_BAG = (1 << 7) - 1
+
+-def search_root(env):
++def search_root(env, max_len):
+     """Build a native root from the board, five previews, and observed packet sizes."""
+@@ -62,3 +63,3 @@ def search_root(env):
+         _max_holes=env._max_holes,
+-        _max_len=env._max_len,
++        _max_len=max_len,
+     )
+@@ -70,3 +71,6 @@ class PlacementTriangleBot(TriangleBot):
+     def __init__(self, env, mcts, return_scale, queue_size, max_len, num_row_tiers=2):
+-        super().__init__(env, None, queue_size, max_len, num_row_tiers)
++        super().__init__(env, None, queue_size, WASH_MAX_KEYS, num_row_tiers)
++        self._placement_len = max_len
++        self._washing = False
++        self._washer = WashingMachine()
+         self._mcts = mcts
+@@ -82,2 +86,5 @@ class PlacementTriangleBot(TriangleBot):
+         if msg["type"] == "set_search":
++            if "washing" in msg and msg["washing"] != self._washing:
++                self._rewind_prepared()
++                self._washing = msg["washing"]
+             if "sims" in msg:
+@@ -98,6 +105,9 @@ class PlacementTriangleBot(TriangleBot):
+         obs = env._create_observation()
+-        res = self._mcts.search([search_root(env)], self._return_scale, 0.0)[0]
++        if self._washing and not env._four_wide:
++            return obs, self._washer.triangle_keys(obs)
++        root = search_root(env, self._placement_len)
++        res = self._mcts.search([root], self._return_scale, 0.0)[0]
+         if res["dead"]:
+             return obs, self._forced_drop.copy()
+-        return obs, descriptor_key_sequence(env, res["descriptor"], self._max_len)
++        return obs, descriptor_key_sequence(env, res["descriptor"], self._placement_len)
+
+@@ -112,3 +122,3 @@ def main(checkpoint=SELECTED_CHECKPOINT):
+         env = make_bot_env(
+-            model_config.queue_size, model_config.max_len, model_config.num_row_tiers
++            model_config.queue_size, WASH_MAX_KEYS, model_config.num_row_tiers
+         )
