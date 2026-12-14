@@ -148,7 +148,7 @@ def observe(mask, draws):
     return mask
 
 
-def play_game(args, seed, rollout, rng, propose):
+def play_game(args, seed, rollout, rng, propose, retro=None):
     raw = piece_stream(rng, seed, args.steps + 8)
     board = np.zeros(40, dtype=np.uint16)
     remainder = observe(0, raw[:6])
@@ -157,6 +157,8 @@ def play_game(args, seed, rollout, rng, propose):
     counts, timings, bot_timings, trajectory = Counter(), [], [], []
     planner = None
     if getattr(args, "paid_combo", False):
+        if retro is not None:
+            raise ValueError("Select one setup override per game")
         from paid_combo_plan import PaidComboOverride
 
         planner = PaidComboOverride(
@@ -189,6 +191,7 @@ def play_game(args, seed, rollout, rng, propose):
         index, reason, order, rank, skipped = select(
             batch, pieces, bank, reply["moves"], args.pose_only
         )
+        proposal_elapsed = (perf_counter() - started) * 1000
         override = None
         if planner is not None:
             baseline = index
@@ -208,6 +211,22 @@ def play_game(args, seed, rollout, rng, propose):
                 planner.counts["committed_locks"] += 1
                 planner.counts["changed_choices"] += index != baseline
                 reason = override
+        if retro is not None:
+            book_choice = retro.select(
+                batch,
+                board,
+                pieces,
+                bank,
+                combo,
+                remainder,
+                index,
+                lock,
+                args.steps - lock,
+                started,
+            )
+            if book_choice is not None:
+                index, reason = book_choice, "retro_book"
+        keys = batch.keys[index].tobytes()
         elapsed = (perf_counter() - started) * 1000
         timings.append(elapsed)
         bot_timings.append(reply["ms"])
@@ -225,7 +244,7 @@ def play_game(args, seed, rollout, rng, propose):
         if "reason" in reuse:
             counts[f"bot_reuse:{reuse['reason']}"] += 1
         counts.update(skipped)
-        move, keys = batch.moves[index], batch.keys[index]
+        move = batch.moves[index]
         after_bank, after_combo, rows, attack, died = map(int, batch.effects[index])
         after = batch.boards[index]
         label, uplift, difficult = classify_productive(
@@ -260,13 +279,16 @@ def play_game(args, seed, rollout, rng, propose):
             trajectory.append(
                 {
                     "move": move.tolist(),
-                    "keys": keys.tolist(),
+                    "keys": list(keys),
                     "effect": batch.effects[index].tolist(),
                     "board": after.tolist(),
                     "pieces_before": pieces.tolist(),
                     "pieces_after": after_pieces.tolist(),
                     "draw_advance": advance,
                     "bot_rank": rank,
+                    "decision_ms": elapsed,
+                    "proposal_and_gate_ms": proposal_elapsed,
+                    "bot_ms": reply["ms"],
                     "reason": reason,
                     "bot_status": reply["status"],
                     "bot_reason": reply["reason"],
@@ -306,6 +328,8 @@ def play_game(args, seed, rollout, rng, propose):
     if planner is not None:
         planner.counts["pending_at_end"] += bool(planner.remaining)
         result["paid_combo"] = dict(planner.counts)
+    if retro is not None:
+        result["retro_book"] = retro.report()
     return result
 
 
@@ -389,10 +413,13 @@ def main():
                 "Invalid paid combo width, APP floor, game limit or time budget"
             )
     rollout, rng = native_modules()
+    save_candidate = args.engine == "sold"
+    play_options = argparse.Namespace(**vars(args))
+    play_options.trajectory = args.trajectory or save_candidate
     with engine_process(args) as (propose, profile):
         engine = rollout(max_holes=50)
         games = [
-            play_game(args, seed, engine, rng, propose)
+            play_game(play_options, seed, engine, rng, propose)
             for seed in range(args.seed, args.seed + args.count)
         ]
     identity = (
@@ -407,12 +434,16 @@ def main():
             "bridge_sha256": sha256(args.fusion.read_bytes()).hexdigest(),
         }
     )
+    summaries = [
+        {name: value for name, value in game.items() if name != "trajectory"}
+        for game in games
+    ]
     report = {
         **identity,
         "profile": profile,
         "pose_only": args.pose_only,
         "verified_matched_env": args.verify,
-        "games": games,
+        "games": games if args.trajectory else summaries,
     }
     if args.paid_combo:
         aggregate = Counter()
@@ -427,12 +458,16 @@ def main():
             "counts": dict(aggregate),
         }
     args.output.write_text(json.dumps(report, indent=2) + "\n")
-    if args.trajectory:
-        games = [
-            {name: value for name, value in g.items() if name != "trajectory"}
-            for g in games
-        ]
-    print(json.dumps(games))
+    if save_candidate:
+        from qtris.demo.replay_archive import archive_evaluation
+
+        archive_evaluation(
+            games,
+            title=f"Sold Slear · {args.selections} selections",
+            cap=args.steps,
+            source=args.output,
+        )
+    print(json.dumps(summaries))
 
 
 if __name__ == "__main__":

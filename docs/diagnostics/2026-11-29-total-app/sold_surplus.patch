@@ -1,0 +1,34 @@
+--- a/bot/cold-clear-2-s2/src/bot/freestyle.rs
++++ b/bot/cold-clear-2-s2/src/bot/freestyle.rs
+@@ -692,6 +692,31 @@
+         }
+     }
+ 
++    static SURPLUS_WEIGHT: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
++    let weight = *SURPLUS_WEIGHT.get_or_init(|| {
++        std::env::var("QTRIS_SOLD_SURPLUS").ok()
++            .map(|s| s.parse::<f32>().expect("invalid surplus weight")).unwrap_or(0.0)
++    });
++    if weight != 0.0 && info.lines_cleared > 0 {
++        let lines = info.lines_cleared as i32;
++        let is_t = info.placement.location.piece == Piece::T;
++        let difficult = info.perfect_clear || lines == 4 || info.placement.spin != Spin::None;
++        let surplus = if difficult {
++            let base = if info.perfect_clear { 5 }
++                else if is_t && matches!(info.placement.spin, Spin::Full) { 2 * lines }
++                else { [0, 0, 1, 2, 4][lines as usize] };
++            let attack = base + i32::from(info.back_to_back);
++            let multiplier_index = info.combo.saturating_sub(2) as i32;
++            let generated = if attack > 0 {
++                attack * (4 + multiplier_index) / 4
++            } else {
++                (1.0 + 1.25 * f64::from(multiplier_index)).ln().floor() as i32
++            };
++            generated + 1 - 2 * lines
++        } else { -2 * lines - 4 };
++        reward += weight * surplus as f32;
++    }
++
+     // Inspect the real post-lock/post-clear board before the cutout preview
+     // below mutates only this evaluator's local state copy.
+     if enable_spawn_occupancy_eval {

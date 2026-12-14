@@ -1,0 +1,124 @@
+--- a/bot/cold-clear-2-s2/src/main.rs
++++ b/bot/cold-clear-2-s2/src/main.rs
+@@ -124,6 +124,7 @@
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ fn main() {
++    cold_clear_2_s2::pc_leaf::initialize();
+     native::run();
+ }
+ 
+--- a/bot/cold-clear-2-s2/src/lib.rs
++++ b/bot/cold-clear-2-s2/src/lib.rs
+@@ -15,6 +15,7 @@
+ use crate::tbp::{BotMessage, FrontendMessage};
+ 
+ mod bot;
++pub mod pc_leaf;
+ mod dag;
+ mod generated_direct_180_kicks;
+ mod tbp;
+--- a/bot/cold-clear-2-s2/src/bot/freestyle.rs
++++ b/bot/cold-clear-2-s2/src/bot/freestyle.rs
+@@ -717,6 +717,8 @@
+         reward += weight * surplus as f32;
+     }
+ 
++    eval += crate::pc_leaf::value(&real_board);
++
+     // Inspect the real post-lock/post-clear board before the cutout preview
+     // below mutates only this evaluator's local state copy.
+     if enable_spawn_occupancy_eval {
+--- /dev/null
++++ b/bot/cold-clear-2-s2/src/pc_leaf.rs
+@@ -0,0 +1,90 @@
++use crate::data::Board;
++use std::sync::OnceLock;
++
++struct Table {
++    data: Vec<u8>,
++    offsets: Vec<u32>,
++    weight: f32,
++}
++
++static TABLE: OnceLock<Option<Table>> = OnceLock::new();
++const COLUMN_BITS: [u64; 16] = {
++    let mut table = [0; 16];
++    let mut i = 0;
++    while i < 16 {
++        table[i] = ((i & 1) | ((i & 2) << 9) | ((i & 4) << 18) | ((i & 8) << 27)) as u64;
++        i += 1;
++    }
++    table
++};
++
++fn key(row: &[u8]) -> u64 {
++    u64::from_le_bytes(row[..8].try_into().unwrap())
++}
++
++pub fn initialize() {
++    TABLE.get_or_init(|| {
++        let path = std::env::var_os("QTRIS_SOLD_PC_TABLE")?;
++        let weight: f32 = std::env::var("QTRIS_SOLD_PC_LEAF_WEIGHT")
++            .unwrap()
++            .parse()
++            .unwrap();
++        assert!(weight.is_finite());
++        let data = std::fs::read(path).expect("PC geometry table could not be opened");
++        assert!(!data.is_empty() && data.len() % 12 == 0);
++        let mut offsets = vec![0; (1 << 16) + 1];
++        for row in data.chunks_exact(12) {
++            let bucket = (key(row) >> 24) as usize;
++            offsets[bucket + 1] += 1;
++        }
++        for i in 1..offsets.len() {
++            offsets[i] += offsets[i - 1];
++        }
++        Some(Table {
++            data,
++            offsets,
++            weight,
++        })
++    });
++}
++
++pub fn value(board: &Board) -> f32 {
++    let Some(Some(table)) = TABLE.get() else {
++        return 0.0;
++    };
++    let mut packed = 0;
++    for (x, &column) in board.cols.iter().enumerate() {
++        if column > 15 {
++            return 0.0;
++        }
++        packed |= COLUMN_BITS[column as usize] << x;
++    }
++    if packed == 0 {
++        return 0.0;
++    }
++    let bucket = (packed >> 24) as usize;
++    let mut low = table.offsets[bucket] as usize;
++    let mut high = table.offsets[bucket + 1] as usize;
++    while low < high {
++        let mid = (low + high) / 2;
++        let row = &table.data[mid * 12..(mid + 1) * 12];
++        match key(row).cmp(&packed) {
++            std::cmp::Ordering::Less => low = mid + 1,
++            std::cmp::Ordering::Greater => high = mid,
++            std::cmp::Ordering::Equal => {
++                let depth = i32::from(row[8]);
++                let rows = (packed.count_ones() as i32 + depth * 4) / 10;
++                let margin = (i32::from(row[9]) - 2 * rows).clamp(0, 7) as f32;
++                let realization = match depth {
++                    1 => 0.9,
++                    2 => 0.6,
++                    3 if row[11] >= 4 => 0.42,
++                    3 => 0.25,
++                    _ => unreachable!(),
++                };
++                return table.weight * margin * realization;
++            }
++        }
++    }
++    0.0
++}

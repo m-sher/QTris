@@ -1,0 +1,177 @@
+--- retro_bellman_native_v2.cpp
++++ retro_bellman_native_v2.cpp
+@@ -32,6 +32,40 @@
+ 
+ constexpr auto QueueCounts = queue_counts();
+ 
++struct SupplyRanks {
++    std::array<std::vector<uint64_t>, 8> counts;
++    std::vector<uint16_t> by_queue;
++
++    SupplyRanks() : by_queue(1u << 21) {
++        counts[0].push_back(0);
++        for (int n = 1; n <= 7; ++n) {
++            auto& out = counts[n];
++            for (auto prev : counts[n - 1])
++                for (int piece = 1; piece <= 7; ++piece) out.push_back(prev + unit(piece));
++            std::sort(out.begin(), out.end());
++            out.erase(std::unique(out.begin(), out.end()), out.end());
++        }
++        for (unsigned q = 0; q < (1u << 18); ++q) {
++            int n = 0;
++            for (unsigned t = q; t; t >>= 3) n += bool(t & 7);
++            uint64_t known = QueueCounts[q & 511] + QueueCounts[q >> 9];
++            by_queue[q * 8] = index(n, known);
++            for (unsigned h = 1; h <= 7; ++h)
++                by_queue[q * 8 + h] = index(n + 1, known + unit(h));
++        }
++    }
++
++    uint16_t index(int n, uint64_t supply) const {
++        const auto& keys = counts[n];
++        return std::lower_bound(keys.begin(), keys.end(), supply) - keys.begin();
++    }
++};
++
++const SupplyRanks& supply_ranks() {
++    static const SupplyRanks ranks;
++    return ranks;
++}
++
+ struct Result {
+     int completed = 0;
+     int profitable = 0;
+@@ -106,11 +140,10 @@
+           profile_offsets_(profile_offsets), profiles_(profiles),
+           table_(size_t{1} << log_slots), sets_(table_.size() / Ways),
+           inventory_cache_(size_t{1} << std::min(log_slots, 20)),
+-          exact_offsets_(nodes + 1), clears_(nodes, false) {
++          clears_(nodes, false), ranks_(supply_ranks()), bit_offsets_(nodes) {
+         for (int node = 0; node < nodes; ++node) {
+-            if (Locks - depths_[node] <= Preview && depths_[node] < Locks)
+-                add_exact_supersets(node);
+-            exact_offsets_[node + 1] = exact_profiles_.size();
++            int left = Locks - depths_[node];
++            if (left > 0 && left <= Preview) add_exact_supersets(node, left);
+             for (int edge = offsets_[14 * node]; edge < offsets_[14 * (node + 1)]; ++edge) {
+                 if (edges_[4 * edge + 1]) {
+                     clears_[node] = true;
+@@ -164,10 +197,12 @@
+     void cache_stats(int64_t* out) const {
+         out[0] = inv_hits_;
+         out[1] = inv_checks_;
+-        out[2] = exact_profiles_.size();
++        out[2] = exact_supplies_;
+         out[3] = inventory_cache_.capacity() * sizeof(uint64_t) +
+-                 exact_profiles_.capacity() * sizeof(uint64_t) +
+-                 exact_offsets_.capacity() * sizeof(size_t) + clears_.capacity() / 8;
++                 exact_bits_.capacity() * sizeof(uint64_t) +
++                 bit_offsets_.capacity() * sizeof(size_t) + clears_.capacity() / 8 +
++                 ranks_.by_queue.capacity() * sizeof(uint16_t);
++        for (const auto& keys : ranks_.counts) out[3] += keys.capacity() * sizeof(uint64_t);
+     }
+ 
+ private:
+@@ -181,31 +216,33 @@
+     size_t sets_;
+     uint32_t age_ = 0;
+     std::vector<uint64_t> inventory_cache_;
+-    std::vector<size_t> exact_offsets_;
+-    std::vector<uint64_t> exact_profiles_;
+     std::vector<bool> clears_;
++    const SupplyRanks& ranks_;
++    size_t exact_supplies_ = 0;
++    std::vector<size_t> bit_offsets_;
++    std::vector<uint64_t> exact_bits_;
+     int inv_hits_ = 0, inv_checks_ = 0;
+ 
+     Slot* slots(uint64_t key) {
+         return table_.data() + (hash(key) & (sets_ - 1)) * Ways;
+     }
+ 
+-    void add_exact_supersets(int node) {
++    void add_exact_supersets(int node, int left) {
++        const size_t start = exact_bits_.size();
++        bit_offsets_[node] = start;
++        exact_bits_.resize(start + (ranks_.counts[left + 1].size() + 63) / 64);
+         for (int i = profile_offsets_[node]; i < profile_offsets_[node + 1]; ++i) {
+-            for (int piece = 1; piece <= 7; ++piece)
+-                exact_profiles_.push_back(profiles_[i] + unit(piece));
++            for (int piece = 1; piece <= 7; ++piece) {
++                uint16_t rank = ranks_.index(left + 1, profiles_[i] + unit(piece));
++                uint64_t& word = exact_bits_[start + rank / 64];
++                word |= uint64_t{1} << (rank % 64);
++            }
+         }
+-        auto first = exact_profiles_.begin() + exact_offsets_[node];
+-        std::sort(first, exact_profiles_.end());
+-        exact_profiles_.erase(std::unique(first, exact_profiles_.end()), exact_profiles_.end());
++        for (size_t i = start; i < exact_bits_.size(); ++i)
++            exact_supplies_ += __builtin_popcountll(exact_bits_[i]);
+     }
+ 
+-    bool verify_inventory(int node, uint64_t known, bool exact) const {
+-        if (exact) {
+-            auto first = exact_profiles_.begin() + exact_offsets_[node];
+-            auto last = exact_profiles_.begin() + exact_offsets_[node + 1];
+-            return std::binary_search(first, last, known);
+-        }
++    bool verify_partial_inventory(int node, uint64_t known) const {
+         const uint64_t* first = profiles_ + profile_offsets_[node];
+         const uint64_t* last = profiles_ + profile_offsets_[node + 1];
+         for (; first != last; ++first) {
+@@ -220,16 +257,21 @@
+     }
+ 
+     bool inventory(int node, uint32_t queue, int hold, bool exact, Budget& budget) {
++        if (exact) {
++            ++budget.inv_cache_hits;
++            uint16_t rank = ranks_.by_queue[queue * 8 + hold];
++            return (exact_bits_[bit_offsets_[node] + rank / 64] >> (rank % 64)) & 1;
++        }
+         uint64_t known = QueueCounts[queue & 511] + QueueCounts[(queue >> 9) & 511];
+         if (hold) known += unit(hold);
+-        uint64_t key = known | (uint64_t(node) << 35) | (uint64_t(exact) << 57);
++        uint64_t key = known | (uint64_t(node) << 35);
+         auto& entry = inventory_cache_[hash(key) & (inventory_cache_.size() - 1)];
+         if ((entry & ~InventoryHit) == key) {
+             ++budget.inv_cache_hits;
+             return entry & InventoryHit;
+         }
+         ++budget.inv_checks;
+-        bool possible = verify_inventory(node, known, exact);
++        bool possible = verify_partial_inventory(node, known);
+         entry = key | (possible ? InventoryHit : 0);
+         return possible;
+     }
+@@ -314,10 +356,29 @@
+             if (offsets_[branch] == offsets_[branch + 1]) continue;
+             int after_hold = swap ? active : hold;
+             int consumed = 1 + (swap && !hold);
++            uint32_t tail = queue >> (3 * consumed);
++            if (exact) {
++                for (int edge = offsets_[branch]; edge < offsets_[branch + 1]; ++edge) {
++                    ++budget.actions;
++                    const int32_t* link = edges_ + 4 * edge;
++                    bool clear = link[1] != 0;
++                    int after_bank = bank + clear;
++                    int gain = clear ? placement_gain(link[2], bank, after_bank, combo) : 0;
++                    Result candidate = solve(link[0], tail, 0, after_hold,
++                                             std::min(after_bank, 4), clear ? combo + 1 : -1,
++                                             -gain, budget);
++                    if (!candidate.completed) continue;
++                    candidate.credit += gain;
++                    candidate.attempted_credit += gain;
++                    ++candidate.attempted_locks;
++                    candidate.edge = edge;
++                    if (better(candidate, best)) best = candidate;
++                }
++                continue;
++            }
+             int known_tail = length - consumed;
+             int child_needed = remaining_pieces(left - 1, after_hold);
+             int reveals = std::min(consumed, std::max(0, child_needed - known_tail));
+-            uint32_t tail = queue >> (3 * consumed);
+             std::array<Reveal, 42> cases;
+             int case_count = reveal_cases(tail, mask, known_tail, child_needed, reveals, cases);
+             int total_mass = exact ? 1 : suffixes(mask, needed - Preview);

@@ -18,11 +18,6 @@ const {
   F14_COMPAT_RULESET_ID,
 } = await import(source("s2-f14-compat-browser.mjs"));
 
-const session = await createCc2WasmSession({
-  wasmBytes: await readFile(wasm),
-  selectionLimit: selections,
-  searchSeed: CHAMPION_PROFILE_ARGS.seed ?? "5994928009864282113",
-});
 const overrides = JSON.parse(process.env.QTRIS_SOLD_WEIGHTS ?? "{}");
 const base = createF14LeafConversionGatedProfile({
   ...CHAMPION_PROFILE_ARGS,
@@ -32,6 +27,14 @@ const base = createF14LeafConversionGatedProfile({
 const profile = milliseconds
   ? { ...base, budget: { ...base.budget, mode: "time", maxMillis: milliseconds } }
   : base;
+const binary = process.env.QTRIS_SOLD_NATIVE;
+const session = binary
+  ? await (await import("./sold_native_session.mjs")).createNativeSession(binary, profile)
+  : await createCc2WasmSession({
+    wasmBytes: await readFile(wasm),
+    selectionLimit: selections,
+    searchSeed: CHAMPION_PROFILE_ARGS.seed ?? "5994928009864282113",
+  });
 
 function requestFor({ board, active, hold, preview, bank, combo, remaining, lock }, id) {
   if (board.length !== 40 || preview.length !== 5) {

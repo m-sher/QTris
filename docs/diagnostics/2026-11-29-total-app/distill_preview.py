@@ -389,10 +389,12 @@ def load_training(paths):
     return merged, audits
 
 
-def fit_network(tf, network, data, train, args, rng):
-    variables = (
-        network.score_trunk.trainable_variables + network.score_top.trainable_variables
-    )
+def fit_network(
+    tf, network, data, train, args, rng, *, score_top_only=False, risk_audit=None
+):
+    variables = list(network.score_top.trainable_variables)
+    if not score_top_only:
+        variables = network.score_trunk.trainable_variables + variables
     optimizer = tf.keras.optimizers.Adam(args.learning_rate)
 
     @tf.function(reduce_retracing=True)
@@ -438,8 +440,24 @@ def fit_network(tf, network, data, train, args, rng):
 
     original = current_logits()
 
+    def original_hazards():
+        return np.concatenate(
+            [
+                network.risk_top(
+                    network.score_trunk(decoded[part], training=False)
+                ).numpy()
+                for part in batches(rows, args.batch_size)
+            ]
+        )
+
+    targets = (
+        original_hazards()
+        if risk_audit is not None
+        else np.zeros((len(rows), 0), np.float32)
+    )
+
     @tf.function(reduce_retracing=True)
-    def update(features, class_ids, anchor, teacher, ranked):
+    def update(features, class_ids, anchor, teacher, ranked, hazard_target):
         with tf.GradientTape() as tape:
             logits = scores(features, class_ids)
             desired = tf.nn.softmax(tf.where(ranked, teacher / args.temperature, -1e9))
@@ -451,6 +469,14 @@ def fit_network(tf, network, data, train, args, rng):
                 tf.reduce_sum(tf.exp(prior) * (prior - current), axis=1)
             )
             loss = rank_loss + args.kl_weight * kl
+            if risk_audit is not None:
+                hazards = network.risk_top(
+                    network.score_trunk(features, training=False)
+                )
+                error = tf.reduce_mean(tf.square(hazards - hazard_target), axis=-1)
+                loss += args.hazard_weight * tf.reduce_mean(
+                    tf.boolean_mask(error, class_ids >= 0)
+                )
         optimizer.apply_gradients(zip(tape.gradient(loss, variables), variables))
 
     for _ in range(args.epochs):
@@ -461,7 +487,23 @@ def fit_network(tf, network, data, train, args, rng):
                 original[part],
                 data["scores"][part],
                 data["ranked"][part],
+                targets[part],
             )
+    if risk_audit is not None:
+
+        def risk24(hazards):
+            return -np.expm1(-np.logaddexp(0, hazards).sum(axis=-1))
+
+        valid = (data["split"] == risk_audit.pop("validation_split"))[:, None] & (
+            ids >= 0
+        )
+        old, new = risk24(targets)[valid], risk24(original_hazards())[valid]
+        risk_audit.update(
+            validation_slots=len(old),
+            mean_absolute_change=float(np.abs(old - new).mean()),
+            max_absolute_change=float(np.abs(old - new).max()),
+            gate_crossings=int(np.count_nonzero((old <= 0.1) != (new <= 0.1))),
+        )
     return original, current_logits(), int(optimizer.iterations.numpy())
 
 
