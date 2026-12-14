@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 
 import pygame
 
@@ -181,7 +182,71 @@ def timeline_markers(frames):
     return result
 
 
-class Gallery(ReplayView):
+class BoardReplay(ReplayView):
+    def piece(self, surface, x, y, kind):
+        area = pygame.Rect(x, y, 90, 73)
+        pygame.draw.rect(surface, BLACK, area, border_radius=8)
+        if not kind:
+            self.text(surface, "Empty", x + 22, y + 26, 20, MUTED)
+            return
+        mask = PIECE_DISPLAY[kind]
+        shape = [(row, col) for row in range(4) for col in range(5) if mask[row, col]]
+        left = min(col for _, col in shape)
+        right = max(col for _, col in shape)
+        top = min(row for row, _ in shape)
+        bottom = max(row for row, _ in shape)
+        ox, oy = (
+            x + (90 - 12 * (right - left + 1)) // 2,
+            y + (56 - 12 * (bottom - top + 1)) // 2,
+        )
+        for row, col in shape:
+            rect = pygame.Rect(ox + (col - left) * 12, oy + (row - top) * 12, 11, 11)
+            draw_cell(surface, rect, kind)
+        self.text(surface, NAMES[kind], x + 41, y + 52, 20, MUTED)
+
+    def draw_board(self, surface, frame):
+        outer = pygame.Rect(28, 149, 547, 552)
+        pygame.draw.rect(surface, PANEL, outer, border_radius=13)
+        board = pygame.Rect(168, 161, 220, 528)
+        pygame.draw.rect(surface, BLACK, board)
+        for row, cells in enumerate(frame["rows"]):
+            for col, cell in enumerate(cells):
+                rect = pygame.Rect(
+                    board.x + col * 22 + 1, board.y + row * 22 + 1, 20, 20
+                )
+                draw_cell(surface, rect, int(cell))
+        pygame.draw.rect(surface, BORDER, board, 1)
+        pygame.draw.line(
+            surface, BORDER, (board.x, board.y + 88), (board.right - 1, board.y + 88)
+        )
+        active, hold, *preview = frame["pieces"]
+        self.text(surface, "Hold", 51, 178, 24, MUTED)
+        self.piece(surface, 51, 202, hold)
+        self.text(surface, "Active", 51, 311, 24, MUTED)
+        self.piece(surface, 51, 335, active)
+        self.text(surface, "Next five", 429, 178, 24, MUTED)
+        for i, kind in enumerate(preview):
+            self.piece(surface, 429, 202 + i * 86, kind)
+
+    def right_text(self, surface, label, right, y, size=24, color=TEXT):
+        self.text(
+            surface, label, right - self.fonts[size].size(label)[0], y, size, color
+        )
+
+    def wrap(self, labels, width, size):
+        font = self.fonts[size]
+        lines, line = [], ""
+        for word in labels:
+            candidate = f"{line}  ·  {word}" if line else word
+            if line and font.size(candidate)[0] > width:
+                lines.append(line)
+                line = word
+            else:
+                line = candidate
+        return [*lines, line]
+
+
+class Gallery(BoardReplay):
     def __init__(self, catalog, errors=()):
         length = len(catalog[0]["frames"]) if catalog else 0
         super().__init__(Playback(length, (2, 4, 8, 16, 32, 64), 2))
@@ -349,52 +414,6 @@ class Gallery(ReplayView):
             if not self.scroll <= self.cursor < self.scroll + MENU_ROWS:
                 self.cursor = self.scroll
 
-    def piece(self, surface, x, y, kind):
-        area = pygame.Rect(x, y, 90, 73)
-        pygame.draw.rect(surface, BLACK, area, border_radius=8)
-        if not kind:
-            self.text(surface, "Empty", x + 22, y + 26, 20, MUTED)
-            return
-        mask = PIECE_DISPLAY[kind]
-        shape = [(row, col) for row in range(4) for col in range(5) if mask[row, col]]
-        left = min(col for _, col in shape)
-        right = max(col for _, col in shape)
-        top = min(row for row, _ in shape)
-        bottom = max(row for row, _ in shape)
-        ox, oy = (
-            x + (90 - 12 * (right - left + 1)) // 2,
-            y + (56 - 12 * (bottom - top + 1)) // 2,
-        )
-        for row, col in shape:
-            rect = pygame.Rect(ox + (col - left) * 12, oy + (row - top) * 12, 11, 11)
-            draw_cell(surface, rect, kind)
-        self.text(surface, NAMES[kind], x + 41, y + 52, 20, MUTED)
-
-    def draw_board(self, surface):
-        frame = self.frame
-        outer = pygame.Rect(28, 149, 547, 552)
-        pygame.draw.rect(surface, PANEL, outer, border_radius=13)
-        board = pygame.Rect(168, 161, 220, 528)
-        pygame.draw.rect(surface, BLACK, board)
-        for row, cells in enumerate(frame["rows"]):
-            for col, cell in enumerate(cells):
-                rect = pygame.Rect(
-                    board.x + col * 22 + 1, board.y + row * 22 + 1, 20, 20
-                )
-                draw_cell(surface, rect, int(cell))
-        pygame.draw.rect(surface, BORDER, board, 1)
-        pygame.draw.line(
-            surface, BORDER, (board.x, board.y + 88), (board.right - 1, board.y + 88)
-        )
-        active, hold, *preview = frame["pieces"]
-        self.text(surface, "Hold", 51, 178, 24, MUTED)
-        self.piece(surface, 51, 202, hold)
-        self.text(surface, "Active", 51, 311, 24, MUTED)
-        self.piece(surface, 51, 335, active)
-        self.text(surface, "Next five", 429, 178, 24, MUTED)
-        for i, kind in enumerate(preview):
-            self.piece(surface, 429, 202 + i * 86, kind)
-
     def draw_score(self, surface):
         player, frame = self.player, self.frame
         pygame.draw.rect(surface, PANEL, (590, 149, 422, 552), border_radius=13)
@@ -467,11 +486,6 @@ class Gallery(ReplayView):
             self.text(surface, label, x + 13, 673, 18, MUTED)
             x += self.fonts[18].size(label)[0] + 31
 
-    def right_text(self, surface, label, right, y, size=24, color=TEXT):
-        self.text(
-            surface, label, right - self.fonts[size].size(label)[0], y, size, color
-        )
-
     def draw_attack_rates(self, surface):
         player, replay = self.player, self.replay
         cohort_locks = (replay.get("cohort_totals") or {}).get("locks")
@@ -507,18 +521,6 @@ class Gallery(ReplayView):
         else:
             note = "Cohort result unavailable"
         self.text(surface, note, 621, 329, 20, MUTED)
-
-    def wrap(self, labels, width, size):
-        font = self.fonts[size]
-        lines, line = [], ""
-        for word in labels:
-            candidate = f"{line}  ·  {word}" if line else word
-            if line and font.size(candidate)[0] > width:
-                lines.append(line)
-                line = word
-            else:
-                line = candidate
-        return [*lines, line]
 
     def draw_menu(self, surface, point):
         area = self.menu_rect
@@ -645,7 +647,7 @@ class Gallery(ReplayView):
             MUTED,
         )
         self.right_text(surface, "Tab  Library", 992, 94, 20, MUTED)
-        self.draw_board(surface)
+        self.draw_board(surface, self.frame)
         self.draw_score(surface)
         self.draw_controls(
             surface,
@@ -656,6 +658,82 @@ class Gallery(ReplayView):
         )
 
 
-def main():
+class RawReplay(BoardReplay):
+    def __init__(self, filename, mode, frames):
+        super().__init__(Playback(len(frames), (1, 2, 4, 8, 16, 32), 3))
+        self.filename = filename
+        self.mode = mode
+        self.frames = frames
+
+    def draw(self, surface, point):
+        frame = self.frames[self.player.index]
+        surface.fill(BACKGROUND)
+        self.text(surface, "TETR.IO recording", 28, 20, 39)
+        self.right_text(surface, "Local file  ·  Read only", 1012, 32, 22, ACCENT)
+        pygame.draw.rect(surface, CONTROL, SELECTOR, border_radius=10)
+        self.text(surface, self.filename, 42, 82, 29, width=940)
+        self.text(
+            surface,
+            "Pre-move snapshot  ·  Board occupancy only  ·  Includes discarded frames",
+            42,
+            109,
+            20,
+            MUTED,
+        )
+        self.draw_board(surface, frame)
+        pygame.draw.rect(surface, PANEL, (590, 149, 422, 552), border_radius=13)
+        self.text(surface, "Recorded state", 610, 170, 29)
+        used = frame.get("used")
+        status = "Unconfirmed" if "used" in frame else "Not recorded"
+        if used is not None:
+            status = "Used" if used else "Discarded"
+        rows = (
+            ("Mode", self.mode or "Not recorded"),
+            ("Game", count_text(frame.get("game"))),
+            ("Round", count_text(frame.get("round"))),
+            ("Action", status),
+            ("B2B bank", count_text(frame["bank"])),
+            ("Combo", count_text(frame["combo"])),
+            ("Pending garbage", count_text(frame["pending"])),
+        )
+        for i, (name, value) in enumerate(rows):
+            y = 209 + i * 29
+            self.text(surface, name, 610, y, 22, MUTED)
+            color = WARNING if name == "Action" and used is False else TEXT
+            x = max(785, 990 - self.fonts[22].size(value)[0])
+            self.text(surface, value, x, y, 22, color, width=205)
+        pygame.draw.line(surface, BORDER, (610, 416), (990, 416))
+        self.inputs(surface, "Key codes", frame.get("key_sequence"), 433, 3)
+        self.inputs(surface, "Converted inputs", frame.get("converted_keys"), 538, 6)
+        self.draw_controls(
+            surface,
+            point,
+            f"Frame {self.player.index + 1:,} / {self.player.length:,}",
+            unit="fps",
+        )
+
+    def inputs(self, surface, title, values, y, limit):
+        self.text(surface, title, 610, y, 24, ACCENT)
+        if not values:
+            label = "Not recorded" if values is None else "Empty"
+            self.text(surface, label, 610, y + 28, 22, MUTED)
+            return
+        lines = self.wrap(map(str, values), 380, 20)
+        if len(lines) > limit:
+            lines[limit - 1] = "…"
+        for i, line in enumerate(lines[:limit]):
+            self.text(surface, line, 610, y + 28 + i * 20, 20, width=380)
+
+
+def main(path: Path | None = None):
+    if path is not None:
+        from qtris.demo.raw_replay import load_raw_replay
+
+        try:
+            mode, frames = load_raw_replay(path)
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"Cannot open replay {path}: {exc}") from exc
+        run_player(lambda: RawReplay(path.name, mode, frames), "QTris recording")
+        return
     catalog, errors = load_gallery_catalog()
     run_player(lambda: Gallery(catalog, errors), "QTris replay gallery")
