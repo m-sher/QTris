@@ -246,7 +246,9 @@ def train(args):
     return dict(bundle=str(output), **data)
 
 
-def run_episode(controller, env, locks, *, record_review_details=False):
+def run_episode(
+    controller, env, locks, *, record_review_details=False, replay_steps=None
+):
     observation = env.public()
     controller.reset()
     productive = breaks = entered = combo_uplift = setups = 0
@@ -274,6 +276,24 @@ def run_episode(controller, env, locks, *, record_review_details=False):
             stop_reason = "deadline" if elapsed > 100 else "no_keys"
             break
         result = env.play(action)
+        if replay_steps is not None:
+            replay_steps.append(
+                dict(
+                    keys=action.tolist(),
+                    pieces_before=observation["pieces"].tolist(),
+                    pieces_after=result.observation["pieces"].tolist(),
+                    board=((env._board != 0) * (1 << np.arange(10)))
+                    .sum(axis=1)
+                    .tolist(),
+                    effect=[
+                        result.bank,
+                        int(result.observation["b2b_combo_garbage"][1]),
+                        result.lines,
+                        result.attack,
+                        int(result.died),
+                    ],
+                )
+            )
         if Keys.HOLD in action:
             hold_uses += 1
             hold_swaps += int(observation["pieces"][1] != 0)
@@ -384,15 +404,40 @@ def evaluate(args):
         ready_ms = (perf_counter() - start) * 1000
         episodes = []
         timings = []
+        archive_games = []
         for seed in episode_seeds:
             game = MatchedEnv(seed, law, args.steps)
-            row = run_episode(policy, game, args.steps)
+            trace = [] if law.chance == 0 and not law.traces else None
+            row = run_episode(policy, game, args.steps, replay_steps=trace)
+            if trace is not None:
+                archive_games.append(
+                    dict(
+                        seed=seed,
+                        trajectory=trace,
+                        locks=row["locks"],
+                        died=row["own_death"],
+                        counts=dict(
+                            attack=row["realized_attack"], breaks=row["breaks"]
+                        ),
+                        payable=row["cashable_terminal_surge_potential"],
+                    )
+                )
             measured = row.pop("timings")
             row["misses"] = sum(x > 100 for x in measured)
             row["seed"] = seed
             row["trace_source"] = game.trace_source
             timings.extend(measured)
             episodes.append(row)
+    if archive_games:
+        from qtris.demo.replay_archive import archive_evaluation
+
+        archive_evaluation(
+            archive_games,
+            title=f"{getattr(args, 'controller', 'Survival-first')} · {Path(args.checkpoint).name}",
+            cap=args.steps,
+            source=str(args.checkpoint),
+            category="attention" if legacy and not geometry_residual else "public",
+        )
     evaluated_seeds = set(episode_seeds)
     evaluated_sources = {row["trace_source"] for row in episodes if row["trace_source"]}
     result = dict(
