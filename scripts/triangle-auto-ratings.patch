@@ -1,0 +1,577 @@
+diff --git a/tetrio/connect/commands.test.ts b/tetrio/connect/commands.test.ts
+index 2e109a8..95a14bc 100644
+--- a/tetrio/connect/commands.test.ts
++++ b/tetrio/connect/commands.test.ts
+@@ -17,2 +17,3 @@ const client = {
+     room: {
++        options: { boardwidth: 10 },
+         chat: async (m: string) => {
+@@ -33,2 +34,3 @@ const say = (content: string, user = "scythewise") =>
+ beforeEach(() => {
++    client.room.options.boardwidth = 10
+     chats.length = 0
+@@ -68,3 +70,3 @@ describe("!washing", () => {
+         await say("!washing off")
+-        expect(unratedReason(10)).toBeNull()
++        expect(unratedReason(10)).toBe("manual PPS")
+         expect(pendingRound()).toBeNull()
+@@ -93,2 +95,3 @@ describe("!pps", () => {
+             recordRound({
++                auto: true,
+                 ts: 1000 + i * 60000,
+@@ -314,2 +317,3 @@ describe("search budget", () => {
+         await say("!leaves 8")
++        await say("!pps auto")
+         expect(isRatedSearch()).toBe(true)
+@@ -318,7 +322,14 @@ describe("search budget", () => {
+
+-    test("a 4-wide board is off the ladder even at the default budget", async () => {
+-        await say("!sims 256")
+-        await say("!leaves 8")
+-        expect(unratedReason(STANDARD_BOARD_WIDTH)).toBe(null)
+-        expect(unratedReason(4)).toBe("board width 4")
++    test("only automatic play on supported boards is rated", async () => {
++        for (const width of [4, STANDARD_BOARD_WIDTH]) {
++            await say("!pps 1")
++            expect(unratedReason(width)).toBe("manual PPS")
++            await say("!pps auto")
++            expect(unratedReason(width)).toBeNull()
++            await say("!turnbased ratio 1")
++            expect(unratedReason(width)).toBe("manual turn ratio")
++            await say("!turnbased auto")
++            expect(unratedReason(width)).toBeNull()
++            expect(unratedReason(8)).toBe("board width 8")
++        }
+     })
+diff --git a/tetrio/connect/commands.ts b/tetrio/connect/commands.ts
+index 0246562..e285996 100644
+--- a/tetrio/connect/commands.ts
++++ b/tetrio/connect/commands.ts
+@@ -2,3 +2,3 @@ import type { Client, Types } from "@haelp/teto"
+ import type { adapters } from "@haelp/teto/utils"
+-import { config, MAX_LEAVES, MAX_PPS, STANDARD_BOARD_WIDTH, unratedReason } from "./config.ts"
++import { autoEnabled, config, MAX_LEAVES, MAX_PPS, STANDARD_BOARD_WIDTH, unratedReason } from "./config.ts"
+ import { allow, disallow, isAllowed } from "./allowlist.ts"
+@@ -6,3 +6,6 @@ import {
+     armRound,
++    isPPS,
+     lastSetting,
++    MODE_LABEL,
++    modeFor,
+     MODES,
+@@ -13,2 +16,3 @@ import {
+     type Mode,
++    type Pace,
+ } from "./rating.ts"
+@@ -55,6 +59,6 @@ export async function sendChat(client: Client, text: string): Promise<void> {
+
+-export function getStatusMessage(): string[] {
++export function getStatusMessage(width = STANDARD_BOARD_WIDTH): string[] {
+     const pps = config.ppsAuto ? " (auto)" : ""
+     const tb = config.turnBasedAuto ? " (auto)" : ""
+-    const reason = unratedReason(STANDARD_BOARD_WIDTH)
++    const reason = unratedReason(width)
+     return [
+@@ -80,3 +84,3 @@ export function getStatusMessage(): string[] {
+             "(the two are exclusive: setting one leaves the other)",
+-            "!rating [user] - Show your rating per mode",
++            "!rating [user] - Show auto ratings for 4W and 10W",
+             "!washing [on|off] - Show or toggle Washing Machine (10-wide, unrated)",
+@@ -93,5 +97,6 @@ export function getStatusMessage(): string[] {
+ function activePace() {
+-    return config.turnBased
++    const pace = config.turnBased
+         ? `${config.turnBased}:${config.turnBasedRatio}`
+         : `pps:${config.minPPS}:${config.maxPPS}`
++    return `${pace}:${autoEnabled()}`
+ }
+@@ -106,3 +111,3 @@ function setPPS(changes: Partial<typeof config>): string {
+
+-// One line per mode the user has games in.
++// One line per mode with rated rounds.
+ function ratingLine(user: string, mode: Mode): string | null {
+@@ -112,3 +117,3 @@ function ratingLine(user: string, mode: Mode): string | null {
+     const latest = fit.latest
+-    const unit = mode === "pps" ? "pps" : "ratio"
++    const unit = isPPS(mode) ? "pps" : "ratio"
+     const wins = rows.filter((r) => r.result === "win").length
+@@ -121,3 +126,3 @@ function ratingLine(user: string, mode: Mode): string | null {
+     return (
+-        `${mode}: ${latest.rating.toFixed(0)} +/-${latest.sigma.toFixed(0)} ` +
++        `${MODE_LABEL[mode]}: ${latest.rating.toFixed(0)} +/-${latest.sigma.toFixed(0)} ` +
+         `(~${settingFor(latest.rating).toFixed(2)} ${unit}, ${wins}/${rows.length} won${delta})`
+@@ -126,5 +131,7 @@ function ratingLine(user: string, mode: Mode): string | null {
+
+-// The knob value for the sender's current rating; each round re-derives it for the
+-// actual opponent.
+-function seedAuto(sender: string, mode: Mode): number {
++// Preview the sender's pace for the room width.
++function seedAuto(client: Client, sender: string, pace: Pace): number {
++    const width = client.room?.options?.boardwidth
++    const mode = width === undefined ? null : modeFor(pace, width)
++    if (!mode) return 1
+     const fit = ratingFor(sender, mode)
+@@ -229,3 +236,3 @@ export async function handleChatCommand(
+             if (sub === "auto") {
+-                const seeded = seedAuto(sender, "pps")
++                const seeded = seedAuto(client, sender, "pps")
+                 const left = setPPS({ minPPS: seeded, maxPPS: seeded, ppsAuto: true })
+@@ -266,3 +273,3 @@ export async function handleChatCommand(
+                 config.turnBasedAuto = true
+-                config.turnBasedRatio = seedAuto(sender, "turnbased")
++                config.turnBasedRatio = seedAuto(client, sender, "turnbased")
+                 if (!config.turnBased) config.turnBased = "after"
+@@ -359,3 +366,3 @@ export async function handleChatCommand(
+         case "!help": {
+-            for (const block of getStatusMessage()) {
++            for (const block of getStatusMessage(client.room?.options?.boardwidth)) {
+                 await sendChat(client, block)
+diff --git a/tetrio/connect/config.ts b/tetrio/connect/config.ts
+index c0327a2..13fff5a 100644
+--- a/tetrio/connect/config.ts
++++ b/tetrio/connect/config.ts
+@@ -24,6 +24,8 @@ export const config = {
+
+-// The board the ladder is calibrated on. A 4-wide board is a different game, so a round
+-// played on one is not comparable to the rest of the log.
+ export const STANDARD_BOARD_WIDTH = 10
+
++export function autoEnabled(): boolean {
++    return config.turnBased ? config.turnBasedAuto : config.ppsAuto
++}
++
+ // Whether the search budget in effect is the one the ladder is calibrated at.
+@@ -37,5 +39,6 @@ export function unratedReason(boardWidth: number): string | null {
+     if (!isRatedSearch()) return `sims=${config.sims} leaves=${config.leaves}`
+-    if (boardWidth !== STANDARD_BOARD_WIDTH) return `board width ${boardWidth}`
++    if (boardWidth !== STANDARD_BOARD_WIDTH && boardWidth !== 4) return `board width ${boardWidth}`
+     if (!config.turnBased && config.minPPS !== config.maxPPS) return "variable PPS"
+     if (config.turnBased && config.turnBasedRatio === 0) return "zero turn ratio"
++    if (!autoEnabled()) return config.turnBased ? "manual turn ratio" : "manual PPS"
+     return null
+diff --git a/tetrio/connect/index.ts b/tetrio/connect/index.ts
+index 67353f0..d707f0c 100644
+--- a/tetrio/connect/index.ts
++++ b/tetrio/connect/index.ts
+@@ -4,3 +4,3 @@ import { adapters } from "@haelp/teto/utils"
+ import { fileURLToPath } from "node:url"
+-import { config, MAX_PPS, unratedReason } from "./config.ts"
++import { autoEnabled, config, MAX_PPS, unratedReason } from "./config.ts"
+ import { handleChatCommand } from "./commands.ts"
+@@ -10,3 +10,6 @@ import {
+     finishRound,
++    isPPS,
+     lastSetting,
++    MODE_LABEL,
++    modeFor,
+     pendingRound,
+@@ -46,6 +49,4 @@ await adapter.initialize()
+
+-// Placements phase (see PLACEMENT_SIGMA), decided at a game's first armed round and
+-// held for the whole game; null until then.
+-let perRound: boolean | null = null
+-// The opponent of the game in progress, for the once-per-game report.
++// Hold an established player's setting for the game, scoped to one ladder.
++let pace: { userid: string; mode: Mode; perRound: boolean; setting: number } | null = null
+ let gameOpp: { user: string; mode: Mode } | null = null
+@@ -54,3 +55,3 @@ let gameOpp: { user: string; mode: Mode } | null = null
+ client.on("client.game.start", async () => {
+-    perRound = null
++    pace = null
+     gameOpp = null
+@@ -60,5 +61,5 @@ client.on("client.game.end", async () => {
+     // The final round is already recorded: teto emits its round.end first.
+-    if (gameOpp && perRound === false && !config.spectate) {
++    if (gameOpp && pace?.perRound === false && !config.spectate) {
+         const { user, mode } = gameOpp
+-        const auto = mode === "pps" ? config.ppsAuto : config.turnBasedAuto
++        const auto = isPPS(mode) ? config.ppsAuto : config.turnBasedAuto
+         if (auto) {
+@@ -66,5 +67,5 @@ client.on("client.game.end", async () => {
+             const next = targetSetting(mode, fit.latest.rating, lastSetting(user, mode))
+-            const unit = mode === "pps" ? "pps" : "ratio"
++            const unit = isPPS(mode) ? "pps" : "ratio"
+             await client.room?.chat(
+-                `${user}: ${mode} ${fit.latest.rating.toFixed(0)} +/-${fit.latest.sigma.toFixed(0)}, ` +
++                `${user}: ${MODE_LABEL[mode]} ${fit.latest.rating.toFixed(0)} +/-${fit.latest.sigma.toFixed(0)}, ` +
+                     `next ${next.toFixed(2)} ${unit}`
+@@ -73,3 +74,3 @@ client.on("client.game.end", async () => {
+     }
+-    perRound = null
++    pace = null
+     gameOpp = null
+@@ -96,3 +97,3 @@ client.on("client.game.round.end", async (winnerId) => {
+     const next = targetSetting(mode, latest.rating, lastSetting(user, mode))
+-    const unit = mode === "pps" ? "pps" : "ratio"
++    const unit = isPPS(mode) ? "pps" : "ratio"
+     console.log(
+@@ -101,6 +102,6 @@ client.on("client.game.round.end", async (winnerId) => {
+     )
+-    const auto = mode === "pps" ? config.ppsAuto : config.turnBasedAuto
+-    if (auto && !config.spectate && perRound !== false) {
++    const auto = isPPS(mode) ? config.ppsAuto : config.turnBasedAuto
++    if (auto && !config.spectate && pace?.perRound !== false) {
+         await client.room?.chat(
+-            `${user}: ${mode} ${latest.rating.toFixed(0)} +/-${latest.sigma.toFixed(0)}, ` +
++            `${user}: ${MODE_LABEL[mode]} ${latest.rating.toFixed(0)} +/-${latest.sigma.toFixed(0)}, ` +
+             `next ${next.toFixed(2)} ${unit}`
+@@ -113,3 +114,3 @@ client.on("client.game.abort", () => {
+     armRound(null)
+-    perRound = null
++    pace = null
+     gameOpp = null
+@@ -128,3 +129,3 @@ client.on("client.room.join", async () => {
+     armRound(null)
+-    perRound = null
++    pace = null
+     gameOpp = null
+@@ -208,45 +209,42 @@ client.on("client.game.round.start", async ([tick, engine]) => {
+
+-    // The knob in effect this round is evidence on the fixed setting ladder, so arm the
+-    // round whether auto or a person set it. Only a clean 1v1 is rated.
+-    const mode: Mode = config.turnBased ? "turnbased" : "pps"
+-    let armed: PendingRound | null = null
++    const width = engine.board.width
++    const mode = modeFor(config.turnBased ? "turnbased" : "pps", width)
+     const opponents = client.game?.opponents ?? []
+-    if (opponents.length === 1) {
+-        const opp = opponents[0]!
+-        const auto = mode === "pps" ? config.ppsAuto : config.turnBasedAuto
+-        if (auto && !config.washing) {
+-            const firstRound = perRound === null
+-            const fit = ratingFor(opp.name, mode)
+-            if (firstRound) perRound = fit.latest.sigma >= PLACEMENT_SIGMA
+-            if (firstRound || perRound) {
+-                const next = targetSetting(mode, fit.latest.rating, lastSetting(opp.name, mode))
+-                if (mode === "pps") {
+-                    config.minPPS = next
+-                    config.maxPPS = next
+-                } else {
+-                    config.turnBasedRatio = next
+-                }
+-                console.log(
+-                    `[auto] ${opp.name} ${mode} rating=${fit.latest.rating.toFixed(0)} ` +
+-                    `+/-${fit.latest.sigma.toFixed(0)} games=${fit.latest.games} -> ${next.toFixed(2)}` +
+-                    (perRound ? "" : " (per-game)")
+-                )
+-            }
++    const opp = opponents.length === 1 ? opponents[0] : undefined
++    let armed: PendingRound | null = null
++    if (opp && mode && autoEnabled() && !config.washing) {
++        if (pace?.userid !== opp.userid || pace.mode !== mode) {
++            pace = null
++            gameOpp = null
+         }
+-        // Play an off-ladder round, do not rate it.
+-        const unrated = unratedReason(engine.board.width)
+-        if (unrated) {
+-            console.log(`[rating] unrated round: ${unrated}`)
+-            armRound(null)
++        if (!pace || pace.perRound) {
++            const { latest } = ratingFor(opp.name, mode)
++            const setting = targetSetting(mode, latest.rating, lastSetting(opp.name, mode))
++            const perRound: boolean = pace?.perRound ?? (latest.sigma >= PLACEMENT_SIGMA)
++            pace = { userid: opp.userid, mode, perRound, setting }
++            console.log(
++                `[auto] ${opp.name} ${MODE_LABEL[mode]} rating=${latest.rating.toFixed(0)} ` +
++                `+/-${latest.sigma.toFixed(0)} games=${latest.games} -> ${setting.toFixed(2)}` +
++                (perRound ? "" : " (per-game)")
++            )
++        }
++        if (isPPS(mode)) {
++            config.minPPS = config.maxPPS = pace.setting
+         } else {
+-            armed = armRound({
+-                user: opp.name.toLowerCase(),
+-                userid: opp.userid,
+-                mode,
+-                setting: mode === "pps" ? config.minPPS : config.turnBasedRatio,
+-                sims: config.sims,
+-                leaves: config.leaves,
+-            })
++            config.turnBasedRatio = pace.setting
+         }
++    }
++
++    const unrated = unratedReason(width)
++    if (opp && mode && !unrated) {
++        armed = armRound({
++            user: opp.name.toLowerCase(),
++            userid: opp.userid,
++            mode,
++            setting: isPPS(mode) ? config.minPPS : config.turnBasedRatio,
++            sims: config.sims,
++            leaves: config.leaves,
++        })
+     } else {
++        if (unrated) console.log(`[rating] unrated round: ${unrated}`)
+         armRound(null)
+@@ -267,4 +265,3 @@ client.on("client.game.round.start", async ([tick, engine]) => {
+
+-    // Spectating the lone opponent serves both jobs: it counts their pieces for the rating
+-    // fit in every mode, and it meters turn credits in turn-based.
++    // Opponent locks measure rated rounds and supply turn-based credits.
+     if (opponents.length === 1) {
+diff --git a/tetrio/connect/publish.ts b/tetrio/connect/publish.ts
+index 2c863fe..1c58e41 100644
+--- a/tetrio/connect/publish.ts
++++ b/tetrio/connect/publish.ts
+@@ -8,2 +8,3 @@ import {
+     fitUser,
++    isRatedRow,
+     logPath,
+@@ -49,5 +50,3 @@ interface Series {
+
+-// The rating as it was known after each round: the same cumulative refit the bot does.
+-// The length weights come from the whole log, so history is drawn under today's
+-// calibration rather than each round's.
++// Refit each round using length weights from the full rated log.
+ function series(rows: GameRow[], mode: Mode, calc: WeightCalc): Series | null {
+@@ -84,3 +83,4 @@ function series(rows: GameRow[], mode: Mode, calc: WeightCalc): Series | null {
+
+-export function buildPayload(rows: GameRow[]) {
++export function buildPayload(input: GameRow[]) {
++    const rows = input.filter(isRatedRow)
+     const calc = weightCalc(rows)
+diff --git a/tetrio/connect/rating.test.ts b/tetrio/connect/rating.test.ts
+index 75e5dc1..e8c1b80 100644
+--- a/tetrio/connect/rating.test.ts
++++ b/tetrio/connect/rating.test.ts
+@@ -19,2 +19,3 @@ const {
+     parseLog,
++    recordRound,
+     resolveResult,
+@@ -186,2 +187,14 @@ describe("log and round lifecycle", () => {
+
++    test("legacy 10W rows survive, manual rounds never become rating evidence", () => {
++        const legacy = row(1, 5, "loss")
++        const four = { ...legacy, mode: "pps4w" as const, auto: true }
++        const manual = { ...legacy, user: "manual", auto: false }
++        const lines = [legacy, manual, four, { ...four, auto: undefined }]
++        expect(parseLog(lines.map(r => JSON.stringify(r)).join("\n"))).toEqual([legacy, four])
++        recordRound(manual)
++        expect(lastSetting("manual", "pps")).toBe(1)
++        expect(targetSetting("pps4w", BASE - 2000, 0.2)).toBe(0.25)
++        expect(targetSetting("turnbased4w", BASE - 2000, 0.12)).toBe(0.1)
++    })
++
+     test("an unseen opponent starts at the default rung", () => {
+diff --git a/tetrio/connect/rating.ts b/tetrio/connect/rating.ts
+index 0870b3a..7c1a131 100644
+--- a/tetrio/connect/rating.ts
++++ b/tetrio/connect/rating.ts
+@@ -28,11 +28,26 @@ export const W_MAX = 2.0
+ export const MIN_LEN_ROWS = 10
+-// Below this, a round is a disconnect or a misdrop, not a fast win.
++// Shorter rounds have unit weight and do not enter the length median.
+ export const MIN_PIECES = 3
+
+-export type Mode = "pps" | "turnbased"
++export type Pace = "pps" | "turnbased"
++export type Mode = Pace | "pps4w" | "turnbased4w"
+ export type Result = "win" | "loss"
+
+-export const MODES: Mode[] = ["pps", "turnbased"]
++export const MODES: Mode[] = ["pps", "turnbased", "pps4w", "turnbased4w"]
++export const MODE_LABEL = {
++    pps: "pps 10W", turnbased: "turnbased 10W",
++    pps4w: "pps 4W", turnbased4w: "turnbased 4W",
++}
++
++export function modeFor(pace: Pace, width: number): Mode | null {
++    if (width === 10) return pace
++    if (width === 4) return pace === "pps" ? "pps4w" : "turnbased4w"
++    return null
++}
+
+-export const MODE_BOUNDS: Record<Mode, [number, number]> = {
++export function isPPS(mode: Mode): boolean {
++    return mode === "pps" || mode === "pps4w"
++}
++
++export const MODE_BOUNDS: Record<Pace, [number, number]> = {
+     pps: [0.25, 10.0],
+@@ -42,2 +57,4 @@ export const MODE_BOUNDS: Record<Mode, [number, number]> = {
+ export interface GameRow {
++    // Only 10-wide rounds count as auto when this flag is absent.
++    auto?: boolean
+     ts: number
+@@ -98,3 +115,3 @@ export function settingFor(rating: number): number {
+ export function clampSetting(mode: Mode, setting: number): number {
+-    const [lo, hi] = MODE_BOUNDS[mode]
++    const [lo, hi] = MODE_BOUNDS[isPPS(mode) ? "pps" : "turnbased"]
+     return Math.min(hi, Math.max(lo, setting))
+@@ -368,2 +385,7 @@ const FILE =
+
++export function isRatedRow(row: GameRow): boolean {
++    if (row.auto === undefined) return row.mode === "pps" || row.mode === "turnbased"
++    return row.auto === true && MODES.includes(row.mode)
++}
++
+ // Tolerates one torn final line, as whr.py's GameLog does; a bad line mid-file is fatal.
+@@ -374,3 +396,4 @@ export function parseLog(text: string): GameRow[] {
+         try {
+-            out.push(JSON.parse(lines[i]!) as GameRow)
++            const row = JSON.parse(lines[i]!) as GameRow
++            if (isRatedRow(row)) out.push(row)
+         } catch {
+@@ -404,4 +427,5 @@ export function rowsFor(user: string, mode: Mode): GameRow[] {
+
+-export function recordRound(row: GameRow): void {
+-    const r: GameRow = { ...row, user: row.user.toLowerCase() }
++export function recordRound(row: GameRow & { auto: boolean }): void {
++    if (row.auto !== true || !MODES.includes(row.mode)) return
++    const r = { ...row, user: row.user.toLowerCase() }
+     rows.push(r)
+@@ -410,4 +434,3 @@ export function recordRound(row: GameRow): void {
+
+-// The rung this user last played, which is what the next setting steps from. Per user, so
+-// no other opponent's setting reaches their first round.
++// Limit pace changes from the last rated setting for this player and mode.
+ export function lastSetting(user: string, mode: Mode): number {
+@@ -459,3 +482,4 @@ export function finishRound(
+     if (!result) return null
+-    const row: GameRow = {
++    const row = {
++        auto: true,
+         ts: now,
+diff --git a/tetrio/connect/washing-rounds.test.ts b/tetrio/connect/washing-rounds.test.ts
+index b0cfc16..a9f1033 100644
+--- a/tetrio/connect/washing-rounds.test.ts
++++ b/tetrio/connect/washing-rounds.test.ts
+@@ -17,3 +17,3 @@ async function exerciseRounds() {
+         game: { opponents: [opponent], spectate: async () => {} },
+-        room: { chat: async (message: string) => chats.push(message) },
++        room: { options: { boardwidth: 10 }, chat: async (message: string) => chats.push(message) },
+         on: (event: string, fn: (data?: any) => unknown) => handlers.set(event, fn),
+@@ -39,6 +39,6 @@ async function exerciseRounds() {
+         emit("room.chat", { content, user: { username: "operator" } })
+-    async function startRound() {
++    async function startRound(width = 10) {
+         opponent.engine.events = new EventEmitter()
+         const engine = {
+-            handling: { arr: 0, sdf: 41 }, board: { width: 10, state: [] },
++            handling: { arr: 0, sdf: 41 }, board: { width, state: [] },
+             garbageQueue: { size: 0 }, queue: { raw: () => [] },
+@@ -65,3 +65,3 @@ async function exerciseRounds() {
+             fits: ["pilot", "bystander", "newcomer"].map(user =>
+-                (["pps", "turnbased"] as const).map(mode => ratingFor(user, mode))),
++                (["pps", "turnbased", "pps4w", "turnbased4w"] as const).map(mode => ratingFor(user, mode))),
+         }
+@@ -71,2 +71,3 @@ async function exerciseRounds() {
+         recordRound({
++            auto: true,
+             ts: Date.now() - (40 - i) * 1000,
+@@ -85,3 +86,5 @@ async function exerciseRounds() {
+     await endRound("self")
+-    for (const command of ["!minpps 2", "!maxpps 2", "!pps 2", "!turnbased before"]) {
++    for (const command of ["!minpps 2", "!maxpps 2", "!pps 2", "!turnbased before",
++        "!pps off", "!pps 1", "!minpps 1", "!maxpps 1"]) {
++        await say("!pps auto")
+         await startRound()
+@@ -89,3 +92,3 @@ async function exerciseRounds() {
+         assert(active)
+-        for (const same of ["!minpps", "!maxpps", "!pps invalid", "!pps 1", "!pps off"]) {
++        for (const same of ["!minpps", "!maxpps", "!pps invalid"]) {
+             await say(same)
+@@ -94,3 +97,3 @@ async function exerciseRounds() {
+         await say(command)
+-        await say("!pps 1")
++        await say("!pps auto")
+         assert.equal(pendingRound(), null)
+@@ -102,5 +105,5 @@ async function exerciseRounds() {
+     await endRound("self")
+-    for (const command of ["!turnbased ratio 2", "!turnbased before", "!turnbased off"]) {
++    for (const command of ["!turnbased ratio 2", "!turnbased ratio 1", "!turnbased before", "!turnbased off"]) {
+         await say("!turnbased after")
+-        await say("!turnbased ratio 1")
++        await say("!turnbased auto")
+         await startRound()
+@@ -172,8 +175,7 @@ async function exerciseRounds() {
+         ["newcomer", "turnbased", 1, "win", 1, 4, 256, 8],
+-        ["newcomer", "pps", 2.5, "loss", 1, 4, 256, 8],
+     ])
+     const after = snapshot()
+-    assert.equal(after.rounds, 42)
++    assert.equal(after.rounds, 41)
+     assert.notEqual(after.digest, baseline.digest)
+-    assert.deepEqual(after.players.newcomer!.map(s => [s.games, s.wins]), [[1, 0], [1, 1]])
++    assert.deepEqual(after.players.newcomer!.map(s => [s.games, s.wins]), [[1, 1]])
+
+@@ -186,3 +188,3 @@ async function exerciseRounds() {
+     const rated = snapshot()
+-    assert.equal(rated.rounds, 43)
++    assert.equal(rated.rounds, 42)
+     await say("!washing on")
+@@ -194,2 +196,71 @@ async function exerciseRounds() {
+     assert.deepEqual(snapshot(), rated)
++
++    await say("!washing off")
++    await emit("client.game.start")
++    for (const width of [4, 10]) {
++        for (const command of ["!pps 5", "!turnbased ratio 3"]) {
++            await say(command)
++            await startRound(width)
++            assert.equal(pendingRound(), null)
++            await endRound("self")
++        }
++    }
++    assert.deepEqual(snapshot(), rated)
++    await say("!pps auto")
++    await startRound(10)
++    const held = pendingRound()!.setting
++    await endRound("self")
++    await say("!pps 5")
++    await startRound(10)
++    await endRound("self")
++    await say("!pps auto")
++    await startRound(10)
++    assert.equal(pendingRound()?.setting, held)
++    await endRound("self")
++
++    // Switch from an established 10W rating to three new ladders mid-match.
++    for (const [command, width, mode] of [
++        ["!pps auto", 4, "pps4w"],
++        ["!turnbased auto", 4, "turnbased4w"],
++        ["!turnbased auto", 10, "turnbased"],
++    ] as const) {
++        await say(command)
++        await startRound(width)
++        assert.equal(pendingRound()?.mode, mode)
++        assert.equal(pendingRound()?.setting, 1)
++        await endRound("pilot-id")
++        assert.match(chats.at(-1)!, /next 1\.[1-9]/)
++        await startRound(width)
++        assert(pendingRound()!.setting > 1)
++        await endRound("self")
++    }
++    await say("!rating pilot")
++    for (const label of ["pps 10W", "pps 4W", "turnbased 10W", "turnbased 4W"]) {
++        assert(chats.at(-1)!.includes(label))
++    }
++    const final = snapshot()
++    assert.deepEqual(final.players.pilot!.map(s => [s.mode, s.games]), [
++        ["pps", 33], ["turnbased", 2], ["pps4w", 2], ["turnbased4w", 2],
++    ])
++    assert(readRows().every(r => r.auto === true))
++
++    await emit("client.game.end")
++    opponent.name = "Operator"
++    opponent.userid = "operator-id"
++    recordRound({
++        ts: Date.now(), user: "operator", userid: opponent.userid,
++        mode: "pps", auto: true, setting: 5, result: "loss",
++        pieces: 2, botPieces: 100, frames: 1200,
++    })
++    await say("!pps auto")
++    assert.equal(config.minPPS, 5 / 1.5)
++    client.room.options.boardwidth = 4
++    await say("!pps auto")
++    assert.equal(config.minPPS, 1)
++    client.room.options.boardwidth = 10
++    await say("!pps auto")
++    await emit("client.game.start")
++    await startRound(4)
++    assert.equal(config.minPPS, 1)
++    await emit("client.game.abort")
+ }
