@@ -1663,7 +1663,7 @@ static void record_root_frontier(float* scores, int roots,
     }
 }
 
-int b2b_root_score_version(void) { return 2; }
+int b2b_root_score_version(void) { return 3; }
 
 static float evaluate_state(const SearchState* state, int board_height,
                             const int* queue, int queue_len) {
@@ -2600,6 +2600,14 @@ static int garb_total(const GarbEntry* gq, int cnt) {
     return t;
 }
 
+static bool is_perfect_clear(const uint16_t* board, int height, bool four_wide) {
+    uint16_t mask = four_wide ? (uint16_t)~FOUR_WIDE_WALL_MASK : UINT16_MAX;
+    for (int r = 0; r < height; r++) {
+        if (board[r] & mask) return false;
+    }
+    return true;
+}
+
 // Apply one placement to a plain-occupancy bitboard and score it - the deterministic
 // core of PyTetrisEnv._lock_piece + Scorer.judge, reused by the MCTS placement step.
 // `board` is in/out (length board_height, plain occupancy, no GARB markers); it is
@@ -2608,7 +2616,7 @@ static int garb_total(const GarbEntry* gq, int cnt) {
 // classification. Garbage / stats / reward stay in Python.
 void b2b_lock_score_c(uint16_t* board, int board_height,
                       int piece_type, int rot, int norm_col, int landing_row,
-                      int spin_type, int b2b, int combo,
+                      int spin_type, int b2b, int combo, int four_wide,
                       int* out_clears, float* out_attack,
                       int* out_new_b2b, int* out_new_combo) {
     b2b_init_pieces();
@@ -2617,11 +2625,7 @@ void b2b_lock_score_c(uint16_t* board, int board_height,
     lock_piece_on_board(board, board_height, piece_type, rot, landing_row, col);
     int clears = clear_lines(board, board_height);
 
-    bool perfect_clear = true;
-    for (int r = 0; r < board_height; r++) {
-        if (board[r] != 0) { perfect_clear = false; break; }
-    }
-
+    bool perfect_clear = clears && is_perfect_clear(board, board_height, four_wide);
     AttackResult ar = compute_attack(clears, spin_type, b2b, combo, perfect_clear);
     *out_clears = clears;
     *out_attack = ar.attack;
@@ -2720,7 +2724,7 @@ int64_t survival_rollout_c(const uint16_t* boards, const int32_t* pieces,
             float attack;
             b2b_lock_score_c(after, BOARD_ROWS, played[swap], lock->rotation,
                              lock->norm_col, lock->landing_row, lock->spin,
-                             banks[s], combos[s], &result[2], &attack, &result[0],
+                             banks[s], combos[s], false, &result[2], &attack, &result[0],
                              &result[1]);
             if (!(attack < (float)INT32_MAX)) return -1;
             int height = max_stack_height_c(after, BOARD_ROWS);
@@ -2847,7 +2851,7 @@ static bool wash_score(WashNode* child, const WashNode* parent, const int* draws
     float attack;
     b2b_lock_score_c(child->board, BOARD_ROWS, piece, path->rotation,
                      path->norm_col, path->landing_row, path->spin, parent->bank,
-                     parent->combo, &lines, &attack, &child->bank, &child->combo);
+                     parent->combo, false, &lines, &attack, &child->bank, &child->combo);
     if (board_topped_out(child->board, BOARD_ROWS)) return false;
 
     int height = max_stack_height_c(child->board, BOARD_ROWS);
@@ -3074,7 +3078,7 @@ static void pc_search(PCSearch* search, const uint16_t* board, int active, int h
         float earned;
         b2b_lock_score_c(after, BOARD_ROWS, played[swap], lock->rotation,
                          lock->norm_col, lock->landing_row, lock->spin, bank, combo,
-                         &lines, &earned, &next_bank, &next_combo);
+                         false, &lines, &earned, &next_bank, &next_combo);
         if (!(earned < (float)INT32_MAX)) {
             search->limit = -1;
             return;
@@ -3614,8 +3618,7 @@ static float mcts_apply_step(MState* s, const MConfig* cfg, const int* d, bool* 
     lock_piece_on_board(s->board, cfg->board_height, played, rot, landing_row, col);
     int clears = clear_lines(s->board, cfg->board_height);
     if (out_clears) *out_clears = clears;
-    bool pc = true;
-    for (int r = 0; r < cfg->board_height; r++) if (s->board[r] != 0) { pc = false; break; }
+    bool pc = clears && is_perfect_clear(s->board, cfg->board_height, cfg->four_wide);
     if (out_pc_rows) *out_pc_rows = pc ? clears : 0;
     AttackResult ar = compute_attack(clears, spin, s->b2b, s->combo, pc);
     bool recovery = clears > 0 && s->b2b == -1 && s->combo >= 0;

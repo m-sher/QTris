@@ -101,6 +101,7 @@ def placement_step(env, searcher, desc):
         spin,
         env._scorer._b2b,
         env._scorer._combo,
+        four_wide=env._four_wide,
     )
     env._scorer._b2b = new_b2b
     env._scorer._combo = new_combo

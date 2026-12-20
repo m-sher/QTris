@@ -22,7 +22,13 @@ class Scorer:
         self._combo = -1
 
     def judge(
-        self, piece: Piece, board: np.ndarray, post_lock_board: np.ndarray, clears: int
+        self,
+        piece: Piece,
+        board: np.ndarray,
+        post_lock_board: np.ndarray,
+        clears: int,
+        *,
+        four_wide: bool = False,
     ) -> Tuple[float, bool]:
         attack = 0
         spin = Spins.NO_SPIN
@@ -95,9 +101,9 @@ class Scorer:
                 else:
                     spin = Spins.ALL_MINI
 
-        perfect_clear = np.all(post_lock_board == 0)
-
         if clears:
+            playable = post_lock_board[:, 3:7] if four_wide else post_lock_board
+            perfect_clear = not playable.any()
             if spin != Spins.NO_SPIN or clears == 4 or perfect_clear:
                 new_b2b += 1
             else:

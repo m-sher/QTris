@@ -493,7 +493,7 @@ class PyTetrisEnv(py_environment.PyEnvironment):
                     )
 
                     attack, is_spin = self._scorer.judge(
-                        active_piece, board, next_board, clear
+                        active_piece, board, next_board, clear, four_wide=self._four_wide
                     )
                     return (
                         top_out,

@@ -73,7 +73,7 @@ static void exact_beam_keeps_rotation_provenance(void) {
     int clears, bank, combo;
     float attack;
     b2b_lock_score_c(after, BOARD_ROWS, PIECE_T, 1, 2, 37, SPIN_T_MINI, 3, -1,
-                    &clears, &attack, &bank, &combo);
+                    false, &clears, &attack, &bank, &combo);
     assert(clears == 1 && attack == 1 && bank == 4 && combo == 0);
     assert(after[37] == 3 && after[38] == 631 && after[39] == 1021);
 

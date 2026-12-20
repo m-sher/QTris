@@ -141,7 +141,62 @@ def test_clearing_a_line_refills_the_walls():
     time_step = env._step(DROP)
 
     assert int(time_step.reward["clear"]) == 1
+    assert int(time_step.reward["attack"]) == 5
+    assert env._scorer._b2b == 0
     _assert_walls_level(env._board)
+
+
+def test_four_wide_double_perfect_clear_scores_and_cancels_garbage():
+    env = _make_env()
+    env.reset()
+    env._active_piece = env._spawn_piece(PieceType.L)
+    env._board[-2, 6] = 1
+    env._board[-1, 4:7] = 1
+    env._scorer._combo = 9
+    env._garbage_queue = [(18, 4, 1)]
+    by_desc = clone_sim_env(env)
+
+    keys = np.array([Keys.START, Keys.ROTATE_180, Keys.HARD_DROP], dtype=np.int64)
+    step = env._step(keys)
+    _, attack, clears, died = placement_step(by_desc, CB2BSearch(), (0, 2, 3, 37, 0))
+    assert (int(step.reward["clear"]), int(step.reward["attack"])) == (2, 16)
+    assert (clears, attack, died) == (2, 16, False)
+    for result in (env, by_desc):
+        assert (result._scorer._b2b, result._scorer._combo) == (0, 10)
+        assert result._garbage_queue == [(2, 4, 1)]
+        assert not result._board[:, PLAY_COLS].any()
+        _assert_walls_level(result._board)
+
+
+@pytest.mark.parametrize("column", PLAY_COLS)
+def test_hidden_middle_cell_prevents_four_wide_perfect_clear(column):
+    env = _make_env()
+    env.reset()
+    env._board[12, column] = 1
+    env._active_piece = env._spawn_piece(PieceType.I)
+    by_desc = clone_sim_env(env)
+    step = env._step(DROP)
+    _, attack, clears, _ = placement_step(by_desc, CB2BSearch(), (0, 0, 3, 38, 0))
+    assert (int(step.reward["clear"]), int(step.reward["attack"])) == (1, 0)
+    assert (clears, attack) == (1, 0)
+    for result in (env, by_desc):
+        assert result._board[13, column] == 1
+        assert result._scorer._b2b == -1
+
+
+def test_ten_wide_side_blocks_prevent_a_perfect_clear():
+    env = _make_env(four_wide=False)
+    env.reset()
+    env._board[-2:, FOUR_WIDE_WALL_COLS] = 1
+    env._active_piece = env._spawn_piece(PieceType.I)
+    by_desc = clone_sim_env(env)
+    step = env._step(DROP)
+    _, attack, clears, _ = placement_step(by_desc, CB2BSearch(), (0, 0, 3, 38, 0))
+    assert (int(step.reward["clear"]), int(step.reward["attack"])) == (1, 0)
+    assert (clears, attack) == (1, 0)
+    for result in (env, by_desc):
+        assert result._board[-1, FOUR_WIDE_WALL_COLS].all()
+        assert result._scorer._b2b == -1
 
 
 def test_garbage_push_trims_the_walls_and_does_not_kill():
