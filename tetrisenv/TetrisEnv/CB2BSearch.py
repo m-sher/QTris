@@ -31,7 +31,7 @@ class CB2BSearch:
             try:
                 self._lib.b2b_root_score_version.argtypes = []
                 self._lib.b2b_root_score_version.restype = ctypes.c_int
-                if self._lib.b2b_root_score_version() != 2:
+                if self._lib.b2b_root_score_version() != 3:
                     raise RuntimeError(
                         "Oracle score protocol mismatch; rebuild tetrisenv"
                     )
@@ -76,6 +76,7 @@ class CB2BSearch:
                 ctypes.c_int,  # spin_type
                 ctypes.c_int,  # b2b
                 ctypes.c_int,  # combo
+                ctypes.c_int,  # four_wide
                 ctypes.POINTER(ctypes.c_int),  # out_clears
                 ctypes.POINTER(ctypes.c_float),  # out_attack
                 ctypes.POINTER(ctypes.c_int),  # out_new_b2b
@@ -357,10 +358,10 @@ class CB2BSearch:
         spin_type: int,
         b2b: int,
         combo: int,
+        *,
+        four_wide: bool = False,
     ) -> Tuple[np.ndarray, int, float, int, int]:
-        """Lock one placement on `board` (24x10 occupancy, garbage as plain cells) and
-        score it - the C core of `_lock_piece` + `Scorer.judge`. Returns (new_board,
-        clears, attack, new_b2b, new_combo). Garbage / stats / reward stay in Python."""
+        """Return the post-clear board, line count, attack, B2B and combo."""
         if not self._lib:
             raise RuntimeError("b2b_search C library not loaded")
 
@@ -385,6 +386,7 @@ class CB2BSearch:
             spin_type,
             b2b,
             combo,
+            int(four_wide),
             ctypes.byref(out_clears),
             ctypes.byref(out_attack),
             ctypes.byref(out_new_b2b),

@@ -282,6 +282,38 @@ static void continuation_selection_preserves_empirical_statistics(void) {
     assert(mcts_select(&root, &cfg, 0, 1) == 0);
 }
 
+static void four_wide_perfect_clear_credit(void) {
+    b2b_init_pieces();
+    MConfig cfg = {.board_height = 40, .max_holes = -1, .four_wide = 1,
+                   .risk_gate = 1, .max_len = 15, .pc_prior_bonus = 0.25f};
+    MState start = {.active = PIECE_I, .hold = PIECE_O, .queue = {PIECE_T},
+                    .qlen = 1, .b2b = 3, .combo = -1, .gcnt = 1};
+    start.gq[0] = (GarbEntry){.rows = 8, .col = 4, .timer = 1};
+    four_wide_normalize(start.board, BOARD_ROWS);
+    int drop[] = {0, 0, 3, 38, SPIN_NONE};
+    MState state = start;
+    bool dead, plain;
+    float credit;
+    int clears, pc_rows;
+    float attack = mcts_apply_step(&state, &cfg, drop, &dead, &credit, &plain,
+                                   &clears, &pc_rows);
+    assert(!dead && !plain && clears == 1 && pc_rows == 1);
+    assert(attack == 6 && credit == 6 && state.b2b == 4 && state.combo == 0);
+    assert(garb_total(state.gq, state.gcnt) == 2);
+    assert(memcmp(state.board, start.board, sizeof(state.board)) == 0);
+
+    MRisk risk = {0};
+    MNode root = {.st = start, .risk = &risk};
+    assert(mcts_enumerate(&root, &cfg));
+    for (int i = 0; i < root.n_legal; i++) {
+        int slot = root.legal[i];
+        if (memcmp(root.desc[slot], drop, sizeof(drop)) != 0) continue;
+        assert(!risk.breaks[slot] && risk.pc_surplus[slot] == 8.0f);
+        return;
+    }
+    assert(false);
+}
+
 static void pc_prior_surplus_uses_real_clear_and_survival(void) {
     b2b_init_pieces();
     MRisk risk = {0};
@@ -434,6 +466,7 @@ static void complete_root_t_spin_without_replacing_legacy_slots(void) {
 }
 
 int main(void) {
+    four_wide_perfect_clear_credit();
     complete_root_t_spin_without_replacing_legacy_slots();
     root_halving_preserves_admission_and_committed_visits();
     enclosed_hole_cutoff();
