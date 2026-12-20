@@ -1,5 +1,5 @@
 diff --git a/tetrio/connect/commands.test.ts b/tetrio/connect/commands.test.ts
-index 2e109a8..2a187cd 100644
+index 2e109a8..95a14bc 100644
 --- a/tetrio/connect/commands.test.ts
 +++ b/tetrio/connect/commands.test.ts
 @@ -17,2 +17,3 @@ const client = {
@@ -23,23 +23,25 @@ index 2e109a8..2a187cd 100644
          await say("!leaves 8")
 +        await say("!pps auto")
          expect(isRatedSearch()).toBe(true)
-@@ -318,7 +322,13 @@ describe("search budget", () => {
+@@ -318,7 +322,14 @@ describe("search budget", () => {
 
 -    test("a 4-wide board is off the ladder even at the default budget", async () => {
 -        await say("!sims 256")
 -        await say("!leaves 8")
 -        expect(unratedReason(STANDARD_BOARD_WIDTH)).toBe(null)
-+    test("only automatic ten-wide play is rated", async () => {
-+        await say("!pps 1")
-+        expect(unratedReason(10)).toBe("manual PPS")
-+        await say("!pps auto")
-+        expect(unratedReason(STANDARD_BOARD_WIDTH)).toBeNull()
-         expect(unratedReason(4)).toBe("board width 4")
-+        await say("!turnbased ratio 1")
-+        expect(unratedReason(10)).toBe("manual turn ratio")
-+        await say("!turnbased auto")
-+        expect(unratedReason(10)).toBeNull()
-+        expect(unratedReason(8)).toBe("board width 8")
+-        expect(unratedReason(4)).toBe("board width 4")
++    test("only automatic play on supported boards is rated", async () => {
++        for (const width of [4, STANDARD_BOARD_WIDTH]) {
++            await say("!pps 1")
++            expect(unratedReason(width)).toBe("manual PPS")
++            await say("!pps auto")
++            expect(unratedReason(width)).toBeNull()
++            await say("!turnbased ratio 1")
++            expect(unratedReason(width)).toBe("manual turn ratio")
++            await say("!turnbased auto")
++            expect(unratedReason(width)).toBeNull()
++            expect(unratedReason(8)).toBe("board width 8")
++        }
      })
 diff --git a/tetrio/connect/commands.ts b/tetrio/connect/commands.ts
 index 0246562..e285996 100644
@@ -125,7 +127,7 @@ index 0246562..e285996 100644
 +            for (const block of getStatusMessage(client.room?.options?.boardwidth)) {
                  await sendChat(client, block)
 diff --git a/tetrio/connect/config.ts b/tetrio/connect/config.ts
-index c0327a2..ab54997 100644
+index c0327a2..13fff5a 100644
 --- a/tetrio/connect/config.ts
 +++ b/tetrio/connect/config.ts
 @@ -24,6 +24,8 @@ export const config = {
@@ -139,7 +141,11 @@ index c0327a2..ab54997 100644
 +}
 +
  // Whether the search budget in effect is the one the ladder is calibrated at.
-@@ -40,2 +42,3 @@ export function unratedReason(boardWidth: number): string | null {
+@@ -37,5 +39,6 @@ export function unratedReason(boardWidth: number): string | null {
+     if (!isRatedSearch()) return `sims=${config.sims} leaves=${config.leaves}`
+-    if (boardWidth !== STANDARD_BOARD_WIDTH) return `board width ${boardWidth}`
++    if (boardWidth !== STANDARD_BOARD_WIDTH && boardWidth !== 4) return `board width ${boardWidth}`
+     if (!config.turnBased && config.minPPS !== config.maxPPS) return "variable PPS"
      if (config.turnBased && config.turnBasedRatio === 0) return "zero turn ratio"
 +    if (!autoEnabled()) return config.turnBased ? "manual turn ratio" : "manual PPS"
      return null
@@ -430,7 +436,7 @@ index 0870b3a..7c1a131 100644
 +        auto: true,
          ts: now,
 diff --git a/tetrio/connect/washing-rounds.test.ts b/tetrio/connect/washing-rounds.test.ts
-index b0cfc16..a1d195c 100644
+index b0cfc16..a9f1033 100644
 --- a/tetrio/connect/washing-rounds.test.ts
 +++ b/tetrio/connect/washing-rounds.test.ts
 @@ -17,3 +17,3 @@ async function exerciseRounds() {
@@ -497,7 +503,7 @@ index b0cfc16..a1d195c 100644
 -    assert.equal(rated.rounds, 43)
 +    assert.equal(rated.rounds, 42)
      await say("!washing on")
-@@ -194,2 +196,47 @@ async function exerciseRounds() {
+@@ -194,2 +196,71 @@ async function exerciseRounds() {
      assert.deepEqual(snapshot(), rated)
 +
 +    await say("!washing off")
@@ -523,6 +529,30 @@ index b0cfc16..a1d195c 100644
 +    assert.equal(pendingRound()?.setting, held)
 +    await endRound("self")
 +
++    // Switch from an established 10W rating to three new ladders mid-match.
++    for (const [command, width, mode] of [
++        ["!pps auto", 4, "pps4w"],
++        ["!turnbased auto", 4, "turnbased4w"],
++        ["!turnbased auto", 10, "turnbased"],
++    ] as const) {
++        await say(command)
++        await startRound(width)
++        assert.equal(pendingRound()?.mode, mode)
++        assert.equal(pendingRound()?.setting, 1)
++        await endRound("pilot-id")
++        assert.match(chats.at(-1)!, /next 1\.[1-9]/)
++        await startRound(width)
++        assert(pendingRound()!.setting > 1)
++        await endRound("self")
++    }
++    await say("!rating pilot")
++    for (const label of ["pps 10W", "pps 4W", "turnbased 10W", "turnbased 4W"]) {
++        assert(chats.at(-1)!.includes(label))
++    }
++    const final = snapshot()
++    assert.deepEqual(final.players.pilot!.map(s => [s.mode, s.games]), [
++        ["pps", 33], ["turnbased", 2], ["pps4w", 2], ["turnbased4w", 2],
++    ])
 +    assert(readRows().every(r => r.auto === true))
 +
 +    await emit("client.game.end")

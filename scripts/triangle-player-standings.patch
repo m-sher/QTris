@@ -1,0 +1,437 @@
+diff --git a/tetrio/players/public/index.html b/tetrio/players/public/index.html
+index c2096b4..e7d3585 100644
+--- a/tetrio/players/public/index.html
++++ b/tetrio/players/public/index.html
+@@ -58,3 +58,11 @@ body {
+ h1 { margin: 0 0 4px; font-size: clamp(22px, 3.4vw, 30px); letter-spacing: -.02em; font-weight: 620; }
+-.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin-bottom: 24px; }
++.controls {
++  display: grid;
++  grid-template-columns: minmax(160px, 1fr) repeat(2, minmax(146px, .7fr)) auto;
++  gap: 12px;
++  align-items: end;
++  margin-bottom: 12px;
++}
++.controls > *, .controls label > * { min-width: 0; }
++.controls input, .controls select, .controls button { height: 38px; width: 100%; }
+ label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+@@ -65,10 +73,30 @@ select, input[type="date"], button {
+ }
+-select { min-width: 220px; }
++button, summary, input, select { touch-action: manipulation; }
++:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
++button:hover, summary:hover { color: var(--series-1); }
++#latest:hover { border-color: currentColor; }
+ button { cursor: pointer; }
+ .updated { margin: 0 0 24px; color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin-bottom: 24px; }
+-.tile { background: var(--surface-1); padding: 14px 16px; }
+-.tile dt { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin: 0 0 4px; }
+-.tile dd { margin: 0; font-size: 21px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+-.tile .unit { font-size: 12.5px; color: var(--text-secondary); }
++.tiles {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
++  gap: 1px;
++  background: var(--rule);
++  border: 1px solid var(--rule);
++  border-radius: 6px;
++  overflow: hidden;
++  margin: 0 0 20px;
++}
++.tile { background: var(--surface-1); padding: 12px 16px; }
++.tile dt { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
++.tile dd { margin: 2px 0 0; font-size: 21px; letter-spacing: -.01em; }
++.tile small, .tile .estimate, #totals {
++  font-size: 13px;
++  color: var(--text-secondary);
++  letter-spacing: normal;
++}
++.tiles, #totals { font-variant-numeric: tabular-nums; }
++.history-head { display: flex; justify-content: space-between; align-items: baseline;
++  flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; }
++#totals { margin: 0; }
+ .card { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 10px; }
+@@ -77,4 +105,3 @@ button { cursor: pointer; }
+ .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+-.chart-scroll { overflow-x: auto; }
+-svg { display: block; width: 100%; min-width: 520px; height: auto; touch-action: pan-y; }
++svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+ .grid-line { stroke: var(--rule); stroke-width: 1; }
+@@ -105,3 +132,3 @@ th { color: var(--text-muted); font-size: 10.5px; letter-spacing: .1em; text-tra
+ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; background: var(--ground); padding: 1px 5px; border-radius: 3px; }
+-.mast, .ladder-head, .modes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
++.mast, .ladder-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+ .mast, .ladder-head { justify-content: space-between; }
+@@ -111,3 +138,11 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
+ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+-.modes { gap: 3px; padding: 3px; background: var(--ground); border-radius: 7px; }
++.modes, .board-group, .paces { display: flex; align-items: center; }
++.board-group { gap: 10px; }
++.board-group + .board-group {
++  border-left: 1px solid var(--rule-strong);
++  margin-left: 18px;
++  padding-left: 18px;
++}
++.board-group > span { font-size: 14px; font-weight: 650; white-space: nowrap; }
++.paces { gap: 3px; padding: 3px; background: var(--ground); border-radius: 7px; }
+ .modes button { background: transparent; border-color: transparent; font-weight: 600; }
+@@ -115,3 +150,3 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+ #ladder { padding-bottom: 14px; margin-bottom: 30px; }
+-.ranking { max-height: 345px; overflow: auto; margin: 6px -8px; }
++.ranking { scroll-padding-top: 42px; max-height: 345px; overflow: auto; margin: 6px -8px; }
+ .ranking table { margin: 0; white-space: nowrap; }
+@@ -121,3 +156,3 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+ .ranking td:first-child { color: var(--text-muted); }
+-.ranking button { background: transparent; padding: 0; border: 0; font-weight: 650; }
++.ranking button { white-space: normal; overflow-wrap: anywhere; text-align: left; background: transparent; padding: 0; border: 0; font-weight: 650; }
+ .ranking button:hover { text-decoration: underline; }
+@@ -127,11 +162,32 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+ #summary { margin: 10px 2px 0; font-size: 13px; }
+-#detail { margin-bottom: 14px; scroll-margin-top: 16px; overflow-wrap: anywhere; }
++#detail { min-width: 0; scroll-margin-top: 16px; overflow-wrap: anywhere; }
+ #table { overflow: auto; }
+-@media (max-width: 600px) {
++@media (max-width: 890px) {
++  .modes { width: 100%; justify-content: space-between; }
++  .board-group + .board-group { margin-left: 12px; padding-left: 12px; }
++}
++@media (max-width: 720px) {
++  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
++  .controls > :first-child { grid-column: 1 / -1; }
++  .controls button { grid-column: 1 / -1; }
++  .controls input { padding-inline: 5px; font-size: 13px; }
++  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .tile { padding: 10px; }
++  .tile dt, .tile .estimate { font-size: 12px; }
++  .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
++  .modes { display: grid; gap: 6px; grid-template-columns: 1fr; }
++  .board-group { display: grid; grid-template-columns: 62px 1fr; }
++  .board-group + .board-group { margin: 0; padding: 0; border: 0; }
++  .paces { display: grid; grid-template-columns: 1.4fr 1fr; }
++  .modes button { padding-inline: 4px; font-size: 13px; }
+   .ranking td, .ranking th { padding-inline: 5px; }
+   .ranking .extra { display: none; }
+-  .controls { gap: 8px; }
+-  select { min-width: 0; max-width: 100%; }
+   .card { padding-inline: 12px; }
+ }
++@media (max-width: 360px) {
++  .tile { padding-inline: 7px; }
++  .tile dt, .tile .estimate { font-size: 11px; }
++  .tile dd { font-size: 18px; }
++  .ranking small { display: block; }
++}
+ </style>
+@@ -139,3 +195,3 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+ <body>
+-<div class="wrap">
++<main class="wrap">
+ <header class="mast">
+@@ -146,6 +202,4 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+   <div class="ladder-head">
+-    <h2>Standings</h2>
+-    <div class="modes" role="group" aria-label="Ranking mode">
+-      <button data-mode="pps">PPS</button><button data-mode="turnbased">Turn-based</button>
+-    </div>
++    <h2>All-time standings</h2>
++    <div class="modes" role="group" aria-label="Ranking mode"></div>
+   </div>
+@@ -158,8 +212,8 @@ h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+   </div>
+-  <p id="summary"></p>
++  <p id="summary" aria-live="polite"></p>
+ </section>
+ <div id="app"></div>
+-</div>
++</main>
+ <script type="module">
+-import { standings, validRatings } from "/ratings.js"
++import { modeLabel, modes, orderedSeries, standings, validRatings } from "/ratings.js"
+ const POLL_MS = 30000
+@@ -171,6 +225,21 @@ const BASE = 1500, PER_DOUBLING = 400
+ const settingFor = r => Math.pow(2, (r - BASE) / PER_DOUBLING)
+-const MODE_LABEL = { pps: "PPS", turnbased: "Turn-based" }
+-const MODE_UNIT = { pps: "pps", turnbased: "ratio" }
+ const app = document.getElementById("app")
+-let mode = "pps"
++const selector = document.querySelector(".modes")
++for (const width of [10, 4]) {
++  const group = document.createElement("div")
++  group.className = "board-group"
++  group.setAttribute("role", "group")
++  group.setAttribute("aria-label", width + "-wide")
++  group.innerHTML = '<span>' + width + '-wide</span><div class="paces"></div>'
++  for (const [key, info] of Object.entries(modes)) {
++    if (info.width !== width) continue
++    const button = document.createElement("button")
++    button.dataset.mode = key
++    button.textContent = info.pace
++    button.setAttribute("aria-label", modeLabel(key))
++    group.querySelector(".paces").append(button)
++  }
++  selector.append(group)
++}
++let mode = "turnbased"
+
+@@ -186,4 +255,3 @@ function renderStandings() {
+     ? rows.length + (rows.length === 1 ? " player" : " players") + " · " +
+-      rounds.toLocaleString() + " rated " + (rounds === 1 ? "round" : "rounds") +
+-      " · Select a player to explore their history."
++      rounds.toLocaleString() + " rated " + (rounds === 1 ? "round" : "rounds")
+     : "No rated rounds in this mode yet."
+@@ -193,3 +261,3 @@ function renderStandings() {
+     Math.round(row.sigma) + '</small></td><td class="extra">' + fmt(row.setting, 2) + ' ' +
+-    MODE_UNIT[mode] + '</td><td>' + row.games.toLocaleString() + '</td><td class="extra">' +
++    modes[mode].unit + '</td><td>' + row.games.toLocaleString() + '</td><td class="extra">' +
+     Math.round(row.wins / row.games * 100) + '%</td></tr>').join("")
+@@ -216,5 +284,3 @@ function options() {
+
+-// Builds the shell. Only called when the page goes from empty to populated or back;
+-// a plain data update re-renders inside the existing shell so the open table, the
+-// scroll position and the hovered point all survive.
++// Keep the player controls mounted while ratings refresh.
+ function mount() {
+@@ -231,7 +297,8 @@ function mount() {
+   app.innerHTML =
+-    '<h2 id="detail" tabindex="-1"></h2>' +
+-    '<div class="controls"><label>Player<select id="who"></select></label>' +
+-    '<label>From<input type="date" id="from"></label>' +
+-    '<label>Through<input type="date" id="through"></label>' +
+-    '<button type="button" id="latest" title="Since the last gap of seven days or more">Latest activity</button></div>' +
++    '<div class="history-head"><h2 id="detail" tabindex="-1"></h2>' +
++    '<p id="totals"></p></div>' +
++    '<div class="controls"><label>Player<select id="who" name="who" autocomplete="off"></select></label>' +
++    '<label>From<input type="date" id="from" name="from" autocomplete="off"></label>' +
++    '<label>Through<input type="date" id="through" name="through" autocomplete="off"></label>' +
++    '<button type="button" id="latest" title="Show rounds since the last break of at least seven days">Recent rounds</button></div>' +
+     '<p id="history-note" class="updated" hidden></p>' +
+@@ -239,3 +306,3 @@ function mount() {
+     '<div id="panels"></div>' +
+-    '<details><summary>Table view</summary><div id="table"></div></details>'
++    '<details><summary>Round details</summary><div id="table"></div></details>'
+
+@@ -243,5 +310,5 @@ function mount() {
+   who.innerHTML = options()
+-  if (!standings(DATA, mode).length) mode = "turnbased"
++  mode = Object.keys(modes).find(key => standings(DATA, key).length)
+   who.value = DATA.users.includes(prev) ? prev : standings(DATA, mode)[0].user
+-  if (DATA.users.includes(prev)) mode = DATA.data[prev][0].mode
++  if (DATA.users.includes(prev)) mode = orderedSeries(DATA.data[prev])[0].mode
+   renderStandings()
+@@ -291,3 +358,3 @@ function ago(iso) {
+
+-let emptyNote = "Waiting for the first published round."
++let emptyNote = "Loading ratings…"
+
+@@ -299,3 +366,3 @@ async function tick() {
+     if (fresh.status === "waiting" && !DATA.users.length) {
+-      emptyNote = "Nothing published yet."
++      emptyNote = "No rated rounds yet."
+       mount()
+@@ -331,3 +398,3 @@ function render(user) {
+   document.getElementById("detail").textContent = user + " · Rating history"
+-  const all = DATA.data[user] || []
++  const all = orderedSeries(DATA.data[user] || [])
+   const times = all.flatMap(s => s.points.map(p => p.ts)).sort((a, b) => a - b)
+@@ -357,3 +424,3 @@ function render(user) {
+   note.hidden = !all.some(s => s.games > s.points.length)
+-  note.textContent = note.hidden ? "" : "Dates and totals cover the most recent 400 published rounds per mode."
++  note.textContent = note.hidden ? "" : "History includes up to 400 rounds per mode. Standings include all rated rounds."
+   document.getElementById("tiles").hidden = !selected.length
+@@ -373,12 +440,13 @@ function renderTiles(all) {
+   const wins = all.reduce((a, s) => a + s.points.filter(p => p.result === "win").length, 0)
++  document.getElementById("totals").textContent = games
++    ? games.toLocaleString() + (games === 1 ? " round" : " rounds") + " · " +
++      Math.round(wins / games * 100) + "% win rate across modes"
++    : ""
+   const tiles = all.map(s => {
+     const last = s.points.at(-1)
+-    return '<div class="tile"><dt>' + MODE_LABEL[s.mode] + ' rating</dt><dd>' + Math.round(last.rating) +
+-      ' <span class="unit">&plusmn;' + Math.round(last.sigma) + '</span></dd></div>' +
+-      '<div class="tile"><dt>' + MODE_LABEL[s.mode] + ' even match</dt><dd>' + fmt(settingFor(last.rating), 2) +
+-      ' <span class="unit">' + MODE_UNIT[s.mode] + '</span></dd></div>'
++    return '<div class="tile"><dt>' + modeLabel(s.mode) + '</dt>' +
++      '<dd>' + Math.round(last.rating) + ' <small>±' + Math.round(last.sigma) +
++      '</small></dd><dd class="estimate">Even match · ' +
++      fmt(settingFor(last.rating), 2) + ' ' + modes[s.mode].unit + '</dd></div>'
+   })
+-  tiles.push('<div class="tile"><dt>Rounds</dt><dd>' + games + '</dd></div>')
+-  tiles.push('<div class="tile"><dt>Win rate</dt><dd>' + (games ? Math.round(wins / games * 100) : 0) +
+-    '<span class="unit">%</span></dd></div>')
+   document.getElementById("tiles").innerHTML = tiles.join("")
+@@ -386,14 +454,28 @@ function renderTiles(all) {
+
+-function color(mode) { return mode === "pps" ? "var(--series-1)" : "var(--series-2)" }
++function color(mode) { return modes[mode].unit === "PPS" ? "var(--series-1)" : "var(--series-2)" }
++
++const chartSize = new ResizeObserver(entries => {
++  for (const { target, contentRect } of entries) {
++    const width = Math.min(880, Math.round(contentRect.width))
++    if (!width || width === target.chartWidth) continue
++    target.chartWidth = width
++    renderChart(target.series, target, width)
++  }
++})
+
+ function renderPanels(all) {
++  chartSize.disconnect()
+   const root = document.getElementById("panels")
+-  root.innerHTML = all.map((s, k) =>
+-    '<div class="card"><h2 class="panel-title"><span class="swatch" style="background:' + color(s.mode) + '"></span>' +
+-    MODE_LABEL[s.mode] + '</h2><div class="holder"><div class="chart-scroll" id="scroll-' + k + '"></div></div></div>').join("")
+-  all.forEach((s, k) => renderChart(s, document.getElementById("scroll-" + k)))
++  root.innerHTML = all.map(s =>
++    '<div class="card"><h3 class="panel-title"><span class="swatch" style="background:' + color(s.mode) + '"></span>' +
++    modeLabel(s.mode) + '</h3><div class="holder"></div></div>').join("")
++  root.querySelectorAll(".holder").forEach((holder, i) => {
++    holder.series = all[i]
++    chartSize.observe(holder)
++  })
+ }
+
+-function renderChart(s, scroll) {
+-  const W = 880, H = 392, ML = 62, MR = 74, MT = 34, MB = 46
++function renderChart(s, holder, W) {
++  const H = Math.max(240, Math.round(W * 392 / 880))
++  const ML = W < 520 ? 46 : 62, MR = W < 520 ? 60 : 74, MT = 34, MB = 46
+   const iw = W - ML - MR, ih = H - MT - MB
+@@ -428,3 +510,3 @@ function renderChart(s, scroll) {
+       parts.push('<line class="session-rule" x1="' + px.toFixed(1) + '" y1="' + MT + '" x2="' + px.toFixed(1) + '" y2="' + (MT + ih) + '"/>')
+-      if (px - lastLabelX >= 52) {
++      if (px - lastLabelX >= 52 && px + 48 < ML + iw) {
+         parts.push('<text class="session-label" x="' + (px + 4).toFixed(1) + '" y="' + (MT + 11) + '">' + esc(date(pts[k].ts)) + '</text>')
+@@ -448,3 +530,3 @@ function renderChart(s, scroll) {
+
+-  for (const t of xTicks(first, last.i)) {
++  for (const t of xTicks(first, last.i, iw)) {
+     parts.push('<text class="tick" x="' + x(t).toFixed(1) + '" y="' + (MT + ih + 18) + '" text-anchor="middle">' + t + '</text>')
+@@ -453,3 +535,3 @@ function renderChart(s, scroll) {
+   parts.push('<text class="axis-title" x="' + (ML - 10) + '" y="' + (MT - 16) + '" text-anchor="end">Elo</text>')
+-  parts.push('<text class="axis-title" x="' + (ML + iw + 10) + '" y="' + (MT - 16) + '">' + MODE_UNIT[s.mode] + '</text>')
++  parts.push('<text class="axis-title" x="' + (ML + iw + 10) + '" y="' + (MT - 16) + '">' + modes[s.mode].unit + '</text>')
+   parts.push('<g class="hover"></g>')
+@@ -457,4 +539,4 @@ function renderChart(s, scroll) {
+
+-  scroll.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + MODE_LABEL[s.mode] + ' rating history">' + parts.join("") + '</svg>'
+-  wireHover(scroll.querySelector("svg"), s, { x, y, ML, MT, iw, ih, first, span })
++  holder.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + modeLabel(s.mode) + ' rating history">' + parts.join("") + '</svg>'
++  wireHover(holder.querySelector("svg"), s, { x, y, ML, MT, iw, ih, span, W })
+ }
+@@ -467,9 +549,7 @@ function niceStep(raw) {
+
+-function xTicks(first, last) {
++function xTicks(first, last, width) {
+   if (last <= first) return [first]
+-  const step = Math.max(1, Math.ceil((last - first + 1) / 8))
+-  const out = []
+-  for (let i = first; i <= last; i += step) out.push(i)
+-  if (out[out.length - 1] !== last) out.push(last)
+-  return out
++  const count = Math.min(8, Math.max(1, Math.floor(width / 46)), last - first)
++  return Array.from({ length: count + 1 }, (_, i) =>
++    first + Math.round((last - first) * i / count))
+ }
+@@ -485,3 +565,3 @@ function wireHover(svg, s, g) {
+     const box = svg.getBoundingClientRect()
+-    const px = (ev.clientX - box.left) / box.width * 880
++    const px = (ev.clientX - box.left) / box.width * g.W
+     const k = Math.max(0, Math.min(s.points.length - 1, Math.round((px - g.ML) / (g.span <= 0 ? 1 : g.iw) * g.span)))
+@@ -495,10 +575,11 @@ function wireHover(svg, s, g) {
+       esc(stamp(p.ts)) + '</span><span></span></div>' +
+-      '<div class="row"><span>rating</span><span>' + Math.round(p.rating) +
++      '<div class="row"><span>Rating</span><span>' + Math.round(p.rating) +
+       ' &plusmn;' + Math.round(p.sigma) + '</span></div>' +
+-      '<div class="row"><span>played at</span><span>' + fmt(p.setting, 2) + ' ' + MODE_UNIT[s.mode] +
++      '<div class="row"><span>Bot pace</span><span>' + fmt(p.setting, 2) + ' ' + modes[s.mode].unit +
+       ' &middot; <span class="' + p.result + '">' + p.result + '</span></span></div>' +
+-      '<div class="row"><span>length</span><span>' + p.pieces + ' pieces &middot; &times;' +
++      '<div class="row"><span>Player pieces</span><span>' + p.pieces + '</span></div>' +
++      '<div class="row"><span>Round weight</span><span>&times;' +
+       fmt(p.weight, 2) + '</span></div>'
+-    const left = cx / 880 * svg.getBoundingClientRect().width
+-    tip.style.left = Math.min(Math.max(left + 14, 0), holder.clientWidth - tip.offsetWidth - 4) + "px"
++    const left = cx / g.W * box.width
++    tip.style.left = Math.max(0, Math.min(left + 14, box.width - tip.offsetWidth - 4)) + "px"
+     tip.style.top = "12px"
+@@ -515,8 +596,8 @@ function renderTable(all) {
+   document.getElementById("table").innerHTML =
+-    '<table><thead><tr><th>When</th><th>Mode</th><th>Round</th><th>Setting</th>' +
+-    '<th>Result</th><th>Pieces</th><th>Weight</th><th>Rating</th><th>Sigma</th></tr></thead><tbody>' +
+-    rows.map(r => '<tr><td>' + esc(stamp(r.ts)) + '</td><td>' + MODE_LABEL[r.mode] + '</td><td>' + r.i +
+-      '</td><td>' + fmt(r.setting, 2) + '</td><td>' + r.result + '</td><td>' +
++    '<table><thead><tr><th>Date and time</th><th>Mode</th><th>Round</th><th>Bot pace</th>' +
++    '<th>Result</th><th>Player pieces</th><th>Weight</th><th>Rating</th><th>Uncertainty</th></tr></thead><tbody>' +
++    rows.map(r => '<tr><td>' + esc(stamp(r.ts)) + '</td><td>' + modeLabel(r.mode) + '</td><td>' + r.i +
++      '</td><td>' + fmt(r.setting, 2) + ' ' + modes[r.mode].unit + '</td><td>' + r.result + '</td><td>' +
+       r.pieces + '</td><td>&times;' + fmt(r.weight, 2) +
+-      '</td><td>' + Math.round(r.rating) + '</td><td>' + Math.round(r.sigma) + '</td></tr>').join("") +
++      '</td><td>' + Math.round(r.rating) + '</td><td>±' + Math.round(r.sigma) + '</td></tr>').join("") +
+     '</tbody></table>'
+diff --git a/tetrio/players/public/ratings.js b/tetrio/players/public/ratings.js
+index 4d1cef5..26a49ca 100644
+--- a/tetrio/players/public/ratings.js
++++ b/tetrio/players/public/ratings.js
+@@ -1 +1,17 @@
++export const modes = {
++  turnbased: { width: 10, pace: "Turn-based", unit: "ratio" },
++  pps: { width: 10, pace: "PPS", unit: "PPS" },
++  turnbased4w: { width: 4, pace: "Turn-based", unit: "ratio" },
++  pps4w: { width: 4, pace: "PPS", unit: "PPS" },
++}
++
++export function modeLabel(key) {
++  const { width, pace } = modes[key]
++  return width + "-wide " + pace
++}
++
++export function orderedSeries(entries) {
++  return Object.keys(modes).flatMap(key => entries.filter(s => s.mode === key))
++}
++
+ const count = n => Number.isSafeInteger(n) && n >= 0
+@@ -6,3 +22,3 @@ const validFit = row => Number.isFinite(row.rating) && Math.abs(row.rating) <= 1
+ function validSeries(series) {
+-  if (!series || !["pps", "turnbased"].includes(series.mode) || !validFit(series) ||
++  if (!series || typeof series.mode !== "string" || !Object.hasOwn(modes, series.mode) || !validFit(series) ||
+       !count(series.games) || !count(series.wins) || series.wins > series.games ||
+diff --git a/tetrio/players/worker.test.js b/tetrio/players/worker.test.js
+index 14d4547..eb46927 100644
+--- a/tetrio/players/worker.test.js
++++ b/tetrio/players/worker.test.js
+@@ -2,3 +2,3 @@ import { expect, test } from "bun:test"
+ import worker from "./worker.js"
+-import { standings, validRatings } from "./public/ratings.js"
++import { orderedSeries, standings, validRatings } from "./public/ratings.js"
+ import { mkdtempSync } from "node:fs"
+@@ -29,2 +29,30 @@ test("each ladder uses its own fitted ratings and counts", () => {
+
++test("manual and four-wide rounds cannot change ten-wide history or weights", () => {
++  const games = (mode, pieces, auto) => Array.from({ length: 24 }, (_, i) => ({
++    user: "pilot", userid: "pilot", ts: 1700000000000 + i * 60000,
++    mode, auto, result: i % 2 ? "win" : "loss", setting: 1,
++    pieces: pieces + i, botPieces: 60, frames: 3600,
++  }))
++  const legacy = [...games("pps", 20), ...games("turnbased", 80)]
++  const four = [...games("pps4w", 250, true), ...games("turnbased4w", 500, true)]
++  const manual = [...games("pps", 800, false), ...games("turnbased4w", 50, false)]
++  const all = buildPayload([...legacy, ...manual, ...four])
++  expect(validRatings(all)).toBe(true)
++  expect(all.rounds).toBe(96)
++  expect(all.data.pilot).toEqual([
++    ...buildPayload(legacy).data.pilot, ...buildPayload(four).data.pilot,
++  ])
++  expect(standings(all, "turnbased4w")[0].games).toBe(24)
++  expect(buildPayload(manual).users).toEqual([])
++})
++
++test("display order groups widths and puts turn-based first in each", () => {
++  const input = ["pps", "pps4w", "turnbased4w", "turnbased"].map(mode => ({ mode }))
++  expect(orderedSeries(input).map(s => s.mode)).toEqual([
++    "turnbased", "pps", "turnbased4w", "pps4w",
++  ])
++  expect(orderedSeries(input.slice(1, 3)).map(s => s.mode)).toEqual(["turnbased4w", "pps4w"])
++  expect(input[0].mode).toBe("pps")
++})
++
+ test("the Worker preserves the previous ratings on failed updates", async () => {
