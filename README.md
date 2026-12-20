@@ -1,7 +1,5 @@
 # QTris
 
-The survival-first player has a separate training pipeline and CPU controller. [Train, evaluate and play the survival-first player](SURVIVAL_FIRST.md)
-
 Vision-transformer reinforcement-learning agent for modern Tetris, trained by behavioral
 cloning from a fast C beam-search oracle then refined with AlphaZero-style MCTS, in
 a Tetris environment added here as a subtree (mine).
@@ -125,8 +123,6 @@ traces. In 1v1, garbage comes from the opponent.
 
 The 1v1 trainer credits B2B-building attack and recovery combos, with a 24-placement
 own-death risk gate.
-See [the training guide](ATTACK_RISK_TRAINING.md) for the C rebuild, initializing from
-a selected checkpoint with a fresh optimizer and opponent pool, and evaluating the run.
 
 ## Environment
 

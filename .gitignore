@@ -22,3 +22,8 @@ garbage_traces/
 /docs/
 /.agents/
 /.claude/
+/*.md
+!/README.md
+/reports/
+/research_notes/
+/src/qtris/demo/pc10_native/README.md
